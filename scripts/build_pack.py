@@ -105,8 +105,16 @@ def apply_overrides(db, word, target, overrides):
     return fix
 
 
+def open_indexed(path):
+    """WikDict ships without an index on the looked-up column, which makes every query scan the table."""
+    db = sqlite3.connect(path)
+    db.execute("CREATE INDEX IF NOT EXISTS translation_written_rep ON translation(written_rep)")
+    db.commit()
+    return db
+
+
 def main(freq_path, db_path, back_path, spanish_path):
-    db, back = sqlite3.connect(db_path), sqlite3.connect(back_path)
+    db, back = open_indexed(db_path), open_indexed(back_path)
     overrides = json.load(open(OVERRIDES, encoding="utf-8"))
     spanish_rank = {}
     with open(spanish_path, encoding="utf-8") as f:
