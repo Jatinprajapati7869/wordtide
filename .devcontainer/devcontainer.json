@@ -1,0 +1,10 @@
+{
+  "name": "wordtide",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22-bookworm",
+  "postCreateCommand": "npm ci",
+  "customizations": {
+    "vscode": {
+      "extensions": ["editorconfig.editorconfig"]
+    }
+  }
+}
