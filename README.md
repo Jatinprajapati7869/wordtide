@@ -12,23 +12,24 @@ Swap a few words on the pages you already read into the language you're learning
 > **Demo GIF goes here.** Record one with `npm run dev`, a real article, and a click on a swapped word.
 
 > **Test version.** This is a one-week experiment to find out whether people keep it switched on.
-> It ships English → Spanish only, the word list has rough edges, and nothing is on a store yet.
+> It ships English → Spanish and English → Japanese, the word lists have rough edges, and nothing is on a store yet.
 
 ## What it does
 
-You read an English page as usual. wordtide swaps a handful of words for their Spanish
-version, right inside the sentence: "My **padre** told a story about his first job."
+You read an English page as usual. wordtide swaps a handful of words for the language you
+picked, right inside the sentence: "My **padre** told a story about his first job." In
+Japanese it is "My **父親** told a story...", and the card shows the reading (ちちおや).
 
 - Hover a swapped word to see the English.
-- Click it to mark **I know it** (it stops swapping, on every site) or **Still learning** (it keeps showing, in amber).
+- Click it to see the word, its kana reading for Japanese, and the English. Mark it **I know it** (it stops swapping, on every site) or **Still learning** (it keeps showing, in amber).
 - Everything runs in your browser. No API key, no sign-in, no network calls. Your marks stay in `chrome.storage.local`.
 
-The popup has an on/off switch, a per-site switch, your level, how many words to swap
+The popup has a language picker, an on/off switch, a per-site switch, your level (kept separately for each language), how many words to swap
 per page, and how many words you know and are learning.
 
 ## How the levels work
 
-The 3,800 or so words are grouped into six levels by how common they are in English:
+The Spanish list has about 3,800 words, grouped into six levels by how common they are in English. The Japanese list has about 1,900 of the same words, grouped the same way, in the same proportions. The examples are for Spanish:
 
 | Level | Words | Examples |
 | --- | --- | --- |
@@ -76,10 +77,12 @@ npm run dev          # live-reloading dev browser
 
 ## Data and license
 
-The code is MIT (see `LICENSE`). The word list `src/packs/en-es.json` is CC BY-SA 4.0, built
-by `scripts/build_pack.py` from [FrequencyWords](https://github.com/hermitdave/FrequencyWords)
+The code is MIT (see `LICENSE`). The word lists in `src/packs/` are CC BY-SA 4.0. The Spanish list
+is built by `scripts/build_pack.py` from [FrequencyWords](https://github.com/hermitdave/FrequencyWords)
 (OpenSubtitles frequencies, English and Spanish) and [WikDict](https://www.wikdict.com/) (Wiktionary translations).
-See `NOTICE` for attribution and what was changed. To rebuild it:
+The Japanese list is built by `scripts/build_pack_ja.py` from [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project)
+(© the Electronic Dictionary Research and Development Group, CC BY-SA 4.0).
+See `NOTICE` for attribution and what was changed. To rebuild them:
 
 ```sh
 curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/en/en_50k.txt
@@ -87,15 +90,18 @@ curl -LO https://download.wikdict.com/dictionaries/sqlite/2/en-es.sqlite3
 curl -LO https://download.wikdict.com/dictionaries/sqlite/2/es-en.sqlite3
 curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/es/es_50k.txt
 npm run build:pack -- en_50k.txt en-es.sqlite3 es-en.sqlite3 es_50k.txt
+
+# Japanese reads the Spanish list for its English words, so build that first
+curl -LO https://www.edrdg.org/pub/Nihongo/JMdict_e.gz && gunzip JMdict_e.gz
+npm run build:pack:ja -- JMdict_e
 ```
 
 ## Roadmap
 
-1. **Japanese** next (English → Japanese, with kana readings). Language packs are a word list
-   plus a word pattern (`src/lib/pack.ts`), and entries already have an optional `reading`.
-2. Better grammar fit: plurals, and articles that match the Spanish noun's gender.
+1. Better grammar fit: plurals, word forms, and articles that match the Spanish noun's gender.
+2. Levels aligned with CEFR, and with JLPT for Japanese.
 3. A review list of the words you're learning.
-4. More languages, chosen by whoever turns up to help.
+4. More languages, chosen by whoever turns up to help. See [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-language-pack).
 
 ## Contributing
 
@@ -104,5 +110,6 @@ Bug reports, bad-swap reports and language packs are welcome. See [CONTRIBUTING.
 ## Known rough edges
 
 - One meaning per word. Words with several common meanings ("staff", "feel", "nut") are left out, but a few that remain can still be off for the sentence.
+- Japanese is nouns and adjectives only, and some picks are the formal word rather than the everyday one. Furigana is on the card, not over the word on the page.
 - Only exact word forms swap: "house" does, "houses" doesn't.
 - The frequency list comes from film subtitles, so it leans conversational.

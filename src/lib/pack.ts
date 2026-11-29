@@ -1,4 +1,5 @@
 import enEs from '../packs/en-es.json';
+import enJa from '../packs/en-ja.json';
 
 /** Levels are frequency bands: 1 holds the most common words, 6 the rarest. */
 export const LEVELS = [1, 2, 3, 4, 5, 6] as const;
@@ -10,24 +11,29 @@ export interface Entry {
   /** Word shown in its place, in the language being learned. */
   target: string;
   level: Level;
-  /** Pronunciation for scripts that need one (kana for Japanese). Unused by en-es. */
+  /** How to read `target` aloud, for scripts that need it (kana for Japanese). Absent when the target is already how it sounds. */
   reading?: string;
 }
 
 export interface LanguagePack {
   id: string;
   label: string;
+  /** BCP 47 code of the language shown on the page, so browsers pick the right font. */
+  targetLang: string;
   /** Matches one word of the source language. Must use the `g` flag. */
   wordPattern: RegExp;
   entries: ReadonlyMap<string, Entry>;
 }
 
-function pack(id: string, label: string, wordPattern: RegExp, entries: Entry[]): LanguagePack {
-  return { id, label, wordPattern, entries: new Map(entries.map((e) => [e.source, e])) };
+const ENGLISH_WORD = /[A-Za-z]+(?:'[A-Za-z]+)?/g;
+
+function pack(id: string, label: string, targetLang: string, wordPattern: RegExp, entries: Entry[]): LanguagePack {
+  return { id, label, targetLang, wordPattern, entries: new Map(entries.map((e) => [e.source, e])) };
 }
 
 export const PACKS = {
-  'en-es': pack('en-es', 'English → Spanish', /[A-Za-z]+(?:'[A-Za-z]+)?/g, enEs as Entry[]),
+  'en-es': pack('en-es', 'English → Spanish', 'es', ENGLISH_WORD, enEs as Entry[]),
+  'en-ja': pack('en-ja', 'English → Japanese', 'ja', ENGLISH_WORD, enJa as Entry[]),
 } satisfies Record<string, LanguagePack>;
 
 export type PackId = keyof typeof PACKS;

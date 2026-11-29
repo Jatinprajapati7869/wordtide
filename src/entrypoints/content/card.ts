@@ -6,6 +6,7 @@ const CSS = `
     box-shadow: 0 6px 24px rgba(20, 30, 60, .18); }
   .card[hidden] { display: none; }
   .target { font-weight: 600; font-size: 16px; }
+  .reading { color: #0f766e; font-size: 14px; }
   .original { color: #5b6475; margin: 2px 0 8px; }
   .row { display: flex; gap: 6px; }
   button { font: inherit; border: 1px solid #d5dae3; background: #f5f7fa; border-radius: 6px; padding: 4px 8px; cursor: pointer; }
@@ -22,11 +23,12 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
   style.textContent = CSS;
   const card = el('div', 'card');
   const target = el('div', 'target');
+  const reading = el('div', 'reading');
   const original = el('div', 'original');
   const row = el('div', 'row');
   const buttons = { known: el('button', 'known', 'I know it'), learning: el('button', 'learning', 'Still learning') };
   row.append(buttons.known, buttons.learning);
-  card.append(target, original, row);
+  card.append(target, reading, original, row);
   card.hidden = true;
   card.setAttribute('role', 'dialog');
   root.append(style, card);
@@ -45,6 +47,10 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
     if (!host.isConnected) document.documentElement.append(host);
     current = el;
     target.textContent = el.textContent;
+    target.lang = el.lang;
+    reading.textContent = el.dataset.reading ?? '';
+    reading.hidden = !el.dataset.reading;
+    reading.lang = el.lang;
     original.textContent = `= ${el.dataset.original}`;
     const box = el.getBoundingClientRect();
     card.style.left = `${box.left + window.scrollX}px`;

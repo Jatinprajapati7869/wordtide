@@ -24,7 +24,7 @@ npx playwright install chromium   # only for `npm run verify` and `npm run build
 | `npm run typecheck` | Strict TypeScript check |
 | `npm run build` | Builds `output/chrome-mv3`, `output/firefox-mv3` and both zips |
 | `npm run verify` | Builds, loads the extension in headless Chromium and checks a sample article. Saves screenshots to `screenshots/` |
-| `npm run build:pack` | Rebuilds a word list (see below) |
+| `npm run build:pack` / `npm run build:pack:ja` | Rebuild the Spanish or Japanese word list (see the README) |
 | `npm run build:icons` | Renders `assets/icon.svg` to `public/icons/` |
 
 ## Layout
@@ -41,8 +41,8 @@ npx playwright install chromium   # only for `npm run verify` and `npm run build
 A pack is a word list plus a pattern that matches one word in the source language.
 
 1. Find openly licensed sources for word frequency and translations. Record them in `NOTICE` with their licenses. Do not invent data.
-2. Write or extend a script in `scripts/` that generates `src/packs/<source>-<target>.json` as an array of `{ "source", "target", "level" }`. Levels are 1 to 6. Add `reading` if the script needs one, such as kana.
-3. Register the pack in `src/lib/pack.ts` with `pack(id, label, wordPattern, entries)`. The pattern must use the `g` flag.
+2. Write a script in `scripts/` that generates `src/packs/<source>-<target>.json` as an array of `{ "source", "target", "level" }`. Levels are 1 to 6. Add `reading` when the target needs one, such as kana. `scripts/build_pack.py` (Spanish) and `scripts/build_pack_ja.py` (Japanese) are the two examples. Keep hand-made fixes in an `*-overrides.json` next to the script, and make the script fail if a fix is not in the source data.
+3. Register the pack in `src/lib/pack.ts` with `pack(id, label, targetLang, wordPattern, entries)`. The pattern must use the `g` flag. It then shows up in the popup's language picker.
 4. Add tests next to the existing ones in `test/`. Cover behavior a user would see, such as which words swap and how levels move.
 5. Update the README's data and license section.
 

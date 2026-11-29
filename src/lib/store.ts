@@ -2,6 +2,7 @@ import { browser } from 'wxt/browser';
 import { PACKS, type Level, type PackId } from './pack';
 import { nextLevel, type Density, type Progress, type WordState } from './swap';
 
+/** What the rest of the extension sees. `level` is the level in the current `pack`. */
 export interface Settings {
   enabled: boolean;
   /** Hostnames where wordtide stays off. */
@@ -11,18 +12,33 @@ export interface Settings {
   pack: PackId;
 }
 
-const DEFAULTS: Settings = { enabled: true, disabledSites: [], level: 1, density: 'medium', pack: 'en-es' };
+/** What is saved. Each pack keeps its own level. `level` is the single level that version 0.1.0 saved for English to Spanish. */
+interface Stored extends Omit<Settings, 'level'> {
+  levels: Partial<Record<PackId, Level>>;
+  level?: Level;
+}
+
+const DEFAULTS: Stored = { enabled: true, disabledSites: [], density: 'medium', pack: 'en-es', levels: {} };
 const progressKey = (pack: PackId) => `progress:${pack}`;
 
-export async function getSettings(): Promise<Settings> {
+async function getStored(): Promise<Stored> {
   const { settings } = await browser.storage.local.get('settings');
-  return { ...DEFAULTS, ...(settings as Partial<Settings> | undefined) };
+  return { ...DEFAULTS, ...(settings as Partial<Stored> | undefined) };
+}
+
+export async function getSettings(): Promise<Settings> {
+  const { level: legacy, levels, ...rest } = await getStored();
+  return { ...rest, level: levels[rest.pack] ?? (rest.pack === 'en-es' ? legacy : undefined) ?? 1 };
 }
 
 export async function setSettings(patch: Partial<Settings>): Promise<Settings> {
-  const settings = { ...(await getSettings()), ...patch };
-  await browser.storage.local.set({ settings });
-  return settings;
+  const { level, ...rest } = patch;
+  const stored = await getStored();
+  const pack = rest.pack ?? stored.pack;
+  const next: Stored = { ...stored, ...rest };
+  if (level !== undefined) next.levels = { ...stored.levels, [pack]: level };
+  await browser.storage.local.set({ settings: next });
+  return getSettings();
 }
 
 export async function getProgress(pack: PackId): Promise<Progress> {

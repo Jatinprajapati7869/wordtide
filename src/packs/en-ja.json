@@ -1,0 +1,10733 @@
+[
+{
+"source": "time",
+"target": "時間",
+"reading": "じかん",
+"level": 1
+},
+{
+"source": "people",
+"target": "人々",
+"reading": "ひとびと",
+"level": 1
+},
+{
+"source": "life",
+"target": "生活",
+"reading": "せいかつ",
+"level": 1
+},
+{
+"source": "day",
+"target": "日",
+"reading": "ひ",
+"level": 1
+},
+{
+"source": "god",
+"target": "神",
+"reading": "かみ",
+"level": 1
+},
+{
+"source": "thought",
+"target": "思い",
+"reading": "おもい",
+"level": 1
+},
+{
+"source": "new",
+"target": "新しい",
+"reading": "あたらしい",
+"level": 1
+},
+{
+"source": "money",
+"target": "金",
+"reading": "かね",
+"level": 1
+},
+{
+"source": "place",
+"target": "場所",
+"reading": "ばしょ",
+"level": 1
+},
+{
+"source": "father",
+"target": "父親",
+"reading": "ちちおや",
+"level": 1
+},
+{
+"source": "big",
+"target": "大きい",
+"reading": "おおきい",
+"level": 1
+},
+{
+"source": "house",
+"target": "家",
+"reading": "いえ",
+"level": 1
+},
+{
+"source": "world",
+"target": "世界",
+"reading": "せかい",
+"level": 1
+},
+{
+"source": "bad",
+"target": "悪い",
+"reading": "わるい",
+"level": 1
+},
+{
+"source": "car",
+"target": "車",
+"reading": "くるま",
+"level": 1
+},
+{
+"source": "woman",
+"target": "女性",
+"reading": "じょせい",
+"level": 1
+},
+{
+"source": "friend",
+"target": "友達",
+"reading": "ともだち",
+"level": 1
+},
+{
+"source": "job",
+"target": "職",
+"reading": "しょく",
+"level": 1
+},
+{
+"source": "family",
+"target": "家族",
+"reading": "かぞく",
+"level": 1
+},
+{
+"source": "room",
+"target": "部屋",
+"reading": "へや",
+"level": 1
+},
+{
+"source": "happy",
+"target": "嬉しい",
+"reading": "うれしい",
+"level": 1
+},
+{
+"source": "door",
+"target": "扉",
+"reading": "とびら",
+"level": 1
+},
+{
+"source": "wife",
+"target": "妻",
+"reading": "つま",
+"level": 1
+},
+{
+"source": "problem",
+"target": "問題点",
+"reading": "もんだいてん",
+"level": 1
+},
+{
+"source": "police",
+"target": "警察",
+"reading": "けいさつ",
+"level": 1
+},
+{
+"source": "excuse",
+"target": "言い訳",
+"reading": "いいわけ",
+"level": 1
+},
+{
+"source": "heart",
+"target": "心",
+"reading": "しん",
+"level": 1
+},
+{
+"source": "year",
+"target": "年",
+"reading": "とし",
+"level": 1
+},
+{
+"source": "music",
+"target": "音楽",
+"reading": "おんがく",
+"level": 1
+},
+{
+"source": "young",
+"target": "若い",
+"reading": "わかい",
+"level": 1
+},
+{
+"source": "water",
+"target": "水",
+"reading": "みず",
+"level": 1
+},
+{
+"source": "person",
+"target": "人",
+"reading": "ひと",
+"level": 1
+},
+{
+"source": "death",
+"target": "死",
+"reading": "し",
+"level": 1
+},
+{
+"source": "body",
+"target": "体",
+"reading": "からだ",
+"level": 1
+},
+{
+"source": "word",
+"target": "単語",
+"reading": "たんご",
+"level": 1
+},
+{
+"source": "important",
+"target": "大切",
+"reading": "たいせつ",
+"level": 1
+},
+{
+"source": "number",
+"target": "数",
+"reading": "かず",
+"level": 1
+},
+{
+"source": "moment",
+"target": "瞬間",
+"reading": "しゅんかん",
+"level": 1
+},
+{
+"source": "fight",
+"target": "闘争",
+"reading": "とうそう",
+"level": 1
+},
+{
+"source": "week",
+"target": "週",
+"reading": "しゅう",
+"level": 1
+},
+{
+"source": "married",
+"target": "既婚",
+"reading": "きこん",
+"level": 1
+},
+{
+"source": "game",
+"target": "ゲーム",
+"level": 1
+},
+{
+"source": "child",
+"target": "子供",
+"reading": "こども",
+"level": 1
+},
+{
+"source": "blood",
+"target": "血",
+"reading": "ち",
+"level": 1
+},
+{
+"source": "reason",
+"target": "理",
+"reading": "り",
+"level": 1
+},
+{
+"source": "war",
+"target": "戦争",
+"reading": "せんそう",
+"level": 1
+},
+{
+"source": "city",
+"target": "市",
+"reading": "し",
+"level": 1
+},
+{
+"source": "office",
+"target": "事務所",
+"reading": "じむしょ",
+"level": 1
+},
+{
+"source": "high",
+"target": "高い",
+"reading": "たかい",
+"level": 1
+},
+{
+"source": "couple",
+"target": "カップル",
+"level": 1
+},
+{
+"source": "honey",
+"target": "はちみつ",
+"level": 1
+},
+{
+"source": "team",
+"target": "チーム",
+"level": 1
+},
+{
+"source": "line",
+"target": "線",
+"reading": "せん",
+"level": 1
+},
+{
+"source": "news",
+"target": "ニュース",
+"level": 1
+},
+{
+"source": "food",
+"target": "食べ物",
+"reading": "たべもの",
+"level": 1
+},
+{
+"source": "dog",
+"target": "犬",
+"reading": "いぬ",
+"level": 1
+},
+{
+"source": "fact",
+"target": "事実",
+"reading": "じじつ",
+"level": 1
+},
+{
+"source": "cause",
+"target": "原因",
+"reading": "げんいん",
+"level": 1
+},
+{
+"source": "promise",
+"target": "約束",
+"reading": "やくそく",
+"level": 1
+},
+{
+"source": "book",
+"target": "本",
+"reading": "ほん",
+"level": 1
+},
+{
+"source": "small",
+"target": "小さい",
+"reading": "ちいさい",
+"level": 1
+},
+{
+"source": "company",
+"target": "会社",
+"reading": "かいしゃ",
+"level": 1
+},
+{
+"source": "uncle",
+"target": "叔父",
+"reading": "おじ",
+"level": 1
+},
+{
+"source": "earth",
+"target": "地球",
+"reading": "ちきゅう",
+"level": 1
+},
+{
+"source": "hair",
+"target": "毛",
+"reading": "け",
+"level": 1
+},
+{
+"source": "air",
+"target": "空気",
+"reading": "くうき",
+"level": 1
+},
+{
+"source": "street",
+"target": "通り",
+"reading": "とおり",
+"level": 1
+},
+{
+"source": "dream",
+"target": "夢",
+"reading": "ゆめ",
+"level": 1
+},
+{
+"source": "voice",
+"target": "声",
+"reading": "こえ",
+"level": 1
+},
+{
+"source": "song",
+"target": "歌",
+"reading": "うた",
+"level": 1
+},
+{
+"source": "road",
+"target": "道路",
+"reading": "どうろ",
+"level": 1
+},
+{
+"source": "wonderful",
+"target": "すばらしい",
+"level": 1
+},
+{
+"source": "eye",
+"target": "眼",
+"reading": "まなこ",
+"level": 1
+},
+{
+"source": "quick",
+"target": "速やか",
+"reading": "すみやか",
+"level": 1
+},
+{
+"source": "state",
+"target": "国家",
+"reading": "こっか",
+"level": 1
+},
+{
+"source": "law",
+"target": "法学",
+"reading": "ほうがく",
+"level": 1
+},
+{
+"source": "strange",
+"target": "妙",
+"reading": "みょう",
+"level": 1
+},
+{
+"source": "class",
+"target": "組",
+"reading": "くみ",
+"level": 1
+},
+{
+"source": "age",
+"target": "年齢",
+"reading": "ねんれい",
+"level": 1
+},
+{
+"source": "ship",
+"target": "船",
+"reading": "ふね",
+"level": 1
+},
+{
+"source": "system",
+"target": "系統",
+"reading": "けいとう",
+"level": 1
+},
+{
+"source": "evidence",
+"target": "証拠",
+"reading": "しょうこ",
+"level": 1
+},
+{
+"source": "movie",
+"target": "映画",
+"reading": "えいが",
+"level": 1
+},
+{
+"source": "mouth",
+"target": "口",
+"reading": "くち",
+"level": 1
+},
+{
+"source": "birthday",
+"target": "誕生日",
+"reading": "たんじょうび",
+"level": 1
+},
+{
+"source": "information",
+"target": "情報",
+"reading": "じょうほう",
+"level": 1
+},
+{
+"source": "train",
+"target": "電車",
+"reading": "でんしゃ",
+"level": 1
+},
+{
+"source": "clothes",
+"target": "衣服",
+"reading": "いふく",
+"level": 1
+},
+{
+"source": "bag",
+"target": "袋",
+"reading": "ふくろ",
+"level": 1
+},
+{
+"source": "history",
+"target": "歴史",
+"reading": "れきし",
+"level": 1
+},
+{
+"source": "message",
+"target": "メッセージ",
+"level": 1
+},
+{
+"source": "floor",
+"target": "床",
+"reading": "ゆか",
+"level": 1
+},
+{
+"source": "situation",
+"target": "事態",
+"reading": "じたい",
+"level": 1
+},
+{
+"source": "dangerous",
+"target": "危ない",
+"reading": "あぶない",
+"level": 1
+},
+{
+"source": "army",
+"target": "陸軍",
+"reading": "りくぐん",
+"level": 1
+},
+{
+"source": "letter",
+"target": "手紙",
+"reading": "てがみ",
+"level": 1
+},
+{
+"source": "space",
+"target": "空間",
+"reading": "くうかん",
+"level": 1
+},
+{
+"source": "marriage",
+"target": "結婚",
+"reading": "けっこん",
+"level": 1
+},
+{
+"source": "peace",
+"target": "和平",
+"reading": "わへい",
+"level": 1
+},
+{
+"source": "crime",
+"target": "犯罪",
+"reading": "はんざい",
+"level": 1
+},
+{
+"source": "area",
+"target": "地域",
+"reading": "ちいき",
+"level": 1
+},
+{
+"source": "paper",
+"target": "紙",
+"reading": "かみ",
+"level": 1
+},
+{
+"source": "boat",
+"target": "ボート",
+"level": 1
+},
+{
+"source": "accident",
+"target": "事故",
+"reading": "じこ",
+"level": 1
+},
+{
+"source": "government",
+"target": "政府",
+"reading": "せいふ",
+"level": 1
+},
+{
+"source": "deep",
+"target": "深い",
+"reading": "ふかい",
+"level": 1
+},
+{
+"source": "star",
+"target": "星",
+"reading": "ほし",
+"level": 1
+},
+{
+"source": "sea",
+"target": "海",
+"reading": "うみ",
+"level": 1
+},
+{
+"source": "prison",
+"target": "監獄",
+"reading": "かんごく",
+"level": 1
+},
+{
+"source": "difficult",
+"target": "難しい",
+"reading": "むずかしい",
+"level": 1
+},
+{
+"source": "list",
+"target": "リスト",
+"level": 1
+},
+{
+"source": "afternoon",
+"target": "午後",
+"reading": "ごご",
+"level": 1
+},
+{
+"source": "brain",
+"target": "脳",
+"reading": "のう",
+"level": 1
+},
+{
+"source": "tea",
+"target": "茶",
+"reading": "ちゃ",
+"level": 1
+},
+{
+"source": "soul",
+"target": "魂",
+"reading": "たましい",
+"level": 1
+},
+{
+"source": "ice",
+"target": "氷",
+"reading": "こおり",
+"level": 1
+},
+{
+"source": "church",
+"target": "教会",
+"reading": "きょうかい",
+"level": 1
+},
+{
+"source": "sad",
+"target": "悲しい",
+"reading": "かなしい",
+"level": 1
+},
+{
+"source": "camera",
+"target": "カメラ",
+"level": 1
+},
+{
+"source": "card",
+"target": "カード",
+"level": 1
+},
+{
+"source": "honest",
+"target": "正直",
+"reading": "しょうじき",
+"level": 1
+},
+{
+"source": "window",
+"target": "窓",
+"reading": "まど",
+"level": 1
+},
+{
+"source": "wall",
+"target": "壁",
+"reading": "かべ",
+"level": 1
+},
+{
+"source": "machine",
+"target": "機械",
+"reading": "きかい",
+"level": 1
+},
+{
+"source": "art",
+"target": "芸術",
+"reading": "げいじゅつ",
+"level": 1
+},
+{
+"source": "teacher",
+"target": "先生",
+"reading": "せんせい",
+"level": 1
+},
+{
+"source": "professor",
+"target": "教授",
+"reading": "きょうじゅ",
+"level": 1
+},
+{
+"source": "huge",
+"target": "巨大",
+"reading": "きょだい",
+"level": 1
+},
+{
+"source": "lawyer",
+"target": "弁護士",
+"reading": "べんごし",
+"level": 1
+},
+{
+"source": "shop",
+"target": "商店",
+"reading": "しょうてん",
+"level": 1
+},
+{
+"source": "village",
+"target": "村",
+"reading": "むら",
+"level": 1
+},
+{
+"source": "field",
+"target": "畑",
+"reading": "はたけ",
+"level": 1
+},
+{
+"source": "wine",
+"target": "ワイン",
+"level": 1
+},
+{
+"source": "decision",
+"target": "決定",
+"reading": "けってい",
+"level": 1
+},
+{
+"source": "slow",
+"target": "遅い",
+"reading": "おそい",
+"level": 1
+},
+{
+"source": "island",
+"target": "島",
+"reading": "しま",
+"level": 1
+},
+{
+"source": "difference",
+"target": "違い",
+"reading": "ちがい",
+"level": 1
+},
+{
+"source": "tree",
+"target": "木",
+"reading": "き",
+"level": 1
+},
+{
+"source": "gift",
+"target": "ギフト",
+"level": 1
+},
+{
+"source": "truck",
+"target": "トラック",
+"level": 1
+},
+{
+"source": "beer",
+"target": "ビール",
+"level": 2
+},
+{
+"source": "magic",
+"target": "魔法",
+"reading": "まほう",
+"level": 2
+},
+{
+"source": "wind",
+"target": "風",
+"reading": "かぜ",
+"level": 2
+},
+{
+"source": "colonel",
+"target": "大佐",
+"reading": "たいさ",
+"level": 2
+},
+{
+"source": "experience",
+"target": "経験",
+"reading": "けいけん",
+"level": 2
+},
+{
+"source": "victim",
+"target": "被害者",
+"reading": "ひがいしゃ",
+"level": 2
+},
+{
+"source": "computer",
+"target": "コンピュータ",
+"level": 2
+},
+{
+"source": "river",
+"target": "川",
+"reading": "かわ",
+"level": 2
+},
+{
+"source": "aunt",
+"target": "叔母",
+"reading": "おば",
+"level": 2
+},
+{
+"source": "kitchen",
+"target": "台所",
+"reading": "だいどころ",
+"level": 2
+},
+{
+"source": "summer",
+"target": "夏",
+"reading": "なつ",
+"level": 2
+},
+{
+"source": "moon",
+"target": "月",
+"reading": "つき",
+"level": 2
+},
+{
+"source": "foot",
+"target": "足",
+"reading": "あし",
+"level": 2
+},
+{
+"source": "department",
+"target": "科",
+"reading": "か",
+"level": 2
+},
+{
+"source": "duty",
+"target": "義務",
+"reading": "ぎむ",
+"level": 2
+},
+{
+"source": "bell",
+"target": "鐘",
+"reading": "かね",
+"level": 2
+},
+{
+"source": "chicken",
+"target": "鶏",
+"reading": "にわとり",
+"level": 2
+},
+{
+"source": "energy",
+"target": "エネルギー",
+"level": 2
+},
+{
+"source": "throat",
+"target": "喉",
+"reading": "のど",
+"level": 2
+},
+{
+"source": "hole",
+"target": "穴",
+"reading": "あな",
+"level": 2
+},
+{
+"source": "engine",
+"target": "機関",
+"reading": "きかん",
+"level": 2
+},
+{
+"source": "weapon",
+"target": "武器",
+"reading": "ぶき",
+"level": 2
+},
+{
+"source": "sky",
+"target": "空",
+"reading": "そら",
+"level": 2
+},
+{
+"source": "crowd",
+"target": "人出",
+"reading": "ひとで",
+"level": 2
+},
+{
+"source": "danger",
+"target": "危険",
+"reading": "きけん",
+"level": 2
+},
+{
+"source": "memory",
+"target": "記憶",
+"reading": "きおく",
+"level": 2
+},
+{
+"source": "nose",
+"target": "鼻",
+"reading": "はな",
+"level": 2
+},
+{
+"source": "nature",
+"target": "自然",
+"reading": "しぜん",
+"level": 2
+},
+{
+"source": "bomb",
+"target": "爆弾",
+"reading": "ばくだん",
+"level": 2
+},
+{
+"source": "neck",
+"target": "首",
+"reading": "くび",
+"level": 2
+},
+{
+"source": "heavy",
+"target": "重い",
+"reading": "おもい",
+"level": 2
+},
+{
+"source": "shame",
+"target": "恥",
+"reading": "はじ",
+"level": 2
+},
+{
+"source": "bird",
+"target": "鳥",
+"reading": "とり",
+"level": 2
+},
+{
+"source": "famous",
+"target": "有名",
+"reading": "ゆうめい",
+"level": 2
+},
+{
+"source": "beauty",
+"target": "美",
+"reading": "び",
+"level": 2
+},
+{
+"source": "driver",
+"target": "運転手",
+"reading": "うんてんしゅ",
+"level": 2
+},
+{
+"source": "skin",
+"target": "肌",
+"reading": "はだ",
+"level": 2
+},
+{
+"source": "beach",
+"target": "浜",
+"reading": "はま",
+"level": 2
+},
+{
+"source": "bottom",
+"target": "底",
+"reading": "そこ",
+"level": 2
+},
+{
+"source": "justice",
+"target": "正義",
+"reading": "せいぎ",
+"level": 2
+},
+{
+"source": "drug",
+"target": "薬物",
+"reading": "やくぶつ",
+"level": 2
+},
+{
+"source": "knife",
+"target": "ナイフ",
+"level": 2
+},
+{
+"source": "necessary",
+"target": "必要",
+"reading": "ひつよう",
+"level": 2
+},
+{
+"source": "rose",
+"target": "ばら",
+"level": 2
+},
+{
+"source": "hat",
+"target": "帽子",
+"reading": "ぼうし",
+"level": 2
+},
+{
+"source": "language",
+"target": "言語",
+"reading": "げんご",
+"level": 2
+},
+{
+"source": "restaurant",
+"target": "レストラン",
+"level": 2
+},
+{
+"source": "cup",
+"target": "カップ",
+"level": 2
+},
+{
+"source": "conversation",
+"target": "会話",
+"reading": "かいわ",
+"level": 2
+},
+{
+"source": "advice",
+"target": "助言",
+"reading": "じょげん",
+"level": 2
+},
+{
+"source": "cousin",
+"target": "いとこ",
+"level": 2
+},
+{
+"source": "angel",
+"target": "天使",
+"reading": "てんし",
+"level": 2
+},
+{
+"source": "milk",
+"target": "乳",
+"reading": "ちち",
+"level": 2
+},
+{
+"source": "powerful",
+"target": "強力",
+"reading": "きょうりょく",
+"level": 2
+},
+{
+"source": "practice",
+"target": "演習",
+"reading": "えんしゅう",
+"level": 2
+},
+{
+"source": "manager",
+"target": "マネージャー",
+"level": 2
+},
+{
+"source": "cake",
+"target": "ケーキ",
+"level": 2
+},
+{
+"source": "freedom",
+"target": "自由",
+"reading": "じゆう",
+"level": 2
+},
+{
+"source": "breath",
+"target": "息",
+"reading": "いき",
+"level": 2
+},
+{
+"source": "operation",
+"target": "操作",
+"reading": "そうさ",
+"level": 2
+},
+{
+"source": "market",
+"target": "市場",
+"reading": "しじょう",
+"level": 2
+},
+{
+"source": "student",
+"target": "学生",
+"reading": "がくせい",
+"level": 2
+},
+{
+"source": "bridge",
+"target": "橋",
+"reading": "はし",
+"level": 2
+},
+{
+"source": "center",
+"target": "中部",
+"reading": "ちゅうぶ",
+"level": 2
+},
+{
+"source": "example",
+"target": "例",
+"reading": "れい",
+"level": 2
+},
+{
+"source": "science",
+"target": "科学",
+"reading": "かがく",
+"level": 2
+},
+{
+"source": "target",
+"target": "標的",
+"reading": "ひょうてき",
+"level": 2
+},
+{
+"source": "chair",
+"target": "椅子",
+"reading": "いす",
+"level": 2
+},
+{
+"source": "mountain",
+"target": "山",
+"reading": "やま",
+"level": 2
+},
+{
+"source": "audience",
+"target": "聴衆",
+"reading": "ちょうしゅう",
+"level": 2
+},
+{
+"source": "society",
+"target": "社会",
+"reading": "しゃかい",
+"level": 2
+},
+{
+"source": "shirt",
+"target": "シャツ",
+"level": 2
+},
+{
+"source": "comfortable",
+"target": "伸びやか",
+"reading": "のびやか",
+"level": 2
+},
+{
+"source": "guest",
+"target": "客",
+"reading": "きゃく",
+"level": 2
+},
+{
+"source": "universe",
+"target": "宇宙",
+"reading": "うちゅう",
+"level": 2
+},
+{
+"source": "opinion",
+"target": "意見",
+"reading": "いけん",
+"level": 2
+},
+{
+"source": "birth",
+"target": "出生",
+"reading": "しゅっしょう",
+"level": 2
+},
+{
+"source": "noise",
+"target": "騒音",
+"reading": "そうおん",
+"level": 2
+},
+{
+"source": "mister",
+"target": "ミスター",
+"level": 2
+},
+{
+"source": "purpose",
+"target": "目的",
+"reading": "もくてき",
+"level": 2
+},
+{
+"source": "bullet",
+"target": "銃弾",
+"reading": "じゅうだん",
+"level": 2
+},
+{
+"source": "process",
+"target": "過程",
+"reading": "かてい",
+"level": 2
+},
+{
+"source": "sword",
+"target": "剣",
+"reading": "けん",
+"level": 2
+},
+{
+"source": "shower",
+"target": "シャワー",
+"level": 2
+},
+{
+"source": "weak",
+"target": "弱い",
+"reading": "よわい",
+"level": 2
+},
+{
+"source": "happiness",
+"target": "幸福",
+"reading": "こうふく",
+"level": 2
+},
+{
+"source": "desk",
+"target": "机",
+"reading": "つくえ",
+"level": 2
+},
+{
+"source": "property",
+"target": "財産",
+"reading": "ざいさん",
+"level": 2
+},
+{
+"source": "weight",
+"target": "重さ",
+"reading": "おもさ",
+"level": 2
+},
+{
+"source": "surgery",
+"target": "手術",
+"reading": "しゅじゅつ",
+"level": 2
+},
+{
+"source": "handsome",
+"target": "ハンサム",
+"level": 2
+},
+{
+"source": "garden",
+"target": "庭",
+"reading": "にわ",
+"level": 2
+},
+{
+"source": "brave",
+"target": "勇敢",
+"reading": "ゆうかん",
+"level": 2
+},
+{
+"source": "finger",
+"target": "指",
+"reading": "ゆび",
+"level": 2
+},
+{
+"source": "weather",
+"target": "天気",
+"reading": "てんき",
+"level": 2
+},
+{
+"source": "community",
+"target": "コミュニティ",
+"level": 2
+},
+{
+"source": "snow",
+"target": "雪",
+"reading": "ゆき",
+"level": 2
+},
+{
+"source": "lake",
+"target": "湖",
+"reading": "みずうみ",
+"level": 2
+},
+{
+"source": "roof",
+"target": "屋根",
+"reading": "やね",
+"level": 2
+},
+{
+"source": "paint",
+"target": "塗料",
+"reading": "とりょう",
+"level": 2
+},
+{
+"source": "sugar",
+"target": "砂糖",
+"reading": "さとう",
+"level": 2
+},
+{
+"source": "success",
+"target": "成功",
+"reading": "せいこう",
+"level": 2
+},
+{
+"source": "safety",
+"target": "安全",
+"reading": "あんぜん",
+"level": 2
+},
+{
+"source": "block",
+"target": "ブロック",
+"level": 2
+},
+{
+"source": "stomach",
+"target": "胃",
+"reading": "い",
+"level": 2
+},
+{
+"source": "football",
+"target": "フットボール",
+"level": 2
+},
+{
+"source": "reality",
+"target": "現実",
+"reading": "げんじつ",
+"level": 2
+},
+{
+"source": "theory",
+"target": "理論",
+"reading": "りろん",
+"level": 2
+},
+{
+"source": "gate",
+"target": "門",
+"reading": "もん",
+"level": 2
+},
+{
+"source": "sudden",
+"target": "急",
+"reading": "きゅう",
+"level": 2
+},
+{
+"source": "cheese",
+"target": "チーズ",
+"level": 2
+},
+{
+"source": "castle",
+"target": "城",
+"reading": "しろ",
+"level": 2
+},
+{
+"source": "artist",
+"target": "芸術家",
+"reading": "げいじゅつか",
+"level": 2
+},
+{
+"source": "permission",
+"target": "許可",
+"reading": "きょか",
+"level": 2
+},
+{
+"source": "forest",
+"target": "森",
+"reading": "もり",
+"level": 2
+},
+{
+"source": "regret",
+"target": "悔い",
+"reading": "くい",
+"level": 2
+},
+{
+"source": "lesson",
+"target": "課",
+"reading": "か",
+"level": 2
+},
+{
+"source": "lover",
+"target": "恋人",
+"reading": "こいびと",
+"level": 2
+},
+{
+"source": "bread",
+"target": "パン",
+"level": 2
+},
+{
+"source": "owner",
+"target": "持ち主",
+"reading": "もちぬし",
+"level": 2
+},
+{
+"source": "loss",
+"target": "損失",
+"reading": "そんしつ",
+"level": 2
+},
+{
+"source": "secretary",
+"target": "長官",
+"reading": "ちょうかん",
+"level": 2
+},
+{
+"source": "revenge",
+"target": "復讐",
+"reading": "ふくしゅう",
+"level": 2
+},
+{
+"source": "connection",
+"target": "つながり",
+"level": 2
+},
+{
+"source": "foreign",
+"target": "海外",
+"reading": "かいがい",
+"level": 2
+},
+{
+"source": "century",
+"target": "世紀",
+"reading": "せいき",
+"level": 2
+},
+{
+"source": "pair",
+"target": "双",
+"reading": "そう",
+"level": 2
+},
+{
+"source": "pocket",
+"target": "ポケット",
+"level": 2
+},
+{
+"source": "university",
+"target": "大学",
+"reading": "だいがく",
+"level": 2
+},
+{
+"source": "winter",
+"target": "冬",
+"reading": "ふゆ",
+"level": 2
+},
+{
+"source": "tongue",
+"target": "舌",
+"reading": "した",
+"level": 2
+},
+{
+"source": "cancer",
+"target": "がん",
+"level": 2
+},
+{
+"source": "ocean",
+"target": "海洋",
+"reading": "かいよう",
+"level": 2
+},
+{
+"source": "liar",
+"target": "嘘つき",
+"reading": "うそつき",
+"level": 2
+},
+{
+"source": "thief",
+"target": "泥棒",
+"reading": "どろぼう",
+"level": 2
+},
+{
+"source": "competition",
+"target": "競争",
+"reading": "きょうそう",
+"level": 2
+},
+{
+"source": "silver",
+"target": "銀",
+"reading": "ぎん",
+"level": 2
+},
+{
+"source": "defense",
+"target": "守備",
+"reading": "しゅび",
+"level": 2
+},
+{
+"source": "toilet",
+"target": "お手洗い",
+"reading": "おてあらい",
+"level": 2
+},
+{
+"source": "event",
+"target": "行事",
+"reading": "ぎょうじ",
+"level": 2
+},
+{
+"source": "fortune",
+"target": "運",
+"reading": "うん",
+"level": 3
+},
+{
+"source": "airport",
+"target": "空港",
+"reading": "くうこう",
+"level": 3
+},
+{
+"source": "period",
+"target": "期間",
+"reading": "きかん",
+"level": 3
+},
+{
+"source": "knowledge",
+"target": "知識",
+"reading": "ちしき",
+"level": 3
+},
+{
+"source": "map",
+"target": "地図",
+"reading": "ちず",
+"level": 3
+},
+{
+"source": "horn",
+"target": "角",
+"reading": "つの",
+"level": 3
+},
+{
+"source": "pity",
+"target": "情け",
+"reading": "なさけ",
+"level": 3
+},
+{
+"source": "direction",
+"target": "方向",
+"reading": "ほうこう",
+"level": 3
+},
+{
+"source": "useless",
+"target": "無用",
+"reading": "むよう",
+"level": 3
+},
+{
+"source": "jacket",
+"target": "ジャケット",
+"level": 3
+},
+{
+"source": "television",
+"target": "テレビジョン",
+"level": 3
+},
+{
+"source": "image",
+"target": "画像",
+"reading": "がぞう",
+"level": 3
+},
+{
+"source": "mercy",
+"target": "慈悲",
+"reading": "じひ",
+"level": 3
+},
+{
+"source": "mystery",
+"target": "神秘",
+"reading": "しんぴ",
+"level": 3
+},
+{
+"source": "traffic",
+"target": "交通",
+"reading": "こうつう",
+"level": 3
+},
+{
+"source": "courage",
+"target": "勇気",
+"reading": "ゆうき",
+"level": 3
+},
+{
+"source": "disease",
+"target": "疾患",
+"reading": "しっかん",
+"level": 3
+},
+{
+"source": "winner",
+"target": "勝者",
+"reading": "しょうしゃ",
+"level": 3
+},
+{
+"source": "threat",
+"target": "脅威",
+"reading": "きょうい",
+"level": 3
+},
+{
+"source": "healthy",
+"target": "健全",
+"reading": "けんぜん",
+"level": 3
+},
+{
+"source": "palace",
+"target": "宮殿",
+"reading": "きゅうでん",
+"level": 3
+},
+{
+"source": "neighborhood",
+"target": "付近",
+"reading": "ふきん",
+"level": 3
+},
+{
+"source": "midnight",
+"target": "ミッドナイト",
+"level": 3
+},
+{
+"source": "advantage",
+"target": "利",
+"reading": "り",
+"level": 3
+},
+{
+"source": "pure",
+"target": "純粋",
+"reading": "じゅんすい",
+"level": 3
+},
+{
+"source": "dawn",
+"target": "曙",
+"reading": "あけぼの",
+"level": 3
+},
+{
+"source": "effect",
+"target": "効果",
+"reading": "こうか",
+"level": 3
+},
+{
+"source": "wood",
+"target": "材木",
+"reading": "ざいもく",
+"level": 3
+},
+{
+"source": "violence",
+"target": "暴力",
+"reading": "ぼうりょく",
+"level": 3
+},
+{
+"source": "modern",
+"target": "現代的",
+"reading": "げんだいてき",
+"level": 3
+},
+{
+"source": "talent",
+"target": "才能",
+"reading": "さいのう",
+"level": 3
+},
+{
+"source": "factory",
+"target": "工場",
+"reading": "こうじょう",
+"level": 3
+},
+{
+"source": "mirror",
+"target": "鏡",
+"reading": "かがみ",
+"level": 3
+},
+{
+"source": "pride",
+"target": "誇り",
+"reading": "ほこり",
+"level": 3
+},
+{
+"source": "miracle",
+"target": "奇跡",
+"reading": "きせき",
+"level": 3
+},
+{
+"source": "protection",
+"target": "防護",
+"reading": "ぼうご",
+"level": 3
+},
+{
+"source": "treasure",
+"target": "宝",
+"reading": "たから",
+"level": 3
+},
+{
+"source": "vehicle",
+"target": "乗り物",
+"reading": "のりもの",
+"level": 3
+},
+{
+"source": "illegal",
+"target": "違法",
+"reading": "いほう",
+"level": 3
+},
+{
+"source": "edge",
+"target": "刃",
+"reading": "は",
+"level": 3
+},
+{
+"source": "holiday",
+"target": "休日",
+"reading": "きゅうじつ",
+"level": 3
+},
+{
+"source": "friendship",
+"target": "友好",
+"reading": "ゆうこう",
+"level": 3
+},
+{
+"source": "dramatic",
+"target": "劇的",
+"reading": "げきてき",
+"level": 3
+},
+{
+"source": "dragon",
+"target": "竜",
+"reading": "りゅう",
+"level": 3
+},
+{
+"source": "surface",
+"target": "表面",
+"reading": "ひょうめん",
+"level": 3
+},
+{
+"source": "silent",
+"target": "静粛",
+"reading": "せいしゅく",
+"level": 3
+},
+{
+"source": "intelligence",
+"target": "知能",
+"reading": "ちのう",
+"level": 3
+},
+{
+"source": "witch",
+"target": "魔女",
+"reading": "まじょ",
+"level": 3
+},
+{
+"source": "technology",
+"target": "技術",
+"reading": "ぎじゅつ",
+"level": 3
+},
+{
+"source": "coast",
+"target": "沿岸",
+"reading": "えんがん",
+"level": 3
+},
+{
+"source": "rice",
+"target": "ライス",
+"level": 3
+},
+{
+"source": "goal",
+"target": "目標",
+"reading": "もくひょう",
+"level": 3
+},
+{
+"source": "series",
+"target": "シリーズ",
+"level": 3
+},
+{
+"source": "darkness",
+"target": "暗闇",
+"reading": "くらやみ",
+"level": 3
+},
+{
+"source": "sale",
+"target": "販売",
+"reading": "はんばい",
+"level": 3
+},
+{
+"source": "tower",
+"target": "塔",
+"reading": "とう",
+"level": 3
+},
+{
+"source": "solution",
+"target": "解決策",
+"reading": "かいけつさく",
+"level": 3
+},
+{
+"source": "fruit",
+"target": "果物",
+"reading": "くだもの",
+"level": 3
+},
+{
+"source": "button",
+"target": "ボタン",
+"level": 3
+},
+{
+"source": "prisoner",
+"target": "囚人",
+"reading": "しゅうじん",
+"level": 3
+},
+{
+"source": "effort",
+"target": "努力",
+"reading": "どりょく",
+"level": 3
+},
+{
+"source": "youth",
+"target": "青年",
+"reading": "せいねん",
+"level": 3
+},
+{
+"source": "garage",
+"target": "車庫",
+"reading": "しゃこ",
+"level": 3
+},
+{
+"source": "ambulance",
+"target": "救急車",
+"reading": "きゅうきゅうしゃ",
+"level": 3
+},
+{
+"source": "vision",
+"target": "ビジョン",
+"level": 3
+},
+{
+"source": "reporter",
+"target": "記者",
+"reading": "きしゃ",
+"level": 3
+},
+{
+"source": "clue",
+"target": "手がかり",
+"reading": "てがかり",
+"level": 3
+},
+{
+"source": "snake",
+"target": "蛇",
+"reading": "へび",
+"level": 3
+},
+{
+"source": "newspaper",
+"target": "新聞",
+"reading": "しんぶん",
+"level": 3
+},
+{
+"source": "shadow",
+"target": "影",
+"reading": "かげ",
+"level": 3
+},
+{
+"source": "kingdom",
+"target": "王国",
+"reading": "おうこく",
+"level": 3
+},
+{
+"source": "shoulder",
+"target": "肩",
+"reading": "かた",
+"level": 3
+},
+{
+"source": "attitude",
+"target": "態度",
+"reading": "たいど",
+"level": 3
+},
+{
+"source": "screen",
+"target": "画面",
+"reading": "がめん",
+"level": 3
+},
+{
+"source": "passion",
+"target": "情熱",
+"reading": "じょうねつ",
+"level": 3
+},
+{
+"source": "empire",
+"target": "帝国",
+"reading": "ていこく",
+"level": 3
+},
+{
+"source": "device",
+"target": "機器",
+"reading": "きき",
+"level": 3
+},
+{
+"source": "loser",
+"target": "敗者",
+"reading": "はいしゃ",
+"level": 3
+},
+{
+"source": "politics",
+"target": "政治",
+"reading": "せいじ",
+"level": 3
+},
+{
+"source": "episode",
+"target": "エピソード",
+"level": 3
+},
+{
+"source": "debt",
+"target": "借金",
+"reading": "しゃっきん",
+"level": 3
+},
+{
+"source": "wire",
+"target": "針金",
+"reading": "はりがね",
+"level": 3
+},
+{
+"source": "tail",
+"target": "尾",
+"reading": "お",
+"level": 3
+},
+{
+"source": "education",
+"target": "教育",
+"reading": "きょういく",
+"level": 3
+},
+{
+"source": "library",
+"target": "図書館",
+"reading": "としょかん",
+"level": 3
+},
+{
+"source": "nightmare",
+"target": "悪夢",
+"reading": "あくむ",
+"level": 3
+},
+{
+"source": "apple",
+"target": "りんご",
+"level": 3
+},
+{
+"source": "border",
+"target": "境",
+"reading": "さかい",
+"level": 3
+},
+{
+"source": "reputation",
+"target": "評判",
+"reading": "ひょうばん",
+"level": 3
+},
+{
+"source": "flesh",
+"target": "肉",
+"reading": "にく",
+"level": 3
+},
+{
+"source": "emotional",
+"target": "感情的",
+"reading": "かんじょうてき",
+"level": 3
+},
+{
+"source": "extraordinary",
+"target": "破格",
+"reading": "はかく",
+"level": 3
+},
+{
+"source": "opposite",
+"target": "裏腹",
+"reading": "うらはら",
+"level": 3
+},
+{
+"source": "ability",
+"target": "能力",
+"reading": "のうりょく",
+"level": 3
+},
+{
+"source": "tiger",
+"target": "虎",
+"reading": "とら",
+"level": 3
+},
+{
+"source": "doll",
+"target": "人形",
+"reading": "にんぎょう",
+"level": 3
+},
+{
+"source": "useful",
+"target": "有用",
+"reading": "ゆうよう",
+"level": 3
+},
+{
+"source": "disaster",
+"target": "惨事",
+"reading": "さんじ",
+"level": 3
+},
+{
+"source": "revolution",
+"target": "革命",
+"reading": "かくめい",
+"level": 3
+},
+{
+"source": "coincidence",
+"target": "偶然",
+"reading": "ぐうぜん",
+"level": 3
+},
+{
+"source": "identity",
+"target": "アイデンティティ",
+"level": 3
+},
+{
+"source": "impressive",
+"target": "印象的",
+"reading": "いんしょうてき",
+"level": 3
+},
+{
+"source": "guitar",
+"target": "ギター",
+"level": 3
+},
+{
+"source": "committee",
+"target": "委員会",
+"reading": "いいんかい",
+"level": 3
+},
+{
+"source": "dozen",
+"target": "ダース",
+"level": 3
+},
+{
+"source": "whistle",
+"target": "口笛",
+"reading": "くちぶえ",
+"level": 3
+},
+{
+"source": "explanation",
+"target": "解説",
+"reading": "かいせつ",
+"level": 3
+},
+{
+"source": "unique",
+"target": "ユニーク",
+"level": 3
+},
+{
+"source": "navy",
+"target": "海軍",
+"reading": "かいぐん",
+"level": 3
+},
+{
+"source": "article",
+"target": "記事",
+"reading": "きじ",
+"level": 3
+},
+{
+"source": "quality",
+"target": "品質",
+"reading": "ひんしつ",
+"level": 3
+},
+{
+"source": "title",
+"target": "題名",
+"reading": "だいめい",
+"level": 3
+},
+{
+"source": "coward",
+"target": "弱虫",
+"reading": "よわむし",
+"level": 3
+},
+{
+"source": "siren",
+"target": "サイレン",
+"level": 3
+},
+{
+"source": "dollar",
+"target": "ドル",
+"level": 3
+},
+{
+"source": "museum",
+"target": "博物館",
+"reading": "はくぶつかん",
+"level": 3
+},
+{
+"source": "suspicious",
+"target": "怪しい",
+"reading": "あやしい",
+"level": 3
+},
+{
+"source": "sandwich",
+"target": "サンドイッチ",
+"level": 3
+},
+{
+"source": "possibility",
+"target": "可能性",
+"reading": "かのうせい",
+"level": 3
+},
+{
+"source": "baseball",
+"target": "野球",
+"reading": "やきゅう",
+"level": 3
+},
+{
+"source": "lion",
+"target": "獅子",
+"reading": "しし",
+"level": 3
+},
+{
+"source": "customer",
+"target": "顧客",
+"reading": "こきゃく",
+"level": 3
+},
+{
+"source": "charity",
+"target": "慈善",
+"reading": "じぜん",
+"level": 3
+},
+{
+"source": "flag",
+"target": "旗",
+"reading": "はた",
+"level": 3
+},
+{
+"source": "wallet",
+"target": "財布",
+"reading": "さいふ",
+"level": 3
+},
+{
+"source": "reaction",
+"target": "反応",
+"reading": "はんのう",
+"level": 3
+},
+{
+"source": "version",
+"target": "バージョン",
+"level": 3
+},
+{
+"source": "singer",
+"target": "歌手",
+"reading": "かしゅ",
+"level": 3
+},
+{
+"source": "diamond",
+"target": "ダイヤモンド",
+"level": 3
+},
+{
+"source": "ceremony",
+"target": "式典",
+"reading": "しきてん",
+"level": 3
+},
+{
+"source": "tunnel",
+"target": "トンネル",
+"level": 3
+},
+{
+"source": "sweat",
+"target": "汗",
+"reading": "あせ",
+"level": 3
+},
+{
+"source": "surrender",
+"target": "投降",
+"reading": "とうこう",
+"level": 3
+},
+{
+"source": "gym",
+"target": "ジム",
+"level": 3
+},
+{
+"source": "legend",
+"target": "伝説",
+"reading": "でんせつ",
+"level": 3
+},
+{
+"source": "imagination",
+"target": "想像",
+"reading": "そうぞう",
+"level": 3
+},
+{
+"source": "fox",
+"target": "きつね",
+"level": 3
+},
+{
+"source": "butter",
+"target": "バター",
+"level": 3
+},
+{
+"source": "selfish",
+"target": "わがまま",
+"level": 3
+},
+{
+"source": "bat",
+"target": "バット",
+"level": 3
+},
+{
+"source": "champion",
+"target": "チャンピオン",
+"level": 3
+},
+{
+"source": "sauce",
+"target": "ソース",
+"level": 3
+},
+{
+"source": "grass",
+"target": "草",
+"reading": "くさ",
+"level": 3
+},
+{
+"source": "bible",
+"target": "聖書",
+"reading": "せいしょ",
+"level": 3
+},
+{
+"source": "generation",
+"target": "世代",
+"reading": "せだい",
+"level": 3
+},
+{
+"source": "cabin",
+"target": "キャビン",
+"level": 3
+},
+{
+"source": "industry",
+"target": "産業",
+"reading": "さんぎょう",
+"level": 3
+},
+{
+"source": "sheep",
+"target": "羊",
+"reading": "ひつじ",
+"level": 3
+},
+{
+"source": "script",
+"target": "脚本",
+"reading": "きゃくほん",
+"level": 3
+},
+{
+"source": "painful",
+"target": "切ない",
+"reading": "せつない",
+"level": 3
+},
+{
+"source": "religion",
+"target": "宗教",
+"reading": "しゅうきょう",
+"level": 3
+},
+{
+"source": "rabbit",
+"target": "うさぎ",
+"level": 3
+},
+{
+"source": "crystal",
+"target": "結晶",
+"reading": "けっしょう",
+"level": 3
+},
+{
+"source": "mile",
+"target": "マイル",
+"level": 3
+},
+{
+"source": "distant",
+"target": "遠隔",
+"reading": "えんかく",
+"level": 3
+},
+{
+"source": "electricity",
+"target": "電気",
+"reading": "でんき",
+"level": 3
+},
+{
+"source": "construction",
+"target": "建設",
+"reading": "けんせつ",
+"level": 3
+},
+{
+"source": "confession",
+"target": "自白",
+"reading": "じはく",
+"level": 3
+},
+{
+"source": "argument",
+"target": "議論",
+"reading": "ぎろん",
+"level": 3
+},
+{
+"source": "toy",
+"target": "おもちゃ",
+"level": 3
+},
+{
+"source": "jungle",
+"target": "ジャングル",
+"level": 3
+},
+{
+"source": "vampire",
+"target": "吸血鬼",
+"reading": "きゅうけつき",
+"level": 3
+},
+{
+"source": "temperature",
+"target": "温度",
+"reading": "おんど",
+"level": 3
+},
+{
+"source": "tribe",
+"target": "部族",
+"reading": "ぶぞく",
+"level": 3
+},
+{
+"source": "nephew",
+"target": "甥",
+"reading": "おい",
+"level": 3
+},
+{
+"source": "patience",
+"target": "根気",
+"reading": "こんき",
+"level": 3
+},
+{
+"source": "foolish",
+"target": "愚か",
+"reading": "おろか",
+"level": 3
+},
+{
+"source": "cage",
+"target": "檻",
+"reading": "おり",
+"level": 3
+},
+{
+"source": "pleasant",
+"target": "快適",
+"reading": "かいてき",
+"level": 3
+},
+{
+"source": "cliff",
+"target": "崖",
+"reading": "がけ",
+"level": 3
+},
+{
+"source": "environment",
+"target": "環境",
+"reading": "かんきょう",
+"level": 3
+},
+{
+"source": "election",
+"target": "選挙",
+"reading": "せんきょ",
+"level": 3
+},
+{
+"source": "warrior",
+"target": "武者",
+"reading": "むしゃ",
+"level": 3
+},
+{
+"source": "prayer",
+"target": "祈り",
+"reading": "いのり",
+"level": 3
+},
+{
+"source": "guilt",
+"target": "有罪",
+"reading": "ゆうざい",
+"level": 3
+},
+{
+"source": "conscience",
+"target": "良心",
+"reading": "りょうしん",
+"level": 3
+},
+{
+"source": "tradition",
+"target": "伝統",
+"reading": "でんとう",
+"level": 3
+},
+{
+"source": "motive",
+"target": "動機",
+"reading": "どうき",
+"level": 3
+},
+{
+"source": "territory",
+"target": "領土",
+"reading": "りょうど",
+"level": 3
+},
+{
+"source": "clay",
+"target": "粘土",
+"reading": "ねんど",
+"level": 3
+},
+{
+"source": "salad",
+"target": "サラダ",
+"level": 3
+},
+{
+"source": "atmosphere",
+"target": "大気",
+"reading": "たいき",
+"level": 3
+},
+{
+"source": "mouse",
+"target": "マウス",
+"level": 3
+},
+{
+"source": "organization",
+"target": "組織",
+"reading": "そしき",
+"level": 3
+},
+{
+"source": "fairy",
+"target": "妖精",
+"reading": "ようせい",
+"level": 3
+},
+{
+"source": "activity",
+"target": "活動",
+"reading": "かつどう",
+"level": 3
+},
+{
+"source": "shelter",
+"target": "シェルター",
+"level": 3
+},
+{
+"source": "monk",
+"target": "僧",
+"reading": "そう",
+"level": 3
+},
+{
+"source": "judgment",
+"target": "判断",
+"reading": "はんだん",
+"level": 3
+},
+{
+"source": "existence",
+"target": "存在",
+"reading": "そんざい",
+"level": 3
+},
+{
+"source": "personality",
+"target": "人格",
+"reading": "じんかく",
+"level": 3
+},
+{
+"source": "pope",
+"target": "法王",
+"reading": "ほうおう",
+"level": 3
+},
+{
+"source": "patrol",
+"target": "パトロール",
+"level": 3
+},
+{
+"source": "mud",
+"target": "泥",
+"reading": "どろ",
+"level": 3
+},
+{
+"source": "cloud",
+"target": "雲",
+"reading": "くも",
+"level": 3
+},
+{
+"source": "signature",
+"target": "署名",
+"reading": "しょめい",
+"level": 3
+},
+{
+"source": "passport",
+"target": "パスポート",
+"level": 3
+},
+{
+"source": "noon",
+"target": "正午",
+"reading": "しょうご",
+"level": 3
+},
+{
+"source": "helicopter",
+"target": "ヘリコプター",
+"level": 3
+},
+{
+"source": "citizen",
+"target": "市民",
+"reading": "しみん",
+"level": 3
+},
+{
+"source": "clown",
+"target": "ピエロ",
+"level": 3
+},
+{
+"source": "oxygen",
+"target": "酸素",
+"reading": "さんそ",
+"level": 3
+},
+{
+"source": "gene",
+"target": "遺伝子",
+"reading": "いでんし",
+"level": 3
+},
+{
+"source": "scientific",
+"target": "科学的",
+"reading": "かがくてき",
+"level": 3
+},
+{
+"source": "chaos",
+"target": "カオス",
+"level": 3
+},
+{
+"source": "rocket",
+"target": "ロケット弾",
+"reading": "ロケットだん",
+"level": 3
+},
+{
+"source": "stubborn",
+"target": "頑固",
+"reading": "がんこ",
+"level": 3
+},
+{
+"source": "invitation",
+"target": "招待",
+"reading": "しょうたい",
+"level": 3
+},
+{
+"source": "absolute",
+"target": "絶対的",
+"reading": "ぜったいてき",
+"level": 3
+},
+{
+"source": "tragedy",
+"target": "悲劇",
+"reading": "ひげき",
+"level": 3
+},
+{
+"source": "corpse",
+"target": "死人",
+"reading": "しにん",
+"level": 3
+},
+{
+"source": "academy",
+"target": "アカデミー",
+"level": 3
+},
+{
+"source": "furniture",
+"target": "家具",
+"reading": "かぐ",
+"level": 3
+},
+{
+"source": "engineer",
+"target": "技師",
+"reading": "ぎし",
+"level": 3
+},
+{
+"source": "population",
+"target": "人口",
+"reading": "じんこう",
+"level": 3
+},
+{
+"source": "destruction",
+"target": "破壊",
+"reading": "はかい",
+"level": 3
+},
+{
+"source": "exhausted",
+"target": "くたくた",
+"level": 3
+},
+{
+"source": "loyalty",
+"target": "忠誠",
+"reading": "ちゅうせい",
+"level": 3
+},
+{
+"source": "liver",
+"target": "肝臓",
+"reading": "かんぞう",
+"level": 3
+},
+{
+"source": "surgeon",
+"target": "外科医",
+"reading": "げかい",
+"level": 3
+},
+{
+"source": "typical",
+"target": "典型的",
+"reading": "てんけいてき",
+"level": 3
+},
+{
+"source": "dancer",
+"target": "踊り子",
+"reading": "おどりこ",
+"level": 3
+},
+{
+"source": "strategy",
+"target": "戦略",
+"reading": "せんりゃく",
+"level": 3
+},
+{
+"source": "alley",
+"target": "路地",
+"reading": "ろじ",
+"level": 3
+},
+{
+"source": "scientist",
+"target": "科学者",
+"reading": "かがくしゃ",
+"level": 3
+},
+{
+"source": "highway",
+"target": "高速道路",
+"reading": "こうそくどうろ",
+"level": 3
+},
+{
+"source": "widow",
+"target": "未亡人",
+"reading": "みぼうじん",
+"level": 3
+},
+{
+"source": "intention",
+"target": "意図",
+"reading": "いと",
+"level": 3
+},
+{
+"source": "novel",
+"target": "小説",
+"reading": "しょうせつ",
+"level": 3
+},
+{
+"source": "peaceful",
+"target": "安らか",
+"reading": "やすらか",
+"level": 3
+},
+{
+"source": "elephant",
+"target": "象",
+"reading": "ぞう",
+"level": 3
+},
+{
+"source": "opera",
+"target": "歌劇",
+"reading": "かげき",
+"level": 3
+},
+{
+"source": "objection",
+"target": "異議",
+"reading": "いぎ",
+"level": 3
+},
+{
+"source": "resistance",
+"target": "抵抗",
+"reading": "ていこう",
+"level": 3
+},
+{
+"source": "eternal",
+"target": "不変",
+"reading": "ふへん",
+"level": 4
+},
+{
+"source": "soap",
+"target": "石鹸",
+"reading": "せっけん",
+"level": 4
+},
+{
+"source": "development",
+"target": "開発",
+"reading": "かいはつ",
+"level": 4
+},
+{
+"source": "bitter",
+"target": "苦い",
+"reading": "にがい",
+"level": 4
+},
+{
+"source": "tent",
+"target": "テント",
+"level": 4
+},
+{
+"source": "survival",
+"target": "生き残り",
+"reading": "いきのこり",
+"level": 4
+},
+{
+"source": "possession",
+"target": "所有",
+"reading": "しょゆう",
+"level": 4
+},
+{
+"source": "warehouse",
+"target": "蔵",
+"reading": "くら",
+"level": 4
+},
+{
+"source": "hostage",
+"target": "人質",
+"reading": "ひとじち",
+"level": 4
+},
+{
+"source": "net",
+"target": "網",
+"reading": "あみ",
+"level": 4
+},
+{
+"source": "crane",
+"target": "鶴",
+"reading": "つる",
+"level": 4
+},
+{
+"source": "testimony",
+"target": "証言",
+"reading": "しょうげん",
+"level": 4
+},
+{
+"source": "fraud",
+"target": "詐欺",
+"reading": "さぎ",
+"level": 4
+},
+{
+"source": "branch",
+"target": "支部",
+"reading": "しぶ",
+"level": 4
+},
+{
+"source": "raw",
+"target": "生",
+"reading": "なま",
+"level": 4
+},
+{
+"source": "muscle",
+"target": "筋肉",
+"reading": "きんにく",
+"level": 4
+},
+{
+"source": "comedy",
+"target": "喜劇",
+"reading": "きげき",
+"level": 4
+},
+{
+"source": "symbol",
+"target": "象徴",
+"reading": "しょうちょう",
+"level": 4
+},
+{
+"source": "ambassador",
+"target": "大使",
+"reading": "たいし",
+"level": 4
+},
+{
+"source": "magnificent",
+"target": "壮大",
+"reading": "そうだい",
+"level": 4
+},
+{
+"source": "steak",
+"target": "ステーキ",
+"level": 4
+},
+{
+"source": "expression",
+"target": "表現",
+"reading": "ひょうげん",
+"level": 4
+},
+{
+"source": "throne",
+"target": "王座",
+"reading": "おうざ",
+"level": 4
+},
+{
+"source": "bee",
+"target": "蜂",
+"reading": "はち",
+"level": 4
+},
+{
+"source": "tooth",
+"target": "歯",
+"reading": "は",
+"level": 4
+},
+{
+"source": "basketball",
+"target": "バスケットボール",
+"level": 4
+},
+{
+"source": "communication",
+"target": "コミュニケーション",
+"level": 4
+},
+{
+"source": "structure",
+"target": "建造物",
+"reading": "けんぞうぶつ",
+"level": 4
+},
+{
+"source": "lazy",
+"target": "怠惰",
+"reading": "たいだ",
+"level": 4
+},
+{
+"source": "madness",
+"target": "狂気",
+"reading": "きょうき",
+"level": 4
+},
+{
+"source": "entry",
+"target": "進入",
+"reading": "しんにゅう",
+"level": 4
+},
+{
+"source": "injury",
+"target": "傷害",
+"reading": "しょうがい",
+"level": 4
+},
+{
+"source": "battery",
+"target": "電池",
+"reading": "でんち",
+"level": 4
+},
+{
+"source": "cinema",
+"target": "シネマ",
+"level": 4
+},
+{
+"source": "reception",
+"target": "応接",
+"reading": "おうせつ",
+"level": 4
+},
+{
+"source": "brick",
+"target": "れんが",
+"level": 4
+},
+{
+"source": "pill",
+"target": "ピル",
+"level": 4
+},
+{
+"source": "concept",
+"target": "コンセプト",
+"level": 4
+},
+{
+"source": "complaint",
+"target": "文句",
+"reading": "もんく",
+"level": 4
+},
+{
+"source": "description",
+"target": "記述",
+"reading": "きじゅつ",
+"level": 4
+},
+{
+"source": "foundation",
+"target": "基礎",
+"reading": "きそ",
+"level": 4
+},
+{
+"source": "poem",
+"target": "詩",
+"reading": "し",
+"level": 4
+},
+{
+"source": "satellite",
+"target": "サテライト",
+"level": 4
+},
+{
+"source": "eagle",
+"target": "わし",
+"level": 4
+},
+{
+"source": "privacy",
+"target": "プライバシー",
+"level": 4
+},
+{
+"source": "chapter",
+"target": "章",
+"reading": "しょう",
+"level": 4
+},
+{
+"source": "wisdom",
+"target": "知恵",
+"reading": "ちえ",
+"level": 4
+},
+{
+"source": "farmer",
+"target": "農家",
+"reading": "のうか",
+"level": 4
+},
+{
+"source": "effective",
+"target": "効果的",
+"reading": "こうかてき",
+"level": 4
+},
+{
+"source": "lamb",
+"target": "子羊",
+"reading": "こひつじ",
+"level": 4
+},
+{
+"source": "discovery",
+"target": "発見",
+"reading": "はっけん",
+"level": 4
+},
+{
+"source": "amber",
+"target": "琥珀",
+"reading": "こはく",
+"level": 4
+},
+{
+"source": "vast",
+"target": "莫大",
+"reading": "ばくだい",
+"level": 4
+},
+{
+"source": "cookie",
+"target": "クッキー",
+"level": 4
+},
+{
+"source": "pump",
+"target": "ポンプ",
+"level": 4
+},
+{
+"source": "coin",
+"target": "硬貨",
+"reading": "こうか",
+"level": 4
+},
+{
+"source": "nest",
+"target": "巣",
+"reading": "す",
+"level": 4
+},
+{
+"source": "palm",
+"target": "手のひら",
+"reading": "てのひら",
+"level": 4
+},
+{
+"source": "gravity",
+"target": "重力",
+"reading": "じゅうりょく",
+"level": 4
+},
+{
+"source": "analysis",
+"target": "分析",
+"reading": "ぶんせき",
+"level": 4
+},
+{
+"source": "employee",
+"target": "従業員",
+"reading": "じゅうぎょういん",
+"level": 4
+},
+{
+"source": "height",
+"target": "丈",
+"reading": "たけ",
+"level": 4
+},
+{
+"source": "suitcase",
+"target": "スーツケース",
+"level": 4
+},
+{
+"source": "discussion",
+"target": "論議",
+"reading": "ろんぎ",
+"level": 4
+},
+{
+"source": "contrary",
+"target": "あべこべ",
+"level": 4
+},
+{
+"source": "niece",
+"target": "姪",
+"reading": "めい",
+"level": 4
+},
+{
+"source": "needle",
+"target": "針",
+"reading": "はり",
+"level": 4
+},
+{
+"source": "weakness",
+"target": "衰弱",
+"reading": "すいじゃく",
+"level": 4
+},
+{
+"source": "method",
+"target": "方法",
+"reading": "ほうほう",
+"level": 4
+},
+{
+"source": "tool",
+"target": "具",
+"reading": "ぐ",
+"level": 4
+},
+{
+"source": "towel",
+"target": "タオル",
+"level": 4
+},
+{
+"source": "spider",
+"target": "くも",
+"level": 4
+},
+{
+"source": "technique",
+"target": "手法",
+"reading": "しゅほう",
+"level": 4
+},
+{
+"source": "massage",
+"target": "マッサージ",
+"level": 4
+},
+{
+"source": "menu",
+"target": "献立",
+"reading": "こんだて",
+"level": 4
+},
+{
+"source": "diary",
+"target": "日記",
+"reading": "にっき",
+"level": 4
+},
+{
+"source": "wagon",
+"target": "ワゴン",
+"level": 4
+},
+{
+"source": "audition",
+"target": "オーディション",
+"level": 4
+},
+{
+"source": "bacon",
+"target": "ベーコン",
+"level": 4
+},
+{
+"source": "promotion",
+"target": "振興",
+"reading": "しんこう",
+"level": 4
+},
+{
+"source": "unfair",
+"target": "不当",
+"reading": "ふとう",
+"level": 4
+},
+{
+"source": "avenue",
+"target": "アベニュー",
+"level": 4
+},
+{
+"source": "investment",
+"target": "投資",
+"reading": "とうし",
+"level": 4
+},
+{
+"source": "potato",
+"target": "じゃがいも",
+"level": 4
+},
+{
+"source": "conspiracy",
+"target": "共謀",
+"reading": "きょうぼう",
+"level": 4
+},
+{
+"source": "steam",
+"target": "蒸気",
+"reading": "じょうき",
+"level": 4
+},
+{
+"source": "pearl",
+"target": "真珠",
+"reading": "しんじゅ",
+"level": 4
+},
+{
+"source": "celebration",
+"target": "祝賀",
+"reading": "しゅくが",
+"level": 4
+},
+{
+"source": "fee",
+"target": "料金",
+"reading": "りょうきん",
+"level": 4
+},
+{
+"source": "radiation",
+"target": "放射線",
+"reading": "ほうしゃせん",
+"level": 4
+},
+{
+"source": "candidate",
+"target": "候補",
+"reading": "こうほ",
+"level": 4
+},
+{
+"source": "immediate",
+"target": "即座",
+"reading": "そくざ",
+"level": 4
+},
+{
+"source": "hunger",
+"target": "飢え",
+"reading": "うえ",
+"level": 4
+},
+{
+"source": "splendid",
+"target": "見事",
+"reading": "みごと",
+"level": 4
+},
+{
+"source": "drawer",
+"target": "引き出し",
+"reading": "ひきだし",
+"level": 4
+},
+{
+"source": "pillow",
+"target": "枕",
+"reading": "まくら",
+"level": 4
+},
+{
+"source": "ham",
+"target": "ハム",
+"level": 4
+},
+{
+"source": "luggage",
+"target": "荷物",
+"reading": "にもつ",
+"level": 4
+},
+{
+"source": "lighter",
+"target": "ライター",
+"level": 4
+},
+{
+"source": "alliance",
+"target": "同盟",
+"reading": "どうめい",
+"level": 4
+},
+{
+"source": "inch",
+"target": "インチ",
+"level": 4
+},
+{
+"source": "unexpected",
+"target": "予想外",
+"reading": "よそうがい",
+"level": 4
+},
+{
+"source": "arrival",
+"target": "到着",
+"reading": "とうちゃく",
+"level": 4
+},
+{
+"source": "basket",
+"target": "かご",
+"level": 4
+},
+{
+"source": "scandal",
+"target": "不祥事",
+"reading": "ふしょうじ",
+"level": 4
+},
+{
+"source": "shield",
+"target": "盾",
+"reading": "たて",
+"level": 4
+},
+{
+"source": "rehearsal",
+"target": "リハーサル",
+"level": 4
+},
+{
+"source": "republic",
+"target": "共和国",
+"reading": "きょうわこく",
+"level": 4
+},
+{
+"source": "dignity",
+"target": "尊厳",
+"reading": "そんげん",
+"level": 4
+},
+{
+"source": "gossip",
+"target": "ゴシップ",
+"level": 4
+},
+{
+"source": "bump",
+"target": "こぶ",
+"level": 4
+},
+{
+"source": "document",
+"target": "書類",
+"reading": "しょるい",
+"level": 4
+},
+{
+"source": "coffin",
+"target": "棺",
+"reading": "ひつぎ",
+"level": 4
+},
+{
+"source": "puppy",
+"target": "子犬",
+"reading": "こいぬ",
+"level": 4
+},
+{
+"source": "announcement",
+"target": "発表",
+"reading": "はっぴょう",
+"level": 4
+},
+{
+"source": "oath",
+"target": "宣誓",
+"reading": "せんせい",
+"level": 4
+},
+{
+"source": "assistance",
+"target": "援助",
+"reading": "えんじょ",
+"level": 4
+},
+{
+"source": "lamp",
+"target": "ランプ",
+"level": 4
+},
+{
+"source": "rubber",
+"target": "ラバー",
+"level": 4
+},
+{
+"source": "poet",
+"target": "詩人",
+"reading": "しじん",
+"level": 4
+},
+{
+"source": "arrow",
+"target": "矢",
+"reading": "や",
+"level": 4
+},
+{
+"source": "carpet",
+"target": "絨毯",
+"reading": "じゅうたん",
+"level": 4
+},
+{
+"source": "journalist",
+"target": "ジャーナリスト",
+"level": 4
+},
+{
+"source": "lip",
+"target": "唇",
+"reading": "くちびる",
+"level": 4
+},
+{
+"source": "theft",
+"target": "盗難",
+"reading": "とうなん",
+"level": 4
+},
+{
+"source": "flame",
+"target": "炎",
+"reading": "ほのお",
+"level": 4
+},
+{
+"source": "medal",
+"target": "賞牌",
+"reading": "しょうはい",
+"level": 4
+},
+{
+"source": "silk",
+"target": "絹",
+"reading": "きぬ",
+"level": 4
+},
+{
+"source": "photographer",
+"target": "写真家",
+"reading": "しゃしんか",
+"level": 4
+},
+{
+"source": "banana",
+"target": "バナナ",
+"level": 4
+},
+{
+"source": "emotion",
+"target": "感情",
+"reading": "かんじょう",
+"level": 4
+},
+{
+"source": "application",
+"target": "申請",
+"reading": "しんせい",
+"level": 4
+},
+{
+"source": "bench",
+"target": "ベンチ",
+"level": 4
+},
+{
+"source": "aircraft",
+"target": "航空機",
+"reading": "こうくうき",
+"level": 4
+},
+{
+"source": "aggressive",
+"target": "アグレッシブ",
+"level": 4
+},
+{
+"source": "embassy",
+"target": "大使館",
+"reading": "たいしかん",
+"level": 4
+},
+{
+"source": "fame",
+"target": "名声",
+"reading": "めいせい",
+"level": 4
+},
+{
+"source": "bargain",
+"target": "買い得",
+"reading": "かいどく",
+"level": 4
+},
+{
+"source": "pepper",
+"target": "こしょう",
+"level": 4
+},
+{
+"source": "helmet",
+"target": "ヘルメット",
+"level": 4
+},
+{
+"source": "scar",
+"target": "傷跡",
+"reading": "きずあと",
+"level": 4
+},
+{
+"source": "envelope",
+"target": "封筒",
+"reading": "ふうとう",
+"level": 4
+},
+{
+"source": "oven",
+"target": "オーブン",
+"level": 4
+},
+{
+"source": "belief",
+"target": "信念",
+"reading": "しんねん",
+"level": 4
+},
+{
+"source": "storage",
+"target": "収納",
+"reading": "しゅうのう",
+"level": 4
+},
+{
+"source": "ladder",
+"target": "はしご",
+"level": 4
+},
+{
+"source": "chess",
+"target": "チェス",
+"level": 4
+},
+{
+"source": "cruise",
+"target": "航行",
+"reading": "こうこう",
+"level": 4
+},
+{
+"source": "rhythm",
+"target": "リズム",
+"level": 4
+},
+{
+"source": "motorcycle",
+"target": "オートバイ",
+"level": 4
+},
+{
+"source": "cargo",
+"target": "貨物",
+"reading": "かもつ",
+"level": 4
+},
+{
+"source": "kindness",
+"target": "好意",
+"reading": "こうい",
+"level": 4
+},
+{
+"source": "skirt",
+"target": "スカート",
+"level": 4
+},
+{
+"source": "frog",
+"target": "かえる",
+"level": 4
+},
+{
+"source": "association",
+"target": "協会",
+"reading": "きょうかい",
+"level": 4
+},
+{
+"source": "gallery",
+"target": "ギャラリー",
+"level": 4
+},
+{
+"source": "ginger",
+"target": "しょうが",
+"level": 4
+},
+{
+"source": "creation",
+"target": "創造",
+"reading": "そうぞう",
+"level": 4
+},
+{
+"source": "infection",
+"target": "感染",
+"reading": "かんせん",
+"level": 4
+},
+{
+"source": "tension",
+"target": "緊張",
+"reading": "きんちょう",
+"level": 4
+},
+{
+"source": "whale",
+"target": "クジラ",
+"level": 4
+},
+{
+"source": "lung",
+"target": "肺",
+"reading": "はい",
+"level": 4
+},
+{
+"source": "coal",
+"target": "石炭",
+"reading": "せきたん",
+"level": 4
+},
+{
+"source": "cycle",
+"target": "周期",
+"reading": "しゅうき",
+"level": 4
+},
+{
+"source": "conclusion",
+"target": "結論",
+"reading": "けつろん",
+"level": 4
+},
+{
+"source": "designer",
+"target": "デザイナー",
+"level": 4
+},
+{
+"source": "importance",
+"target": "重要性",
+"reading": "じゅうようせい",
+"level": 4
+},
+{
+"source": "addition",
+"target": "追加",
+"reading": "ついか",
+"level": 4
+},
+{
+"source": "prey",
+"target": "獲物",
+"reading": "えもの",
+"level": 4
+},
+{
+"source": "principle",
+"target": "原則",
+"reading": "げんそく",
+"level": 4
+},
+{
+"source": "democracy",
+"target": "民主主義",
+"reading": "みんしゅしゅぎ",
+"level": 4
+},
+{
+"source": "myth",
+"target": "神話",
+"reading": "しんわ",
+"level": 4
+},
+{
+"source": "execution",
+"target": "処刑",
+"reading": "しょけい",
+"level": 4
+},
+{
+"source": "appetite",
+"target": "食欲",
+"reading": "しょくよく",
+"level": 4
+},
+{
+"source": "inspiration",
+"target": "インスピレーション",
+"level": 4
+},
+{
+"source": "suggestion",
+"target": "示唆",
+"reading": "しさ",
+"level": 4
+},
+{
+"source": "sailor",
+"target": "船員",
+"reading": "せんいん",
+"level": 4
+},
+{
+"source": "strict",
+"target": "厳密",
+"reading": "げんみつ",
+"level": 4
+},
+{
+"source": "samurai",
+"target": "武士",
+"reading": "ぶし",
+"level": 4
+},
+{
+"source": "candle",
+"target": "ろうそく",
+"level": 4
+},
+{
+"source": "organ",
+"target": "器官",
+"reading": "きかん",
+"level": 4
+},
+{
+"source": "luxury",
+"target": "贅沢",
+"reading": "ぜいたく",
+"level": 4
+},
+{
+"source": "sunset",
+"target": "日没",
+"reading": "にちぼつ",
+"level": 4
+},
+{
+"source": "element",
+"target": "要素",
+"reading": "ようそ",
+"level": 4
+},
+{
+"source": "balloon",
+"target": "風船",
+"reading": "ふうせん",
+"level": 4
+},
+{
+"source": "eternity",
+"target": "永久",
+"reading": "えいきゅう",
+"level": 4
+},
+{
+"source": "sausage",
+"target": "ソーセージ",
+"level": 4
+},
+{
+"source": "kidney",
+"target": "腎臓",
+"reading": "じんぞう",
+"level": 4
+},
+{
+"source": "invasion",
+"target": "侵攻",
+"reading": "しんこう",
+"level": 4
+},
+{
+"source": "absence",
+"target": "不在",
+"reading": "ふざい",
+"level": 4
+},
+{
+"source": "philosophy",
+"target": "哲学",
+"reading": "てつがく",
+"level": 4
+},
+{
+"source": "celebrity",
+"target": "有名人",
+"reading": "ゆうめいじん",
+"level": 4
+},
+{
+"source": "plague",
+"target": "ペスト",
+"level": 4
+},
+{
+"source": "convenient",
+"target": "便利",
+"reading": "べんり",
+"level": 4
+},
+{
+"source": "bonus",
+"target": "賞与",
+"reading": "しょうよ",
+"level": 4
+},
+{
+"source": "instinct",
+"target": "本能",
+"reading": "ほんのう",
+"level": 4
+},
+{
+"source": "wrist",
+"target": "手首",
+"reading": "てくび",
+"level": 4
+},
+{
+"source": "physics",
+"target": "物理学",
+"reading": "ぶつりがく",
+"level": 4
+},
+{
+"source": "income",
+"target": "所得",
+"reading": "しょとく",
+"level": 4
+},
+{
+"source": "thumb",
+"target": "親指",
+"reading": "おやゆび",
+"level": 4
+},
+{
+"source": "suspicion",
+"target": "容疑",
+"reading": "ようぎ",
+"level": 4
+},
+{
+"source": "missile",
+"target": "ミサイル",
+"level": 4
+},
+{
+"source": "bubble",
+"target": "泡",
+"reading": "あわ",
+"level": 4
+},
+{
+"source": "curtain",
+"target": "カーテン",
+"level": 4
+},
+{
+"source": "cellar",
+"target": "地下室",
+"reading": "ちかしつ",
+"level": 4
+},
+{
+"source": "retirement",
+"target": "引退",
+"reading": "いんたい",
+"level": 4
+},
+{
+"source": "illusion",
+"target": "錯覚",
+"reading": "さっかく",
+"level": 4
+},
+{
+"source": "copper",
+"target": "銅",
+"reading": "あかがね",
+"level": 4
+},
+{
+"source": "length",
+"target": "長さ",
+"reading": "ながさ",
+"level": 4
+},
+{
+"source": "dentist",
+"target": "歯科医師",
+"reading": "しかいし",
+"level": 4
+},
+{
+"source": "tournament",
+"target": "トーナメント",
+"level": 4
+},
+{
+"source": "flood",
+"target": "洪水",
+"reading": "こうずい",
+"level": 4
+},
+{
+"source": "cocktail",
+"target": "カクテル",
+"level": 4
+},
+{
+"source": "reference",
+"target": "参考",
+"reading": "さんこう",
+"level": 4
+},
+{
+"source": "wealthy",
+"target": "富裕",
+"reading": "ふゆう",
+"level": 4
+},
+{
+"source": "bra",
+"target": "ブラジャー",
+"level": 4
+},
+{
+"source": "password",
+"target": "合言葉",
+"reading": "あいことば",
+"level": 4
+},
+{
+"source": "almighty",
+"target": "オールマイティ",
+"level": 4
+},
+{
+"source": "snack",
+"target": "スナック",
+"level": 4
+},
+{
+"source": "cheek",
+"target": "頬",
+"reading": "ほお",
+"level": 4
+},
+{
+"source": "orbit",
+"target": "軌道",
+"reading": "きどう",
+"level": 4
+},
+{
+"source": "sympathy",
+"target": "同情",
+"reading": "どうじょう",
+"level": 4
+},
+{
+"source": "growth",
+"target": "成長",
+"reading": "せいちょう",
+"level": 4
+},
+{
+"source": "column",
+"target": "コラム",
+"level": 4
+},
+{
+"source": "economic",
+"target": "経済的",
+"reading": "けいざいてき",
+"level": 4
+},
+{
+"source": "confusion",
+"target": "混同",
+"reading": "こんどう",
+"level": 4
+},
+{
+"source": "chemistry",
+"target": "化学",
+"reading": "かがく",
+"level": 4
+},
+{
+"source": "label",
+"target": "荷札",
+"reading": "にふだ",
+"level": 4
+},
+{
+"source": "phoenix",
+"target": "フェニックス",
+"level": 4
+},
+{
+"source": "lottery",
+"target": "宝くじ",
+"reading": "たからくじ",
+"level": 4
+},
+{
+"source": "publicity",
+"target": "宣伝",
+"reading": "せんでん",
+"level": 4
+},
+{
+"source": "butterfly",
+"target": "蝶",
+"reading": "ちょう",
+"level": 4
+},
+{
+"source": "dialogue",
+"target": "対話",
+"reading": "たいわ",
+"level": 4
+},
+{
+"source": "tremendous",
+"target": "絶大",
+"reading": "ぜつだい",
+"level": 4
+},
+{
+"source": "logic",
+"target": "論理",
+"reading": "ろんり",
+"level": 4
+},
+{
+"source": "gratitude",
+"target": "謝意",
+"reading": "しゃい",
+"level": 4
+},
+{
+"source": "exception",
+"target": "例外",
+"reading": "れいがい",
+"level": 4
+},
+{
+"source": "majority",
+"target": "過半数",
+"reading": "かはんすう",
+"level": 4
+},
+{
+"source": "climate",
+"target": "気候",
+"reading": "きこう",
+"level": 4
+},
+{
+"source": "ink",
+"target": "インク",
+"level": 4
+},
+{
+"source": "lawn",
+"target": "芝",
+"reading": "しば",
+"level": 4
+},
+{
+"source": "capacity",
+"target": "容量",
+"reading": "ようりょう",
+"level": 4
+},
+{
+"source": "opponent",
+"target": "敵",
+"reading": "てき",
+"level": 4
+},
+{
+"source": "bicycle",
+"target": "自転車",
+"reading": "じてんしゃ",
+"level": 4
+},
+{
+"source": "innocence",
+"target": "無罪",
+"reading": "むざい",
+"level": 4
+},
+{
+"source": "painter",
+"target": "画家",
+"reading": "がか",
+"level": 4
+},
+{
+"source": "customs",
+"target": "税関",
+"reading": "ぜいかん",
+"level": 4
+},
+{
+"source": "championship",
+"target": "選手権",
+"reading": "せんしゅけん",
+"level": 4
+},
+{
+"source": "harmless",
+"target": "無害",
+"reading": "むがい",
+"level": 4
+},
+{
+"source": "curiosity",
+"target": "好奇心",
+"reading": "こうきしん",
+"level": 4
+},
+{
+"source": "glove",
+"target": "手袋",
+"reading": "てぶくろ",
+"level": 4
+},
+{
+"source": "forehead",
+"target": "額",
+"reading": "ひたい",
+"level": 4
+},
+{
+"source": "peanut",
+"target": "ピーナッツ",
+"level": 4
+},
+{
+"source": "autumn",
+"target": "秋",
+"reading": "あき",
+"level": 4
+},
+{
+"source": "bracelet",
+"target": "ブレスレット",
+"level": 4
+},
+{
+"source": "gesture",
+"target": "仕草",
+"reading": "しぐさ",
+"level": 4
+},
+{
+"source": "receipt",
+"target": "受領",
+"reading": "じゅりょう",
+"level": 4
+},
+{
+"source": "homeland",
+"target": "祖国",
+"reading": "そこく",
+"level": 4
+},
+{
+"source": "leaf",
+"target": "葉",
+"reading": "は",
+"level": 4
+},
+{
+"source": "colony",
+"target": "植民地",
+"reading": "しょくみんち",
+"level": 4
+},
+{
+"source": "volume",
+"target": "音量",
+"reading": "おんりょう",
+"level": 4
+},
+{
+"source": "mutual",
+"target": "相互",
+"reading": "そうご",
+"level": 4
+},
+{
+"source": "offensive",
+"target": "攻勢",
+"reading": "こうせい",
+"level": 4
+},
+{
+"source": "poverty",
+"target": "貧困",
+"reading": "ひんこん",
+"level": 4
+},
+{
+"source": "leadership",
+"target": "主導",
+"reading": "しゅどう",
+"level": 4
+},
+{
+"source": "ambition",
+"target": "野心",
+"reading": "やしん",
+"level": 4
+},
+{
+"source": "ankle",
+"target": "足首",
+"reading": "あしくび",
+"level": 4
+},
+{
+"source": "villain",
+"target": "悪役",
+"reading": "あくやく",
+"level": 4
+},
+{
+"source": "portrait",
+"target": "似顔",
+"reading": "にがお",
+"level": 4
+},
+{
+"source": "umbrella",
+"target": "傘",
+"reading": "かさ",
+"level": 4
+},
+{
+"source": "logical",
+"target": "論理的",
+"reading": "ろんりてき",
+"level": 4
+},
+{
+"source": "carbon",
+"target": "炭素",
+"reading": "たんそ",
+"level": 4
+},
+{
+"source": "independence",
+"target": "自立",
+"reading": "じりつ",
+"level": 4
+},
+{
+"source": "cooperation",
+"target": "協力",
+"reading": "きょうりょく",
+"level": 4
+},
+{
+"source": "earthquake",
+"target": "地震",
+"reading": "じしん",
+"level": 4
+},
+{
+"source": "echo",
+"target": "反響",
+"reading": "はんきょう",
+"level": 4
+},
+{
+"source": "elegant",
+"target": "優雅",
+"reading": "ゆうが",
+"level": 4
+},
+{
+"source": "depth",
+"target": "奥行き",
+"reading": "おくゆき",
+"level": 4
+},
+{
+"source": "literature",
+"target": "文学",
+"reading": "ぶんがく",
+"level": 4
+},
+{
+"source": "anxiety",
+"target": "不安",
+"reading": "ふあん",
+"level": 4
+},
+{
+"source": "circuit",
+"target": "回路",
+"reading": "かいろ",
+"level": 4
+},
+{
+"source": "nickname",
+"target": "あだ名",
+"reading": "あだな",
+"level": 4
+},
+{
+"source": "courtesy",
+"target": "儀礼",
+"reading": "ぎれい",
+"level": 4
+},
+{
+"source": "hobby",
+"target": "趣味",
+"reading": "しゅみ",
+"level": 4
+},
+{
+"source": "fiction",
+"target": "虚構",
+"reading": "きょこう",
+"level": 4
+},
+{
+"source": "musician",
+"target": "音楽家",
+"reading": "おんがくか",
+"level": 4
+},
+{
+"source": "evolution",
+"target": "進化",
+"reading": "しんか",
+"level": 4
+},
+{
+"source": "calendar",
+"target": "カレンダー",
+"level": 4
+},
+{
+"source": "balcony",
+"target": "ベランダ",
+"level": 4
+},
+{
+"source": "melody",
+"target": "メロディー",
+"level": 4
+},
+{
+"source": "scholarship",
+"target": "奨学金",
+"reading": "しょうがくきん",
+"level": 4
+},
+{
+"source": "translation",
+"target": "翻訳",
+"reading": "ほんやく",
+"level": 4
+},
+{
+"source": "laboratory",
+"target": "研究室",
+"reading": "けんきゅうしつ",
+"level": 4
+},
+{
+"source": "crab",
+"target": "かに",
+"level": 4
+},
+{
+"source": "cottage",
+"target": "コテージ",
+"level": 4
+},
+{
+"source": "telegram",
+"target": "電報",
+"reading": "でんぽう",
+"level": 4
+},
+{
+"source": "dynamite",
+"target": "ダイナマイト",
+"level": 4
+},
+{
+"source": "unpleasant",
+"target": "不愉快",
+"reading": "ふゆかい",
+"level": 4
+},
+{
+"source": "corporation",
+"target": "法人",
+"reading": "ほうじん",
+"level": 4
+},
+{
+"source": "sadness",
+"target": "悲しみ",
+"reading": "かなしみ",
+"level": 4
+},
+{
+"source": "specialist",
+"target": "専門家",
+"reading": "せんもんか",
+"level": 4
+},
+{
+"source": "graduation",
+"target": "卒業",
+"reading": "そつぎょう",
+"level": 4
+},
+{
+"source": "sofa",
+"target": "ソファ",
+"level": 4
+},
+{
+"source": "conscious",
+"target": "意識的",
+"reading": "いしきてき",
+"level": 4
+},
+{
+"source": "psychological",
+"target": "心理的",
+"reading": "しんりてき",
+"level": 4
+},
+{
+"source": "straw",
+"target": "わら",
+"level": 4
+},
+{
+"source": "sincere",
+"target": "誠実",
+"reading": "せいじつ",
+"level": 4
+},
+{
+"source": "pad",
+"target": "パッド",
+"level": 4
+},
+{
+"source": "topic",
+"target": "話題",
+"reading": "わだい",
+"level": 4
+},
+{
+"source": "scissors",
+"target": "はさみ",
+"level": 4
+},
+{
+"source": "invention",
+"target": "発明",
+"reading": "はつめい",
+"level": 4
+},
+{
+"source": "corridor",
+"target": "廊下",
+"reading": "ろうか",
+"level": 4
+},
+{
+"source": "identical",
+"target": "同一",
+"reading": "どういつ",
+"level": 4
+},
+{
+"source": "observation",
+"target": "観測",
+"reading": "かんそく",
+"level": 4
+},
+{
+"source": "abortion",
+"target": "中絶",
+"reading": "ちゅうぜつ",
+"level": 4
+},
+{
+"source": "fork",
+"target": "フォーク",
+"level": 4
+},
+{
+"source": "neighbour",
+"target": "隣人",
+"reading": "りんじん",
+"level": 4
+},
+{
+"source": "harmony",
+"target": "調和",
+"reading": "ちょうわ",
+"level": 4
+},
+{
+"source": "difficulty",
+"target": "困難",
+"reading": "こんなん",
+"level": 4
+},
+{
+"source": "photography",
+"target": "撮影",
+"reading": "さつえい",
+"level": 4
+},
+{
+"source": "chapel",
+"target": "チャペル",
+"level": 4
+},
+{
+"source": "fabric",
+"target": "布地",
+"reading": "ぬのじ",
+"level": 4
+},
+{
+"source": "accountant",
+"target": "会計士",
+"reading": "かいけいし",
+"level": 4
+},
+{
+"source": "unnecessary",
+"target": "不要",
+"reading": "ふよう",
+"level": 4
+},
+{
+"source": "stadium",
+"target": "競技場",
+"reading": "きょうぎじょう",
+"level": 4
+},
+{
+"source": "rum",
+"target": "ラム",
+"level": 4
+},
+{
+"source": "maintenance",
+"target": "保守",
+"reading": "ほしゅ",
+"level": 4
+},
+{
+"source": "variety",
+"target": "種類",
+"reading": "しゅるい",
+"level": 5
+},
+{
+"source": "grain",
+"target": "粒",
+"reading": "つぶ",
+"level": 5
+},
+{
+"source": "subtle",
+"target": "微妙",
+"reading": "びみょう",
+"level": 5
+},
+{
+"source": "origin",
+"target": "始まり",
+"reading": "はじまり",
+"level": 5
+},
+{
+"source": "corruption",
+"target": "汚職",
+"reading": "おしょく",
+"level": 5
+},
+{
+"source": "orchestra",
+"target": "管弦楽団",
+"reading": "かんげんがくだん",
+"level": 5
+},
+{
+"source": "resident",
+"target": "居住者",
+"reading": "きょじゅうしゃ",
+"level": 5
+},
+{
+"source": "stew",
+"target": "シチュー",
+"level": 5
+},
+{
+"source": "frequency",
+"target": "周波数",
+"reading": "しゅうはすう",
+"level": 5
+},
+{
+"source": "satisfaction",
+"target": "満足",
+"reading": "まんぞく",
+"level": 5
+},
+{
+"source": "concentration",
+"target": "濃度",
+"reading": "のうど",
+"level": 5
+},
+{
+"source": "architect",
+"target": "建築家",
+"reading": "けんちくか",
+"level": 5
+},
+{
+"source": "orphanage",
+"target": "孤児院",
+"reading": "こじいん",
+"level": 5
+},
+{
+"source": "essence",
+"target": "本質",
+"reading": "ほんしつ",
+"level": 5
+},
+{
+"source": "pumpkin",
+"target": "かぼちゃ",
+"level": 5
+},
+{
+"source": "tomato",
+"target": "トマト",
+"level": 5
+},
+{
+"source": "reckless",
+"target": "無謀",
+"reading": "むぼう",
+"level": 5
+},
+{
+"source": "razor",
+"target": "かみそり",
+"level": 5
+},
+{
+"source": "pigeon",
+"target": "鳩",
+"reading": "はと",
+"level": 5
+},
+{
+"source": "demonstration",
+"target": "実演",
+"reading": "じつえん",
+"level": 5
+},
+{
+"source": "treason",
+"target": "反逆",
+"reading": "はんぎゃく",
+"level": 5
+},
+{
+"source": "violin",
+"target": "バイオリン",
+"level": 5
+},
+{
+"source": "tourist",
+"target": "観光客",
+"reading": "かんこうきゃく",
+"level": 5
+},
+{
+"source": "dimension",
+"target": "次元",
+"reading": "じげん",
+"level": 5
+},
+{
+"source": "bodyguard",
+"target": "警護",
+"reading": "けいご",
+"level": 5
+},
+{
+"source": "rug",
+"target": "ラグ",
+"level": 5
+},
+{
+"source": "jaw",
+"target": "顎",
+"reading": "あご",
+"level": 5
+},
+{
+"source": "donor",
+"target": "提供者",
+"reading": "ていきょうしゃ",
+"level": 5
+},
+{
+"source": "efficient",
+"target": "効率的",
+"reading": "こうりつてき",
+"level": 5
+},
+{
+"source": "vest",
+"target": "ベスト",
+"level": 5
+},
+{
+"source": "relation",
+"target": "関係",
+"reading": "かんけい",
+"level": 5
+},
+{
+"source": "burial",
+"target": "埋葬",
+"reading": "まいそう",
+"level": 5
+},
+{
+"source": "detention",
+"target": "拘置",
+"reading": "こうち",
+"level": 5
+},
+{
+"source": "breakdown",
+"target": "決裂",
+"reading": "けつれつ",
+"level": 5
+},
+{
+"source": "lethal",
+"target": "致死",
+"reading": "ちし",
+"level": 5
+},
+{
+"source": "swan",
+"target": "白鳥",
+"reading": "はくちょう",
+"level": 5
+},
+{
+"source": "notebook",
+"target": "手帳",
+"reading": "てちょう",
+"level": 5
+},
+{
+"source": "consideration",
+"target": "考慮",
+"reading": "こうりょ",
+"level": 5
+},
+{
+"source": "constitution",
+"target": "憲法",
+"reading": "けんぽう",
+"level": 5
+},
+{
+"source": "volcano",
+"target": "火山",
+"reading": "かざん",
+"level": 5
+},
+{
+"source": "carnival",
+"target": "カーニバル",
+"level": 5
+},
+{
+"source": "tray",
+"target": "盆",
+"reading": "ぼん",
+"level": 5
+},
+{
+"source": "handcuffs",
+"target": "手錠",
+"reading": "てじょう",
+"level": 5
+},
+{
+"source": "yacht",
+"target": "ヨット",
+"level": 5
+},
+{
+"source": "syndrome",
+"target": "症候群",
+"reading": "しょうこうぐん",
+"level": 5
+},
+{
+"source": "meter",
+"target": "計器",
+"reading": "けいき",
+"level": 5
+},
+{
+"source": "politician",
+"target": "政治家",
+"reading": "せいじか",
+"level": 5
+},
+{
+"source": "owl",
+"target": "ふくろう",
+"level": 5
+},
+{
+"source": "cane",
+"target": "杖",
+"reading": "つえ",
+"level": 5
+},
+{
+"source": "wheat",
+"target": "小麦",
+"reading": "こむぎ",
+"level": 5
+},
+{
+"source": "departure",
+"target": "出発",
+"reading": "しゅっぱつ",
+"level": 5
+},
+{
+"source": "regiment",
+"target": "連隊",
+"reading": "れんたい",
+"level": 5
+},
+{
+"source": "spaghetti",
+"target": "スパゲティ",
+"level": 5
+},
+{
+"source": "federation",
+"target": "連邦",
+"reading": "れんぽう",
+"level": 5
+},
+{
+"source": "feather",
+"target": "羽",
+"reading": "はね",
+"level": 5
+},
+{
+"source": "noisy",
+"target": "うるさい",
+"level": 5
+},
+{
+"source": "horizon",
+"target": "地平線",
+"reading": "ちへいせん",
+"level": 5
+},
+{
+"source": "twilight",
+"target": "日暮れ",
+"reading": "ひぐれ",
+"level": 5
+},
+{
+"source": "reflection",
+"target": "反省",
+"reading": "はんせい",
+"level": 5
+},
+{
+"source": "godfather",
+"target": "ゴッドファーザー",
+"level": 5
+},
+{
+"source": "merchant",
+"target": "商人",
+"reading": "しょうにん",
+"level": 5
+},
+{
+"source": "waist",
+"target": "ウエスト",
+"level": 5
+},
+{
+"source": "disappointment",
+"target": "失望",
+"reading": "しつぼう",
+"level": 5
+},
+{
+"source": "mattress",
+"target": "マットレス",
+"level": 5
+},
+{
+"source": "occupation",
+"target": "職業",
+"reading": "しょくぎょう",
+"level": 5
+},
+{
+"source": "foreman",
+"target": "フォアマン",
+"level": 5
+},
+{
+"source": "hurricane",
+"target": "ハリケーン",
+"level": 5
+},
+{
+"source": "heel",
+"target": "かかと",
+"level": 5
+},
+{
+"source": "disappearance",
+"target": "失踪",
+"reading": "しっそう",
+"level": 5
+},
+{
+"source": "supermarket",
+"target": "スーパーマーケット",
+"level": 5
+},
+{
+"source": "psychology",
+"target": "心理学",
+"reading": "しんりがく",
+"level": 5
+},
+{
+"source": "opposition",
+"target": "反対",
+"reading": "はんたい",
+"level": 5
+},
+{
+"source": "hose",
+"target": "ホース",
+"level": 5
+},
+{
+"source": "astronaut",
+"target": "宇宙飛行士",
+"reading": "うちゅうひこうし",
+"level": 5
+},
+{
+"source": "clumsy",
+"target": "不器用",
+"reading": "ぶきよう",
+"level": 5
+},
+{
+"source": "garlic",
+"target": "にんにく",
+"level": 5
+},
+{
+"source": "definition",
+"target": "定義",
+"reading": "ていぎ",
+"level": 5
+},
+{
+"source": "classroom",
+"target": "教室",
+"reading": "きょうしつ",
+"level": 5
+},
+{
+"source": "lawsuit",
+"target": "訴え",
+"reading": "うったえ",
+"level": 5
+},
+{
+"source": "attraction",
+"target": "誘致",
+"reading": "ゆうち",
+"level": 5
+},
+{
+"source": "peach",
+"target": "桃",
+"reading": "もも",
+"level": 5
+},
+{
+"source": "democratic",
+"target": "民主的",
+"reading": "みんしゅてき",
+"level": 5
+},
+{
+"source": "fury",
+"target": "猛威",
+"reading": "もうい",
+"level": 5
+},
+{
+"source": "sticky",
+"target": "ベタベタ",
+"level": 5
+},
+{
+"source": "freezer",
+"target": "冷凍庫",
+"reading": "れいとうこ",
+"level": 5
+},
+{
+"source": "inheritance",
+"target": "遺産",
+"reading": "いさん",
+"level": 5
+},
+{
+"source": "recognition",
+"target": "認識",
+"reading": "にんしき",
+"level": 5
+},
+{
+"source": "shovel",
+"target": "シャベル",
+"level": 5
+},
+{
+"source": "ferry",
+"target": "渡し",
+"reading": "わたし",
+"level": 5
+},
+{
+"source": "urban",
+"target": "アーバン",
+"level": 5
+},
+{
+"source": "confirmation",
+"target": "確認",
+"reading": "かくにん",
+"level": 5
+},
+{
+"source": "refrigerator",
+"target": "冷蔵庫",
+"reading": "れいぞうこ",
+"level": 5
+},
+{
+"source": "edition",
+"target": "版",
+"reading": "はん",
+"level": 5
+},
+{
+"source": "spicy",
+"target": "辛い",
+"reading": "からい",
+"level": 5
+},
+{
+"source": "injection",
+"target": "注射",
+"reading": "ちゅうしゃ",
+"level": 5
+},
+{
+"source": "ant",
+"target": "あり",
+"level": 5
+},
+{
+"source": "bunker",
+"target": "バンカー",
+"level": 5
+},
+{
+"source": "camel",
+"target": "キャメル",
+"level": 5
+},
+{
+"source": "runner",
+"target": "走者",
+"reading": "そうしゃ",
+"level": 5
+},
+{
+"source": "rebellion",
+"target": "造反",
+"reading": "ぞうはん",
+"level": 5
+},
+{
+"source": "barber",
+"target": "バーバー",
+"level": 5
+},
+{
+"source": "veil",
+"target": "ベール",
+"level": 5
+},
+{
+"source": "perfection",
+"target": "万全",
+"reading": "ばんぜん",
+"level": 5
+},
+{
+"source": "battalion",
+"target": "大隊",
+"reading": "だいたい",
+"level": 5
+},
+{
+"source": "moustache",
+"target": "ひげ",
+"level": 5
+},
+{
+"source": "irresponsible",
+"target": "いい加減",
+"reading": "いいかげん",
+"level": 5
+},
+{
+"source": "acquaintance",
+"target": "知り合い",
+"reading": "しりあい",
+"level": 5
+},
+{
+"source": "cupboard",
+"target": "戸棚",
+"reading": "とだな",
+"level": 5
+},
+{
+"source": "sanctuary",
+"target": "サンクチュアリ",
+"level": 5
+},
+{
+"source": "temptation",
+"target": "誘惑",
+"reading": "ゆうわく",
+"level": 5
+},
+{
+"source": "separation",
+"target": "分離",
+"reading": "ぶんり",
+"level": 5
+},
+{
+"source": "thirst",
+"target": "渇き",
+"reading": "かわき",
+"level": 5
+},
+{
+"source": "visa",
+"target": "査証",
+"reading": "さしょう",
+"level": 5
+},
+{
+"source": "protein",
+"target": "タンパク質",
+"reading": "たんぱくしつ",
+"level": 5
+},
+{
+"source": "terrace",
+"target": "テラス",
+"level": 5
+},
+{
+"source": "lens",
+"target": "レンズ",
+"level": 5
+},
+{
+"source": "interference",
+"target": "干渉",
+"reading": "かんしょう",
+"level": 5
+},
+{
+"source": "trainer",
+"target": "トレーナー",
+"level": 5
+},
+{
+"source": "immigration",
+"target": "移民",
+"reading": "いみん",
+"level": 5
+},
+{
+"source": "jasmine",
+"target": "ジャスミン",
+"level": 5
+},
+{
+"source": "injustice",
+"target": "不正",
+"reading": "ふせい",
+"level": 5
+},
+{
+"source": "ruler",
+"target": "物差し",
+"reading": "ものさし",
+"level": 5
+},
+{
+"source": "aspect",
+"target": "様相",
+"reading": "ようそう",
+"level": 5
+},
+{
+"source": "flour",
+"target": "粉",
+"reading": "こな",
+"level": 5
+},
+{
+"source": "biology",
+"target": "生物学",
+"reading": "せいぶつがく",
+"level": 5
+},
+{
+"source": "summit",
+"target": "山頂",
+"reading": "さんちょう",
+"level": 5
+},
+{
+"source": "triangle",
+"target": "三角",
+"reading": "さんかく",
+"level": 5
+},
+{
+"source": "hospitality",
+"target": "もてなし",
+"level": 5
+},
+{
+"source": "recommendation",
+"target": "推薦",
+"reading": "すいせん",
+"level": 5
+},
+{
+"source": "skeleton",
+"target": "骸骨",
+"reading": "がいこつ",
+"level": 5
+},
+{
+"source": "spear",
+"target": "槍",
+"reading": "やり",
+"level": 5
+},
+{
+"source": "petition",
+"target": "陳情",
+"reading": "ちんじょう",
+"level": 5
+},
+{
+"source": "donation",
+"target": "献金",
+"reading": "けんきん",
+"level": 5
+},
+{
+"source": "misfortune",
+"target": "不運",
+"reading": "ふうん",
+"level": 5
+},
+{
+"source": "mechanism",
+"target": "機構",
+"reading": "きこう",
+"level": 5
+},
+{
+"source": "dome",
+"target": "ドーム",
+"level": 5
+},
+{
+"source": "tactics",
+"target": "戦術",
+"reading": "せんじゅつ",
+"level": 5
+},
+{
+"source": "gorilla",
+"target": "ゴリラ",
+"level": 5
+},
+{
+"source": "dynasty",
+"target": "王朝",
+"reading": "おうちょう",
+"level": 5
+},
+{
+"source": "establishment",
+"target": "設置",
+"reading": "せっち",
+"level": 5
+},
+{
+"source": "context",
+"target": "文脈",
+"reading": "ぶんみゃく",
+"level": 5
+},
+{
+"source": "terrorism",
+"target": "テロリズム",
+"level": 5
+},
+{
+"source": "ungrateful",
+"target": "恩知らず",
+"reading": "おんしらず",
+"level": 5
+},
+{
+"source": "rental",
+"target": "レンタル",
+"level": 5
+},
+{
+"source": "pyramid",
+"target": "ピラミッド",
+"level": 5
+},
+{
+"source": "comedian",
+"target": "コメディアン",
+"level": 5
+},
+{
+"source": "harassment",
+"target": "嫌がらせ",
+"reading": "いやがらせ",
+"level": 5
+},
+{
+"source": "portion",
+"target": "部分",
+"reading": "ぶぶん",
+"level": 5
+},
+{
+"source": "exceptional",
+"target": "異例",
+"reading": "いれい",
+"level": 5
+},
+{
+"source": "telescope",
+"target": "望遠鏡",
+"reading": "ぼうえんきょう",
+"level": 5
+},
+{
+"source": "recorder",
+"target": "レコーダー",
+"level": 5
+},
+{
+"source": "jurisdiction",
+"target": "所管",
+"reading": "しょかん",
+"level": 5
+},
+{
+"source": "nickel",
+"target": "ニッケル",
+"level": 5
+},
+{
+"source": "pentagon",
+"target": "ペンタゴン",
+"level": 5
+},
+{
+"source": "bathtub",
+"target": "浴槽",
+"reading": "よくそう",
+"level": 5
+},
+{
+"source": "brigade",
+"target": "旅団",
+"reading": "りょだん",
+"level": 5
+},
+{
+"source": "currency",
+"target": "通貨",
+"reading": "つうか",
+"level": 5
+},
+{
+"source": "radius",
+"target": "半径",
+"reading": "はんけい",
+"level": 5
+},
+{
+"source": "hull",
+"target": "船体",
+"reading": "せんたい",
+"level": 5
+},
+{
+"source": "compass",
+"target": "コンパス",
+"level": 5
+},
+{
+"source": "mercury",
+"target": "水銀",
+"reading": "すいぎん",
+"level": 5
+},
+{
+"source": "rib",
+"target": "リブ",
+"level": 5
+},
+{
+"source": "ignorance",
+"target": "無知",
+"reading": "むち",
+"level": 5
+},
+{
+"source": "creator",
+"target": "作者",
+"reading": "さくしゃ",
+"level": 5
+},
+{
+"source": "artery",
+"target": "動脈",
+"reading": "どうみゃく",
+"level": 5
+},
+{
+"source": "distribution",
+"target": "配分",
+"reading": "はいぶん",
+"level": 5
+},
+{
+"source": "carpenter",
+"target": "大工",
+"reading": "だいく",
+"level": 5
+},
+{
+"source": "preparation",
+"target": "支度",
+"reading": "したく",
+"level": 5
+},
+{
+"source": "flute",
+"target": "笛",
+"reading": "ふえ",
+"level": 5
+},
+{
+"source": "kitten",
+"target": "子猫",
+"reading": "こねこ",
+"level": 5
+},
+{
+"source": "consultant",
+"target": "コンサルタント",
+"level": 5
+},
+{
+"source": "architecture",
+"target": "建築学",
+"reading": "けんちくがく",
+"level": 5
+},
+{
+"source": "contribution",
+"target": "寄付",
+"reading": "きふ",
+"level": 5
+},
+{
+"source": "ethics",
+"target": "倫理",
+"reading": "りんり",
+"level": 5
+},
+{
+"source": "blog",
+"target": "ブログ",
+"level": 5
+},
+{
+"source": "glance",
+"target": "一目",
+"reading": "ひとめ",
+"level": 5
+},
+{
+"source": "willow",
+"target": "柳",
+"reading": "やなぎ",
+"level": 5
+},
+{
+"source": "appreciation",
+"target": "鑑賞",
+"reading": "かんしょう",
+"level": 5
+},
+{
+"source": "introduction",
+"target": "紹介",
+"reading": "しょうかい",
+"level": 5
+},
+{
+"source": "valid",
+"target": "有効",
+"reading": "ゆうこう",
+"level": 5
+},
+{
+"source": "discretion",
+"target": "裁量",
+"reading": "さいりょう",
+"level": 5
+},
+{
+"source": "insect",
+"target": "昆虫",
+"reading": "こんちゅう",
+"level": 5
+},
+{
+"source": "carrot",
+"target": "にんじん",
+"level": 5
+},
+{
+"source": "intervention",
+"target": "介入",
+"reading": "かいにゅう",
+"level": 5
+},
+{
+"source": "translator",
+"target": "訳者",
+"reading": "やくしゃ",
+"level": 5
+},
+{
+"source": "cartel",
+"target": "カルテル",
+"level": 5
+},
+{
+"source": "category",
+"target": "カテゴリ",
+"level": 5
+},
+{
+"source": "transition",
+"target": "移行",
+"reading": "いこう",
+"level": 5
+},
+{
+"source": "comparison",
+"target": "比較",
+"reading": "ひかく",
+"level": 5
+},
+{
+"source": "improvement",
+"target": "改良",
+"reading": "かいりょう",
+"level": 5
+},
+{
+"source": "bakery",
+"target": "パン屋",
+"reading": "パンや",
+"level": 5
+},
+{
+"source": "admission",
+"target": "入所",
+"reading": "にゅうしょ",
+"level": 5
+},
+{
+"source": "essay",
+"target": "エッセイ",
+"level": 5
+},
+{
+"source": "pharmacy",
+"target": "薬局",
+"reading": "やっきょく",
+"level": 5
+},
+{
+"source": "wool",
+"target": "羊毛",
+"reading": "ようもう",
+"level": 5
+},
+{
+"source": "cabbage",
+"target": "キャベツ",
+"level": 5
+},
+{
+"source": "mosque",
+"target": "モスク",
+"level": 5
+},
+{
+"source": "feedback",
+"target": "フィードバック",
+"level": 5
+},
+{
+"source": "asteroid",
+"target": "小惑星",
+"reading": "しょうわくせい",
+"level": 5
+},
+{
+"source": "sly",
+"target": "ずるい",
+"level": 5
+},
+{
+"source": "moss",
+"target": "こけ",
+"level": 5
+},
+{
+"source": "monthly",
+"target": "マンスリー",
+"level": 5
+},
+{
+"source": "slot",
+"target": "スロット",
+"level": 5
+},
+{
+"source": "valve",
+"target": "バルブ",
+"level": 5
+},
+{
+"source": "marathon",
+"target": "マラソン",
+"level": 5
+},
+{
+"source": "hydrogen",
+"target": "水素",
+"reading": "すいそ",
+"level": 5
+},
+{
+"source": "frontier",
+"target": "フロンティア",
+"level": 5
+},
+{
+"source": "holiness",
+"target": "神聖",
+"reading": "しんせい",
+"level": 5
+},
+{
+"source": "isolation",
+"target": "孤立",
+"reading": "こりつ",
+"level": 5
+},
+{
+"source": "loft",
+"target": "ロフト",
+"level": 5
+},
+{
+"source": "vanity",
+"target": "虚栄心",
+"reading": "きょえいしん",
+"level": 5
+},
+{
+"source": "chimney",
+"target": "煙突",
+"reading": "えんとつ",
+"level": 5
+},
+{
+"source": "blouse",
+"target": "ブラウス",
+"level": 5
+},
+{
+"source": "kite",
+"target": "凧",
+"reading": "たこ",
+"level": 5
+},
+{
+"source": "equation",
+"target": "方程式",
+"reading": "ほうていしき",
+"level": 5
+},
+{
+"source": "lime",
+"target": "石灰",
+"reading": "せっかい",
+"level": 5
+},
+{
+"source": "determination",
+"target": "決心",
+"reading": "けっしん",
+"level": 5
+},
+{
+"source": "beaver",
+"target": "ビーバー",
+"level": 5
+},
+{
+"source": "ketchup",
+"target": "ケチャップ",
+"level": 5
+},
+{
+"source": "catastrophe",
+"target": "破局",
+"reading": "はきょく",
+"level": 5
+},
+{
+"source": "disk",
+"target": "円盤",
+"reading": "えんばん",
+"level": 5
+},
+{
+"source": "obstacle",
+"target": "障害",
+"reading": "しょうがい",
+"level": 5
+},
+{
+"source": "hamburger",
+"target": "ハンバーガー",
+"level": 5
+},
+{
+"source": "gender",
+"target": "ジェンダー",
+"level": 5
+},
+{
+"source": "dispute",
+"target": "紛争",
+"reading": "ふんそう",
+"level": 5
+},
+{
+"source": "capsule",
+"target": "カプセル",
+"level": 5
+},
+{
+"source": "treasury",
+"target": "宝庫",
+"reading": "ほうこ",
+"level": 5
+},
+{
+"source": "mathematics",
+"target": "数学",
+"reading": "すうがく",
+"level": 5
+},
+{
+"source": "atom",
+"target": "原子",
+"reading": "げんし",
+"level": 5
+},
+{
+"source": "thesis",
+"target": "論文",
+"reading": "ろんぶん",
+"level": 5
+},
+{
+"source": "optimistic",
+"target": "楽観的",
+"reading": "らっかんてき",
+"level": 5
+},
+{
+"source": "pupil",
+"target": "生徒",
+"reading": "せいと",
+"level": 5
+},
+{
+"source": "shampoo",
+"target": "シャンプー",
+"level": 5
+},
+{
+"source": "scanner",
+"target": "スキャナー",
+"level": 5
+},
+{
+"source": "diaper",
+"target": "おむつ",
+"level": 5
+},
+{
+"source": "vaccine",
+"target": "ワクチン",
+"level": 5
+},
+{
+"source": "perception",
+"target": "知覚",
+"reading": "ちかく",
+"level": 5
+},
+{
+"source": "bouquet",
+"target": "ブーケ",
+"level": 5
+},
+{
+"source": "chalk",
+"target": "チョーク",
+"level": 5
+},
+{
+"source": "dolphin",
+"target": "いるか",
+"level": 5
+},
+{
+"source": "monument",
+"target": "モニュメント",
+"level": 5
+},
+{
+"source": "shortcut",
+"target": "ショートカット",
+"level": 5
+},
+{
+"source": "transformation",
+"target": "変形",
+"reading": "へんけい",
+"level": 5
+},
+{
+"source": "generosity",
+"target": "気前",
+"reading": "きまえ",
+"level": 5
+},
+{
+"source": "parachute",
+"target": "パラシュート",
+"level": 5
+},
+{
+"source": "frustration",
+"target": "フラストレーション",
+"level": 5
+},
+{
+"source": "specimen",
+"target": "標本",
+"reading": "ひょうほん",
+"level": 5
+},
+{
+"source": "asthma",
+"target": "喘息",
+"reading": "ぜんそく",
+"level": 5
+},
+{
+"source": "radioactive",
+"target": "放射性",
+"reading": "ほうしゃせい",
+"level": 5
+},
+{
+"source": "unreasonable",
+"target": "無理",
+"reading": "むり",
+"level": 5
+},
+{
+"source": "noodle",
+"target": "ヌードル",
+"level": 5
+},
+{
+"source": "declaration",
+"target": "宣言",
+"reading": "せんげん",
+"level": 5
+},
+{
+"source": "intuition",
+"target": "直感",
+"reading": "ちょっかん",
+"level": 5
+},
+{
+"source": "pneumonia",
+"target": "肺炎",
+"reading": "はいえん",
+"level": 5
+},
+{
+"source": "manly",
+"target": "男性的",
+"reading": "だんせいてき",
+"level": 5
+},
+{
+"source": "spontaneous",
+"target": "自発的",
+"reading": "じはつてき",
+"level": 5
+},
+{
+"source": "dictionary",
+"target": "辞書",
+"reading": "じしょ",
+"level": 5
+},
+{
+"source": "particle",
+"target": "粒子",
+"reading": "りゅうし",
+"level": 5
+},
+{
+"source": "electronics",
+"target": "エレクトロニクス",
+"level": 5
+},
+{
+"source": "octopus",
+"target": "タコ",
+"level": 5
+},
+{
+"source": "collision",
+"target": "衝突",
+"reading": "しょうとつ",
+"level": 5
+},
+{
+"source": "faculty",
+"target": "学部",
+"reading": "がくぶ",
+"level": 5
+},
+{
+"source": "cruelty",
+"target": "冷酷",
+"reading": "れいこく",
+"level": 5
+},
+{
+"source": "quarantine",
+"target": "検疫",
+"reading": "けんえき",
+"level": 5
+},
+{
+"source": "criticism",
+"target": "批判",
+"reading": "ひはん",
+"level": 5
+},
+{
+"source": "abduction",
+"target": "誘拐",
+"reading": "ゆうかい",
+"level": 5
+},
+{
+"source": "thigh",
+"target": "腿",
+"reading": "もも",
+"level": 5
+},
+{
+"source": "accusation",
+"target": "告訴",
+"reading": "こくそ",
+"level": 5
+},
+{
+"source": "apron",
+"target": "エプロン",
+"level": 5
+},
+{
+"source": "vein",
+"target": "静脈",
+"reading": "じょうみゃく",
+"level": 5
+},
+{
+"source": "automobile",
+"target": "四輪車",
+"reading": "よんりんしゃ",
+"level": 5
+},
+{
+"source": "successor",
+"target": "後任",
+"reading": "こうにん",
+"level": 5
+},
+{
+"source": "cheerleader",
+"target": "チアガール",
+"level": 5
+},
+{
+"source": "sensational",
+"target": "センセーショナル",
+"level": 5
+},
+{
+"source": "gospel",
+"target": "ゴスペル",
+"level": 5
+},
+{
+"source": "assumption",
+"target": "仮定",
+"reading": "かてい",
+"level": 5
+},
+{
+"source": "believer",
+"target": "教徒",
+"reading": "きょうと",
+"level": 5
+},
+{
+"source": "circulation",
+"target": "流通",
+"reading": "りゅうつう",
+"level": 5
+},
+{
+"source": "necessity",
+"target": "必要性",
+"reading": "ひつようせい",
+"level": 5
+},
+{
+"source": "solitude",
+"target": "孤独",
+"reading": "こどく",
+"level": 5
+},
+{
+"source": "prosperity",
+"target": "繁栄",
+"reading": "はんえい",
+"level": 5
+},
+{
+"source": "unemployment",
+"target": "失業",
+"reading": "しつぎょう",
+"level": 5
+},
+{
+"source": "abnormal",
+"target": "異常",
+"reading": "いじょう",
+"level": 5
+},
+{
+"source": "bandage",
+"target": "包帯",
+"reading": "ほうたい",
+"level": 5
+},
+{
+"source": "expansion",
+"target": "拡大",
+"reading": "かくだい",
+"level": 5
+},
+{
+"source": "madeleine",
+"target": "マドレーヌ",
+"level": 5
+},
+{
+"source": "haste",
+"target": "急ぎ",
+"reading": "いそぎ",
+"level": 5
+},
+{
+"source": "cynical",
+"target": "シニカル",
+"level": 5
+},
+{
+"source": "thorn",
+"target": "刺",
+"reading": "とげ",
+"level": 5
+},
+{
+"source": "infantry",
+"target": "歩兵",
+"reading": "ほへい",
+"level": 5
+},
+{
+"source": "purity",
+"target": "純度",
+"reading": "じゅんど",
+"level": 5
+},
+{
+"source": "militia",
+"target": "民兵",
+"reading": "みんぺい",
+"level": 5
+},
+{
+"source": "sermon",
+"target": "説教",
+"reading": "せっきょう",
+"level": 5
+},
+{
+"source": "critic",
+"target": "評論家",
+"reading": "ひょうろんか",
+"level": 5
+},
+{
+"source": "threshold",
+"target": "敷居",
+"reading": "しきい",
+"level": 5
+},
+{
+"source": "fossil",
+"target": "化石",
+"reading": "かせき",
+"level": 5
+},
+{
+"source": "fusion",
+"target": "フュージョン",
+"level": 5
+},
+{
+"source": "lighthouse",
+"target": "灯台",
+"reading": "とうだい",
+"level": 5
+},
+{
+"source": "chronic",
+"target": "慢性",
+"reading": "まんせい",
+"level": 5
+},
+{
+"source": "paddle",
+"target": "パドル",
+"level": 5
+},
+{
+"source": "ingredient",
+"target": "素材",
+"reading": "そざい",
+"level": 5
+},
+{
+"source": "user",
+"target": "使用者",
+"reading": "しようしゃ",
+"level": 5
+},
+{
+"source": "correction",
+"target": "是正",
+"reading": "ぜせい",
+"level": 5
+},
+{
+"source": "symphony",
+"target": "交響曲",
+"reading": "こうきょうきょく",
+"level": 5
+},
+{
+"source": "negotiation",
+"target": "折衝",
+"reading": "せっしょう",
+"level": 5
+},
+{
+"source": "cognac",
+"target": "コニャック",
+"level": 5
+},
+{
+"source": "canteen",
+"target": "水筒",
+"reading": "すいとう",
+"level": 5
+},
+{
+"source": "credibility",
+"target": "信頼性",
+"reading": "しんらいせい",
+"level": 5
+},
+{
+"source": "cork",
+"target": "コルク",
+"level": 5
+},
+{
+"source": "grape",
+"target": "ぶどう",
+"level": 5
+},
+{
+"source": "composition",
+"target": "曲",
+"reading": "きょく",
+"level": 5
+},
+{
+"source": "solemn",
+"target": "厳か",
+"reading": "おごそか",
+"level": 5
+},
+{
+"source": "refugee",
+"target": "難民",
+"reading": "なんみん",
+"level": 5
+},
+{
+"source": "interpretation",
+"target": "解釈",
+"reading": "かいしゃく",
+"level": 5
+},
+{
+"source": "dilemma",
+"target": "窮地",
+"reading": "きゅうち",
+"level": 5
+},
+{
+"source": "fraternity",
+"target": "友愛",
+"reading": "ゆうあい",
+"level": 5
+},
+{
+"source": "birdie",
+"target": "バーディー",
+"level": 5
+},
+{
+"source": "commerce",
+"target": "通商",
+"reading": "つうしょう",
+"level": 5
+},
+{
+"source": "printer",
+"target": "プリンタ",
+"level": 5
+},
+{
+"source": "sentiment",
+"target": "心情",
+"reading": "しんじょう",
+"level": 5
+},
+{
+"source": "uncertain",
+"target": "不確実",
+"reading": "ふかくじつ",
+"level": 5
+},
+{
+"source": "lettuce",
+"target": "レタス",
+"level": 5
+},
+{
+"source": "tolerance",
+"target": "寛容",
+"reading": "かんよう",
+"level": 5
+},
+{
+"source": "seller",
+"target": "売り手",
+"reading": "うりて",
+"level": 5
+},
+{
+"source": "acceptance",
+"target": "受諾",
+"reading": "じゅだく",
+"level": 5
+},
+{
+"source": "instruction",
+"target": "訓示",
+"reading": "くんじ",
+"level": 5
+},
+{
+"source": "efficiency",
+"target": "効率",
+"reading": "こうりつ",
+"level": 5
+},
+{
+"source": "authorization",
+"target": "認定",
+"reading": "にんてい",
+"level": 5
+},
+{
+"source": "crater",
+"target": "クレーター",
+"level": 5
+},
+{
+"source": "stability",
+"target": "安定",
+"reading": "あんてい",
+"level": 5
+},
+{
+"source": "uranium",
+"target": "ウラン",
+"level": 5
+},
+{
+"source": "extinction",
+"target": "絶滅",
+"reading": "ぜつめつ",
+"level": 5
+},
+{
+"source": "equality",
+"target": "平等",
+"reading": "びょうどう",
+"level": 5
+},
+{
+"source": "communism",
+"target": "共産",
+"reading": "きょうさん",
+"level": 5
+},
+{
+"source": "melon",
+"target": "メロン",
+"level": 5
+},
+{
+"source": "leisure",
+"target": "余暇",
+"reading": "よか",
+"level": 5
+},
+{
+"source": "vitamin",
+"target": "ビタミン",
+"level": 5
+},
+{
+"source": "nightingale",
+"target": "ナイチンゲール",
+"level": 5
+},
+{
+"source": "influential",
+"target": "有力",
+"reading": "ゆうりょく",
+"level": 5
+},
+{
+"source": "skunk",
+"target": "スカンク",
+"level": 5
+},
+{
+"source": "sphere",
+"target": "球",
+"reading": "きゅう",
+"level": 5
+},
+{
+"source": "subtitle",
+"target": "副題",
+"reading": "ふくだい",
+"level": 5
+},
+{
+"source": "consulate",
+"target": "領事館",
+"reading": "りょうじかん",
+"level": 5
+},
+{
+"source": "scalpel",
+"target": "メス",
+"level": 5
+},
+{
+"source": "texture",
+"target": "地合い",
+"reading": "じあい",
+"level": 5
+},
+{
+"source": "conquest",
+"target": "制覇",
+"reading": "せいは",
+"level": 5
+},
+{
+"source": "algorithm",
+"target": "アルゴリズム",
+"level": 5
+},
+{
+"source": "minority",
+"target": "未成年",
+"reading": "みせいねん",
+"level": 5
+},
+{
+"source": "portable",
+"target": "ポータブル",
+"level": 5
+},
+{
+"source": "popularity",
+"target": "人気",
+"reading": "にんき",
+"level": 5
+},
+{
+"source": "telegraph",
+"target": "テレグラフ",
+"level": 5
+},
+{
+"source": "handbag",
+"target": "手提げ",
+"reading": "てさげ",
+"level": 5
+},
+{
+"source": "unlimited",
+"target": "無制限",
+"reading": "むせいげん",
+"level": 5
+},
+{
+"source": "vinegar",
+"target": "酢",
+"reading": "す",
+"level": 5
+},
+{
+"source": "hostel",
+"target": "寮",
+"reading": "りょう",
+"level": 5
+},
+{
+"source": "cockroach",
+"target": "ゴキブリ",
+"level": 5
+},
+{
+"source": "gunpowder",
+"target": "火薬",
+"reading": "かやく",
+"level": 5
+},
+{
+"source": "millennium",
+"target": "ミレニアム",
+"level": 5
+},
+{
+"source": "journalism",
+"target": "ジャーナリズム",
+"level": 5
+},
+{
+"source": "consumption",
+"target": "消費",
+"reading": "しょうひ",
+"level": 5
+},
+{
+"source": "tendency",
+"target": "傾向",
+"reading": "けいこう",
+"level": 5
+},
+{
+"source": "chamberlain",
+"target": "侍従",
+"reading": "じじゅう",
+"level": 5
+},
+{
+"source": "geography",
+"target": "地理",
+"reading": "ちり",
+"level": 5
+},
+{
+"source": "agriculture",
+"target": "農業",
+"reading": "のうぎょう",
+"level": 5
+},
+{
+"source": "irrational",
+"target": "不合理",
+"reading": "ふごうり",
+"level": 5
+},
+{
+"source": "ancestor",
+"target": "祖先",
+"reading": "そせん",
+"level": 5
+},
+{
+"source": "transit",
+"target": "トランジット",
+"level": 5
+},
+{
+"source": "symbolic",
+"target": "象徴的",
+"reading": "しょうちょうてき",
+"level": 5
+},
+{
+"source": "animation",
+"target": "アニメーション",
+"level": 5
+},
+{
+"source": "bankruptcy",
+"target": "破産",
+"reading": "はさん",
+"level": 5
+},
+{
+"source": "lever",
+"target": "レバー",
+"level": 5
+},
+{
+"source": "vivid",
+"target": "鮮明",
+"reading": "せんめい",
+"level": 5
+},
+{
+"source": "index",
+"target": "指数",
+"reading": "しすう",
+"level": 5
+},
+{
+"source": "maple",
+"target": "紅葉",
+"reading": "もみじ",
+"level": 5
+},
+{
+"source": "ethical",
+"target": "倫理的",
+"reading": "りんりてき",
+"level": 5
+},
+{
+"source": "distinction",
+"target": "差別",
+"reading": "さべつ",
+"level": 5
+},
+{
+"source": "cruiser",
+"target": "クルーザー",
+"level": 5
+},
+{
+"source": "hypothesis",
+"target": "仮説",
+"reading": "かせつ",
+"level": 5
+},
+{
+"source": "clause",
+"target": "条項",
+"reading": "じょうこう",
+"level": 5
+},
+{
+"source": "slogan",
+"target": "スローガン",
+"level": 5
+},
+{
+"source": "ivory",
+"target": "象牙",
+"reading": "ぞうげ",
+"level": 5
+},
+{
+"source": "composer",
+"target": "作曲家",
+"reading": "さっきょくか",
+"level": 5
+},
+{
+"source": "rotation",
+"target": "回り",
+"reading": "まわり",
+"level": 5
+},
+{
+"source": "miniature",
+"target": "ミニチュア",
+"level": 5
+},
+{
+"source": "waterfall",
+"target": "滝",
+"reading": "たき",
+"level": 5
+},
+{
+"source": "antenna",
+"target": "アンテナ",
+"level": 5
+},
+{
+"source": "supervision",
+"target": "監督",
+"reading": "かんとく",
+"level": 5
+},
+{
+"source": "confrontation",
+"target": "直面",
+"reading": "ちょくめん",
+"level": 5
+},
+{
+"source": "paragraph",
+"target": "段落",
+"reading": "だんらく",
+"level": 5
+},
+{
+"source": "representation",
+"target": "代理",
+"reading": "だいり",
+"level": 5
+},
+{
+"source": "seafood",
+"target": "シーフード",
+"level": 5
+},
+{
+"source": "adultery",
+"target": "不倫",
+"reading": "ふりん",
+"level": 5
+},
+{
+"source": "lotion",
+"target": "ローション",
+"level": 5
+},
+{
+"source": "sensitivity",
+"target": "感性",
+"reading": "かんせい",
+"level": 5
+},
+{
+"source": "dew",
+"target": "露",
+"reading": "つゆ",
+"level": 5
+},
+{
+"source": "harp",
+"target": "ハープ",
+"level": 5
+},
+{
+"source": "margin",
+"target": "マージン",
+"level": 5
+},
+{
+"source": "superstition",
+"target": "迷信",
+"reading": "めいしん",
+"level": 5
+},
+{
+"source": "sincerity",
+"target": "誠意",
+"reading": "せいい",
+"level": 5
+},
+{
+"source": "fraction",
+"target": "分数",
+"reading": "ぶんすう",
+"level": 5
+},
+{
+"source": "transparent",
+"target": "透明",
+"reading": "とうめい",
+"level": 5
+},
+{
+"source": "solidarity",
+"target": "連帯",
+"reading": "れんたい",
+"level": 5
+},
+{
+"source": "famine",
+"target": "飢饉",
+"reading": "ききん",
+"level": 5
+},
+{
+"source": "syringe",
+"target": "シリンジ",
+"level": 5
+},
+{
+"source": "oyster",
+"target": "かき",
+"level": 5
+},
+{
+"source": "pillar",
+"target": "柱",
+"reading": "はしら",
+"level": 5
+},
+{
+"source": "admiration",
+"target": "感心",
+"reading": "かんしん",
+"level": 5
+},
+{
+"source": "watermelon",
+"target": "すいか",
+"level": 5
+},
+{
+"source": "extraction",
+"target": "抽出",
+"reading": "ちゅうしゅつ",
+"level": 5
+},
+{
+"source": "exaggerated",
+"target": "大げさ",
+"reading": "おおげさ",
+"level": 5
+},
+{
+"source": "sticker",
+"target": "ステッカー",
+"level": 5
+},
+{
+"source": "oracle",
+"target": "オラクル",
+"level": 5
+},
+{
+"source": "guild",
+"target": "ギルド",
+"level": 5
+},
+{
+"source": "projector",
+"target": "プロジェクター",
+"level": 5
+},
+{
+"source": "fragment",
+"target": "かけら",
+"level": 5
+},
+{
+"source": "modesty",
+"target": "謙遜",
+"reading": "けんそん",
+"level": 5
+},
+{
+"source": "sodium",
+"target": "ナトリウム",
+"level": 5
+},
+{
+"source": "trajectory",
+"target": "弾道",
+"reading": "だんどう",
+"level": 5
+},
+{
+"source": "capitalism",
+"target": "資本主義",
+"reading": "しほんしゅぎ",
+"level": 5
+},
+{
+"source": "gram",
+"target": "グラム",
+"level": 5
+},
+{
+"source": "organism",
+"target": "生体",
+"reading": "せいたい",
+"level": 6
+},
+{
+"source": "nomination",
+"target": "選任",
+"reading": "せんにん",
+"level": 6
+},
+{
+"source": "pioneer",
+"target": "先駆け",
+"reading": "さきがけ",
+"level": 6
+},
+{
+"source": "allergy",
+"target": "アレルギー",
+"level": 6
+},
+{
+"source": "alphabet",
+"target": "アルファベット",
+"level": 6
+},
+{
+"source": "sect",
+"target": "宗",
+"reading": "しゅう",
+"level": 6
+},
+{
+"source": "observer",
+"target": "オブザーバー",
+"level": 6
+},
+{
+"source": "spouse",
+"target": "配偶者",
+"reading": "はいぐうしゃ",
+"level": 6
+},
+{
+"source": "obedient",
+"target": "素直",
+"reading": "すなお",
+"level": 6
+},
+{
+"source": "fungus",
+"target": "菌",
+"reading": "きん",
+"level": 6
+},
+{
+"source": "beak",
+"target": "クチバシ",
+"level": 6
+},
+{
+"source": "drastic",
+"target": "抜本的",
+"reading": "ばっぽんてき",
+"level": 6
+},
+{
+"source": "greenhouse",
+"target": "温室",
+"reading": "おんしつ",
+"level": 6
+},
+{
+"source": "canoe",
+"target": "カヌー",
+"level": 6
+},
+{
+"source": "baton",
+"target": "バトン",
+"level": 6
+},
+{
+"source": "microscope",
+"target": "顕微鏡",
+"reading": "けんびきょう",
+"level": 6
+},
+{
+"source": "administrator",
+"target": "管理人",
+"reading": "かんりにん",
+"level": 6
+},
+{
+"source": "correspondence",
+"target": "対応",
+"reading": "たいおう",
+"level": 6
+},
+{
+"source": "cucumber",
+"target": "きゅうり",
+"level": 6
+},
+{
+"source": "forum",
+"target": "フォーラム",
+"level": 6
+},
+{
+"source": "obstruction",
+"target": "妨げ",
+"reading": "さまたげ",
+"level": 6
+},
+{
+"source": "envious",
+"target": "羨ましい",
+"reading": "うらやましい",
+"level": 6
+},
+{
+"source": "cavity",
+"target": "空洞",
+"reading": "くうどう",
+"level": 6
+},
+{
+"source": "monopoly",
+"target": "独占",
+"reading": "どくせん",
+"level": 6
+},
+{
+"source": "caffeine",
+"target": "カフェイン",
+"level": 6
+},
+{
+"source": "franchise",
+"target": "フランチャイズ",
+"level": 6
+},
+{
+"source": "hygiene",
+"target": "衛生",
+"reading": "えいせい",
+"level": 6
+},
+{
+"source": "anarchy",
+"target": "無政府",
+"reading": "むせいふ",
+"level": 6
+},
+{
+"source": "stealth",
+"target": "ステルス",
+"level": 6
+},
+{
+"source": "infinity",
+"target": "無限",
+"reading": "むげん",
+"level": 6
+},
+{
+"source": "orientation",
+"target": "オリエンテーション",
+"level": 6
+},
+{
+"source": "crossroads",
+"target": "辻",
+"reading": "つじ",
+"level": 6
+},
+{
+"source": "pianist",
+"target": "ピアニスト",
+"level": 6
+},
+{
+"source": "nitrogen",
+"target": "窒素",
+"reading": "ちっそ",
+"level": 6
+},
+{
+"source": "hamster",
+"target": "ハムスター",
+"level": 6
+},
+{
+"source": "obedience",
+"target": "服従",
+"reading": "ふくじゅう",
+"level": 6
+},
+{
+"source": "resentment",
+"target": "憤り",
+"reading": "いきどおり",
+"level": 6
+},
+{
+"source": "energetic",
+"target": "エネルギッシュ",
+"level": 6
+},
+{
+"source": "prestige",
+"target": "威信",
+"reading": "いしん",
+"level": 6
+},
+{
+"source": "ashtray",
+"target": "灰皿",
+"reading": "はいざら",
+"level": 6
+},
+{
+"source": "nobility",
+"target": "貴族",
+"reading": "きぞく",
+"level": 6
+},
+{
+"source": "decoration",
+"target": "飾り",
+"reading": "かざり",
+"level": 6
+},
+{
+"source": "coalition",
+"target": "連立",
+"reading": "れんりつ",
+"level": 6
+},
+{
+"source": "kangaroo",
+"target": "カンガルー",
+"level": 6
+},
+{
+"source": "dialect",
+"target": "方言",
+"reading": "ほうげん",
+"level": 6
+},
+{
+"source": "starvation",
+"target": "飢餓",
+"reading": "きが",
+"level": 6
+},
+{
+"source": "aquarium",
+"target": "水族館",
+"reading": "すいぞくかん",
+"level": 6
+},
+{
+"source": "caste",
+"target": "カースト",
+"level": 6
+},
+{
+"source": "stretcher",
+"target": "担架",
+"reading": "たんか",
+"level": 6
+},
+{
+"source": "simulation",
+"target": "シミュレーション",
+"level": 6
+},
+{
+"source": "erection",
+"target": "勃起",
+"reading": "ぼっき",
+"level": 6
+},
+{
+"source": "spinach",
+"target": "ほうれん草",
+"reading": "ほうれんそう",
+"level": 6
+},
+{
+"source": "historian",
+"target": "史家",
+"reading": "しか",
+"level": 6
+},
+{
+"source": "insulin",
+"target": "インスリン",
+"level": 6
+},
+{
+"source": "swimmer",
+"target": "スイマー",
+"level": 6
+},
+{
+"source": "giraffe",
+"target": "きりん",
+"level": 6
+},
+{
+"source": "grammar",
+"target": "文法",
+"reading": "ぶんぽう",
+"level": 6
+},
+{
+"source": "harmful",
+"target": "有害",
+"reading": "ゆうがい",
+"level": 6
+},
+{
+"source": "ethnic",
+"target": "エスニック",
+"level": 6
+},
+{
+"source": "duo",
+"target": "デュオ",
+"level": 6
+},
+{
+"source": "gymnastics",
+"target": "体操",
+"reading": "たいそう",
+"level": 6
+},
+{
+"source": "administrative",
+"target": "事務的",
+"reading": "じむてき",
+"level": 6
+},
+{
+"source": "turmoil",
+"target": "混迷",
+"reading": "こんめい",
+"level": 6
+},
+{
+"source": "volleyball",
+"target": "バレーボール",
+"level": 6
+},
+{
+"source": "anticipation",
+"target": "心待ち",
+"reading": "こころまち",
+"level": 6
+},
+{
+"source": "roulette",
+"target": "ルーレット",
+"level": 6
+},
+{
+"source": "delegation",
+"target": "デレゲーション",
+"level": 6
+},
+{
+"source": "eel",
+"target": "うなぎ",
+"level": 6
+},
+{
+"source": "bodily",
+"target": "肉体的",
+"reading": "にくたいてき",
+"level": 6
+},
+{
+"source": "cello",
+"target": "チェロ",
+"level": 6
+},
+{
+"source": "hostility",
+"target": "敵対",
+"reading": "てきたい",
+"level": 6
+},
+{
+"source": "premium",
+"target": "プレミアム",
+"level": 6
+},
+{
+"source": "monarch",
+"target": "君主",
+"reading": "くんしゅ",
+"level": 6
+},
+{
+"source": "dictatorship",
+"target": "独裁",
+"reading": "どくさい",
+"level": 6
+},
+{
+"source": "diversity",
+"target": "多様性",
+"reading": "たようせい",
+"level": 6
+},
+{
+"source": "axis",
+"target": "軸",
+"reading": "じく",
+"level": 6
+},
+{
+"source": "participation",
+"target": "参加",
+"reading": "さんか",
+"level": 6
+},
+{
+"source": "caramel",
+"target": "キャラメル",
+"level": 6
+},
+{
+"source": "collaboration",
+"target": "合作",
+"reading": "がっさく",
+"level": 6
+},
+{
+"source": "tuxedo",
+"target": "タキシード",
+"level": 6
+},
+{
+"source": "latch",
+"target": "ラッチ",
+"level": 6
+},
+{
+"source": "puberty",
+"target": "思春期",
+"reading": "ししゅんき",
+"level": 6
+},
+{
+"source": "cholesterol",
+"target": "コレステロール",
+"level": 6
+},
+{
+"source": "methane",
+"target": "メタン",
+"level": 6
+},
+{
+"source": "appendix",
+"target": "付録",
+"reading": "ふろく",
+"level": 6
+},
+{
+"source": "mantle",
+"target": "マントル",
+"level": 6
+},
+{
+"source": "tedious",
+"target": "退屈",
+"reading": "たいくつ",
+"level": 6
+},
+{
+"source": "vocabulary",
+"target": "語彙",
+"reading": "ごい",
+"level": 6
+},
+{
+"source": "rebound",
+"target": "リバウンド",
+"level": 6
+},
+{
+"source": "projection",
+"target": "突出",
+"reading": "とっしゅつ",
+"level": 6
+},
+{
+"source": "horseman",
+"target": "騎手",
+"reading": "きしゅ",
+"level": 6
+},
+{
+"source": "avalanche",
+"target": "雪崩",
+"reading": "なだれ",
+"level": 6
+},
+{
+"source": "urgency",
+"target": "緊急",
+"reading": "きんきゅう",
+"level": 6
+},
+{
+"source": "oppression",
+"target": "弾圧",
+"reading": "だんあつ",
+"level": 6
+},
+{
+"source": "cylinder",
+"target": "円筒",
+"reading": "えんとう",
+"level": 6
+},
+{
+"source": "pollen",
+"target": "花粉",
+"reading": "かふん",
+"level": 6
+},
+{
+"source": "mayonnaise",
+"target": "マヨネーズ",
+"level": 6
+},
+{
+"source": "baptism",
+"target": "洗礼",
+"reading": "せんれい",
+"level": 6
+},
+{
+"source": "restoration",
+"target": "還元",
+"reading": "かんげん",
+"level": 6
+},
+{
+"source": "expectation",
+"target": "期待",
+"reading": "きたい",
+"level": 6
+},
+{
+"source": "fringe",
+"target": "フリンジ",
+"level": 6
+},
+{
+"source": "peninsula",
+"target": "半島",
+"reading": "はんとう",
+"level": 6
+},
+{
+"source": "radiator",
+"target": "ラジエーター",
+"level": 6
+},
+{
+"source": "neon",
+"target": "ネオン",
+"level": 6
+},
+{
+"source": "reduction",
+"target": "引き下げ",
+"reading": "ひきさげ",
+"level": 6
+},
+{
+"source": "innovation",
+"target": "イノベーション",
+"level": 6
+},
+{
+"source": "paradox",
+"target": "パラドックス",
+"level": 6
+},
+{
+"source": "desirable",
+"target": "望ましい",
+"reading": "のぞましい",
+"level": 6
+},
+{
+"source": "baptist",
+"target": "バプテスト",
+"level": 6
+},
+{
+"source": "rehabilitation",
+"target": "復権",
+"reading": "ふっけん",
+"level": 6
+},
+{
+"source": "imitation",
+"target": "模擬",
+"reading": "もぎ",
+"level": 6
+},
+{
+"source": "ogre",
+"target": "鬼",
+"reading": "おに",
+"level": 6
+},
+{
+"source": "mirage",
+"target": "ミラージュ",
+"level": 6
+},
+{
+"source": "prediction",
+"target": "予測",
+"reading": "よそく",
+"level": 6
+},
+{
+"source": "amnesty",
+"target": "恩赦",
+"reading": "おんしゃ",
+"level": 6
+},
+{
+"source": "mortar",
+"target": "迫撃砲",
+"reading": "はくげきほう",
+"level": 6
+},
+{
+"source": "friction",
+"target": "摩擦",
+"reading": "まさつ",
+"level": 6
+},
+{
+"source": "interruption",
+"target": "中止",
+"reading": "ちゅうし",
+"level": 6
+},
+{
+"source": "calcium",
+"target": "カルシウム",
+"level": 6
+},
+{
+"source": "exhaustion",
+"target": "疲弊",
+"reading": "ひへい",
+"level": 6
+},
+{
+"source": "legislation",
+"target": "法制",
+"reading": "ほうせい",
+"level": 6
+},
+{
+"source": "discomfort",
+"target": "不自由",
+"reading": "ふじゆう",
+"level": 6
+},
+{
+"source": "hormone",
+"target": "ホルモン",
+"level": 6
+},
+{
+"source": "genre",
+"target": "ジャンル",
+"level": 6
+},
+{
+"source": "fetus",
+"target": "胎児",
+"reading": "たいじ",
+"level": 6
+},
+{
+"source": "socialism",
+"target": "社会主義",
+"reading": "しゃかいしゅぎ",
+"level": 6
+},
+{
+"source": "publication",
+"target": "出版",
+"reading": "しゅっぱん",
+"level": 6
+},
+{
+"source": "inscription",
+"target": "碑文",
+"reading": "ひぶん",
+"level": 6
+},
+{
+"source": "optimism",
+"target": "楽観",
+"reading": "らっかん",
+"level": 6
+},
+{
+"source": "calamity",
+"target": "災害",
+"reading": "さいがい",
+"level": 6
+},
+{
+"source": "nectar",
+"target": "蜜",
+"reading": "みつ",
+"level": 6
+},
+{
+"source": "density",
+"target": "密度",
+"reading": "みつど",
+"level": 6
+},
+{
+"source": "researcher",
+"target": "研究者",
+"reading": "けんきゅうしゃ",
+"level": 6
+},
+{
+"source": "eruption",
+"target": "噴火",
+"reading": "ふんか",
+"level": 6
+},
+{
+"source": "setback",
+"target": "挫折",
+"reading": "ざせつ",
+"level": 6
+},
+{
+"source": "ventilation",
+"target": "換気",
+"reading": "かんき",
+"level": 6
+},
+{
+"source": "bog",
+"target": "泥沼",
+"reading": "どろぬま",
+"level": 6
+},
+{
+"source": "geometry",
+"target": "幾何学",
+"reading": "きかがく",
+"level": 6
+},
+{
+"source": "helium",
+"target": "ヘリウム",
+"level": 6
+},
+{
+"source": "potassium",
+"target": "カリウム",
+"level": 6
+},
+{
+"source": "activist",
+"target": "活動家",
+"reading": "かつどうか",
+"level": 6
+},
+{
+"source": "tortoise",
+"target": "亀",
+"reading": "かめ",
+"level": 6
+},
+{
+"source": "magnitude",
+"target": "マグニチュード",
+"level": 6
+},
+{
+"source": "coupon",
+"target": "クーポン",
+"level": 6
+},
+{
+"source": "blindness",
+"target": "盲目",
+"reading": "もうもく",
+"level": 6
+},
+{
+"source": "incentive",
+"target": "インセンティブ",
+"level": 6
+},
+{
+"source": "negligence",
+"target": "怠慢",
+"reading": "たいまん",
+"level": 6
+},
+{
+"source": "barricade",
+"target": "バリケード",
+"level": 6
+},
+{
+"source": "gallon",
+"target": "ガロン",
+"level": 6
+},
+{
+"source": "almond",
+"target": "アーモンド",
+"level": 6
+},
+{
+"source": "hallucination",
+"target": "幻覚",
+"reading": "げんかく",
+"level": 6
+},
+{
+"source": "silicon",
+"target": "シリコン",
+"level": 6
+},
+{
+"source": "malicious",
+"target": "悪質",
+"reading": "あくしつ",
+"level": 6
+},
+{
+"source": "florist",
+"target": "花屋",
+"reading": "はなや",
+"level": 6
+},
+{
+"source": "unthinkable",
+"target": "とんでもない",
+"level": 6
+},
+{
+"source": "diplomacy",
+"target": "外交",
+"reading": "がいこう",
+"level": 6
+},
+{
+"source": "extravagant",
+"target": "豪華",
+"reading": "ごうか",
+"level": 6
+},
+{
+"source": "ideology",
+"target": "イデオロギー",
+"level": 6
+},
+{
+"source": "rudder",
+"target": "舵",
+"reading": "かじ",
+"level": 6
+},
+{
+"source": "succession",
+"target": "後継",
+"reading": "こうけい",
+"level": 6
+},
+{
+"source": "persecution",
+"target": "迫害",
+"reading": "はくがい",
+"level": 6
+},
+{
+"source": "astronomy",
+"target": "天文",
+"reading": "てんもん",
+"level": 6
+},
+{
+"source": "duet",
+"target": "デュエット",
+"level": 6
+},
+{
+"source": "diameter",
+"target": "直径",
+"reading": "ちょっけい",
+"level": 6
+},
+{
+"source": "consultation",
+"target": "相談",
+"reading": "そうだん",
+"level": 6
+},
+{
+"source": "maturity",
+"target": "成熟",
+"reading": "せいじゅく",
+"level": 6
+},
+{
+"source": "bridegroom",
+"target": "新郎",
+"reading": "しんろう",
+"level": 6
+},
+{
+"source": "tombstone",
+"target": "墓石",
+"reading": "ぼせき",
+"level": 6
+},
+{
+"source": "pasture",
+"target": "牧草",
+"reading": "ぼくそう",
+"level": 6
+},
+{
+"source": "democrat",
+"target": "デモクラット",
+"level": 6
+},
+{
+"source": "rivalry",
+"target": "抗争",
+"reading": "こうそう",
+"level": 6
+},
+{
+"source": "recession",
+"target": "リセッション",
+"level": 6
+},
+{
+"source": "crossword",
+"target": "クロスワード",
+"level": 6
+},
+{
+"source": "harem",
+"target": "ハーレム",
+"level": 6
+},
+{
+"source": "accordion",
+"target": "アコーディオン",
+"level": 6
+},
+{
+"source": "elegance",
+"target": "伊達",
+"reading": "だて",
+"level": 6
+},
+{
+"source": "leukemia",
+"target": "白血病",
+"reading": "はっけつびょう",
+"level": 6
+},
+{
+"source": "smoker",
+"target": "スモーカー",
+"level": 6
+},
+{
+"source": "pavilion",
+"target": "パビリオン",
+"level": 6
+},
+{
+"source": "pretext",
+"target": "曰く",
+"reading": "いわく",
+"level": 6
+},
+{
+"source": "typhoon",
+"target": "台風",
+"reading": "たいふう",
+"level": 6
+},
+{
+"source": "citizenship",
+"target": "市民権",
+"reading": "しみんけん",
+"level": 6
+},
+{
+"source": "cholera",
+"target": "コレラ",
+"level": 6
+},
+{
+"source": "sequel",
+"target": "続編",
+"reading": "ぞくへん",
+"level": 6
+},
+{
+"source": "pharmacist",
+"target": "薬剤師",
+"reading": "やくざいし",
+"level": 6
+},
+{
+"source": "exploitation",
+"target": "搾取",
+"reading": "さくしゅ",
+"level": 6
+},
+{
+"source": "commodity",
+"target": "商品",
+"reading": "しょうひん",
+"level": 6
+},
+{
+"source": "fascism",
+"target": "ファシズム",
+"level": 6
+},
+{
+"source": "incompetence",
+"target": "無能",
+"reading": "むのう",
+"level": 6
+},
+{
+"source": "prohibition",
+"target": "禁止",
+"reading": "きんし",
+"level": 6
+},
+{
+"source": "aviation",
+"target": "航空",
+"reading": "こうくう",
+"level": 6
+},
+{
+"source": "novelist",
+"target": "小説家",
+"reading": "しょうせつか",
+"level": 6
+},
+{
+"source": "grotesque",
+"target": "グロテスク",
+"level": 6
+},
+{
+"source": "mouthful",
+"target": "一口",
+"reading": "ひとくち",
+"level": 6
+},
+{
+"source": "disadvantage",
+"target": "不利",
+"reading": "ふり",
+"level": 6
+},
+{
+"source": "celery",
+"target": "セロリ",
+"level": 6
+},
+{
+"source": "emphasis",
+"target": "力点",
+"reading": "りきてん",
+"level": 6
+},
+{
+"source": "persuasion",
+"target": "説得",
+"reading": "せっとく",
+"level": 6
+},
+{
+"source": "genocide",
+"target": "ジェノサイド",
+"level": 6
+},
+{
+"source": "orthodox",
+"target": "オーソドックス",
+"level": 6
+},
+{
+"source": "characteristic",
+"target": "特色",
+"reading": "とくしょく",
+"level": 6
+},
+{
+"source": "raincoat",
+"target": "レインコート",
+"level": 6
+},
+{
+"source": "thermometer",
+"target": "寒暖計",
+"reading": "かんだんけい",
+"level": 6
+},
+{
+"source": "bazaar",
+"target": "バザール",
+"level": 6
+},
+{
+"source": "plutonium",
+"target": "プルトニウム",
+"level": 6
+},
+{
+"source": "slipper",
+"target": "スリッパ",
+"level": 6
+},
+{
+"source": "termination",
+"target": "解除",
+"reading": "かいじょ",
+"level": 6
+},
+{
+"source": "insufficient",
+"target": "不十分",
+"reading": "ふじゅうぶん",
+"level": 6
+},
+{
+"source": "homosexuality",
+"target": "同性愛",
+"reading": "どうせいあい",
+"level": 6
+},
+{
+"source": "doctrine",
+"target": "主義",
+"reading": "しゅぎ",
+"level": 6
+},
+{
+"source": "charisma",
+"target": "カリスマ",
+"level": 6
+},
+{
+"source": "constructive",
+"target": "建設的",
+"reading": "けんせつてき",
+"level": 6
+},
+{
+"source": "inexperienced",
+"target": "不慣れ",
+"reading": "ふなれ",
+"level": 6
+},
+{
+"source": "nucleus",
+"target": "中堅",
+"reading": "ちゅうけん",
+"level": 6
+},
+{
+"source": "provocation",
+"target": "挑発",
+"reading": "ちょうはつ",
+"level": 6
+},
+{
+"source": "biography",
+"target": "伝記",
+"reading": "でんき",
+"level": 6
+},
+{
+"source": "predecessor",
+"target": "先人",
+"reading": "せんじん",
+"level": 6
+},
+{
+"source": "titanium",
+"target": "チタン",
+"level": 6
+},
+{
+"source": "barley",
+"target": "大麦",
+"reading": "おおむぎ",
+"level": 6
+},
+{
+"source": "humidity",
+"target": "湿度",
+"reading": "しつど",
+"level": 6
+},
+{
+"source": "frivolous",
+"target": "軽薄",
+"reading": "けいはく",
+"level": 6
+},
+{
+"source": "constellation",
+"target": "星座",
+"reading": "せいざ",
+"level": 6
+},
+{
+"source": "migration",
+"target": "移住",
+"reading": "いじゅう",
+"level": 6
+},
+{
+"source": "manicure",
+"target": "マニキュア",
+"level": 6
+},
+{
+"source": "envoy",
+"target": "公使",
+"reading": "こうし",
+"level": 6
+},
+{
+"source": "improper",
+"target": "はしたない",
+"level": 6
+},
+{
+"source": "faucet",
+"target": "蛇口",
+"reading": "じゃぐち",
+"level": 6
+},
+{
+"source": "consensus",
+"target": "総意",
+"reading": "そうい",
+"level": 6
+},
+{
+"source": "pathology",
+"target": "病理",
+"reading": "びょうり",
+"level": 6
+},
+{
+"source": "concession",
+"target": "譲歩",
+"reading": "じょうほ",
+"level": 6
+},
+{
+"source": "nutrition",
+"target": "栄養",
+"reading": "えいよう",
+"level": 6
+},
+{
+"source": "patriotism",
+"target": "パトリオティズム",
+"level": 6
+},
+{
+"source": "groin",
+"target": "股",
+"reading": "また",
+"level": 6
+},
+{
+"source": "saxophone",
+"target": "サクソフォン",
+"level": 6
+},
+{
+"source": "complexity",
+"target": "複雑さ",
+"reading": "ふくざつさ",
+"level": 6
+},
+{
+"source": "fidelity",
+"target": "操",
+"reading": "みさお",
+"level": 6
+},
+{
+"source": "seriousness",
+"target": "本気",
+"reading": "ほんき",
+"level": 6
+},
+{
+"source": "propulsion",
+"target": "推進",
+"reading": "すいしん",
+"level": 6
+},
+{
+"source": "eyebrow",
+"target": "眉毛",
+"reading": "まゆげ",
+"level": 6
+},
+{
+"source": "jihad",
+"target": "ジハード",
+"level": 6
+},
+{
+"source": "brooch",
+"target": "ブローチ",
+"level": 6
+},
+{
+"source": "coordinator",
+"target": "コーディネーター",
+"level": 6
+},
+{
+"source": "tulip",
+"target": "チューリップ",
+"level": 6
+},
+{
+"source": "reconciliation",
+"target": "和解",
+"reading": "わかい",
+"level": 6
+},
+{
+"source": "timetable",
+"target": "時刻表",
+"reading": "じこくひょう",
+"level": 6
+},
+{
+"source": "electron",
+"target": "電子",
+"reading": "でんし",
+"level": 6
+},
+{
+"source": "contradiction",
+"target": "矛盾",
+"reading": "むじゅん",
+"level": 6
+},
+{
+"source": "grapefruit",
+"target": "グレープフルーツ",
+"level": 6
+},
+{
+"source": "acceleration",
+"target": "加速",
+"reading": "かそく",
+"level": 6
+},
+{
+"source": "variation",
+"target": "バリエーション",
+"level": 6
+},
+{
+"source": "latitude",
+"target": "緯度",
+"reading": "いど",
+"level": 6
+},
+{
+"source": "heroism",
+"target": "義勇",
+"reading": "ぎゆう",
+"level": 6
+},
+{
+"source": "nicotine",
+"target": "ニコチン",
+"level": 6
+},
+{
+"source": "chameleon",
+"target": "カメレオン",
+"level": 6
+},
+{
+"source": "dialysis",
+"target": "透析",
+"reading": "とうせき",
+"level": 6
+},
+{
+"source": "meticulous",
+"target": "細心",
+"reading": "さいしん",
+"level": 6
+},
+{
+"source": "kerosene",
+"target": "灯油",
+"reading": "とうゆ",
+"level": 6
+},
+{
+"source": "whirlwind",
+"target": "旋風",
+"reading": "せんぷう",
+"level": 6
+},
+{
+"source": "faction",
+"target": "党派",
+"reading": "とうは",
+"level": 6
+},
+{
+"source": "hairstyle",
+"target": "ヘアスタイル",
+"level": 6
+},
+{
+"source": "diagram",
+"target": "図式",
+"reading": "ずしき",
+"level": 6
+},
+{
+"source": "proverb",
+"target": "ことわざ",
+"level": 6
+},
+{
+"source": "dynamics",
+"target": "ダイナミクス",
+"level": 6
+},
+{
+"source": "omelette",
+"target": "オムレツ",
+"level": 6
+},
+{
+"source": "mannequin",
+"target": "マネキン",
+"level": 6
+},
+{
+"source": "renovation",
+"target": "リフォーム",
+"level": 6
+},
+{
+"source": "sulfur",
+"target": "硫黄",
+"reading": "いおう",
+"level": 6
+},
+{
+"source": "manifesto",
+"target": "マニフェスト",
+"level": 6
+},
+{
+"source": "acquisition",
+"target": "獲得",
+"reading": "かくとく",
+"level": 6
+},
+{
+"source": "utopia",
+"target": "ユートピア",
+"level": 6
+},
+{
+"source": "gauze",
+"target": "ガーゼ",
+"level": 6
+},
+{
+"source": "preservation",
+"target": "保全",
+"reading": "ほぜん",
+"level": 6
+},
+{
+"source": "domino",
+"target": "ドミノ",
+"level": 6
+},
+{
+"source": "abundant",
+"target": "豊か",
+"reading": "ゆたか",
+"level": 6
+},
+{
+"source": "superiority",
+"target": "優勢",
+"reading": "ゆうせい",
+"level": 6
+},
+{
+"source": "reproduction",
+"target": "生殖",
+"reading": "せいしょく",
+"level": 6
+},
+{
+"source": "realization",
+"target": "換金",
+"reading": "かんきん",
+"level": 6
+},
+{
+"source": "tolerant",
+"target": "寛大",
+"reading": "かんだい",
+"level": 6
+},
+{
+"source": "psychiatry",
+"target": "精神科",
+"reading": "せいしんか",
+"level": 6
+},
+{
+"source": "adaptation",
+"target": "適応",
+"reading": "てきおう",
+"level": 6
+},
+{
+"source": "deduction",
+"target": "差し引き",
+"reading": "さしひき",
+"level": 6
+},
+{
+"source": "propeller",
+"target": "プロペラ",
+"level": 6
+},
+{
+"source": "pedestrian",
+"target": "歩行者",
+"reading": "ほこうしゃ",
+"level": 6
+},
+{
+"source": "consistency",
+"target": "一貫",
+"reading": "いっかん",
+"level": 6
+},
+{
+"source": "relativity",
+"target": "相対",
+"reading": "そうたい",
+"level": 6
+},
+{
+"source": "distortion",
+"target": "ディストーション",
+"level": 6
+},
+{
+"source": "pamphlet",
+"target": "パンフレット",
+"level": 6
+},
+{
+"source": "cartridge",
+"target": "カートリッジ",
+"level": 6
+},
+{
+"source": "unhappiness",
+"target": "不幸せ",
+"reading": "ふしあわせ",
+"level": 6
+},
+{
+"source": "molecule",
+"target": "分子",
+"reading": "ぶんし",
+"level": 6
+},
+{
+"source": "remainder",
+"target": "残り",
+"reading": "のこり",
+"level": 6
+},
+{
+"source": "truffle",
+"target": "トリュフ",
+"level": 6
+},
+{
+"source": "yeast",
+"target": "イースト",
+"level": 6
+},
+{
+"source": "occurrence",
+"target": "発生",
+"reading": "はっせい",
+"level": 6
+},
+{
+"source": "nationality",
+"target": "国籍",
+"reading": "こくせき",
+"level": 6
+},
+{
+"source": "keel",
+"target": "キール",
+"level": 6
+},
+{
+"source": "format",
+"target": "フォーマット",
+"level": 6
+},
+{
+"source": "censorship",
+"target": "検閲",
+"reading": "けんえつ",
+"level": 6
+},
+{
+"source": "silhouette",
+"target": "シルエット",
+"level": 6
+},
+{
+"source": "metabolism",
+"target": "代謝",
+"reading": "たいしゃ",
+"level": 6
+},
+{
+"source": "heresy",
+"target": "異端",
+"reading": "いたん",
+"level": 6
+},
+{
+"source": "equator",
+"target": "赤道",
+"reading": "せきどう",
+"level": 6
+},
+{
+"source": "ecosystem",
+"target": "生態系",
+"reading": "せいたいけい",
+"level": 6
+},
+{
+"source": "hem",
+"target": "裾",
+"reading": "すそ",
+"level": 6
+},
+{
+"source": "genome",
+"target": "ゲノム",
+"level": 6
+},
+{
+"source": "armpit",
+"target": "脇",
+"reading": "わき",
+"level": 6
+},
+{
+"source": "ozone",
+"target": "オゾン",
+"level": 6
+},
+{
+"source": "incomprehensible",
+"target": "不可解",
+"reading": "ふかかい",
+"level": 6
+},
+{
+"source": "compression",
+"target": "圧縮",
+"reading": "あっしゅく",
+"level": 6
+},
+{
+"source": "loudspeaker",
+"target": "ラウドスピーカー",
+"level": 6
+},
+{
+"source": "prevention",
+"target": "防止",
+"reading": "ぼうし",
+"level": 6
+},
+{
+"source": "arithmetic",
+"target": "算数",
+"reading": "さんすう",
+"level": 6
+},
+{
+"source": "interval",
+"target": "合間",
+"reading": "あいま",
+"level": 6
+},
+{
+"source": "subscription",
+"target": "定期購読",
+"reading": "ていきこうどく",
+"level": 6
+},
+{
+"source": "firewall",
+"target": "ファイアウォール",
+"level": 6
+},
+{
+"source": "quartet",
+"target": "カルテット",
+"level": 6
+},
+{
+"source": "silicone",
+"target": "シリコーン",
+"level": 6
+},
+{
+"source": "motherhood",
+"target": "母性",
+"reading": "ぼせい",
+"level": 6
+},
+{
+"source": "dizziness",
+"target": "めまい",
+"level": 6
+},
+{
+"source": "autism",
+"target": "自閉症",
+"reading": "じへいしょう",
+"level": 6
+},
+{
+"source": "cremation",
+"target": "火葬",
+"reading": "かそう",
+"level": 6
+},
+{
+"source": "skater",
+"target": "スケーター",
+"level": 6
+},
+{
+"source": "spacious",
+"target": "広い",
+"reading": "ひろい",
+"level": 6
+},
+{
+"source": "exaggeration",
+"target": "過言",
+"reading": "かごん",
+"level": 6
+},
+{
+"source": "unpopular",
+"target": "不人気",
+"reading": "ふにんき",
+"level": 6
+},
+{
+"source": "chlorine",
+"target": "塩素",
+"reading": "えんそ",
+"level": 6
+},
+{
+"source": "excursion",
+"target": "修学旅行",
+"reading": "しゅうがくりょこう",
+"level": 6
+},
+{
+"source": "feces",
+"target": "大便",
+"reading": "だいべん",
+"level": 6
+},
+{
+"source": "obstinate",
+"target": "頑な",
+"reading": "かたくな",
+"level": 6
+},
+{
+"source": "handbook",
+"target": "手引書",
+"reading": "てびきしょ",
+"level": 6
+},
+{
+"source": "encyclopedia",
+"target": "事典",
+"reading": "じてん",
+"level": 6
+},
+{
+"source": "stereotype",
+"target": "ステレオタイプ",
+"level": 6
+},
+{
+"source": "asphalt",
+"target": "アスファルト",
+"level": 6
+},
+{
+"source": "cyclone",
+"target": "サイクロン",
+"level": 6
+},
+{
+"source": "generic",
+"target": "汎用",
+"reading": "はんよう",
+"level": 6
+},
+{
+"source": "recruitment",
+"target": "募集",
+"reading": "ぼしゅう",
+"level": 6
+},
+{
+"source": "evasion",
+"target": "回避",
+"reading": "かいひ",
+"level": 6
+},
+{
+"source": "shogunate",
+"target": "幕府",
+"reading": "ばくふ",
+"level": 6
+},
+{
+"source": "anonymity",
+"target": "匿名",
+"reading": "とくめい",
+"level": 6
+},
+{
+"source": "vigorous",
+"target": "健やか",
+"reading": "すこやか",
+"level": 6
+},
+{
+"source": "detergent",
+"target": "洗剤",
+"reading": "せんざい",
+"level": 6
+},
+{
+"source": "agile",
+"target": "身軽",
+"reading": "みがる",
+"level": 6
+},
+{
+"source": "intestine",
+"target": "腸",
+"reading": "ちょう",
+"level": 6
+},
+{
+"source": "asbestos",
+"target": "アスベスト",
+"level": 6
+},
+{
+"source": "symmetry",
+"target": "対称",
+"reading": "たいしょう",
+"level": 6
+},
+{
+"source": "inflammation",
+"target": "炎症",
+"reading": "えんしょう",
+"level": 6
+},
+{
+"source": "pelican",
+"target": "ペリカン",
+"level": 6
+},
+{
+"source": "archaeology",
+"target": "考古学",
+"reading": "こうこがく",
+"level": 6
+},
+{
+"source": "parsley",
+"target": "パセリ",
+"level": 6
+},
+{
+"source": "condor",
+"target": "コンドル",
+"level": 6
+},
+{
+"source": "excavation",
+"target": "発掘",
+"reading": "はっくつ",
+"level": 6
+},
+{
+"source": "embezzlement",
+"target": "横領",
+"reading": "おうりょう",
+"level": 6
+},
+{
+"source": "verb",
+"target": "動詞",
+"reading": "どうし",
+"level": 6
+},
+{
+"source": "drainage",
+"target": "排水",
+"reading": "はいすい",
+"level": 6
+},
+{
+"source": "sovereignty",
+"target": "主権",
+"reading": "しゅけん",
+"level": 6
+},
+{
+"source": "pansy",
+"target": "パンジー",
+"level": 6
+},
+{
+"source": "autobiography",
+"target": "自伝",
+"reading": "じでん",
+"level": 6
+},
+{
+"source": "alloy",
+"target": "合金",
+"reading": "ごうきん",
+"level": 6
+},
+{
+"source": "guitarist",
+"target": "ギタリスト",
+"level": 6
+},
+{
+"source": "pickpocket",
+"target": "すり",
+"level": 6
+},
+{
+"source": "navel",
+"target": "へそ",
+"level": 6
+},
+{
+"source": "textile",
+"target": "織物",
+"reading": "おりもの",
+"level": 6
+},
+{
+"source": "realism",
+"target": "リアリズム",
+"level": 6
+},
+{
+"source": "humid",
+"target": "蒸し暑い",
+"reading": "むしあつい",
+"level": 6
+},
+{
+"source": "annulment",
+"target": "撤廃",
+"reading": "てっぱい",
+"level": 6
+},
+{
+"source": "firefly",
+"target": "ほたる",
+"level": 6
+},
+{
+"source": "discord",
+"target": "確執",
+"reading": "かくしつ",
+"level": 6
+},
+{
+"source": "shopkeeper",
+"target": "店主",
+"reading": "てんしゅ",
+"level": 6
+},
+{
+"source": "provision",
+"target": "支給",
+"reading": "しきゅう",
+"level": 6
+},
+{
+"source": "theology",
+"target": "神学",
+"reading": "しんがく",
+"level": 6
+},
+{
+"source": "sender",
+"target": "差出人",
+"reading": "さしだしにん",
+"level": 6
+},
+{
+"source": "magnetism",
+"target": "磁気",
+"reading": "じき",
+"level": 6
+},
+{
+"source": "membrane",
+"target": "膜",
+"reading": "まく",
+"level": 6
+},
+{
+"source": "elevation",
+"target": "標高",
+"reading": "ひょうこう",
+"level": 6
+},
+{
+"source": "posterity",
+"target": "後世",
+"reading": "こうせい",
+"level": 6
+},
+{
+"source": "moat",
+"target": "堀",
+"reading": "ほり",
+"level": 6
+},
+{
+"source": "catalyst",
+"target": "触媒",
+"reading": "しょくばい",
+"level": 6
+},
+{
+"source": "firecracker",
+"target": "爆竹",
+"reading": "ばくちく",
+"level": 6
+},
+{
+"source": "deficiency",
+"target": "欠乏",
+"reading": "けつぼう",
+"level": 6
+},
+{
+"source": "digestion",
+"target": "消化",
+"reading": "しょうか",
+"level": 6
+},
+{
+"source": "impure",
+"target": "不純",
+"reading": "ふじゅん",
+"level": 6
+},
+{
+"source": "violinist",
+"target": "ヴァイオリニスト",
+"level": 6
+},
+{
+"source": "productivity",
+"target": "生産性",
+"reading": "せいさんせい",
+"level": 6
+},
+{
+"source": "transformer",
+"target": "トランス",
+"level": 6
+},
+{
+"source": "physiology",
+"target": "生理",
+"reading": "せいり",
+"level": 6
+},
+{
+"source": "longevity",
+"target": "長生き",
+"reading": "ながいき",
+"level": 6
+},
+{
+"source": "lithium",
+"target": "リチウム",
+"level": 6
+},
+{
+"source": "enzyme",
+"target": "酵素",
+"reading": "こうそ",
+"level": 6
+},
+{
+"source": "repetition",
+"target": "繰り返し",
+"reading": "くりかえし",
+"level": 6
+},
+{
+"source": "dragonfly",
+"target": "とんぼ",
+"level": 6
+},
+{
+"source": "stationery",
+"target": "文房具",
+"reading": "ぶんぼうぐ",
+"level": 6
+},
+{
+"source": "vagabond",
+"target": "バガボンド",
+"level": 6
+},
+{
+"source": "pessimistic",
+"target": "悲観的",
+"reading": "ひかんてき",
+"level": 6
+},
+{
+"source": "voter",
+"target": "選挙人",
+"reading": "せんきょにん",
+"level": 6
+},
+{
+"source": "severity",
+"target": "厳しさ",
+"reading": "きびしさ",
+"level": 6
+},
+{
+"source": "resonance",
+"target": "共鳴",
+"reading": "きょうめい",
+"level": 6
+},
+{
+"source": "sickle",
+"target": "鎌",
+"reading": "かま",
+"level": 6
+},
+{
+"source": "leprosy",
+"target": "レプラ",
+"level": 6
+},
+{
+"source": "beret",
+"target": "ベレー",
+"level": 6
+},
+{
+"source": "shyness",
+"target": "人見知り",
+"reading": "ひとみしり",
+"level": 6
+},
+{
+"source": "alchemist",
+"target": "錬金術師",
+"reading": "れんきんじゅつし",
+"level": 6
+},
+{
+"source": "magnesium",
+"target": "マグネシウム",
+"level": 6
+},
+{
+"source": "dehydration",
+"target": "脱水",
+"reading": "だっすい",
+"level": 6
+},
+{
+"source": "kiosk",
+"target": "キオスク",
+"level": 6
+},
+{
+"source": "longitude",
+"target": "経度",
+"reading": "けいど",
+"level": 6
+},
+{
+"source": "transponder",
+"target": "トランスポンダー",
+"level": 6
+},
+{
+"source": "vanguard",
+"target": "先陣",
+"reading": "せんじん",
+"level": 6
+},
+{
+"source": "comprehension",
+"target": "了解",
+"reading": "りょうかい",
+"level": 6
+},
+{
+"source": "corkscrew",
+"target": "コークスクリュー",
+"level": 6
+},
+{
+"source": "vitality",
+"target": "活力",
+"reading": "かつりょく",
+"level": 6
+},
+{
+"source": "pendulum",
+"target": "振り子",
+"reading": "ふりこ",
+"level": 6
+},
+{
+"source": "anthropology",
+"target": "人類学",
+"reading": "じんるいがく",
+"level": 6
+},
+{
+"source": "palette",
+"target": "パレット",
+"level": 6
+},
+{
+"source": "calligraphy",
+"target": "書道",
+"reading": "しょどう",
+"level": 6
+},
+{
+"source": "insulation",
+"target": "断熱",
+"reading": "だんねつ",
+"level": 6
+},
+{
+"source": "gymnasium",
+"target": "体育館",
+"reading": "たいいくかん",
+"level": 6
+},
+{
+"source": "vigilance",
+"target": "警戒",
+"reading": "けいかい",
+"level": 6
+},
+{
+"source": "equilibrium",
+"target": "兼ね合い",
+"reading": "かねあい",
+"level": 6
+},
+{
+"source": "yearly",
+"target": "年商",
+"reading": "ねんしょう",
+"level": 6
+},
+{
+"source": "questionnaire",
+"target": "アンケート",
+"level": 6
+},
+{
+"source": "partition",
+"target": "分割",
+"reading": "ぶんかつ",
+"level": 6
+},
+{
+"source": "municipality",
+"target": "自治体",
+"reading": "じちたい",
+"level": 6
+},
+{
+"source": "tenacious",
+"target": "粘り強い",
+"reading": "ねばりづよい",
+"level": 6
+},
+{
+"source": "acorn",
+"target": "どんぐり",
+"level": 6
+},
+{
+"source": "litre",
+"target": "リットル",
+"level": 6
+},
+{
+"source": "narration",
+"target": "ナレーション",
+"level": 6
+},
+{
+"source": "proton",
+"target": "陽子",
+"reading": "ようし",
+"level": 6
+},
+{
+"source": "shareholder",
+"target": "株主",
+"reading": "かぶぬし",
+"level": 6
+},
+{
+"source": "meringue",
+"target": "メレンゲ",
+"level": 6
+},
+{
+"source": "continuation",
+"target": "連続",
+"reading": "れんぞく",
+"level": 6
+},
+{
+"source": "tenacity",
+"target": "頑張り",
+"reading": "がんばり",
+"level": 6
+},
+{
+"source": "armistice",
+"target": "停戦",
+"reading": "ていせん",
+"level": 6
+},
+{
+"source": "foresight",
+"target": "先見",
+"reading": "せんけん",
+"level": 6
+},
+{
+"source": "hemp",
+"target": "大麻",
+"reading": "たいま",
+"level": 6
+},
+{
+"source": "moderation",
+"target": "節度",
+"reading": "せつど",
+"level": 6
+},
+{
+"source": "resin",
+"target": "樹脂",
+"reading": "じゅし",
+"level": 6
+},
+{
+"source": "fictitious",
+"target": "架空",
+"reading": "かくう",
+"level": 6
+},
+{
+"source": "embroidery",
+"target": "刺繍",
+"reading": "ししゅう",
+"level": 6
+},
+{
+"source": "mosaic",
+"target": "モザイク",
+"level": 6
+},
+{
+"source": "turbine",
+"target": "タービン",
+"level": 6
+},
+{
+"source": "affinity",
+"target": "相性",
+"reading": "あいしょう",
+"level": 6
+},
+{
+"source": "metamorphosis",
+"target": "変身",
+"reading": "へんしん",
+"level": 6
+},
+{
+"source": "bookshop",
+"target": "書店",
+"reading": "しょてん",
+"level": 6
+},
+{
+"source": "ardent",
+"target": "熱烈",
+"reading": "ねつれつ",
+"level": 6
+},
+{
+"source": "verification",
+"target": "検証",
+"reading": "けんしょう",
+"level": 6
+},
+{
+"source": "piranha",
+"target": "ピラニア",
+"level": 6
+},
+{
+"source": "repertoire",
+"target": "レパートリー",
+"level": 6
+},
+{
+"source": "nonexistent",
+"target": "皆無",
+"reading": "かいむ",
+"level": 6
+},
+{
+"source": "billiards",
+"target": "ビリヤード",
+"level": 6
+},
+{
+"source": "thyroid",
+"target": "甲状腺",
+"reading": "こうじょうせん",
+"level": 6
+},
+{
+"source": "liqueur",
+"target": "リキュール",
+"level": 6
+},
+{
+"source": "complicity",
+"target": "共犯",
+"reading": "きょうはん",
+"level": 6
+},
+{
+"source": "imperialism",
+"target": "帝国主義",
+"reading": "ていこくしゅぎ",
+"level": 6
+},
+{
+"source": "revision",
+"target": "改正",
+"reading": "かいせい",
+"level": 6
+},
+{
+"source": "sociology",
+"target": "社会学",
+"reading": "しゃかいがく",
+"level": 6
+},
+{
+"source": "antiquity",
+"target": "古",
+"reading": "いにしえ",
+"level": 6
+},
+{
+"source": "petal",
+"target": "花びら",
+"reading": "はなびら",
+"level": 6
+},
+{
+"source": "stimulus",
+"target": "刺激",
+"reading": "しげき",
+"level": 6
+},
+{
+"source": "gondola",
+"target": "ゴンドラ",
+"level": 6
+},
+{
+"source": "congratulation",
+"target": "祝い",
+"reading": "いわい",
+"level": 6
+},
+{
+"source": "aptitude",
+"target": "適性",
+"reading": "てきせい",
+"level": 6
+},
+{
+"source": "candidacy",
+"target": "立候補",
+"reading": "りっこうほ",
+"level": 6
+},
+{
+"source": "contagion",
+"target": "伝染",
+"reading": "でんせん",
+"level": 6
+},
+{
+"source": "simulator",
+"target": "シミュレーター",
+"level": 6
+},
+{
+"source": "edict",
+"target": "布告",
+"reading": "ふこく",
+"level": 6
+},
+{
+"source": "athletics",
+"target": "アスレチック",
+"level": 6
+},
+{
+"source": "pronunciation",
+"target": "発音",
+"reading": "はつおん",
+"level": 6
+},
+{
+"source": "glider",
+"target": "グライダー",
+"level": 6
+},
+{
+"source": "purification",
+"target": "浄化",
+"reading": "じょうか",
+"level": 6
+},
+{
+"source": "sportsman",
+"target": "スポーツマン",
+"level": 6
+},
+{
+"source": "paradigm",
+"target": "パラダイム",
+"level": 6
+},
+{
+"source": "methodical",
+"target": "几帳面",
+"reading": "きちょうめん",
+"level": 6
+},
+{
+"source": "finite",
+"target": "有限",
+"reading": "ゆうげん",
+"level": 6
+},
+{
+"source": "individuality",
+"target": "個性",
+"reading": "こせい",
+"level": 6
+},
+{
+"source": "hibernation",
+"target": "冬眠",
+"reading": "とうみん",
+"level": 6
+},
+{
+"source": "cobalt",
+"target": "コバルト",
+"level": 6
+},
+{
+"source": "lukewarm",
+"target": "ぬるい",
+"level": 6
+},
+{
+"source": "dissection",
+"target": "解剖",
+"reading": "かいぼう",
+"level": 6
+},
+{
+"source": "autonomy",
+"target": "自治権",
+"reading": "じちけん",
+"level": 6
+},
+{
+"source": "correlation",
+"target": "相関関係",
+"reading": "そうかんかんけい",
+"level": 6
+},
+{
+"source": "mediation",
+"target": "調停",
+"reading": "ちょうてい",
+"level": 6
+},
+{
+"source": "symposium",
+"target": "座談会",
+"reading": "ざだんかい",
+"level": 6
+},
+{
+"source": "classification",
+"target": "分類",
+"reading": "ぶんるい",
+"level": 6
+},
+{
+"source": "sandal",
+"target": "サンダル",
+"level": 6
+},
+{
+"source": "gust",
+"target": "突風",
+"reading": "とっぷう",
+"level": 6
+},
+{
+"source": "estrogen",
+"target": "エストロゲン",
+"level": 6
+},
+{
+"source": "presumption",
+"target": "推定",
+"reading": "すいてい",
+"level": 6
+},
+{
+"source": "consortium",
+"target": "コンソーシアム",
+"level": 6
+},
+{
+"source": "acrobat",
+"target": "アクロバット",
+"level": 6
+},
+{
+"source": "feminism",
+"target": "フェミニズム",
+"level": 6
+},
+{
+"source": "chromosome",
+"target": "染色体",
+"reading": "せんしょくたい",
+"level": 6
+},
+{
+"source": "drunkenness",
+"target": "酔い",
+"reading": "よい",
+"level": 6
+},
+{
+"source": "satire",
+"target": "風刺",
+"reading": "ふうし",
+"level": 6
+},
+{
+"source": "originality",
+"target": "独創",
+"reading": "どくそう",
+"level": 6
+},
+{
+"source": "indignation",
+"target": "憤慨",
+"reading": "ふんがい",
+"level": 6
+},
+{
+"source": "arrhythmia",
+"target": "不整脈",
+"reading": "ふせいみゃく",
+"level": 6
+},
+{
+"source": "ode",
+"target": "オード",
+"level": 6
+},
+{
+"source": "deviation",
+"target": "逸脱",
+"reading": "いつだつ",
+"level": 6
+},
+{
+"source": "deterioration",
+"target": "悪化",
+"reading": "あっか",
+"level": 6
+},
+{
+"source": "prelude",
+"target": "プレリュード",
+"level": 6
+},
+{
+"source": "aluminium",
+"target": "アルミニウム",
+"level": 6
+},
+{
+"source": "prologue",
+"target": "プロローグ",
+"level": 6
+},
+{
+"source": "percussion",
+"target": "打診",
+"reading": "だしん",
+"level": 6
+},
+{
+"source": "restriction",
+"target": "制限",
+"reading": "せいげん",
+"level": 6
+},
+{
+"source": "nervousness",
+"target": "過敏",
+"reading": "かびん",
+"level": 6
+},
+{
+"source": "favourable",
+"target": "好調",
+"reading": "こうちょう",
+"level": 6
+},
+{
+"source": "laziness",
+"target": "横着",
+"reading": "おうちゃく",
+"level": 6
+},
+{
+"source": "inferiority",
+"target": "劣勢",
+"reading": "れっせい",
+"level": 6
+},
+{
+"source": "benevolence",
+"target": "仁",
+"reading": "じん",
+"level": 6
+},
+{
+"source": "ecology",
+"target": "生態",
+"reading": "せいたい",
+"level": 6
+},
+{
+"source": "constipation",
+"target": "便秘",
+"reading": "べんぴ",
+"level": 6
+},
+{
+"source": "ukulele",
+"target": "ウクレレ",
+"level": 6
+},
+{
+"source": "radium",
+"target": "ラジウム",
+"level": 6
+},
+{
+"source": "apathy",
+"target": "無気力",
+"reading": "むきりょく",
+"level": 6
+},
+{
+"source": "seashore",
+"target": "海岸",
+"reading": "かいがん",
+"level": 6
+},
+{
+"source": "inequality",
+"target": "不平等",
+"reading": "ふびょうどう",
+"level": 6
+},
+{
+"source": "odious",
+"target": "憎らしい",
+"reading": "にくらしい",
+"level": 6
+},
+{
+"source": "exclusion",
+"target": "排他",
+"reading": "はいた",
+"level": 6
+},
+{
+"source": "circumference",
+"target": "周り",
+"reading": "まわり",
+"level": 6
+},
+{
+"source": "denominator",
+"target": "分母",
+"reading": "ぶんぼ",
+"level": 6
+},
+{
+"source": "hygienic",
+"target": "衛生的",
+"reading": "えいせいてき",
+"level": 6
+},
+{
+"source": "subsidiary",
+"target": "子会社",
+"reading": "こがいしゃ",
+"level": 6
+},
+{
+"source": "carnation",
+"target": "カーネーション",
+"level": 6
+},
+{
+"source": "spontaneity",
+"target": "自発",
+"reading": "じはつ",
+"level": 6
+},
+{
+"source": "polymer",
+"target": "ポリマー",
+"level": 6
+},
+{
+"source": "methodology",
+"target": "方法論",
+"reading": "ほうほうろん",
+"level": 6
+},
+{
+"source": "displeasure",
+"target": "不快",
+"reading": "ふかい",
+"level": 6
+},
+{
+"source": "limitation",
+"target": "制約",
+"reading": "せいやく",
+"level": 6
+},
+{
+"source": "congestion",
+"target": "混雑",
+"reading": "こんざつ",
+"level": 6
+},
+{
+"source": "euthanasia",
+"target": "安楽死",
+"reading": "あんらくし",
+"level": 6
+},
+{
+"source": "nationalism",
+"target": "民族主義",
+"reading": "みんぞくしゅぎ",
+"level": 6
+},
+{
+"source": "neutrality",
+"target": "中立",
+"reading": "ちゅうりつ",
+"level": 6
+},
+{
+"source": "barometer",
+"target": "バロメーター",
+"level": 6
+},
+{
+"source": "coldness",
+"target": "寒さ",
+"reading": "さむさ",
+"level": 6
+},
+{
+"source": "illumination",
+"target": "照明",
+"reading": "しょうめい",
+"level": 6
+},
+{
+"source": "backhand",
+"target": "バックハンド",
+"level": 6
+},
+{
+"source": "toxicity",
+"target": "毒性",
+"reading": "どくせい",
+"level": 6
+},
+{
+"source": "trilogy",
+"target": "三部作",
+"reading": "さんぶさく",
+"level": 6
+},
+{
+"source": "fullness",
+"target": "充実",
+"reading": "じゅうじつ",
+"level": 6
+},
+{
+"source": "emission",
+"target": "放出",
+"reading": "ほうしゅつ",
+"level": 6
+},
+{
+"source": "exemption",
+"target": "免除",
+"reading": "めんじょ",
+"level": 6
+},
+{
+"source": "dependence",
+"target": "依存",
+"reading": "いぞん",
+"level": 6
+},
+{
+"source": "margarine",
+"target": "マーガリン",
+"level": 6
+},
+{
+"source": "choral",
+"target": "コラール",
+"level": 6
+},
+{
+"source": "orangutan",
+"target": "オランウータン",
+"level": 6
+},
+{
+"source": "fuselage",
+"target": "機体",
+"reading": "きたい",
+"level": 6
+},
+{
+"source": "noun",
+"target": "名詞",
+"reading": "めいし",
+"level": 6
+},
+{
+"source": "saturation",
+"target": "飽和",
+"reading": "ほうわ",
+"level": 6
+},
+{
+"source": "designation",
+"target": "指定",
+"reading": "してい",
+"level": 6
+},
+{
+"source": "accumulation",
+"target": "累積",
+"reading": "るいせき",
+"level": 6
+},
+{
+"source": "compatibility",
+"target": "両立",
+"reading": "りょうりつ",
+"level": 6
+},
+{
+"source": "pediatrics",
+"target": "小児科",
+"reading": "しょうにか",
+"level": 6
+},
+{
+"source": "cirrhosis",
+"target": "肝硬変",
+"reading": "かんこうへん",
+"level": 6
+},
+{
+"source": "omission",
+"target": "省略",
+"reading": "しょうりゃく",
+"level": 6
+},
+{
+"source": "substitution",
+"target": "代替",
+"reading": "だいたい",
+"level": 6
+},
+{
+"source": "ceramics",
+"target": "陶磁器",
+"reading": "とうじき",
+"level": 6
+},
+{
+"source": "fugue",
+"target": "フーガ",
+"level": 6
+},
+{
+"source": "archipelago",
+"target": "列島",
+"reading": "れっとう",
+"level": 6
+},
+{
+"source": "acidity",
+"target": "酸性",
+"reading": "さんせい",
+"level": 6
+},
+{
+"source": "snowfall",
+"target": "降雪",
+"reading": "こうせつ",
+"level": 6
+},
+{
+"source": "frigate",
+"target": "フリゲート",
+"level": 6
+},
+{
+"source": "concise",
+"target": "簡潔",
+"reading": "かんけつ",
+"level": 6
+},
+{
+"source": "infringement",
+"target": "侵害",
+"reading": "しんがい",
+"level": 6
+},
+{
+"source": "arbitration",
+"target": "仲裁",
+"reading": "ちゅうさい",
+"level": 6
+},
+{
+"source": "insertion",
+"target": "挿入",
+"reading": "そうにゅう",
+"level": 6
+},
+{
+"source": "eloquence",
+"target": "雄弁",
+"reading": "ゆうべん",
+"level": 6
+},
+{
+"source": "insecticide",
+"target": "殺虫剤",
+"reading": "さっちゅうざい",
+"level": 6
+},
+{
+"source": "milligram",
+"target": "ミリグラム",
+"level": 6
+},
+{
+"source": "biochemistry",
+"target": "生化学",
+"reading": "せいかがく",
+"level": 6
+},
+{
+"source": "absorption",
+"target": "吸収",
+"reading": "きゅうしゅう",
+"level": 6
+},
+{
+"source": "affirmation",
+"target": "肯定",
+"reading": "こうてい",
+"level": 6
+},
+{
+"source": "synthesis",
+"target": "総合",
+"reading": "そうごう",
+"level": 6
+},
+{
+"source": "retention",
+"target": "保持",
+"reading": "ほじ",
+"level": 6
+},
+{
+"source": "mandolin",
+"target": "マンドリン",
+"level": 6
+},
+{
+"source": "abolition",
+"target": "廃絶",
+"reading": "はいぜつ",
+"level": 6
+},
+{
+"source": "delinquency",
+"target": "非行",
+"reading": "ひこう",
+"level": 6
+},
+{
+"source": "locality",
+"target": "局地",
+"reading": "きょくち",
+"level": 6
+},
+{
+"source": "accompaniment",
+"target": "伴奏",
+"reading": "ばんそう",
+"level": 6
+},
+{
+"source": "microbe",
+"target": "微生物",
+"reading": "びせいぶつ",
+"level": 6
+},
+{
+"source": "menstruation",
+"target": "月経",
+"reading": "げっけい",
+"level": 6
+},
+{
+"source": "bacterium",
+"target": "細菌",
+"reading": "さいきん",
+"level": 6
+},
+{
+"source": "dentistry",
+"target": "歯科",
+"reading": "しか",
+"level": 6
+},
+{
+"source": "condensation",
+"target": "凝縮",
+"reading": "ぎょうしゅく",
+"level": 6
+},
+{
+"source": "contour",
+"target": "輪郭",
+"reading": "りんかく",
+"level": 6
+},
+{
+"source": "ovary",
+"target": "卵巣",
+"reading": "らんそう",
+"level": 6
+},
+{
+"source": "miniskirt",
+"target": "ミニスカート",
+"level": 6
+},
+{
+"source": "obstetrics",
+"target": "産科",
+"reading": "さんか",
+"level": 6
+},
+{
+"source": "pessimism",
+"target": "悲観",
+"reading": "ひかん",
+"level": 6
+},
+{
+"source": "baldness",
+"target": "禿",
+"reading": "はげ",
+"level": 6
+},
+{
+"source": "grimace",
+"target": "渋面",
+"reading": "じゅうめん",
+"level": 6
+},
+{
+"source": "approximation",
+"target": "概算",
+"reading": "がいさん",
+"level": 6
+},
+{
+"source": "savanna",
+"target": "サバンナ",
+"level": 6
+},
+{
+"source": "regatta",
+"target": "レガッタ",
+"level": 6
+},
+{
+"source": "fertilization",
+"target": "受精",
+"reading": "じゅせい",
+"level": 6
+},
+{
+"source": "irresponsibility",
+"target": "無責任",
+"reading": "むせきにん",
+"level": 6
+},
+{
+"source": "viscous",
+"target": "どろどろ",
+"level": 6
+},
+{
+"source": "atelier",
+"target": "アトリエ",
+"level": 6
+},
+{
+"source": "irregularity",
+"target": "変則",
+"reading": "へんそく",
+"level": 6
+},
+{
+"source": "domicile",
+"target": "家宅",
+"reading": "かたく",
+"level": 6
+},
+{
+"source": "chromium",
+"target": "クロム",
+"level": 6
+},
+{
+"source": "seashell",
+"target": "貝殻",
+"reading": "かいがら",
+"level": 6
+},
+{
+"source": "abbreviation",
+"target": "略称",
+"reading": "りゃくしょう",
+"level": 6
+},
+{
+"source": "inhabitant",
+"target": "住民",
+"reading": "じゅうみん",
+"level": 6
+},
+{
+"source": "constancy",
+"target": "恒常",
+"reading": "こうじょう",
+"level": 6
+},
+{
+"source": "stratagem",
+"target": "策略",
+"reading": "さくりゃく",
+"level": 6
+},
+{
+"source": "sharpness",
+"target": "切れ味",
+"reading": "きれあじ",
+"level": 6
+},
+{
+"source": "placard",
+"target": "プラカード",
+"level": 6
+}
+]

@@ -14,7 +14,8 @@
     "postinstall": "wxt prepare",
     "verify": "npm run build && node scripts/screenshot.mjs",
     "build:pack": "python3 scripts/build_pack.py",
-    "build:icons": "node scripts/render_icons.mjs"
+    "build:icons": "node scripts/render_icons.mjs",
+    "build:pack:ja": "python3 scripts/build_pack_ja.py"
   },
   "devDependencies": {
     "jsdom": "^31.0.1",

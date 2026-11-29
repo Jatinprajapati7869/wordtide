@@ -1,0 +1,49 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+const data = new Map<string, unknown>();
+vi.mock('wxt/browser', () => ({
+  browser: {
+    storage: {
+      local: {
+        get: async (key: string) => (data.has(key) ? { [key]: data.get(key) } : {}),
+        set: async (items: Record<string, unknown>) => void Object.entries(items).forEach(([k, v]) => data.set(k, v)),
+      },
+    },
+  },
+}));
+
+const { getSettings, setSettings, markWord, getProgress } = await import('../src/lib/store');
+
+beforeEach(() => data.clear());
+
+describe('settings', () => {
+  it('starts at level 1 of English to Spanish', async () => {
+    expect(await getSettings()).toMatchObject({ enabled: true, pack: 'en-es', level: 1, density: 'medium' });
+  });
+
+  it('keeps a separate level for each language', async () => {
+    await setSettings({ level: 4 });
+    await setSettings({ pack: 'en-ja' });
+    expect((await getSettings()).level).toBe(1);
+    await setSettings({ level: 2 });
+    await setSettings({ pack: 'en-es' });
+    expect((await getSettings()).level).toBe(4);
+  });
+
+  it('keeps the level saved by version 0.1.0 for Spanish only', async () => {
+    data.set('settings', { enabled: false, disabledSites: ['a.com'], level: 3, density: 'low', pack: 'en-es' });
+    expect(await getSettings()).toMatchObject({ enabled: false, level: 3, density: 'low' });
+    await setSettings({ pack: 'en-ja' });
+    expect((await getSettings()).level).toBe(1);
+  });
+});
+
+describe('word marks', () => {
+  it('are kept per language', async () => {
+    await markWord('dog', 'known');
+    await setSettings({ pack: 'en-ja' });
+    await markWord('cat', 'learning');
+    expect(await getProgress('en-ja')).toEqual({ cat: 'learning' });
+    expect(await getProgress('en-es')).toEqual({ dog: 'known' });
+  });
+});

@@ -22,6 +22,8 @@ export interface Swap {
   entry: Entry;
   /** Marked as learning, so the page can show it differently. */
   learning: boolean;
+  /** Language of `shown`. */
+  lang: string;
 }
 
 /** At your level, or marked as learning. Easier words are assumed known, harder ones wait. */
@@ -55,7 +57,7 @@ export function createPlanner(
       const shown = matchCase(word, entry.target, isSentenceStart(text, start));
       if (shown === null) continue;
       const learning = options.progress[entry.source] === 'learning';
-      swaps.push({ start, end: start + word.length, original: word, shown, entry, learning });
+      swaps.push({ start, end: start + word.length, original: word, shown, entry, learning, lang: pack.targetLang });
       sinceLast = 0;
       used++;
     }

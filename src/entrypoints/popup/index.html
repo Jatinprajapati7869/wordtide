@@ -6,7 +6,8 @@
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <header><h1>wordtide</h1><span id="pack"></span></header>
+    <header><h1>wordtide</h1></header>
+    <label class="row"><span>Learn</span><select id="pack"></select></label>
     <label class="row"><span>On</span><input type="checkbox" id="enabled" /></label>
     <label class="row"><span>Off on <b id="site">this site</b></span><input type="checkbox" id="siteOff" /></label>
     <label class="row"><span>Level</span>
@@ -27,6 +28,7 @@
       </select>
     </label>
     <p class="stats"><b id="known">0</b> known · <b id="learning">0</b> learning</p>
+    <p class="sources">Word lists from <a href="https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE" target="_blank" rel="noreferrer">JMdict, WikDict and FrequencyWords</a> (CC BY-SA 4.0).</p>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>

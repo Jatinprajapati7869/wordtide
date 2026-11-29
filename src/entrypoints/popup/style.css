@@ -1,8 +1,9 @@
 body { width: 280px; margin: 0; padding: 14px 16px; font: 14px/1.4 system-ui, sans-serif; color: #1d2433; }
 header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
 h1 { font-size: 18px; margin: 0; color: #0f766e; }
-#pack { color: #5b6475; font-size: 12px; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; }
-select { font: inherit; max-width: 150px; }
+select { font: inherit; max-width: 175px; }
 .stats { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid #e3e7ee; color: #5b6475; }
 .stats b { color: #1d2433; }
+.sources { margin: 10px 0 0; font-size: 11px; color: #5b6475; }
+.sources a { color: #0f766e; }

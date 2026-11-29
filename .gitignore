@@ -3,3 +3,4 @@ output/
 .wxt/
 .output/
 screenshots/
+__pycache__/

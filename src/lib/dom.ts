@@ -1,6 +1,6 @@
 import type { Swap } from './swap';
 
-/** Class on every swapped word. Its `data-source` is the pack key, `data-original` the page text. */
+/** Class on every swapped word. Its `data-source` is the pack key, `data-original` the page text, `data-reading` how to read it. */
 export const SWAP_CLASS = 'wordtide-word';
 
 const SKIP_TAGS = new Set([
@@ -49,6 +49,8 @@ export function applySwaps(node: Text, swaps: Swap[]): void {
     el.dataset.source = swap.entry.source;
     el.dataset.original = swap.original;
     el.title = swap.original;
+    el.lang = swap.lang;
+    if (swap.entry.reading) el.dataset.reading = swap.entry.reading;
     el.tabIndex = 0;
     if (swap.learning) el.dataset.state = 'learning';
     parts.append(el);

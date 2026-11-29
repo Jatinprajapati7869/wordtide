@@ -1,9 +1,10 @@
 import { browser } from 'wxt/browser';
-import { PACKS, type Level } from '@/lib/pack';
+import { PACKS, type Level, type PackId } from '@/lib/pack';
 import { getProgress, getSettings, setSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+const pack = $<HTMLSelectElement>('pack');
 const enabled = $<HTMLInputElement>('enabled');
 const siteOff = $<HTMLInputElement>('siteOff');
 const level = $<HTMLSelectElement>('level');
@@ -15,7 +16,7 @@ const host = tab?.url?.startsWith('http') ? new URL(tab.url).hostname : null;
 async function show() {
   const settings = await getSettings();
   const progress = Object.values(await getProgress(settings.pack));
-  $('pack').textContent = PACKS[settings.pack].label;
+  pack.value = settings.pack;
   $('site').textContent = host ?? 'this page';
   enabled.checked = settings.enabled;
   siteOff.disabled = host === null;
@@ -26,6 +27,13 @@ async function show() {
   $('learning').textContent = String(progress.filter((s) => s === 'learning').length);
 }
 
+pack.replaceChildren(
+  ...Object.values(PACKS).map((p) => Object.assign(document.createElement('option'), { value: p.id, textContent: p.label })),
+);
+pack.onchange = async () => {
+  await setSettings({ pack: pack.value as PackId });
+  await show();
+};
 enabled.onchange = () => setSettings({ enabled: enabled.checked });
 level.onchange = () => setSettings({ level: Number(level.value) as Level });
 density.onchange = () => setSettings({ density: density.value as Density });
