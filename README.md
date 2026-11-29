@@ -28,16 +28,16 @@ per page, and how many words you know and are learning.
 
 ## How the levels work
 
-The 4,000 words are grouped into six levels by how common they are in English:
+The 3,800 or so words are grouped into six levels by how common they are in English:
 
 | Level | Words | Examples |
 | --- | --- | --- |
 | 1 | 300 most common | time, house, friend, money |
-| 2 | next 300 | chair, mountain, weather |
-| 3 | next 500 | butter, rabbit, sheep |
-| 4 | next 700 | climate, glove, receipt |
-| 5 | next 900 | solitude, threshold, infantry |
-| 6 | next 1,300 | latitude, mammal, meticulous |
+| 2 | next 300 | weather, castle, bread |
+| 3 | next 500 | climate, glove, receipt |
+| 4 | next 700 | solitude, threshold, infantry |
+| 5 | next 900 | latitude, mammal, meticulous |
+| 6 | the rest, about 1,100 | multitude, tripod, bloodhound |
 
 These are frequency bands, not official CEFR levels. wordtide swaps words **at** your level,
 plus any word you marked as learning. Easier words are assumed known; harder ones wait.
@@ -78,14 +78,15 @@ npm run dev          # live-reloading dev browser
 
 The code is MIT (see `LICENSE`). The word list `src/packs/en-es.json` is CC BY-SA 4.0, built
 by `scripts/build_pack.py` from [FrequencyWords](https://github.com/hermitdave/FrequencyWords)
-(OpenSubtitles frequencies) and [WikDict](https://www.wikdict.com/) (Wiktionary translations).
+(OpenSubtitles frequencies, English and Spanish) and [WikDict](https://www.wikdict.com/) (Wiktionary translations).
 See `NOTICE` for attribution and what was changed. To rebuild it:
 
 ```sh
 curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/en/en_50k.txt
 curl -LO https://download.wikdict.com/dictionaries/sqlite/2/en-es.sqlite3
 curl -LO https://download.wikdict.com/dictionaries/sqlite/2/es-en.sqlite3
-npm run build:pack -- en_50k.txt en-es.sqlite3 es-en.sqlite3
+curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/es/es_50k.txt
+npm run build:pack -- en_50k.txt en-es.sqlite3 es-en.sqlite3 es_50k.txt
 ```
 
 ## Roadmap
@@ -102,6 +103,6 @@ Bug reports, bad-swap reports and language packs are welcome. See [CONTRIBUTING.
 
 ## Known rough edges
 
-- One meaning per word. A few picks are off for the context ("feel" → "tacto", "staff" → "pentagrama").
+- One meaning per word. Words with several common meanings ("staff", "feel", "nut") are left out, but a few that remain can still be off for the sentence.
 - Only exact word forms swap: "house" does, "houses" doesn't.
 - The frequency list comes from film subtitles, so it leans conversational.

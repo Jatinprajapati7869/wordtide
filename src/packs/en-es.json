@@ -5,18 +5,8 @@
 "level": 1
 },
 {
-"source": "way",
-"target": "manera",
-"level": 1
-},
-{
 "source": "people",
-"target": "pueblo",
-"level": 1
-},
-{
-"source": "little",
-"target": "pequeño",
+"target": "gente",
 "level": 1
 },
 {
@@ -35,18 +25,8 @@
 "level": 1
 },
 {
-"source": "work",
-"target": "trabajo",
-"level": 1
-},
-{
 "source": "thought",
 "target": "pensamiento",
-"level": 1
-},
-{
-"source": "great",
-"target": "grande",
 "level": 1
 },
 {
@@ -62,11 +42,6 @@
 {
 "source": "place",
 "target": "lugar",
-"level": 1
-},
-{
-"source": "feel",
-"target": "tacto",
 "level": 1
 },
 {
@@ -195,11 +170,6 @@
 "level": 1
 },
 {
-"source": "beautiful",
-"target": "bello",
-"level": 1
-},
-{
 "source": "young",
 "target": "joven",
 "level": 1
@@ -220,16 +190,6 @@
 "level": 1
 },
 {
-"source": "kid",
-"target": "chaval",
-"level": 1
-},
-{
-"source": "minutes",
-"target": "acta",
-"level": 1
-},
-{
 "source": "different",
 "target": "diferente",
 "level": 1
@@ -241,7 +201,7 @@
 },
 {
 "source": "dear",
-"target": "estimado",
+"target": "querido",
 "level": 1
 },
 {
@@ -297,11 +257,6 @@
 {
 "source": "blood",
 "target": "sangre",
-"level": 1
-},
-{
-"source": "shot",
-"target": "disparo",
 "level": 1
 },
 {
@@ -380,11 +335,6 @@
 "level": 1
 },
 {
-"source": "hot",
-"target": "caliente",
-"level": 1
-},
-{
 "source": "funny",
 "target": "gracioso",
 "level": 1
@@ -455,11 +405,6 @@
 "level": 1
 },
 {
-"source": "daddy",
-"target": "papi",
-"level": 1
-},
-{
 "source": "street",
 "target": "calle",
 "level": 1
@@ -467,11 +412,6 @@
 {
 "source": "sex",
 "target": "sexo",
-"level": 1
-},
-{
-"source": "master",
-"target": "maestro",
 "level": 1
 },
 {
@@ -485,11 +425,6 @@
 "level": 1
 },
 {
-"source": "felt",
-"target": "fieltro",
-"level": 1
-},
-{
 "source": "bet",
 "target": "apuesta",
 "level": 1
@@ -500,33 +435,18 @@
 "level": 1
 },
 {
-"source": "fault",
-"target": "culpa",
-"level": 1
-},
-{
 "source": "song",
 "target": "canción",
 "level": 1
 },
 {
 "source": "road",
-"target": "carretera",
+"target": "camino",
 "level": 1
 },
 {
 "source": "wonderful",
 "target": "maravilloso",
-"level": 1
-},
-{
-"source": "wonder",
-"target": "maravilla",
-"level": 1
-},
-{
-"source": "worth",
-"target": "valor",
 "level": 1
 },
 {
@@ -555,8 +475,8 @@
 "level": 1
 },
 {
-"source": "pain",
-"target": "dolor",
+"source": "strange",
+"target": "raro",
 "level": 1
 },
 {
@@ -671,7 +591,7 @@
 },
 {
 "source": "letter",
-"target": "letra",
+"target": "carta",
 "level": 1
 },
 {
@@ -760,11 +680,6 @@
 "level": 1
 },
 {
-"source": "smart",
-"target": "listo",
-"level": 1
-},
-{
 "source": "list",
 "target": "lista",
 "level": 1
@@ -807,11 +722,6 @@
 {
 "source": "agent",
 "target": "agente",
-"level": 1
-},
-{
-"source": "dress",
-"target": "vestido",
 "level": 1
 },
 {
@@ -866,12 +776,12 @@
 },
 {
 "source": "wall",
-"target": "muro",
+"target": "pared",
 "level": 1
 },
 {
 "source": "position",
-"target": "posición",
+"target": "cargo",
 "level": 1
 },
 {
@@ -912,11 +822,6 @@
 {
 "source": "huge",
 "target": "enorme",
-"level": 1
-},
-{
-"source": "store",
-"target": "almacén",
 "level": 1
 },
 {
@@ -962,11 +867,6 @@
 {
 "source": "island",
 "target": "isla",
-"level": 1
-},
-{
-"source": "glass",
-"target": "vidrio",
 "level": 1
 },
 {
@@ -1105,11 +1005,6 @@
 "level": 1
 },
 {
-"source": "bunch",
-"target": "racimo",
-"level": 1
-},
-{
 "source": "chicken",
 "target": "pollo",
 "level": 1
@@ -1141,7 +1036,7 @@
 },
 {
 "source": "leg",
-"target": "pata",
+"target": "pierna",
 "level": 1
 },
 {
@@ -1222,11 +1117,6 @@
 {
 "source": "wild",
 "target": "salvaje",
-"level": 1
-},
-{
-"source": "lee",
-"target": "sotavento",
 "level": 1
 },
 {
@@ -1321,17 +1211,7 @@
 },
 {
 "source": "language",
-"target": "lenguaje",
-"level": 1
-},
-{
-"source": "faster",
-"target": "ayunador",
-"level": 1
-},
-{
-"source": "bullshit",
-"target": "idiotez",
+"target": "lengua",
 "level": 1
 },
 {
@@ -1370,11 +1250,6 @@
 "level": 1
 },
 {
-"source": "spoke",
-"target": "rayo",
-"level": 1
-},
-{
 "source": "angel",
 "target": "ángel",
 "level": 1
@@ -1402,11 +1277,6 @@
 {
 "source": "minister",
 "target": "ministro",
-"level": 1
-},
-{
-"source": "martin",
-"target": "avión",
 "level": 1
 },
 {
@@ -1455,23 +1325,8 @@
 "level": 1
 },
 {
-"source": "coach",
-"target": "entrenador",
-"level": 1
-},
-{
 "source": "center",
 "target": "centro",
-"level": 1
-},
-{
-"source": "pack",
-"target": "manada",
-"level": 1
-},
-{
-"source": "nonsense",
-"target": "disparate",
 "level": 1
 },
 {
@@ -1502,156 +1357,151 @@
 {
 "source": "credit",
 "target": "crédito",
-"level": 2
+"level": 1
 },
 {
 "source": "chair",
 "target": "silla",
-"level": 2
+"level": 1
 },
 {
 "source": "mountain",
 "target": "montaña",
-"level": 2
+"level": 1
 },
 {
 "source": "audience",
 "target": "audiencia",
-"level": 2
+"level": 1
 },
 {
 "source": "jealous",
 "target": "celoso",
-"level": 2
+"level": 1
 },
 {
 "source": "society",
 "target": "sociedad",
-"level": 2
+"level": 1
 },
 {
 "source": "shirt",
 "target": "camisa",
-"level": 2
+"level": 1
 },
 {
 "source": "comfortable",
 "target": "cómodo",
-"level": 2
+"level": 1
 },
 {
 "source": "guest",
 "target": "huésped",
-"level": 2
+"level": 1
 },
 {
 "source": "universe",
 "target": "universo",
-"level": 2
+"level": 1
 },
 {
 "source": "opinion",
 "target": "opinión",
-"level": 2
+"level": 1
 },
 {
 "source": "dumb",
 "target": "tonto",
-"level": 2
+"level": 1
 },
 {
 "source": "birth",
 "target": "nacimiento",
-"level": 2
+"level": 1
 },
 {
 "source": "noise",
 "target": "ruido",
-"level": 2
+"level": 1
 },
 {
 "source": "mister",
 "target": "señor",
-"level": 2
+"level": 1
 },
 {
 "source": "purpose",
 "target": "propósito",
-"level": 2
+"level": 1
 },
 {
 "source": "bullet",
 "target": "bala",
-"level": 2
+"level": 1
 },
 {
 "source": "responsibility",
 "target": "responsabilidad",
-"level": 2
+"level": 1
 },
 {
 "source": "process",
 "target": "proceso",
-"level": 2
+"level": 1
 },
 {
 "source": "sword",
 "target": "espada",
-"level": 2
+"level": 1
 },
 {
 "source": "shower",
 "target": "ducha",
-"level": 2
+"level": 1
 },
 {
 "source": "weak",
 "target": "débil",
-"level": 2
+"level": 1
 },
 {
 "source": "happiness",
 "target": "felicidad",
-"level": 2
+"level": 1
 },
 {
 "source": "tiny",
 "target": "diminuto",
-"level": 2
+"level": 1
 },
 {
 "source": "desk",
 "target": "escritorio",
-"level": 2
+"level": 1
 },
 {
 "source": "property",
 "target": "propiedad",
-"level": 2
+"level": 1
 },
 {
 "source": "weight",
 "target": "peso",
-"level": 2
+"level": 1
 },
 {
 "source": "surgery",
 "target": "cirugía",
-"level": 2
+"level": 1
 },
 {
 "source": "ancient",
 "target": "antiguo",
-"level": 2
+"level": 1
 },
 {
 "source": "handsome",
 "target": "guapo",
-"level": 2
-},
-{
-"source": "staff",
-"target": "pentagrama",
 "level": 2
 },
 {
@@ -1690,11 +1540,6 @@
 "level": 2
 },
 {
-"source": "soft",
-"target": "blando",
-"level": 2
-},
-{
 "source": "style",
 "target": "estilo",
 "level": 2
@@ -1702,11 +1547,6 @@
 {
 "source": "community",
 "target": "comunidad",
-"level": 2
-},
-{
-"source": "speech",
-"target": "discurso",
 "level": 2
 },
 {
@@ -1750,8 +1590,8 @@
 "level": 2
 },
 {
-"source": "chest",
-"target": "pecho",
+"source": "stomach",
+"target": "estómago",
 "level": 2
 },
 {
@@ -1792,11 +1632,6 @@
 {
 "source": "hidden",
 "target": "escondido",
-"level": 2
-},
-{
-"source": "storm",
-"target": "tormenta",
 "level": 2
 },
 {
@@ -1881,7 +1716,7 @@
 },
 {
 "source": "century",
-"target": "centuria",
+"target": "siglo",
 "level": 2
 },
 {
@@ -2070,16 +1905,6 @@
 "level": 2
 },
 {
-"source": "butt",
-"target": "culata",
-"level": 2
-},
-{
-"source": "drove",
-"target": "manada",
-"level": 2
-},
-{
 "source": "soup",
 "target": "sopa",
 "level": 2
@@ -2152,11 +1977,6 @@
 {
 "source": "pure",
 "target": "puro",
-"level": 2
-},
-{
-"source": "jerk",
-"target": "capullo",
 "level": 2
 },
 {
@@ -2235,11 +2055,6 @@
 "level": 2
 },
 {
-"source": "carter",
-"target": "carretero",
-"level": 2
-},
-{
 "source": "treasure",
 "target": "tesoro",
 "level": 2
@@ -2255,11 +2070,6 @@
 "level": 2
 },
 {
-"source": "rate",
-"target": "tasa",
-"level": 2
-},
-{
 "source": "vehicle",
 "target": "vehículo",
 "level": 2
@@ -2267,11 +2077,6 @@
 {
 "source": "illegal",
 "target": "ilegal",
-"level": 2
-},
-{
-"source": "dean",
-"target": "decano",
 "level": 2
 },
 {
@@ -2335,11 +2140,6 @@
 "level": 2
 },
 {
-"source": "stranger",
-"target": "desconocido",
-"level": 2
-},
-{
 "source": "presence",
 "target": "presencia",
 "level": 2
@@ -2366,7 +2166,7 @@
 },
 {
 "source": "successful",
-"target": "logrado",
+"target": "exitoso",
 "level": 2
 },
 {
@@ -2475,23 +2275,13 @@
 "level": 2
 },
 {
-"source": "alien",
-"target": "extraterrestre",
-"level": 2
-},
-{
-"source": "magazine",
-"target": "revista",
-"level": 2
-},
-{
 "source": "rude",
 "target": "rudo",
 "level": 2
 },
 {
 "source": "clue",
-"target": "indicio",
+"target": "pista",
 "level": 2
 },
 {
@@ -2501,7 +2291,7 @@
 },
 {
 "source": "newspaper",
-"target": "periódico",
+"target": "diario",
 "level": 2
 },
 {
@@ -2520,11 +2310,6 @@
 "level": 2
 },
 {
-"source": "highness",
-"target": "alteza",
-"level": 2
-},
-{
 "source": "attitude",
 "target": "actitud",
 "level": 2
@@ -2540,11 +2325,6 @@
 "level": 2
 },
 {
-"source": "robin",
-"target": "petirrojo",
-"level": 2
-},
-{
 "source": "passion",
 "target": "pasión",
 "level": 2
@@ -2557,11 +2337,6 @@
 {
 "source": "empire",
 "target": "imperio",
-"level": 2
-},
-{
-"source": "estate",
-"target": "finca",
 "level": 2
 },
 {
@@ -2845,11 +2620,6 @@
 "level": 2
 },
 {
-"source": "quarter",
-"target": "cuarto",
-"level": 2
-},
-{
 "source": "navy",
 "target": "marina",
 "level": 2
@@ -2885,11 +2655,6 @@
 "level": 2
 },
 {
-"source": "bowl",
-"target": "bol",
-"level": 2
-},
-{
 "source": "dollar",
 "target": "dólar",
 "level": 2
@@ -2907,11 +2672,6 @@
 {
 "source": "sandwich",
 "target": "sándwich",
-"level": 2
-},
-{
-"source": "joint",
-"target": "coyuntura",
 "level": 2
 },
 {
@@ -2965,11 +2725,6 @@
 "level": 2
 },
 {
-"source": "gear",
-"target": "marcha",
-"level": 2
-},
-{
 "source": "singer",
 "target": "cantante",
 "level": 2
@@ -3002,282 +2757,247 @@
 {
 "source": "sweat",
 "target": "sudor",
-"level": 3
+"level": 2
 },
 {
 "source": "surrender",
 "target": "rendición",
-"level": 3
+"level": 2
 },
 {
 "source": "gym",
 "target": "gimnasio",
-"level": 3
+"level": 2
 },
 {
 "source": "cave",
 "target": "cueva",
-"level": 3
+"level": 2
 },
 {
 "source": "legend",
 "target": "leyenda",
-"level": 3
+"level": 2
 },
 {
 "source": "imagination",
 "target": "imaginación",
-"level": 3
+"level": 2
 },
 {
 "source": "fox",
 "target": "zorro",
-"level": 3
+"level": 2
 },
 {
 "source": "butter",
 "target": "mantequilla",
-"level": 3
+"level": 2
 },
 {
 "source": "selfish",
 "target": "egoísta",
-"level": 3
+"level": 2
 },
 {
 "source": "skull",
 "target": "cráneo",
-"level": 3
+"level": 2
 },
 {
 "source": "bat",
 "target": "murciélago",
-"level": 3
+"level": 2
 },
 {
 "source": "champion",
 "target": "campeón",
-"level": 3
+"level": 2
 },
 {
 "source": "sauce",
 "target": "salsa",
-"level": 3
+"level": 2
 },
 {
 "source": "grass",
 "target": "hierba",
-"level": 3
+"level": 2
 },
 {
 "source": "servant",
 "target": "sirviente",
-"level": 3
+"level": 2
 },
 {
 "source": "cap",
 "target": "gorra",
-"level": 3
+"level": 2
 },
 {
 "source": "bible",
 "target": "biblia",
-"level": 3
+"level": 2
 },
 {
 "source": "generation",
 "target": "generación",
-"level": 3
+"level": 2
 },
 {
 "source": "cabin",
 "target": "cabina",
-"level": 3
+"level": 2
 },
 {
 "source": "financial",
 "target": "financiero",
-"level": 3
+"level": 2
 },
 {
 "source": "industry",
 "target": "industria",
-"level": 3
+"level": 2
 },
 {
 "source": "sheep",
 "target": "oveja",
-"level": 3
-},
-{
-"source": "deck",
-"target": "cubierta",
-"level": 3
+"level": 2
 },
 {
 "source": "script",
 "target": "guion",
-"level": 3
+"level": 2
 },
 {
 "source": "degree",
 "target": "grado",
-"level": 3
+"level": 2
 },
 {
 "source": "painful",
 "target": "doloroso",
-"level": 3
+"level": 2
 },
 {
 "source": "religion",
 "target": "religión",
-"level": 3
+"level": 2
 },
 {
 "source": "rabbit",
 "target": "conejo",
-"level": 3
+"level": 2
 },
 {
 "source": "attractive",
 "target": "atractivo",
-"level": 3
+"level": 2
 },
 {
 "source": "sacred",
 "target": "sagrado",
-"level": 3
+"level": 2
 },
 {
 "source": "crystal",
 "target": "cristal",
-"level": 3
+"level": 2
 },
 {
 "source": "mile",
 "target": "milla",
-"level": 3
+"level": 2
 },
 {
 "source": "valuable",
 "target": "valioso",
-"level": 3
+"level": 2
 },
 {
 "source": "distant",
 "target": "distante",
-"level": 3
+"level": 2
 },
 {
 "source": "electricity",
 "target": "electricidad",
-"level": 3
+"level": 2
 },
 {
 "source": "status",
 "target": "estatus",
-"level": 3
+"level": 2
 },
 {
 "source": "purse",
-"target": "bolsa",
-"level": 3
+"target": "bolso",
+"level": 2
 },
 {
 "source": "construction",
 "target": "construcción",
-"level": 3
+"level": 2
 },
 {
 "source": "confession",
 "target": "confesión",
-"level": 3
+"level": 2
 },
 {
 "source": "argument",
 "target": "argumento",
-"level": 3
-},
-{
-"source": "vice",
-"target": "vicio",
-"level": 3
+"level": 2
 },
 {
 "source": "toy",
 "target": "juguete",
-"level": 3
+"level": 2
 },
 {
 "source": "generous",
 "target": "generoso",
-"level": 3
+"level": 2
 },
 {
 "source": "jungle",
 "target": "jungla",
-"level": 3
+"level": 2
 },
 {
 "source": "product",
 "target": "producto",
-"level": 3
+"level": 2
 },
 {
 "source": "vampire",
 "target": "vampiro",
-"level": 3
+"level": 2
 },
 {
 "source": "temperature",
 "target": "temperatura",
-"level": 3
+"level": 2
 },
 {
 "source": "tribe",
 "target": "tribu",
-"level": 3
-},
-{
-"source": "deputy",
-"target": "diputado",
-"level": 3
-},
-{
-"source": "makeup",
-"target": "maquillaje",
-"level": 3
-},
-{
-"source": "bug",
-"target": "bicho",
-"level": 3
-},
-{
-"source": "stake",
-"target": "estaca",
-"level": 3
+"level": 2
 },
 {
 "source": "nephew",
 "target": "sobrino",
-"level": 3
-},
-{
-"source": "miller",
-"target": "molinero",
-"level": 3
+"level": 2
 },
 {
 "source": "patience",
 "target": "paciencia",
-"level": 3
+"level": 2
 },
 {
 "source": "foolish",
-"target": "insensato",
-"level": 3
+"target": "tonto",
+"level": 2
 },
 {
 "source": "cage",
@@ -3305,8 +3025,8 @@
 "level": 3
 },
 {
-"source": "average",
-"target": "medio",
+"source": "environment",
+"target": "ambiente",
 "level": 3
 },
 {
@@ -3340,11 +3060,6 @@
 "level": 3
 },
 {
-"source": "trunk",
-"target": "baúl",
-"level": 3
-},
-{
 "source": "tradition",
 "target": "tradición",
 "level": 3
@@ -3356,7 +3071,7 @@
 },
 {
 "source": "bishop",
-"target": "alfil",
+"target": "obispo",
 "level": 3
 },
 {
@@ -3380,11 +3095,6 @@
 "level": 3
 },
 {
-"source": "pipe",
-"target": "tubería",
-"level": 3
-},
-{
 "source": "salad",
 "target": "ensalada",
 "level": 3
@@ -3397,11 +3107,6 @@
 {
 "source": "mouse",
 "target": "ratón",
-"level": 3
-},
-{
-"source": "pit",
-"target": "hueso",
 "level": 3
 },
 {
@@ -3480,11 +3185,6 @@
 "level": 3
 },
 {
-"source": "auntie",
-"target": "tiita",
-"level": 3
-},
-{
 "source": "cloud",
 "target": "nube",
 "level": 3
@@ -3492,11 +3192,6 @@
 {
 "source": "signature",
 "target": "firma",
-"level": 3
-},
-{
-"source": "blah",
-"target": "bla",
 "level": 3
 },
 {
@@ -3537,11 +3232,6 @@
 {
 "source": "clown",
 "target": "payaso",
-"level": 3
-},
-{
-"source": "hood",
-"target": "capucha",
 "level": 3
 },
 {
@@ -3650,38 +3340,13 @@
 "level": 3
 },
 {
-"source": "shell",
-"target": "caparazón",
-"level": 3
-},
-{
-"source": "chamber",
-"target": "cámara",
-"level": 3
-},
-{
 "source": "exhausted",
 "target": "exhausto",
 "level": 3
 },
 {
-"source": "walker",
-"target": "andador",
-"level": 3
-},
-{
-"source": "pin",
-"target": "alfiler",
-"level": 3
-},
-{
 "source": "loyalty",
 "target": "lealtad",
-"level": 3
-},
-{
-"source": "southern",
-"target": "austral",
 "level": 3
 },
 {
@@ -3705,16 +3370,6 @@
 "level": 3
 },
 {
-"source": "moron",
-"target": "morón",
-"level": 3
-},
-{
-"source": "sandy",
-"target": "arenoso",
-"level": 3
-},
-{
 "source": "strategy",
 "target": "estrategia",
 "level": 3
@@ -3727,11 +3382,6 @@
 {
 "source": "alley",
 "target": "callejón",
-"level": 3
-},
-{
-"source": "penis",
-"target": "pene",
 "level": 3
 },
 {
@@ -3776,7 +3426,7 @@
 },
 {
 "source": "peaceful",
-"target": "apacible",
+"target": "pacífico",
 "level": 3
 },
 {
@@ -3880,11 +3530,6 @@
 "level": 3
 },
 {
-"source": "porn",
-"target": "porno",
-"level": 3
-},
-{
 "source": "net",
 "target": "red",
 "level": 3
@@ -3922,11 +3567,6 @@
 {
 "source": "comedy",
 "target": "comedia",
-"level": 3
-},
-{
-"source": "facility",
-"target": "facilidad",
 "level": 3
 },
 {
@@ -3985,11 +3625,6 @@
 "level": 3
 },
 {
-"source": "appearance",
-"target": "aparición",
-"level": 3
-},
-{
 "source": "communication",
 "target": "comunicación",
 "level": 3
@@ -3997,11 +3632,6 @@
 {
 "source": "structure",
 "target": "estructura",
-"level": 3
-},
-{
-"source": "obsessed",
-"target": "obcecado",
 "level": 3
 },
 {
@@ -4022,6 +3652,11 @@
 {
 "source": "injury",
 "target": "herida",
+"level": 3
+},
+{
+"source": "battery",
+"target": "pila",
 "level": 3
 },
 {
@@ -4062,11 +3697,6 @@
 {
 "source": "description",
 "target": "descripción",
-"level": 3
-},
-{
-"source": "badge",
-"target": "piocha",
 "level": 3
 },
 {
@@ -4127,11 +3757,6 @@
 {
 "source": "lamb",
 "target": "cordero",
-"level": 3
-},
-{
-"source": "soviet",
-"target": "sóviet",
 "level": 3
 },
 {
@@ -4210,11 +3835,6 @@
 "level": 3
 },
 {
-"source": "lame",
-"target": "cojo",
-"level": 3
-},
-{
 "source": "region",
 "target": "región",
 "level": 3
@@ -4232,11 +3852,6 @@
 {
 "source": "tragic",
 "target": "trágico",
-"level": 3
-},
-{
-"source": "nut",
-"target": "tuerca",
 "level": 3
 },
 {
@@ -4282,11 +3897,6 @@
 {
 "source": "spider",
 "target": "araña",
-"level": 3
-},
-{
-"source": "northern",
-"target": "boreal",
 "level": 3
 },
 {
@@ -4362,11 +3972,6 @@
 {
 "source": "ranch",
 "target": "rancho",
-"level": 3
-},
-{
-"source": "heather",
-"target": "brezo",
 "level": 3
 },
 {
@@ -4510,6 +4115,11 @@
 "level": 3
 },
 {
+"source": "basket",
+"target": "cesta",
+"level": 3
+},
+{
 "source": "scandal",
 "target": "escándalo",
 "level": 3
@@ -4540,11 +4150,6 @@
 "level": 3
 },
 {
-"source": "heroin",
-"target": "heroína",
-"level": 3
-},
-{
 "source": "gossip",
 "target": "chisme",
 "level": 3
@@ -4552,11 +4157,6 @@
 {
 "source": "humble",
 "target": "humilde",
-"level": 3
-},
-{
-"source": "tissue",
-"target": "tejido",
 "level": 3
 },
 {
@@ -4570,23 +4170,8 @@
 "level": 3
 },
 {
-"source": "vessel",
-"target": "vaso",
-"level": 3
-},
-{
-"source": "dale",
-"target": "valle",
-"level": 3
-},
-{
 "source": "coffin",
 "target": "ataúd",
-"level": 3
-},
-{
-"source": "cocaine",
-"target": "cocaína",
 "level": 3
 },
 {
@@ -4630,11 +4215,6 @@
 "level": 3
 },
 {
-"source": "beam",
-"target": "viga",
-"level": 3
-},
-{
 "source": "poet",
 "target": "poeta",
 "level": 3
@@ -4657,11 +4237,6 @@
 {
 "source": "lip",
 "target": "labio",
-"level": 3
-},
-{
-"source": "breast",
-"target": "pecho",
 "level": 3
 },
 {
@@ -4750,11 +4325,6 @@
 "level": 3
 },
 {
-"source": "penalty",
-"target": "pena",
-"level": 3
-},
-{
 "source": "bargain",
 "target": "ganga",
 "level": 3
@@ -4765,11 +4335,6 @@
 "level": 3
 },
 {
-"source": "speaker",
-"target": "hablante",
-"level": 3
-},
-{
 "source": "helmet",
 "target": "casco",
 "level": 3
@@ -4777,11 +4342,6 @@
 {
 "source": "scar",
 "target": "cicatriz",
-"level": 3
-},
-{
-"source": "fuss",
-"target": "aspaviento",
 "level": 3
 },
 {
@@ -4810,18 +4370,8 @@
 "level": 3
 },
 {
-"source": "rusty",
-"target": "herrumbroso",
-"level": 3
-},
-{
 "source": "ladder",
 "target": "escalera",
-"level": 3
-},
-{
-"source": "folk",
-"target": "pueblo",
 "level": 3
 },
 {
@@ -4855,18 +4405,8 @@
 "level": 3
 },
 {
-"source": "trailer",
-"target": "remolque",
-"level": 3
-},
-{
 "source": "cannon",
 "target": "cañón",
-"level": 3
-},
-{
-"source": "dull",
-"target": "romo",
 "level": 3
 },
 {
@@ -4915,16 +4455,6 @@
 "level": 3
 },
 {
-"source": "bold",
-"target": "negrita",
-"level": 3
-},
-{
-"source": "affected",
-"target": "amanerado",
-"level": 3
-},
-{
 "source": "envy",
 "target": "envidia",
 "level": 3
@@ -4947,6 +4477,11 @@
 {
 "source": "coal",
 "target": "carbón",
+"level": 3
+},
+{
+"source": "recovery",
+"target": "recuperación",
 "level": 3
 },
 {
@@ -4977,11 +4512,6 @@
 {
 "source": "importance",
 "target": "importancia",
-"level": 3
-},
-{
-"source": "pacific",
-"target": "pacífico",
 "level": 3
 },
 {
@@ -5020,11 +4550,6 @@
 "level": 3
 },
 {
-"source": "helpless",
-"target": "indefenso",
-"level": 3
-},
-{
 "source": "execution",
 "target": "ejecución",
 "level": 3
@@ -5035,18 +4560,8 @@
 "level": 3
 },
 {
-"source": "chi",
-"target": "ji",
-"level": 3
-},
-{
 "source": "inspiration",
 "target": "inspiración",
-"level": 3
-},
-{
-"source": "cunt",
-"target": "coño",
 "level": 3
 },
 {
@@ -5055,18 +4570,8 @@
 "level": 3
 },
 {
-"source": "dummy",
-"target": "maniquí",
-"level": 3
-},
-{
 "source": "sailor",
 "target": "marinero",
-"level": 3
-},
-{
-"source": "picnic",
-"target": "pícnic",
 "level": 3
 },
 {
@@ -5120,11 +4625,6 @@
 "level": 3
 },
 {
-"source": "handy",
-"target": "práctico",
-"level": 3
-},
-{
 "source": "sausage",
 "target": "salchicha",
 "level": 3
@@ -5155,11 +4655,6 @@
 "level": 3
 },
 {
-"source": "woody",
-"target": "leñoso",
-"level": 3
-},
-{
 "source": "discipline",
 "target": "disciplina",
 "level": 3
@@ -5172,6 +4667,11 @@
 {
 "source": "philosophy",
 "target": "filosofía",
+"level": 3
+},
+{
+"source": "verdict",
+"target": "veredicto",
 "level": 3
 },
 {
@@ -5226,7 +4726,7 @@
 },
 {
 "source": "income",
-"target": "renta",
+"target": "ingresos",
 "level": 3
 },
 {
@@ -5247,11 +4747,6 @@
 {
 "source": "missile",
 "target": "misil",
-"level": 3
-},
-{
-"source": "tricky",
-"target": "pantanoso",
 "level": 3
 },
 {
@@ -5320,13 +4815,13 @@
 "level": 3
 },
 {
-"source": "bachelor",
-"target": "bachiller",
+"source": "shotgun",
+"target": "escopeta",
 "level": 3
 },
 {
-"source": "shotgun",
-"target": "escopeta",
+"source": "cocktail",
+"target": "cóctel",
 "level": 3
 },
 {
@@ -5357,11 +4852,6 @@
 {
 "source": "password",
 "target": "contraseña",
-"level": 3
-},
-{
-"source": "sleepy",
-"target": "somnoliento",
 "level": 3
 },
 {
@@ -5440,11 +4930,6 @@
 "level": 3
 },
 {
-"source": "dreadful",
-"target": "pavoroso",
-"level": 3
-},
-{
 "source": "tasty",
 "target": "sabroso",
 "level": 3
@@ -5495,549 +4980,524 @@
 "level": 3
 },
 {
-"source": "eager",
-"target": "afanoso",
-"level": 3
-},
-{
 "source": "presentation",
 "target": "presentación",
-"level": 4
+"level": 3
 },
 {
 "source": "den",
 "target": "guarida",
-"level": 4
+"level": 3
 },
 {
 "source": "spoiled",
 "target": "mimado",
-"level": 4
+"level": 3
 },
 {
 "source": "logic",
 "target": "lógica",
-"level": 4
+"level": 3
 },
 {
 "source": "gratitude",
 "target": "gratitud",
-"level": 4
+"level": 3
 },
 {
 "source": "exception",
 "target": "excepción",
-"level": 4
+"level": 3
 },
 {
 "source": "majority",
 "target": "mayoría",
-"level": 4
+"level": 3
 },
 {
 "source": "climate",
 "target": "clima",
-"level": 4
+"level": 3
 },
 {
 "source": "ink",
 "target": "tinta",
-"level": 4
+"level": 3
 },
 {
 "source": "administration",
 "target": "administración",
-"level": 4
+"level": 3
 },
 {
 "source": "passionate",
 "target": "apasionado",
-"level": 4
+"level": 3
 },
 {
 "source": "lawn",
 "target": "césped",
-"level": 4
+"level": 3
 },
 {
 "source": "capacity",
 "target": "capacidad",
-"level": 4
+"level": 3
 },
 {
 "source": "opponent",
 "target": "oponente",
-"level": 4
+"level": 3
 },
 {
 "source": "instrument",
 "target": "instrumento",
-"level": 4
+"level": 3
 },
 {
 "source": "convention",
 "target": "convención",
-"level": 4
+"level": 3
 },
 {
 "source": "survivor",
-"target": "superviviente",
-"level": 4
+"target": "sobreviviente",
+"level": 3
 },
 {
 "source": "bicycle",
 "target": "bicicleta",
-"level": 4
+"level": 3
 },
 {
 "source": "innocence",
 "target": "inocencia",
-"level": 4
-},
-{
-"source": "cloth",
-"target": "paño",
-"level": 4
+"level": 3
 },
 {
 "source": "painter",
 "target": "pintor",
-"level": 4
+"level": 3
 },
 {
 "source": "customs",
 "target": "aduana",
-"level": 4
+"level": 3
 },
 {
 "source": "shrimp",
 "target": "camarón",
-"level": 4
+"level": 3
 },
 {
 "source": "championship",
 "target": "campeonato",
-"level": 4
+"level": 3
 },
 {
 "source": "harmless",
 "target": "inofensivo",
-"level": 4
+"level": 3
 },
 {
 "source": "curiosity",
 "target": "curiosidad",
-"level": 4
+"level": 3
 },
 {
 "source": "glove",
 "target": "guante",
-"level": 4
+"level": 3
 },
 {
 "source": "forehead",
 "target": "frente",
-"level": 4
+"level": 3
 },
 {
 "source": "flu",
 "target": "gripe",
-"level": 4
+"level": 3
 },
 {
 "source": "peanut",
 "target": "cacahuete",
-"level": 4
+"level": 3
 },
 {
 "source": "autumn",
 "target": "otoño",
-"level": 4
+"level": 3
 },
 {
 "source": "bracelet",
 "target": "pulsera",
-"level": 4
+"level": 3
 },
 {
 "source": "gesture",
 "target": "gesto",
-"level": 4
+"level": 3
 },
 {
 "source": "receipt",
 "target": "recibo",
-"level": 4
+"level": 3
 },
 {
 "source": "homeland",
 "target": "patria",
-"level": 4
+"level": 3
 },
 {
 "source": "leaf",
 "target": "hoja",
-"level": 4
+"level": 3
 },
 {
 "source": "jar",
 "target": "tarro",
-"level": 4
+"level": 3
 },
 {
 "source": "ivy",
 "target": "hiedra",
-"level": 4
+"level": 3
 },
 {
 "source": "creek",
 "target": "arroyo",
-"level": 4
+"level": 3
 },
 {
 "source": "pony",
 "target": "poni",
-"level": 4
+"level": 3
 },
 {
 "source": "colony",
 "target": "colonia",
-"level": 4
+"level": 3
 },
 {
 "source": "volume",
 "target": "volumen",
-"level": 4
+"level": 3
 },
 {
 "source": "mutual",
 "target": "mutuo",
-"level": 4
+"level": 3
 },
 {
 "source": "offensive",
 "target": "ofensivo",
-"level": 4
+"level": 3
 },
 {
 "source": "poverty",
 "target": "pobreza",
-"level": 4
+"level": 3
 },
 {
 "source": "leadership",
-"target": "jefatura",
-"level": 4
+"target": "liderazgo",
+"level": 3
 },
 {
 "source": "ambition",
 "target": "ambición",
-"level": 4
+"level": 3
 },
 {
 "source": "bean",
 "target": "frijol",
-"level": 4
+"level": 3
 },
 {
 "source": "ankle",
 "target": "tobillo",
-"level": 4
+"level": 3
 },
 {
 "source": "villain",
 "target": "villano",
-"level": 4
+"level": 3
 },
 {
 "source": "portrait",
 "target": "retrato",
-"level": 4
+"level": 3
 },
 {
 "source": "pencil",
 "target": "lápiz",
-"level": 4
+"level": 3
 },
 {
 "source": "umbrella",
 "target": "paraguas",
-"level": 4
+"level": 3
 },
 {
 "source": "logical",
 "target": "lógico",
-"level": 4
+"level": 3
 },
 {
 "source": "carbon",
 "target": "carbono",
-"level": 4
+"level": 3
 },
 {
 "source": "independence",
 "target": "independencia",
-"level": 4
+"level": 3
 },
 {
 "source": "cooperation",
 "target": "cooperación",
-"level": 4
+"level": 3
 },
 {
 "source": "earthquake",
 "target": "terremoto",
-"level": 4
+"level": 3
 },
 {
 "source": "spectacular",
 "target": "espectacular",
-"level": 4
+"level": 3
 },
 {
 "source": "breach",
 "target": "brecha",
-"level": 4
+"level": 3
 },
 {
 "source": "echo",
 "target": "eco",
-"level": 4
+"level": 3
 },
 {
 "source": "elegant",
 "target": "elegante",
-"level": 4
+"level": 3
 },
 {
 "source": "depth",
 "target": "profundidad",
-"level": 4
+"level": 3
 },
 {
 "source": "assassin",
 "target": "asesino",
-"level": 4
+"level": 3
 },
 {
 "source": "teenager",
 "target": "adolescente",
-"level": 4
+"level": 3
 },
 {
 "source": "literature",
 "target": "literatura",
-"level": 4
+"level": 3
 },
 {
 "source": "anxiety",
 "target": "ansiedad",
-"level": 4
+"level": 3
 },
 {
 "source": "settlement",
 "target": "asentamiento",
-"level": 4
+"level": 3
 },
 {
 "source": "circuit",
 "target": "circuito",
-"level": 4
+"level": 3
 },
 {
 "source": "nickname",
 "target": "apodo",
-"level": 4
+"level": 3
 },
 {
 "source": "choir",
 "target": "coro",
-"level": 4
+"level": 3
 },
 {
 "source": "courtesy",
 "target": "cortesía",
-"level": 4
+"level": 3
 },
 {
 "source": "hobby",
 "target": "afición",
-"level": 4
+"level": 3
 },
 {
 "source": "fragile",
 "target": "frágil",
-"level": 4
+"level": 3
 },
 {
 "source": "fiction",
 "target": "ficción",
-"level": 4
+"level": 3
 },
 {
 "source": "musician",
 "target": "músico",
-"level": 4
+"level": 3
 },
 {
 "source": "evolution",
 "target": "evolución",
-"level": 4
+"level": 3
 },
 {
 "source": "calendar",
 "target": "calendario",
-"level": 4
+"level": 3
 },
 {
 "source": "balcony",
 "target": "balcón",
-"level": 4
+"level": 3
 },
 {
 "source": "melody",
 "target": "melodía",
-"level": 4
+"level": 3
 },
 {
 "source": "scholarship",
 "target": "beca",
-"level": 4
+"level": 3
 },
 {
 "source": "translation",
 "target": "traducción",
-"level": 4
+"level": 3
 },
 {
 "source": "cricket",
 "target": "grillo",
-"level": 4
+"level": 3
 },
 {
 "source": "shuttle",
 "target": "lanzadera",
-"level": 4
+"level": 3
 },
 {
 "source": "perimeter",
 "target": "perímetro",
-"level": 4
+"level": 3
 },
 {
 "source": "laboratory",
 "target": "laboratorio",
-"level": 4
+"level": 3
 },
 {
 "source": "crab",
 "target": "cangrejo",
-"level": 4
+"level": 3
 },
 {
 "source": "hostile",
 "target": "hostil",
-"level": 4
+"level": 3
 },
 {
 "source": "cottage",
 "target": "chalet",
-"level": 4
-},
-{
-"source": "rash",
-"target": "eflorescencia",
-"level": 4
-},
-{
-"source": "tanner",
-"target": "curtidor",
-"level": 4
+"level": 3
 },
 {
 "source": "telegram",
 "target": "telegrama",
-"level": 4
+"level": 3
 },
 {
 "source": "pimp",
 "target": "chulo",
-"level": 4
+"level": 3
 },
 {
 "source": "dynamite",
 "target": "dinamita",
-"level": 4
+"level": 3
 },
 {
 "source": "unpleasant",
 "target": "desagradable",
-"level": 4
+"level": 3
 },
 {
 "source": "toxic",
 "target": "tóxico",
-"level": 4
+"level": 3
 },
 {
 "source": "corporation",
 "target": "corporación",
-"level": 4
+"level": 3
 },
 {
 "source": "sadness",
 "target": "tristeza",
-"level": 4
+"level": 3
 },
 {
 "source": "scoundrel",
 "target": "canalla",
-"level": 4
+"level": 3
 },
 {
 "source": "specialist",
 "target": "especialista",
-"level": 4
+"level": 3
 },
 {
 "source": "interrogation",
 "target": "interrogatorio",
-"level": 4
-},
-{
-"source": "prescription",
-"target": "receta",
-"level": 4
+"level": 3
 },
 {
 "source": "graduation",
 "target": "graduación",
-"level": 4
+"level": 3
 },
 {
 "source": "grid",
 "target": "cuadrícula",
-"level": 4
+"level": 3
 },
 {
 "source": "sofa",
 "target": "sofá",
-"level": 4
+"level": 3
 },
 {
 "source": "conscious",
 "target": "consciente",
-"level": 4
+"level": 3
 },
 {
 "source": "olive",
 "target": "aceituna",
-"level": 4
+"level": 3
 },
 {
 "source": "maniac",
 "target": "maníaco",
-"level": 4
+"level": 3
 },
 {
 "source": "psychological",
@@ -6096,7 +5556,7 @@
 },
 {
 "source": "invention",
-"target": "invención",
+"target": "invento",
 "level": 4
 },
 {
@@ -6142,6 +5602,11 @@
 {
 "source": "mug",
 "target": "taza",
+"level": 4
+},
+{
+"source": "iris",
+"target": "lirio",
 "level": 4
 },
 {
@@ -6195,6 +5660,11 @@
 "level": 4
 },
 {
+"source": "dried",
+"target": "paso",
+"level": 4
+},
+{
 "source": "photography",
 "target": "fotografía",
 "level": 4
@@ -6207,11 +5677,6 @@
 {
 "source": "substance",
 "target": "sustancia",
-"level": 4
-},
-{
-"source": "potter",
-"target": "alfarero",
 "level": 4
 },
 {
@@ -6310,11 +5775,6 @@
 "level": 4
 },
 {
-"source": "lobster",
-"target": "bogavante",
-"level": 4
-},
-{
 "source": "ambitious",
 "target": "ambicioso",
 "level": 4
@@ -6322,11 +5782,6 @@
 {
 "source": "orchestra",
 "target": "orquesta",
-"level": 4
-},
-{
-"source": "craft",
-"target": "oficio",
 "level": 4
 },
 {
@@ -6385,11 +5840,6 @@
 "level": 4
 },
 {
-"source": "dolly",
-"target": "trávelin",
-"level": 4
-},
-{
 "source": "pumpkin",
 "target": "calabaza",
 "level": 4
@@ -6412,11 +5862,6 @@
 {
 "source": "obsession",
 "target": "obsesión",
-"level": 4
-},
-{
-"source": "ridge",
-"target": "cumbrera",
 "level": 4
 },
 {
@@ -6510,6 +5955,11 @@
 "level": 4
 },
 {
+"source": "efficient",
+"target": "eficiente",
+"level": 4
+},
+{
 "source": "marijuana",
 "target": "marihuana",
 "level": 4
@@ -6545,11 +5995,6 @@
 "level": 4
 },
 {
-"source": "gown",
-"target": "toga",
-"level": 4
-},
-{
 "source": "countryside",
 "target": "campo",
 "level": 4
@@ -6577,11 +6022,6 @@
 {
 "source": "consideration",
 "target": "consideración",
-"level": 4
-},
-{
-"source": "epic",
-"target": "epopeya",
 "level": 4
 },
 {
@@ -6735,6 +6175,11 @@
 "level": 4
 },
 {
+"source": "reflection",
+"target": "reflejo",
+"level": 4
+},
+{
 "source": "godfather",
 "target": "padrino",
 "level": 4
@@ -6757,11 +6202,6 @@
 {
 "source": "disappointment",
 "target": "decepción",
-"level": 4
-},
-{
-"source": "ominous",
-"target": "ominoso",
 "level": 4
 },
 {
@@ -6845,11 +6285,6 @@
 "level": 4
 },
 {
-"source": "joker",
-"target": "comodín",
-"level": 4
-},
-{
 "source": "opposition",
 "target": "oposición",
 "level": 4
@@ -6862,6 +6297,11 @@
 {
 "source": "astronaut",
 "target": "astronauta",
+"level": 4
+},
+{
+"source": "porch",
+"target": "porche",
 "level": 4
 },
 {
@@ -6880,18 +6320,13 @@
 "level": 4
 },
 {
-"source": "unlucky",
-"target": "desafortunado",
-"level": 4
-},
-{
 "source": "classroom",
 "target": "aula",
 "level": 4
 },
 {
 "source": "dagger",
-"target": "puñal",
+"target": "daga",
 "level": 4
 },
 {
@@ -6927,11 +6362,6 @@
 {
 "source": "democratic",
 "target": "democrático",
-"level": 4
-},
-{
-"source": "lively",
-"target": "brioso",
 "level": 4
 },
 {
@@ -7092,11 +6522,6 @@
 {
 "source": "bunker",
 "target": "búnker",
-"level": 4
-},
-{
-"source": "ape",
-"target": "simio",
 "level": 4
 },
 {
@@ -7395,11 +6820,6 @@
 "level": 4
 },
 {
-"source": "drone",
-"target": "zángano",
-"level": 4
-},
-{
 "source": "province",
 "target": "provincia",
 "level": 4
@@ -7440,11 +6860,6 @@
 "level": 4
 },
 {
-"source": "baggage",
-"target": "bagaje",
-"level": 4
-},
-{
 "source": "bangs",
 "target": "flequillo",
 "level": 4
@@ -7455,23 +6870,8 @@
 "level": 4
 },
 {
-"source": "jasper",
-"target": "jaspe",
-"level": 4
-},
-{
-"source": "boxer",
-"target": "bóxer",
-"level": 4
-},
-{
 "source": "misfortune",
 "target": "desgracia",
-"level": 4
-},
-{
-"source": "involvement",
-"target": "involucración",
 "level": 4
 },
 {
@@ -7481,7 +6881,7 @@
 },
 {
 "source": "dome",
-"target": "domo",
+"target": "cúpula",
 "level": 4
 },
 {
@@ -7507,11 +6907,6 @@
 {
 "source": "establishment",
 "target": "establecimiento",
-"level": 4
-},
-{
-"source": "lump",
-"target": "grumo",
 "level": 4
 },
 {
@@ -7567,11 +6962,6 @@
 {
 "source": "pyramid",
 "target": "pirámide",
-"level": 4
-},
-{
-"source": "debris",
-"target": "escombro",
 "level": 4
 },
 {
@@ -7790,18 +7180,8 @@
 "level": 4
 },
 {
-"source": "microwave",
-"target": "microonda",
-"level": 4
-},
-{
 "source": "flute",
 "target": "flauta",
-"level": 4
-},
-{
-"source": "canvas",
-"target": "lienzo",
 "level": 4
 },
 {
@@ -7842,11 +7222,6 @@
 {
 "source": "devotion",
 "target": "devoción",
-"level": 4
-},
-{
-"source": "broom",
-"target": "escoba",
 "level": 4
 },
 {
@@ -8007,11 +7382,6 @@
 {
 "source": "essay",
 "target": "ensayo",
-"level": 4
-},
-{
-"source": "ecstasy",
-"target": "éxtasis",
 "level": 4
 },
 {
@@ -8265,23 +7635,8 @@
 "level": 4
 },
 {
-"source": "broker",
-"target": "bróker",
-"level": 4
-},
-{
-"source": "seizure",
-"target": "incautación",
-"level": 4
-},
-{
 "source": "fright",
 "target": "susto",
-"level": 4
-},
-{
-"source": "berry",
-"target": "baya",
 "level": 4
 },
 {
@@ -8465,18 +7820,8 @@
 "level": 4
 },
 {
-"source": "cutter",
-"target": "cortador",
-"level": 4
-},
-{
 "source": "stressful",
 "target": "estresante",
-"level": 4
-},
-{
-"source": "bikini",
-"target": "biquini",
 "level": 4
 },
 {
@@ -8510,11 +7855,6 @@
 "level": 4
 },
 {
-"source": "bravery",
-"target": "bravura",
-"level": 4
-},
-{
 "source": "diaper",
 "target": "pañal",
 "level": 4
@@ -8537,11 +7877,6 @@
 {
 "source": "aggression",
 "target": "agresión",
-"level": 4
-},
-{
-"source": "shady",
-"target": "umbroso",
 "level": 4
 },
 {
@@ -8582,11 +7917,6 @@
 {
 "source": "bouquet",
 "target": "ramo",
-"level": 4
-},
-{
-"source": "bulb",
-"target": "bulbo",
 "level": 4
 },
 {
@@ -8632,11 +7962,6 @@
 {
 "source": "monument",
 "target": "monumento",
-"level": 4
-},
-{
-"source": "hazel",
-"target": "avellano",
 "level": 4
 },
 {
@@ -8727,11 +8052,6 @@
 {
 "source": "intuition",
 "target": "intuición",
-"level": 4
-},
-{
-"source": "bypass",
-"target": "baipás",
 "level": 4
 },
 {
@@ -8827,11 +8147,6 @@
 {
 "source": "quarantine",
 "target": "cuarentena",
-"level": 4
-},
-{
-"source": "squash",
-"target": "zapallo",
 "level": 4
 },
 {
@@ -9002,732 +8317,687 @@
 {
 "source": "upright",
 "target": "erguido",
-"level": 5
+"level": 4
 },
 {
 "source": "patron",
 "target": "mecenas",
-"level": 5
+"level": 4
 },
 {
 "source": "revolver",
 "target": "revólver",
-"level": 5
+"level": 4
 },
 {
 "source": "conventional",
 "target": "convencional",
-"level": 5
+"level": 4
 },
 {
 "source": "transaction",
 "target": "transacción",
-"level": 5
+"level": 4
 },
 {
 "source": "destructive",
 "target": "destructivo",
-"level": 5
+"level": 4
 },
 {
 "source": "solitude",
 "target": "soledad",
-"level": 5
+"level": 4
+},
+{
+"source": "panther",
+"target": "pantera",
+"level": 4
 },
 {
 "source": "trout",
 "target": "trucha",
-"level": 5
+"level": 4
 },
 {
 "source": "prosperity",
 "target": "prosperidad",
-"level": 5
+"level": 4
 },
 {
 "source": "literary",
 "target": "literario",
-"level": 5
+"level": 4
 },
 {
 "source": "privileged",
 "target": "privilegiado",
-"level": 5
+"level": 4
 },
 {
 "source": "unemployment",
 "target": "desempleo",
-"level": 5
+"level": 4
 },
 {
 "source": "arrogance",
 "target": "arrogancia",
-"level": 5
+"level": 4
 },
 {
 "source": "abnormal",
 "target": "anormal",
-"level": 5
+"level": 4
 },
 {
 "source": "bandage",
 "target": "venda",
-"level": 5
+"level": 4
 },
 {
 "source": "residue",
 "target": "residuo",
-"level": 5
+"level": 4
 },
 {
 "source": "flank",
 "target": "flanco",
-"level": 5
+"level": 4
 },
 {
 "source": "predictable",
 "target": "predecible",
-"level": 5
+"level": 4
 },
 {
 "source": "expansion",
 "target": "expansión",
-"level": 5
+"level": 4
 },
 {
 "source": "madeleine",
 "target": "magdalena",
-"level": 5
+"level": 4
 },
 {
 "source": "haste",
 "target": "prisa",
-"level": 5
+"level": 4
 },
 {
 "source": "mare",
 "target": "yegua",
-"level": 5
+"level": 4
 },
 {
 "source": "cynical",
 "target": "cínico",
-"level": 5
+"level": 4
 },
 {
 "source": "thorn",
 "target": "espina",
-"level": 5
+"level": 4
 },
 {
 "source": "infantry",
 "target": "infantería",
-"level": 5
+"level": 4
 },
 {
 "source": "purity",
 "target": "pureza",
-"level": 5
+"level": 4
 },
 {
 "source": "militia",
 "target": "milicia",
-"level": 5
+"level": 4
 },
 {
 "source": "boulevard",
 "target": "bulevar",
-"level": 5
+"level": 4
 },
 {
 "source": "cod",
 "target": "bacalao",
-"level": 5
+"level": 4
 },
 {
 "source": "clarity",
 "target": "claridad",
-"level": 5
+"level": 4
 },
 {
 "source": "sermon",
 "target": "sermón",
-"level": 5
+"level": 4
 },
 {
 "source": "critic",
 "target": "crítico",
-"level": 5
+"level": 4
 },
 {
 "source": "anatomy",
 "target": "anatomía",
-"level": 5
-},
-{
-"source": "milky",
-"target": "lechoso",
-"level": 5
+"level": 4
 },
 {
 "source": "premiere",
 "target": "estreno",
-"level": 5
-},
-{
-"source": "glamorous",
-"target": "glamuroso",
-"level": 5
+"level": 4
 },
 {
 "source": "threshold",
 "target": "umbral",
-"level": 5
+"level": 4
 },
 {
 "source": "fossil",
 "target": "fósil",
-"level": 5
+"level": 4
 },
 {
 "source": "resurrection",
 "target": "resurrección",
-"level": 5
+"level": 4
 },
 {
 "source": "rejection",
 "target": "rechazo",
-"level": 5
+"level": 4
 },
 {
 "source": "clutch",
 "target": "embrague",
-"level": 5
+"level": 4
 },
 {
 "source": "fusion",
 "target": "fusión",
-"level": 5
+"level": 4
 },
 {
 "source": "lighthouse",
 "target": "faro",
-"level": 5
+"level": 4
 },
 {
 "source": "chronic",
 "target": "crónico",
-"level": 5
+"level": 4
 },
 {
 "source": "paddle",
 "target": "pala",
-"level": 5
+"level": 4
 },
 {
 "source": "ingredient",
 "target": "ingrediente",
-"level": 5
+"level": 4
 },
 {
 "source": "sexuality",
 "target": "sexualidad",
-"level": 5
+"level": 4
 },
 {
 "source": "cadet",
 "target": "cadete",
-"level": 5
-},
-{
-"source": "revenue",
-"target": "rédito",
-"level": 5
+"level": 4
 },
 {
 "source": "user",
 "target": "usuario",
-"level": 5
+"level": 4
 },
 {
 "source": "correction",
 "target": "corrección",
-"level": 5
+"level": 4
 },
 {
 "source": "witchcraft",
 "target": "brujería",
-"level": 5
+"level": 4
 },
 {
 "source": "symphony",
 "target": "sinfonía",
-"level": 5
+"level": 4
 },
 {
 "source": "traumatic",
 "target": "traumático",
-"level": 5
+"level": 4
 },
 {
 "source": "negotiation",
 "target": "negociación",
-"level": 5
+"level": 4
 },
 {
 "source": "despicable",
 "target": "despreciable",
-"level": 5
+"level": 4
 },
 {
 "source": "bruise",
 "target": "cardenal",
-"level": 5
+"level": 4
 },
 {
 "source": "cognac",
 "target": "coñac",
-"level": 5
+"level": 4
 },
 {
 "source": "imbecile",
 "target": "imbécil",
-"level": 5
+"level": 4
 },
 {
 "source": "lair",
 "target": "guarida",
-"level": 5
+"level": 4
 },
 {
 "source": "stepfather",
 "target": "padrastro",
-"level": 5
+"level": 4
 },
 {
 "source": "crisp",
 "target": "crujiente",
-"level": 5
+"level": 4
 },
 {
 "source": "canteen",
 "target": "cantimplora",
-"level": 5
+"level": 4
 },
 {
 "source": "credibility",
 "target": "credibilidad",
-"level": 5
-},
-{
-"source": "enthusiastic",
-"target": "entusiástico",
-"level": 5
+"level": 4
 },
 {
 "source": "cork",
 "target": "corcho",
-"level": 5
+"level": 4
 },
 {
 "source": "bladder",
 "target": "vejiga",
-"level": 5
+"level": 4
 },
 {
 "source": "caretaker",
 "target": "portero",
-"level": 5
+"level": 4
 },
 {
 "source": "grape",
 "target": "uva",
-"level": 5
+"level": 4
 },
 {
 "source": "poetic",
 "target": "poético",
-"level": 5
+"level": 4
 },
 {
 "source": "composition",
 "target": "composición",
-"level": 5
-},
-{
-"source": "wrench",
-"target": "llave",
-"level": 5
+"level": 4
 },
 {
 "source": "napkin",
 "target": "servilleta",
-"level": 5
-},
-{
-"source": "muddy",
-"target": "barroso",
-"level": 5
+"level": 4
 },
 {
 "source": "solemn",
 "target": "solemne",
-"level": 5
+"level": 4
 },
 {
 "source": "fragrance",
 "target": "fragancia",
-"level": 5
+"level": 4
 },
 {
 "source": "meadow",
 "target": "prado",
-"level": 5
+"level": 4
 },
 {
 "source": "refugee",
 "target": "refugiado",
-"level": 5
+"level": 4
 },
 {
 "source": "interpretation",
 "target": "interpretación",
-"level": 5
+"level": 4
 },
 {
 "source": "incomplete",
 "target": "incompleto",
-"level": 5
+"level": 4
 },
 {
 "source": "dilemma",
 "target": "dilema",
-"level": 5
+"level": 4
 },
 {
 "source": "hairdresser",
 "target": "peluquero",
-"level": 5
+"level": 4
 },
 {
 "source": "examiner",
 "target": "examinador",
-"level": 5
+"level": 4
 },
 {
 "source": "meditation",
 "target": "meditación",
-"level": 5
-},
-{
-"source": "bulk",
-"target": "grueso",
-"level": 5
+"level": 4
 },
 {
 "source": "staircase",
 "target": "escalera",
-"level": 5
+"level": 4
 },
 {
 "source": "plaster",
 "target": "yeso",
-"level": 5
+"level": 4
 },
 {
 "source": "fraternity",
 "target": "fraternidad",
-"level": 5
+"level": 4
 },
 {
 "source": "birdie",
 "target": "pajarito",
-"level": 5
+"level": 4
 },
 {
 "source": "volcanic",
 "target": "volcánico",
-"level": 5
+"level": 4
 },
 {
 "source": "commerce",
 "target": "comercio",
-"level": 5
+"level": 4
 },
 {
 "source": "precaution",
 "target": "precaución",
-"level": 5
+"level": 4
 },
 {
 "source": "printer",
 "target": "impresora",
-"level": 5
-},
-{
-"source": "transcript",
-"target": "transcripción",
-"level": 5
+"level": 4
 },
 {
 "source": "sentiment",
 "target": "sentimiento",
-"level": 5
+"level": 4
 },
 {
 "source": "pea",
 "target": "guisante",
-"level": 5
+"level": 4
 },
 {
 "source": "hare",
 "target": "liebre",
-"level": 5
-},
-{
-"source": "cartwright",
-"target": "carretero",
-"level": 5
+"level": 4
 },
 {
 "source": "uncertain",
 "target": "incierto",
-"level": 5
+"level": 4
 },
 {
 "source": "tit",
 "target": "teta",
-"level": 5
+"level": 4
 },
 {
 "source": "patriot",
 "target": "patriota",
-"level": 5
+"level": 4
 },
 {
 "source": "lettuce",
 "target": "lechuga",
-"level": 5
+"level": 4
 },
 {
 "source": "boredom",
 "target": "aburrimiento",
-"level": 5
+"level": 4
 },
 {
 "source": "tolerance",
 "target": "tolerancia",
-"level": 5
+"level": 4
 },
 {
 "source": "seller",
 "target": "vendedor",
-"level": 5
+"level": 4
 },
 {
 "source": "dart",
 "target": "dardo",
-"level": 5
+"level": 4
 },
 {
 "source": "acceptance",
 "target": "aceptación",
-"level": 5
+"level": 4
 },
 {
 "source": "instruction",
 "target": "instrucción",
-"level": 5
+"level": 4
 },
 {
 "source": "efficiency",
 "target": "eficiencia",
-"level": 5
+"level": 4
 },
 {
 "source": "authorization",
 "target": "autorización",
-"level": 5
+"level": 4
 },
 {
 "source": "pancake",
 "target": "panqueque",
-"level": 5
+"level": 4
 },
 {
 "source": "crater",
 "target": "cráter",
-"level": 5
+"level": 4
 },
 {
 "source": "stability",
 "target": "estabilidad",
-"level": 5
+"level": 4
 },
 {
 "source": "flea",
 "target": "pulga",
-"level": 5
+"level": 4
 },
 {
 "source": "fatso",
 "target": "gordinflón",
-"level": 5
+"level": 4
 },
 {
 "source": "uranium",
 "target": "uranio",
-"level": 5
+"level": 4
 },
 {
 "source": "cone",
 "target": "cono",
-"level": 5
+"level": 4
 },
 {
 "source": "extinction",
 "target": "extinción",
-"level": 5
+"level": 4
 },
 {
 "source": "equality",
 "target": "igualdad",
-"level": 5
+"level": 4
 },
 {
 "source": "communism",
 "target": "comunismo",
-"level": 5
+"level": 4
 },
 {
 "source": "sparrow",
 "target": "gorrión",
-"level": 5
+"level": 4
 },
 {
 "source": "turd",
 "target": "mojón",
-"level": 5
+"level": 4
 },
 {
 "source": "melon",
 "target": "melón",
-"level": 5
+"level": 4
 },
 {
 "source": "domain",
 "target": "dominio",
-"level": 5
+"level": 4
 },
 {
 "source": "profitable",
 "target": "rentable",
-"level": 5
+"level": 4
 },
 {
 "source": "productive",
 "target": "productivo",
-"level": 5
+"level": 4
 },
 {
 "source": "capitol",
 "target": "capitolio",
-"level": 5
+"level": 4
 },
 {
 "source": "leisure",
 "target": "ocio",
-"level": 5
+"level": 4
 },
 {
 "source": "vitamin",
 "target": "vitamina",
-"level": 5
-},
-{
-"source": "boar",
-"target": "verraco",
-"level": 5
+"level": 4
 },
 {
 "source": "dandy",
 "target": "dandi",
-"level": 5
+"level": 4
 },
 {
 "source": "dreamer",
 "target": "soñador",
-"level": 5
+"level": 4
 },
 {
 "source": "nightingale",
 "target": "ruiseñor",
-"level": 5
+"level": 4
 },
 {
 "source": "influential",
 "target": "influyente",
-"level": 5
+"level": 4
 },
 {
 "source": "skunk",
 "target": "mofeta",
-"level": 5
+"level": 4
 },
 {
 "source": "communion",
 "target": "comunión",
-"level": 5
+"level": 4
 },
 {
 "source": "sphere",
 "target": "esfera",
-"level": 5
+"level": 4
 },
 {
 "source": "anomaly",
 "target": "anomalía",
-"level": 5
+"level": 4
 },
 {
 "source": "outlaw",
 "target": "forajido",
-"level": 5
+"level": 4
 },
 {
 "source": "mid",
 "target": "medio",
-"level": 5
+"level": 4
 },
 {
 "source": "subtitle",
 "target": "subtítulo",
-"level": 5
+"level": 4
 },
 {
 "source": "shortage",
 "target": "escasez",
-"level": 5
+"level": 4
 },
 {
 "source": "disrespectful",
 "target": "irrespetuoso",
-"level": 5
+"level": 4
 },
 {
 "source": "consulate",
 "target": "consulado",
-"level": 5
+"level": 4
 },
 {
 "source": "scalpel",
 "target": "escalpelo",
-"level": 5
+"level": 4
 },
 {
 "source": "texture",
 "target": "textura",
-"level": 5
+"level": 4
 },
 {
 "source": "conquest",
@@ -9747,11 +9017,6 @@
 {
 "source": "stepmother",
 "target": "madrastra",
-"level": 5
-},
-{
-"source": "marrow",
-"target": "tuétano",
 "level": 5
 },
 {
@@ -9810,18 +9075,8 @@
 "level": 5
 },
 {
-"source": "pasha",
-"target": "pachá",
-"level": 5
-},
-{
 "source": "extortion",
 "target": "extorsión",
-"level": 5
-},
-{
-"source": "lupin",
-"target": "altramuz",
 "level": 5
 },
 {
@@ -9885,11 +9140,6 @@
 "level": 5
 },
 {
-"source": "metropolis",
-"target": "metrópoli",
-"level": 5
-},
-{
 "source": "tendency",
 "target": "tendencia",
 "level": 5
@@ -9922,16 +9172,6 @@
 {
 "source": "duration",
 "target": "duración",
-"level": 5
-},
-{
-"source": "heater",
-"target": "calefactor",
-"level": 5
-},
-{
-"source": "ordeal",
-"target": "ordalía",
 "level": 5
 },
 {
@@ -9995,11 +9235,6 @@
 "level": 5
 },
 {
-"source": "nipple",
-"target": "pezón",
-"level": 5
-},
-{
 "source": "vivid",
 "target": "vívido",
 "level": 5
@@ -10017,11 +9252,6 @@
 {
 "source": "unicorn",
 "target": "unicornio",
-"level": 5
-},
-{
-"source": "noose",
-"target": "dogal",
 "level": 5
 },
 {
@@ -10060,18 +9290,8 @@
 "level": 5
 },
 {
-"source": "wanker",
-"target": "pajero",
-"level": 5
-},
-{
 "source": "graffiti",
 "target": "grafiti",
-"level": 5
-},
-{
-"source": "linen",
-"target": "lino",
 "level": 5
 },
 {
@@ -10087,11 +9307,6 @@
 {
 "source": "distinction",
 "target": "distinción",
-"level": 5
-},
-{
-"source": "reluctant",
-"target": "renitente",
 "level": 5
 },
 {
@@ -10192,16 +9407,6 @@
 {
 "source": "confrontation",
 "target": "confrontación",
-"level": 5
-},
-{
-"source": "trustworthy",
-"target": "fidedigno",
-"level": 5
-},
-{
-"source": "coaster",
-"target": "posavasos",
 "level": 5
 },
 {
@@ -10321,7 +9526,7 @@
 },
 {
 "source": "diver",
-"target": "buceador",
+"target": "buzo",
 "level": 5
 },
 {
@@ -10510,11 +9715,6 @@
 "level": 5
 },
 {
-"source": "gravitational",
-"target": "gravitatorio",
-"level": 5
-},
-{
 "source": "sodium",
 "target": "sodio",
 "level": 5
@@ -10605,11 +9805,6 @@
 "level": 5
 },
 {
-"source": "scarce",
-"target": "escaso",
-"level": 5
-},
-{
 "source": "internship",
 "target": "prácticas",
 "level": 5
@@ -10617,11 +9812,6 @@
 {
 "source": "interviewer",
 "target": "entrevistador",
-"level": 5
-},
-{
-"source": "futile",
-"target": "fútil",
 "level": 5
 },
 {
@@ -10790,11 +9980,6 @@
 "level": 5
 },
 {
-"source": "cushion",
-"target": "cojín",
-"level": 5
-},
-{
 "source": "cavity",
 "target": "cavidad",
 "level": 5
@@ -10832,6 +10017,11 @@
 {
 "source": "anarchy",
 "target": "anarquía",
+"level": 5
+},
+{
+"source": "touchy",
+"target": "quisquilloso",
 "level": 5
 },
 {
@@ -10875,18 +10065,8 @@
 "level": 5
 },
 {
-"source": "lifelong",
-"target": "vitalicio",
-"level": 5
-},
-{
 "source": "mythology",
 "target": "mitología",
-"level": 5
-},
-{
-"source": "rhythmic",
-"target": "rítmico",
 "level": 5
 },
 {
@@ -10950,6 +10130,11 @@
 "level": 5
 },
 {
+"source": "energetic",
+"target": "energético",
+"level": 5
+},
+{
 "source": "nauseous",
 "target": "nauseabundo",
 "level": 5
@@ -10967,11 +10152,6 @@
 {
 "source": "prestige",
 "target": "prestigio",
-"level": 5
-},
-{
-"source": "nausea",
-"target": "náusea",
 "level": 5
 },
 {
@@ -10997,6 +10177,11 @@
 {
 "source": "coalition",
 "target": "coalición",
+"level": 5
+},
+{
+"source": "dishwasher",
+"target": "lavavajillas",
 "level": 5
 },
 {
@@ -11042,16 +10227,6 @@
 {
 "source": "caste",
 "target": "casta",
-"level": 5
-},
-{
-"source": "treachery",
-"target": "alevosía",
-"level": 5
-},
-{
-"source": "goblin",
-"target": "trasgo",
 "level": 5
 },
 {
@@ -11135,43 +10310,13 @@
 "level": 5
 },
 {
-"source": "pager",
-"target": "mensáfono",
-"level": 5
-},
-{
-"source": "stumble",
-"target": "tropezón",
-"level": 5
-},
-{
-"source": "stump",
-"target": "tocón",
-"level": 5
-},
-{
 "source": "insolent",
 "target": "insolente",
 "level": 5
 },
 {
-"source": "ore",
-"target": "mena",
-"level": 5
-},
-{
-"source": "elusive",
-"target": "huidizo",
-"level": 5
-},
-{
 "source": "harmful",
 "target": "perjudicial",
-"level": 5
-},
-{
-"source": "pun",
-"target": "calambur",
 "level": 5
 },
 {
@@ -11187,11 +10332,6 @@
 {
 "source": "stingy",
 "target": "tacaño",
-"level": 5
-},
-{
-"source": "shah",
-"target": "sah",
 "level": 5
 },
 {
@@ -11280,11 +10420,6 @@
 "level": 5
 },
 {
-"source": "trifle",
-"target": "nadería",
-"level": 5
-},
-{
 "source": "snail",
 "target": "caracol",
 "level": 5
@@ -11340,18 +10475,8 @@
 "level": 5
 },
 {
-"source": "pottery",
-"target": "alfarería",
-"level": 5
-},
-{
 "source": "monarch",
 "target": "monarca",
-"level": 5
-},
-{
-"source": "narrative",
-"target": "narrativa",
 "level": 5
 },
 {
@@ -11367,16 +10492,6 @@
 {
 "source": "diversity",
 "target": "diversidad",
-"level": 5
-},
-{
-"source": "shabby",
-"target": "zarrapastroso",
-"level": 5
-},
-{
-"source": "overrated",
-"target": "sobreestimado",
 "level": 5
 },
 {
@@ -11397,11 +10512,6 @@
 {
 "source": "caramel",
 "target": "caramelo",
-"level": 5
-},
-{
-"source": "stormy",
-"target": "tempestuoso",
 "level": 5
 },
 {
@@ -11455,11 +10565,6 @@
 "level": 5
 },
 {
-"source": "plank",
-"target": "tablón",
-"level": 5
-},
-{
 "source": "senile",
 "target": "senil",
 "level": 5
@@ -11505,16 +10610,6 @@
 "level": 5
 },
 {
-"source": "gill",
-"target": "branquia",
-"level": 5
-},
-{
-"source": "handicap",
-"target": "hándicap",
-"level": 5
-},
-{
 "source": "disciplinary",
 "target": "disciplinario",
 "level": 5
@@ -11537,6 +10632,11 @@
 {
 "source": "projection",
 "target": "proyección",
+"level": 5
+},
+{
+"source": "horseman",
+"target": "jinete",
 "level": 5
 },
 {
@@ -11690,11 +10790,6 @@
 "level": 5
 },
 {
-"source": "macaroni",
-"target": "macarrón",
-"level": 5
-},
-{
 "source": "rigid",
 "target": "rígido",
 "level": 5
@@ -11737,6 +10832,11 @@
 {
 "source": "conception",
 "target": "concepción",
+"level": 5
+},
+{
+"source": "ruckus",
+"target": "bullicio",
 "level": 5
 },
 {
@@ -11860,11 +10960,6 @@
 "level": 5
 },
 {
-"source": "frown",
-"target": "zuño",
-"level": 5
-},
-{
 "source": "exhaustion",
 "target": "agotamiento",
 "level": 5
@@ -11882,11 +10977,6 @@
 {
 "source": "technological",
 "target": "tecnológico",
-"level": 5
-},
-{
-"source": "myrtle",
-"target": "mirto",
 "level": 5
 },
 {
@@ -11965,16 +11055,6 @@
 "level": 5
 },
 {
-"source": "morbid",
-"target": "mórbido",
-"level": 5
-},
-{
-"source": "disagreement",
-"target": "desavenencia",
-"level": 5
-},
-{
 "source": "optimism",
 "target": "optimismo",
 "level": 5
@@ -12015,11 +11095,6 @@
 "level": 5
 },
 {
-"source": "customary",
-"target": "consuetudinario",
-"level": 5
-},
-{
 "source": "simplicity",
 "target": "simplicidad",
 "level": 5
@@ -12045,6 +11120,11 @@
 "level": 5
 },
 {
+"source": "blueberry",
+"target": "arándano",
+"level": 5
+},
+{
 "source": "geometry",
 "target": "geometría",
 "level": 5
@@ -12055,6 +11135,11 @@
 "level": 5
 },
 {
+"source": "fertilizer",
+"target": "fertilizante",
+"level": 5
+},
+{
 "source": "helium",
 "target": "helio",
 "level": 5
@@ -12062,11 +11147,6 @@
 {
 "source": "evident",
 "target": "evidente",
-"level": 5
-},
-{
-"source": "coastal",
-"target": "costanero",
 "level": 5
 },
 {
@@ -12082,11 +11162,6 @@
 {
 "source": "homage",
 "target": "homenaje",
-"level": 5
-},
-{
-"source": "devious",
-"target": "sinuoso",
 "level": 5
 },
 {
@@ -12122,11 +11197,6 @@
 {
 "source": "coupon",
 "target": "cupón",
-"level": 5
-},
-{
-"source": "utility",
-"target": "utilidad",
 "level": 5
 },
 {
@@ -12167,11 +11237,6 @@
 {
 "source": "negligence",
 "target": "negligencia",
-"level": 5
-},
-{
-"source": "bellows",
-"target": "fuelle",
 "level": 5
 },
 {
@@ -12235,11 +11300,6 @@
 "level": 5
 },
 {
-"source": "accommodation",
-"target": "acomodación",
-"level": 5
-},
-{
 "source": "partridge",
 "target": "perdiz",
 "level": 5
@@ -12250,8 +11310,8 @@
 "level": 5
 },
 {
-"source": "predicament",
-"target": "predicamento",
+"source": "malicious",
+"target": "malicioso",
 "level": 5
 },
 {
@@ -12312,21 +11372,6 @@
 {
 "source": "succession",
 "target": "sucesión",
-"level": 5
-},
-{
-"source": "atmospheric",
-"target": "atmosférico",
-"level": 5
-},
-{
-"source": "stride",
-"target": "tranco",
-"level": 5
-},
-{
-"source": "oval",
-"target": "óvalo",
 "level": 5
 },
 {
@@ -12415,16 +11460,6 @@
 "level": 5
 },
 {
-"source": "serenity",
-"target": "serenidad",
-"level": 5
-},
-{
-"source": "assurance",
-"target": "aseguramiento",
-"level": 5
-},
-{
 "source": "obsolete",
 "target": "obsoleto",
 "level": 5
@@ -12447,11 +11482,6 @@
 {
 "source": "bridegroom",
 "target": "novio",
-"level": 5
-},
-{
-"source": "defective",
-"target": "defectivo",
 "level": 5
 },
 {
@@ -12505,18 +11535,8 @@
 "level": 5
 },
 {
-"source": "infectious",
-"target": "infeccioso",
-"level": 5
-},
-{
 "source": "pious",
 "target": "pío",
-"level": 5
-},
-{
-"source": "bribery",
-"target": "cohecho",
 "level": 5
 },
 {
@@ -12545,16 +11565,6 @@
 "level": 5
 },
 {
-"source": "barbaric",
-"target": "barbárico",
-"level": 5
-},
-{
-"source": "thong",
-"target": "tanga",
-"level": 5
-},
-{
 "source": "elegance",
 "target": "elegancia",
 "level": 5
@@ -12567,11 +11577,6 @@
 {
 "source": "esteem",
 "target": "estima",
-"level": 5
-},
-{
-"source": "selfie",
-"target": "autofoto",
 "level": 5
 },
 {
@@ -12615,11 +11620,6 @@
 "level": 5
 },
 {
-"source": "ecstatic",
-"target": "extático",
-"level": 5
-},
-{
 "source": "typhoon",
 "target": "tifón",
 "level": 5
@@ -12660,11 +11660,6 @@
 "level": 5
 },
 {
-"source": "mockery",
-"target": "ludibrio",
-"level": 5
-},
-{
 "source": "migraine",
 "target": "migraña",
 "level": 5
@@ -12677,11 +11672,6 @@
 {
 "source": "casserole",
 "target": "cazuela",
-"level": 5
-},
-{
-"source": "lush",
-"target": "lozano",
 "level": 5
 },
 {
@@ -12745,11 +11735,6 @@
 "level": 5
 },
 {
-"source": "burr",
-"target": "rebaba",
-"level": 5
-},
-{
 "source": "rebellious",
 "target": "rebelde",
 "level": 5
@@ -12785,11 +11770,6 @@
 "level": 5
 },
 {
-"source": "birch",
-"target": "abedul",
-"level": 5
-},
-{
 "source": "incompetence",
 "target": "incompetencia",
 "level": 5
@@ -12807,11 +11787,6 @@
 {
 "source": "aviation",
 "target": "aviación",
-"level": 5
-},
-{
-"source": "linden",
-"target": "tilo",
 "level": 5
 },
 {
@@ -12872,11 +11847,6 @@
 {
 "source": "sociopath",
 "target": "sociópata",
-"level": 5
-},
-{
-"source": "crafty",
-"target": "pícaro",
 "level": 5
 },
 {
@@ -12955,11 +11925,6 @@
 "level": 5
 },
 {
-"source": "haze",
-"target": "calima",
-"level": 5
-},
-{
 "source": "bazaar",
 "target": "bazar",
 "level": 5
@@ -12967,16 +11932,6 @@
 {
 "source": "plutonium",
 "target": "plutonio",
-"level": 5
-},
-{
-"source": "asparagus",
-"target": "espárrago",
-"level": 5
-},
-{
-"source": "quagmire",
-"target": "tremedal",
 "level": 5
 },
 {
@@ -13015,6 +11970,11 @@
 "level": 5
 },
 {
+"source": "hectic",
+"target": "febril",
+"level": 5
+},
+{
 "source": "brewery",
 "target": "cervecería",
 "level": 5
@@ -13040,11 +12000,6 @@
 "level": 5
 },
 {
-"source": "ragged",
-"target": "andrajoso",
-"level": 5
-},
-{
 "source": "doctrine",
 "target": "doctrina",
 "level": 5
@@ -13052,11 +12007,6 @@
 {
 "source": "accessible",
 "target": "accesible",
-"level": 5
-},
-{
-"source": "sleet",
-"target": "aguanieve",
 "level": 5
 },
 {
@@ -13142,11 +12092,6 @@
 {
 "source": "imam",
 "target": "imán",
-"level": 5
-},
-{
-"source": "hustler",
-"target": "chapero",
 "level": 5
 },
 {
@@ -13340,11 +12285,6 @@
 "level": 5
 },
 {
-"source": "airway",
-"target": "aerovía",
-"level": 5
-},
-{
 "source": "propulsion",
 "target": "propulsión",
 "level": 5
@@ -13415,11 +12355,6 @@
 "level": 5
 },
 {
-"source": "equity",
-"target": "equidad",
-"level": 5
-},
-{
 "source": "brooch",
 "target": "broche",
 "level": 5
@@ -13455,11 +12390,6 @@
 "level": 5
 },
 {
-"source": "hoof",
-"target": "pezuña",
-"level": 5
-},
-{
 "source": "timetable",
 "target": "horario",
 "level": 5
@@ -13472,11 +12402,6 @@
 {
 "source": "demented",
 "target": "demente",
-"level": 5
-},
-{
-"source": "learner",
-"target": "aprendiente",
 "level": 5
 },
 {
@@ -13502,1232 +12427,1077 @@
 {
 "source": "hierarchy",
 "target": "jerarquía",
-"level": 6
+"level": 5
 },
 {
 "source": "acceleration",
 "target": "aceleración",
-"level": 6
+"level": 5
 },
 {
 "source": "seduction",
 "target": "seducción",
-"level": 6
+"level": 5
 },
 {
 "source": "trait",
 "target": "rasgo",
-"level": 6
+"level": 5
 },
 {
 "source": "chemotherapy",
 "target": "quimioterapia",
-"level": 6
+"level": 5
 },
 {
 "source": "cinematography",
 "target": "cinematografía",
-"level": 6
+"level": 5
 },
 {
 "source": "variation",
 "target": "variación",
-"level": 6
+"level": 5
 },
 {
 "source": "stellar",
 "target": "estelar",
-"level": 6
+"level": 5
 },
 {
 "source": "latitude",
 "target": "latitud",
-"level": 6
+"level": 5
 },
 {
 "source": "sledge",
 "target": "trineo",
-"level": 6
+"level": 5
 },
 {
 "source": "bumblebee",
 "target": "abejorro",
-"level": 6
+"level": 5
 },
 {
 "source": "ravine",
 "target": "barranco",
-"level": 6
+"level": 5
 },
 {
 "source": "heroism",
 "target": "heroísmo",
-"level": 6
+"level": 5
 },
 {
 "source": "benevolent",
 "target": "benévolo",
-"level": 6
+"level": 5
 },
 {
 "source": "deity",
 "target": "deidad",
-"level": 6
+"level": 5
 },
 {
 "source": "distributor",
 "target": "distribuidor",
-"level": 6
+"level": 5
 },
 {
 "source": "hype",
 "target": "bombo",
-"level": 6
+"level": 5
 },
 {
 "source": "dubious",
 "target": "dudoso",
-"level": 6
+"level": 5
 },
 {
 "source": "mammal",
 "target": "mamífero",
-"level": 6
+"level": 5
 },
 {
 "source": "bubbly",
 "target": "burbujeante",
-"level": 6
+"level": 5
 },
 {
 "source": "explicit",
 "target": "explícito",
-"level": 6
+"level": 5
 },
 {
 "source": "nicotine",
 "target": "nicotina",
-"level": 6
-},
-{
-"source": "mantis",
-"target": "santateresa",
-"level": 6
+"level": 5
 },
 {
 "source": "consecutive",
 "target": "consecutivo",
-"level": 6
-},
-{
-"source": "trough",
-"target": "abrevadero",
-"level": 6
+"level": 5
 },
 {
 "source": "chameleon",
 "target": "camaleón",
-"level": 6
+"level": 5
 },
 {
 "source": "rodent",
 "target": "roedor",
-"level": 6
+"level": 5
 },
 {
 "source": "measles",
 "target": "sarampión",
-"level": 6
+"level": 5
 },
 {
 "source": "gnome",
 "target": "gnomo",
-"level": 6
+"level": 5
 },
 {
 "source": "vocation",
 "target": "vocación",
-"level": 6
+"level": 5
 },
 {
 "source": "infidelity",
 "target": "infidelidad",
-"level": 6
+"level": 5
 },
 {
 "source": "nugget",
 "target": "pepita",
-"level": 6
+"level": 5
 },
 {
 "source": "dialysis",
 "target": "diálisis",
-"level": 6
+"level": 5
 },
 {
 "source": "lineage",
 "target": "linaje",
-"level": 6
+"level": 5
 },
 {
 "source": "polygraph",
 "target": "polígrafo",
-"level": 6
+"level": 5
 },
 {
 "source": "hemorrhage",
 "target": "hemorragia",
-"level": 6
+"level": 5
 },
 {
 "source": "meticulous",
 "target": "meticuloso",
-"level": 6
+"level": 5
 },
 {
 "source": "fir",
 "target": "abeto",
-"level": 6
-},
-{
-"source": "roadside",
-"target": "arcén",
-"level": 6
+"level": 5
 },
 {
 "source": "prodigy",
 "target": "prodigio",
-"level": 6
+"level": 5
 },
 {
 "source": "kerosene",
 "target": "queroseno",
-"level": 6
+"level": 5
 },
 {
 "source": "slaughterhouse",
 "target": "matadero",
-"level": 6
+"level": 5
 },
 {
 "source": "whirlwind",
 "target": "torbellino",
-"level": 6
-},
-{
-"source": "detachment",
-"target": "desapego",
-"level": 6
+"level": 5
 },
 {
 "source": "fragrant",
 "target": "fragante",
-"level": 6
+"level": 5
 },
 {
 "source": "faction",
 "target": "facción",
-"level": 6
+"level": 5
 },
 {
 "source": "hairstyle",
 "target": "peinado",
-"level": 6
-},
-{
-"source": "briefs",
-"target": "calzoncillo",
-"level": 6
+"level": 5
 },
 {
 "source": "devastation",
 "target": "devastación",
-"level": 6
-},
-{
-"source": "lumpy",
-"target": "grumoso",
-"level": 6
+"level": 5
 },
 {
 "source": "podium",
 "target": "podio",
-"level": 6
+"level": 5
 },
 {
 "source": "pulmonary",
 "target": "pulmonar",
-"level": 6
+"level": 5
 },
 {
 "source": "carousel",
 "target": "carrusel",
-"level": 6
+"level": 5
 },
 {
 "source": "diagram",
 "target": "diagrama",
-"level": 6
+"level": 5
 },
 {
 "source": "compulsive",
 "target": "compulsivo",
-"level": 6
+"level": 5
 },
 {
 "source": "proverb",
 "target": "proverbio",
-"level": 6
+"level": 5
 },
 {
 "source": "dynamics",
 "target": "dinámica",
-"level": 6
+"level": 5
 },
 {
 "source": "conservatory",
 "target": "conservatorio",
-"level": 6
-},
-{
-"source": "cognitive",
-"target": "cognitivo",
-"level": 6
+"level": 5
 },
 {
 "source": "biologist",
 "target": "biólogo",
-"level": 6
+"level": 5
 },
 {
 "source": "elm",
 "target": "olmo",
-"level": 6
-},
-{
-"source": "conspicuous",
-"target": "conspicuo",
-"level": 6
+"level": 5
 },
 {
 "source": "omelette",
 "target": "tortilla",
-"level": 6
+"level": 5
 },
 {
 "source": "cipher",
 "target": "cifra",
-"level": 6
-},
-{
-"source": "affidavit",
-"target": "affidávit",
-"level": 6
-},
-{
-"source": "anthrax",
-"target": "carbunco",
-"level": 6
-},
-{
-"source": "shipyard",
-"target": "atarazana",
-"level": 6
+"level": 5
 },
 {
 "source": "adjacent",
 "target": "adyacente",
-"level": 6
+"level": 5
 },
 {
 "source": "mannequin",
 "target": "maniquí",
-"level": 6
+"level": 5
 },
 {
 "source": "carp",
 "target": "carpa",
-"level": 6
+"level": 5
 },
 {
 "source": "unofficial",
 "target": "extraoficial",
-"level": 6
+"level": 5
 },
 {
 "source": "renovation",
 "target": "renovación",
-"level": 6
+"level": 5
 },
 {
 "source": "raffle",
 "target": "rifa",
-"level": 6
+"level": 5
 },
 {
 "source": "sulfur",
 "target": "azufre",
-"level": 6
+"level": 5
 },
 {
-"source": "mead",
-"target": "hidromiel",
-"level": 6
+"source": "contraption",
+"target": "artilugio",
+"level": 5
 },
 {
 "source": "stairway",
 "target": "escalera",
-"level": 6
+"level": 5
 },
 {
 "source": "manifesto",
 "target": "manifiesto",
-"level": 6
+"level": 5
 },
 {
 "source": "entourage",
 "target": "séquito",
-"level": 6
+"level": 5
 },
 {
 "source": "acquisition",
 "target": "adquisición",
-"level": 6
+"level": 5
 },
 {
 "source": "pubic",
 "target": "púbico",
-"level": 6
+"level": 5
 },
 {
 "source": "defiant",
 "target": "desafiante",
-"level": 6
+"level": 5
 },
 {
 "source": "utopia",
 "target": "utopía",
-"level": 6
+"level": 5
 },
 {
 "source": "gauze",
 "target": "gasa",
-"level": 6
+"level": 5
 },
 {
 "source": "archaeological",
 "target": "arqueológico",
-"level": 6
+"level": 5
 },
 {
 "source": "lucid",
 "target": "lúcido",
-"level": 6
+"level": 5
 },
 {
 "source": "preservation",
 "target": "preservación",
-"level": 6
-},
-{
-"source": "ornament",
-"target": "ornamento",
-"level": 6
+"level": 5
 },
 {
 "source": "scrutiny",
 "target": "escrutinio",
-"level": 6
+"level": 5
 },
 {
 "source": "invoice",
 "target": "factura",
-"level": 6
+"level": 5
 },
 {
 "source": "alms",
 "target": "limosna",
-"level": 6
+"level": 5
 },
 {
 "source": "domino",
 "target": "dominó",
-"level": 6
+"level": 5
 },
 {
 "source": "devout",
 "target": "devoto",
-"level": 6
-},
-{
-"source": "architectural",
-"target": "arquitectónico",
-"level": 6
+"level": 5
 },
 {
 "source": "crunchy",
 "target": "crujiente",
-"level": 6
-},
-{
-"source": "knuckle",
-"target": "nudillo",
-"level": 6
+"level": 5
 },
 {
 "source": "abundant",
 "target": "abundante",
-"level": 6
+"level": 5
 },
 {
 "source": "redundant",
 "target": "redundante",
-"level": 6
+"level": 5
 },
 {
 "source": "superiority",
 "target": "superioridad",
-"level": 6
+"level": 5
 },
 {
 "source": "cocoon",
 "target": "capullo",
-"level": 6
+"level": 5
 },
 {
 "source": "thinker",
 "target": "pensador",
-"level": 6
+"level": 5
 },
 {
 "source": "galley",
 "target": "galera",
-"level": 6
+"level": 5
 },
 {
 "source": "reproduction",
 "target": "reproducción",
-"level": 6
-},
-{
-"source": "barrister",
-"target": "legalista",
-"level": 6
-},
-{
-"source": "shroud",
-"target": "obenque",
-"level": 6
+"level": 5
 },
 {
 "source": "stimulation",
 "target": "estimulación",
-"level": 6
+"level": 5
 },
 {
 "source": "realization",
 "target": "realización",
-"level": 6
+"level": 5
 },
 {
 "source": "tolerant",
 "target": "tolerante",
-"level": 6
+"level": 5
 },
 {
 "source": "jackal",
 "target": "chacal",
-"level": 6
+"level": 5
 },
 {
 "source": "odyssey",
 "target": "odisea",
-"level": 6
+"level": 5
 },
 {
 "source": "premonition",
 "target": "premonición",
-"level": 6
+"level": 5
 },
 {
 "source": "psychiatry",
 "target": "psiquiatría",
-"level": 6
+"level": 5
 },
 {
 "source": "adaptation",
 "target": "adaptación",
-"level": 6
+"level": 5
 },
 {
 "source": "quail",
 "target": "codorniz",
-"level": 6
+"level": 5
 },
 {
 "source": "robust",
 "target": "robusto",
-"level": 6
+"level": 5
 },
 {
 "source": "deduction",
 "target": "deducción",
-"level": 6
+"level": 5
 },
 {
 "source": "impolite",
 "target": "descortés",
-"level": 6
+"level": 5
 },
 {
 "source": "mundane",
 "target": "mundano",
-"level": 6
+"level": 5
 },
 {
 "source": "propeller",
 "target": "hélice",
-"level": 6
+"level": 5
 },
 {
 "source": "bloodthirsty",
 "target": "sanguinario",
-"level": 6
+"level": 5
 },
 {
 "source": "viceroy",
 "target": "virrey",
-"level": 6
+"level": 5
 },
 {
 "source": "pedestrian",
 "target": "peatón",
-"level": 6
+"level": 5
 },
 {
 "source": "consistency",
 "target": "consistencia",
-"level": 6
+"level": 5
 },
 {
 "source": "relativity",
 "target": "relatividad",
-"level": 6
+"level": 5
 },
 {
 "source": "psychosis",
 "target": "psicosis",
-"level": 6
-},
-{
-"source": "rhetorical",
-"target": "retórico",
-"level": 6
-},
-{
-"source": "famished",
-"target": "famélico",
-"level": 6
+"level": 5
 },
 {
 "source": "distortion",
 "target": "distorsión",
-"level": 6
+"level": 5
 },
 {
 "source": "bureaucracy",
 "target": "burocracia",
-"level": 6
+"level": 5
 },
 {
 "source": "pamphlet",
 "target": "panfleto",
-"level": 6
-},
-{
-"source": "frigid",
-"target": "frígido",
-"level": 6
+"level": 5
 },
 {
 "source": "creamy",
 "target": "cremoso",
-"level": 6
+"level": 5
 },
 {
 "source": "seductive",
 "target": "seductor",
-"level": 6
+"level": 5
 },
 {
 "source": "reverence",
 "target": "reverencia",
-"level": 6
+"level": 5
 },
 {
 "source": "audacity",
 "target": "audacia",
-"level": 6
+"level": 5
 },
 {
 "source": "cadaver",
 "target": "cadáver",
-"level": 6
+"level": 5
 },
 {
 "source": "hydraulic",
 "target": "hidráulico",
-"level": 6
+"level": 5
 },
 {
 "source": "calculus",
 "target": "cálculo",
-"level": 6
+"level": 5
 },
 {
 "source": "cultured",
 "target": "cultivado",
-"level": 6
+"level": 5
 },
 {
 "source": "cartridge",
 "target": "cartucho",
-"level": 6
+"level": 5
 },
 {
 "source": "unhappiness",
 "target": "infelicidad",
-"level": 6
+"level": 5
 },
 {
 "source": "continuity",
 "target": "continuidad",
-"level": 6
+"level": 5
 },
 {
 "source": "enmity",
 "target": "enemistad",
-"level": 6
-},
-{
-"source": "staple",
-"target": "grapa",
-"level": 6
+"level": 5
 },
 {
 "source": "molecule",
 "target": "molécula",
-"level": 6
+"level": 5
 },
 {
 "source": "synagogue",
 "target": "sinagoga",
-"level": 6
-},
-{
-"source": "articulate",
-"target": "elocuente",
-"level": 6
+"level": 5
 },
 {
 "source": "therapeutic",
 "target": "terapéutico",
-"level": 6
+"level": 5
 },
 {
 "source": "coordination",
 "target": "coordinación",
-"level": 6
+"level": 5
 },
 {
 "source": "uncontrollable",
 "target": "incontrolable",
-"level": 6
+"level": 5
 },
 {
 "source": "limestone",
 "target": "caliza",
-"level": 6
+"level": 5
 },
 {
 "source": "avenger",
 "target": "vengador",
-"level": 6
+"level": 5
 },
 {
 "source": "mishap",
 "target": "percance",
-"level": 6
+"level": 5
 },
 {
 "source": "intimidation",
 "target": "intimidación",
-"level": 6
+"level": 5
 },
 {
 "source": "limitless",
 "target": "ilimitado",
-"level": 6
+"level": 5
 },
 {
 "source": "dildo",
 "target": "consolador",
-"level": 6
+"level": 5
 },
 {
 "source": "contingency",
 "target": "contingencia",
-"level": 6
+"level": 5
 },
 {
 "source": "otter",
 "target": "nutria",
-"level": 6
+"level": 5
 },
 {
 "source": "eminent",
 "target": "eminente",
-"level": 6
+"level": 5
 },
 {
 "source": "remainder",
 "target": "resto",
-"level": 6
+"level": 5
 },
 {
 "source": "strangulation",
 "target": "estrangulación",
-"level": 6
-},
-{
-"source": "sanitation",
-"target": "saneamiento",
-"level": 6
+"level": 5
 },
 {
 "source": "vulnerability",
 "target": "vulnerabilidad",
-"level": 6
+"level": 5
 },
 {
 "source": "citadel",
 "target": "ciudadela",
-"level": 6
+"level": 5
 },
 {
 "source": "undefeated",
 "target": "invicto",
-"level": 6
+"level": 5
 },
 {
 "source": "truffle",
 "target": "trufa",
-"level": 6
+"level": 5
 },
 {
 "source": "stork",
 "target": "cigüeña",
-"level": 6
+"level": 5
 },
 {
 "source": "satanic",
 "target": "satánico",
-"level": 6
+"level": 5
 },
 {
 "source": "yeast",
 "target": "levadura",
-"level": 6
+"level": 5
 },
 {
 "source": "avocado",
 "target": "aguacate",
-"level": 6
-},
-{
-"source": "imprint",
-"target": "impronta",
-"level": 6
+"level": 5
 },
 {
 "source": "coven",
 "target": "aquelarre",
-"level": 6
+"level": 5
 },
 {
 "source": "archangel",
 "target": "arcángel",
-"level": 6
+"level": 5
 },
 {
 "source": "occurrence",
 "target": "ocurrencia",
-"level": 6
+"level": 5
 },
 {
 "source": "menopause",
 "target": "menopausia",
-"level": 6
+"level": 5
 },
 {
 "source": "louse",
 "target": "piojo",
-"level": 6
-},
-{
-"source": "neutron",
-"target": "neutrón",
-"level": 6
+"level": 5
 },
 {
 "source": "cavern",
 "target": "caverna",
-"level": 6
+"level": 5
 },
 {
 "source": "calculator",
 "target": "calculadora",
-"level": 6
+"level": 5
 },
 {
 "source": "snout",
 "target": "hocico",
-"level": 6
+"level": 5
 },
 {
 "source": "rein",
 "target": "rienda",
-"level": 6
+"level": 5
 },
 {
 "source": "embryo",
 "target": "embrión",
-"level": 6
+"level": 5
 },
 {
 "source": "obituary",
 "target": "obituario",
-"level": 6
+"level": 5
 },
 {
 "source": "sensory",
 "target": "sensorial",
-"level": 6
+"level": 5
 },
 {
 "source": "pheasant",
 "target": "faisán",
-"level": 6
+"level": 5
 },
 {
 "source": "problematic",
 "target": "problemático",
-"level": 6
-},
-{
-"source": "oily",
-"target": "oleoso",
-"level": 6
-},
-{
-"source": "prejudiced",
-"target": "prejuiciado",
-"level": 6
-},
-{
-"source": "yam",
-"target": "ñame",
-"level": 6
+"level": 5
 },
 {
 "source": "masquerade",
 "target": "mascarada",
-"level": 6
+"level": 5
 },
 {
 "source": "maggot",
 "target": "gusano",
-"level": 6
+"level": 5
 },
 {
 "source": "nationality",
 "target": "nacionalidad",
-"level": 6
+"level": 5
 },
 {
 "source": "keel",
 "target": "quilla",
-"level": 6
+"level": 5
 },
 {
 "source": "hangman",
 "target": "verdugo",
-"level": 6
+"level": 5
 },
 {
 "source": "comma",
 "target": "coma",
-"level": 6
+"level": 5
 },
 {
 "source": "format",
 "target": "formato",
-"level": 6
+"level": 5
 },
 {
 "source": "hitman",
 "target": "sicario",
-"level": 6
+"level": 5
 },
 {
 "source": "censorship",
 "target": "censura",
-"level": 6
+"level": 5
 },
 {
 "source": "silhouette",
 "target": "silueta",
-"level": 6
+"level": 5
 },
 {
 "source": "impartial",
 "target": "imparcial",
-"level": 6
+"level": 5
 },
 {
 "source": "metabolism",
 "target": "metabolismo",
-"level": 6
+"level": 5
 },
 {
 "source": "astronomical",
 "target": "astronómico",
-"level": 6
-},
-{
-"source": "tabloid",
-"target": "tabloide",
-"level": 6
+"level": 5
 },
 {
 "source": "preschool",
 "target": "preescolar",
-"level": 6
+"level": 5
 },
 {
 "source": "heresy",
 "target": "herejía",
-"level": 6
+"level": 5
 },
 {
 "source": "astronomer",
 "target": "astrónomo",
-"level": 6
+"level": 5
 },
 {
 "source": "equator",
 "target": "ecuador",
-"level": 6
+"level": 5
 },
 {
 "source": "ecosystem",
 "target": "ecosistema",
-"level": 6
-},
-{
-"source": "nylon",
-"target": "nailon",
-"level": 6
+"level": 5
 },
 {
 "source": "hem",
 "target": "dobladillo",
-"level": 6
+"level": 5
 },
 {
 "source": "authenticity",
 "target": "autenticidad",
-"level": 6
+"level": 5
 },
 {
 "source": "tantrum",
 "target": "rabieta",
-"level": 6
+"level": 5
 },
 {
 "source": "bale",
 "target": "bala",
-"level": 6
+"level": 5
 },
 {
 "source": "clergy",
 "target": "clero",
-"level": 6
+"level": 5
 },
 {
 "source": "genome",
 "target": "genoma",
-"level": 6
+"level": 5
 },
 {
 "source": "diligence",
 "target": "diligencia",
-"level": 6
+"level": 5
 },
 {
 "source": "armpit",
 "target": "axila",
-"level": 6
+"level": 5
 },
 {
 "source": "adversity",
 "target": "adversidad",
-"level": 6
+"level": 5
 },
 {
 "source": "beneficiary",
 "target": "beneficiario",
-"level": 6
+"level": 5
 },
 {
 "source": "ozone",
 "target": "ozono",
-"level": 6
+"level": 5
 },
 {
 "source": "incomprehensible",
 "target": "incomprensible",
-"level": 6
+"level": 5
 },
 {
 "source": "compression",
 "target": "compresión",
-"level": 6
+"level": 5
 },
 {
 "source": "telepathy",
 "target": "telepatía",
-"level": 6
+"level": 5
 },
 {
 "source": "loudspeaker",
 "target": "altavoz",
-"level": 6
+"level": 5
 },
 {
 "source": "hyena",
 "target": "hiena",
-"level": 6
+"level": 5
 },
 {
 "source": "milkman",
 "target": "lechero",
-"level": 6
+"level": 5
 },
 {
 "source": "prevention",
 "target": "prevención",
-"level": 6
+"level": 5
 },
 {
 "source": "heretic",
 "target": "hereje",
-"level": 6
+"level": 5
 },
 {
 "source": "repression",
 "target": "represión",
-"level": 6
+"level": 5
 },
 {
 "source": "arithmetic",
 "target": "aritmética",
-"level": 6
+"level": 5
 },
 {
 "source": "interval",
 "target": "intervalo",
-"level": 6
+"level": 5
 },
 {
 "source": "geology",
 "target": "geología",
-"level": 6
+"level": 5
 },
 {
 "source": "subscription",
 "target": "suscripción",
-"level": 6
+"level": 5
 },
 {
 "source": "unintelligible",
 "target": "ininteligible",
-"level": 6
+"level": 5
 },
 {
 "source": "involuntary",
 "target": "involuntario",
-"level": 6
+"level": 5
 },
 {
 "source": "walrus",
 "target": "morsa",
-"level": 6
-},
-{
-"source": "annihilation",
-"target": "anihilación",
-"level": 6
+"level": 5
 },
 {
 "source": "firewall",
 "target": "cortafuegos",
-"level": 6
+"level": 5
 },
 {
 "source": "facade",
 "target": "fachada",
-"level": 6
+"level": 5
 },
 {
 "source": "quartet",
 "target": "cuarteto",
-"level": 6
+"level": 5
 },
 {
 "source": "silicone",
 "target": "silicona",
-"level": 6
+"level": 5
 },
 {
 "source": "epiphany",
 "target": "epifanía",
-"level": 6
+"level": 5
 },
 {
 "source": "motherhood",
 "target": "maternidad",
-"level": 6
+"level": 5
 },
 {
 "source": "flux",
 "target": "flujo",
-"level": 6
+"level": 5
 },
 {
 "source": "totem",
 "target": "tótem",
-"level": 6
+"level": 5
 },
 {
 "source": "pediatrician",
 "target": "pediatra",
-"level": 6
-},
-{
-"source": "tract",
-"target": "tracto",
-"level": 6
+"level": 5
 },
 {
 "source": "gland",
@@ -14800,11 +13570,6 @@
 "level": 6
 },
 {
-"source": "scavenger",
-"target": "carroñero",
-"level": 6
-},
-{
 "source": "crusader",
 "target": "cruzado",
 "level": 6
@@ -14825,18 +13590,8 @@
 "level": 6
 },
 {
-"source": "grocer",
-"target": "abacero",
-"level": 6
-},
-{
 "source": "winch",
 "target": "torno",
-"level": 6
-},
-{
-"source": "mongrel",
-"target": "zaguate",
 "level": 6
 },
 {
@@ -14880,23 +13635,8 @@
 "level": 6
 },
 {
-"source": "interim",
-"target": "ínterin",
-"level": 6
-},
-{
 "source": "rosary",
 "target": "rosario",
-"level": 6
-},
-{
-"source": "scourge",
-"target": "flagelo",
-"level": 6
-},
-{
-"source": "hazy",
-"target": "brumoso",
 "level": 6
 },
 {
@@ -14950,11 +13690,6 @@
 "level": 6
 },
 {
-"source": "blackberry",
-"target": "zarzamora",
-"level": 6
-},
-{
 "source": "cyclone",
 "target": "ciclón",
 "level": 6
@@ -14995,11 +13730,6 @@
 "level": 6
 },
 {
-"source": "halibut",
-"target": "fletán",
-"level": 6
-},
-{
 "source": "communicator",
 "target": "comunicador",
 "level": 6
@@ -15030,23 +13760,8 @@
 "level": 6
 },
 {
-"source": "chaste",
-"target": "casto",
-"level": 6
-},
-{
-"source": "buttercup",
-"target": "ranúnculo",
-"level": 6
-},
-{
 "source": "anonymity",
 "target": "anonimato",
-"level": 6
-},
-{
-"source": "abrupt",
-"target": "abrupto",
 "level": 6
 },
 {
@@ -15057,11 +13772,6 @@
 {
 "source": "mane",
 "target": "melena",
-"level": 6
-},
-{
-"source": "hoe",
-"target": "azada",
 "level": 6
 },
 {
@@ -15080,18 +13790,8 @@
 "level": 6
 },
 {
-"source": "opal",
-"target": "ópalo",
-"level": 6
-},
-{
 "source": "vigorous",
 "target": "vigoroso",
-"level": 6
-},
-{
-"source": "songwriter",
-"target": "cantautor",
 "level": 6
 },
 {
@@ -15102,16 +13802,6 @@
 {
 "source": "logistics",
 "target": "logística",
-"level": 6
-},
-{
-"source": "hock",
-"target": "jarrete",
-"level": 6
-},
-{
-"source": "folklore",
-"target": "folclore",
 "level": 6
 },
 {
@@ -15162,11 +13852,6 @@
 {
 "source": "intestine",
 "target": "intestino",
-"level": 6
-},
-{
-"source": "cleavage",
-"target": "escote",
 "level": 6
 },
 {
@@ -15245,11 +13930,6 @@
 "level": 6
 },
 {
-"source": "bistro",
-"target": "bistró",
-"level": 6
-},
-{
 "source": "combustion",
 "target": "combustión",
 "level": 6
@@ -15265,18 +13945,8 @@
 "level": 6
 },
 {
-"source": "gable",
-"target": "frontón",
-"level": 6
-},
-{
 "source": "geographic",
 "target": "geográfico",
-"level": 6
-},
-{
-"source": "treadmill",
-"target": "caminadora",
 "level": 6
 },
 {
@@ -15300,18 +13970,8 @@
 "level": 6
 },
 {
-"source": "pollock",
-"target": "abadejo",
-"level": 6
-},
-{
 "source": "parsley",
 "target": "perejil",
-"level": 6
-},
-{
-"source": "resilient",
-"target": "resiliente",
 "level": 6
 },
 {
@@ -15365,11 +14025,6 @@
 "level": 6
 },
 {
-"source": "cryptic",
-"target": "críptico",
-"level": 6
-},
-{
 "source": "pansy",
 "target": "pensamiento",
 "level": 6
@@ -15420,16 +14075,6 @@
 "level": 6
 },
 {
-"source": "respective",
-"target": "respectivo",
-"level": 6
-},
-{
-"source": "bitcoin",
-"target": "bitcóin",
-"level": 6
-},
-{
 "source": "pickpocket",
 "target": "carterista",
 "level": 6
@@ -15442,11 +14087,6 @@
 {
 "source": "glucose",
 "target": "glucosa",
-"level": 6
-},
-{
-"source": "roundabout",
-"target": "glorieta",
 "level": 6
 },
 {
@@ -15540,11 +14180,6 @@
 "level": 6
 },
 {
-"source": "ratchet",
-"target": "matraca",
-"level": 6
-},
-{
 "source": "obesity",
 "target": "obesidad",
 "level": 6
@@ -15560,11 +14195,6 @@
 "level": 6
 },
 {
-"source": "henna",
-"target": "alheña",
-"level": 6
-},
-{
 "source": "pigsty",
 "target": "pocilga",
 "level": 6
@@ -15572,11 +14202,6 @@
 {
 "source": "dashboard",
 "target": "salpicadero",
-"level": 6
-},
-{
-"source": "piccolo",
-"target": "flautín",
 "level": 6
 },
 {
@@ -15650,11 +14275,6 @@
 "level": 6
 },
 {
-"source": "alpine",
-"target": "alpino",
-"level": 6
-},
-{
 "source": "prowess",
 "target": "proeza",
 "level": 6
@@ -15687,11 +14307,6 @@
 {
 "source": "flamingo",
 "target": "flamenco",
-"level": 6
-},
-{
-"source": "eggnog",
-"target": "rompope",
 "level": 6
 },
 {
@@ -15740,11 +14355,6 @@
 "level": 6
 },
 {
-"source": "rhea",
-"target": "ñandú",
-"level": 6
-},
-{
 "source": "firecracker",
 "target": "petardo",
 "level": 6
@@ -15762,11 +14372,6 @@
 {
 "source": "digestion",
 "target": "digestión",
-"level": 6
-},
-{
-"source": "watt",
-"target": "vatio",
 "level": 6
 },
 {
@@ -15830,18 +14435,8 @@
 "level": 6
 },
 {
-"source": "derivative",
-"target": "derivada",
-"level": 6
-},
-{
 "source": "transformer",
 "target": "transformador",
-"level": 6
-},
-{
-"source": "inventive",
-"target": "inventivo",
 "level": 6
 },
 {
@@ -15940,28 +14535,8 @@
 "level": 6
 },
 {
-"source": "dill",
-"target": "eneldo",
-"level": 6
-},
-{
-"source": "decorative",
-"target": "decorativo",
-"level": 6
-},
-{
 "source": "vagabond",
 "target": "vagabundo",
-"level": 6
-},
-{
-"source": "wren",
-"target": "chochín",
-"level": 6
-},
-{
-"source": "circumcised",
-"target": "circunciso",
 "level": 6
 },
 {
@@ -15982,11 +14557,6 @@
 {
 "source": "attribute",
 "target": "atributo",
-"level": 6
-},
-{
-"source": "rump",
-"target": "grupa",
 "level": 6
 },
 {
@@ -16045,21 +14615,6 @@
 "level": 6
 },
 {
-"source": "garnet",
-"target": "granate",
-"level": 6
-},
-{
-"source": "beryl",
-"target": "berilo",
-"level": 6
-},
-{
-"source": "bacterial",
-"target": "bacteriano",
-"level": 6
-},
-{
 "source": "bazooka",
 "target": "bazuca",
 "level": 6
@@ -16087,11 +14642,6 @@
 {
 "source": "disobedience",
 "target": "desobediencia",
-"level": 6
-},
-{
-"source": "fruitful",
-"target": "fructífero",
 "level": 6
 },
 {
@@ -16150,11 +14700,6 @@
 "level": 6
 },
 {
-"source": "gummy",
-"target": "gomoso",
-"level": 6
-},
-{
 "source": "sacrilege",
 "target": "sacrilegio",
 "level": 6
@@ -16172,11 +14717,6 @@
 {
 "source": "alchemist",
 "target": "alquimista",
-"level": 6
-},
-{
-"source": "pinnacle",
-"target": "pináculo",
 "level": 6
 },
 {
@@ -16215,11 +14755,6 @@
 "level": 6
 },
 {
-"source": "surveyor",
-"target": "agrimensor",
-"level": 6
-},
-{
 "source": "longitude",
 "target": "longitud",
 "level": 6
@@ -16255,33 +14790,13 @@
 "level": 6
 },
 {
-"source": "sisterhood",
-"target": "sororidad",
-"level": 6
-},
-{
-"source": "kleenex",
-"target": "clínex",
-"level": 6
-},
-{
 "source": "corkscrew",
 "target": "sacacorchos",
 "level": 6
 },
 {
-"source": "aristocratic",
-"target": "aristocrático",
-"level": 6
-},
-{
 "source": "versatile",
 "target": "versátil",
-"level": 6
-},
-{
-"source": "mockingbird",
-"target": "cenzontle",
 "level": 6
 },
 {
@@ -16315,11 +14830,6 @@
 "level": 6
 },
 {
-"source": "statistical",
-"target": "estadístico",
-"level": 6
-},
-{
 "source": "acne",
 "target": "acné",
 "level": 6
@@ -16342,11 +14852,6 @@
 {
 "source": "girdle",
 "target": "faja",
-"level": 6
-},
-{
-"source": "smog",
-"target": "esmog",
 "level": 6
 },
 {
@@ -16375,11 +14880,6 @@
 "level": 6
 },
 {
-"source": "bulldozer",
-"target": "buldócer",
-"level": 6
-},
-{
 "source": "anthropology",
 "target": "antropología",
 "level": 6
@@ -16397,11 +14897,6 @@
 {
 "source": "sabre",
 "target": "sable",
-"level": 6
-},
-{
-"source": "spoiler",
-"target": "espóiler",
 "level": 6
 },
 {
@@ -16445,18 +14940,8 @@
 "level": 6
 },
 {
-"source": "temperance",
-"target": "templanza",
-"level": 6
-},
-{
 "source": "calligraphy",
 "target": "caligrafía",
-"level": 6
-},
-{
-"source": "brotherly",
-"target": "fraterno",
 "level": 6
 },
 {
@@ -16475,11 +14960,6 @@
 "level": 6
 },
 {
-"source": "taint",
-"target": "nies",
-"level": 6
-},
-{
 "source": "vigilance",
 "target": "vigilancia",
 "level": 6
@@ -16492,11 +14972,6 @@
 {
 "source": "appendicitis",
 "target": "apendicitis",
-"level": 6
-},
-{
-"source": "bulkhead",
-"target": "mamparo",
 "level": 6
 },
 {
@@ -16522,16 +14997,6 @@
 {
 "source": "physique",
 "target": "físico",
-"level": 6
-},
-{
-"source": "feral",
-"target": "cimarrón",
-"level": 6
-},
-{
-"source": "gambit",
-"target": "gambito",
 "level": 6
 },
 {
@@ -16575,11 +15040,6 @@
 "level": 6
 },
 {
-"source": "podcast",
-"target": "pódcast",
-"level": 6
-},
-{
 "source": "partition",
 "target": "partición",
 "level": 6
@@ -16610,6 +15070,11 @@
 "level": 6
 },
 {
+"source": "cabal",
+"target": "cábala",
+"level": 6
+},
+{
 "source": "acorn",
 "target": "bellota",
 "level": 6
@@ -16622,11 +15087,6 @@
 {
 "source": "exclamation",
 "target": "exclamación",
-"level": 6
-},
-{
-"source": "blackness",
-"target": "negrura",
 "level": 6
 },
 {
@@ -16645,18 +15105,8 @@
 "level": 6
 },
 {
-"source": "freshwater",
-"target": "dulceacuícola",
-"level": 6
-},
-{
 "source": "erosion",
 "target": "erosión",
-"level": 6
-},
-{
-"source": "mite",
-"target": "ácaro",
 "level": 6
 },
 {
@@ -16672,11 +15122,6 @@
 {
 "source": "litre",
 "target": "litro",
-"level": 6
-},
-{
-"source": "pistachio",
-"target": "alfóncigo",
 "level": 6
 },
 {
@@ -16705,18 +15150,8 @@
 "level": 6
 },
 {
-"source": "incarceration",
-"target": "encarcelación",
-"level": 6
-},
-{
 "source": "stowaway",
 "target": "polizón",
-"level": 6
-},
-{
-"source": "gradient",
-"target": "gradiente",
 "level": 6
 },
 {
@@ -16725,18 +15160,8 @@
 "level": 6
 },
 {
-"source": "ideological",
-"target": "ideológico",
-"level": 6
-},
-{
 "source": "intrepid",
 "target": "intrépido",
-"level": 6
-},
-{
-"source": "juniper",
-"target": "enebro",
 "level": 6
 },
 {
@@ -16747,11 +15172,6 @@
 {
 "source": "prose",
 "target": "prosa",
-"level": 6
-},
-{
-"source": "photon",
-"target": "fotón",
 "level": 6
 },
 {
@@ -16870,11 +15290,6 @@
 "level": 6
 },
 {
-"source": "jib",
-"target": "foque",
-"level": 6
-},
-{
 "source": "moderation",
 "target": "moderación",
 "level": 6
@@ -16882,21 +15297,6 @@
 {
 "source": "innate",
 "target": "innato",
-"level": 6
-},
-{
-"source": "physiological",
-"target": "fisiológico",
-"level": 6
-},
-{
-"source": "whisk",
-"target": "batidor",
-"level": 6
-},
-{
-"source": "comatose",
-"target": "comatoso",
 "level": 6
 },
 {
@@ -16922,16 +15322,6 @@
 {
 "source": "embroidery",
 "target": "bordado",
-"level": 6
-},
-{
-"source": "usable",
-"target": "utilizable",
-"level": 6
-},
-{
-"source": "tutu",
-"target": "tutú",
 "level": 6
 },
 {
@@ -17005,11 +15395,6 @@
 "level": 6
 },
 {
-"source": "woolly",
-"target": "lanoso",
-"level": 6
-},
-{
 "source": "clitoris",
 "target": "clítoris",
 "level": 6
@@ -17042,11 +15427,6 @@
 {
 "source": "voucher",
 "target": "vale",
-"level": 6
-},
-{
-"source": "qualification",
-"target": "cualificación",
 "level": 6
 },
 {
@@ -17085,11 +15465,6 @@
 "level": 6
 },
 {
-"source": "stony",
-"target": "pedregoso",
-"level": 6
-},
-{
 "source": "billiards",
 "target": "billar",
 "level": 6
@@ -17122,11 +15497,6 @@
 {
 "source": "thyroid",
 "target": "tiroides",
-"level": 6
-},
-{
-"source": "scaffold",
-"target": "cadalso",
 "level": 6
 },
 {
@@ -17185,11 +15555,6 @@
 "level": 6
 },
 {
-"source": "adulthood",
-"target": "adultez",
-"level": 6
-},
-{
 "source": "footballer",
 "target": "futbolista",
 "level": 6
@@ -17245,11 +15610,6 @@
 "level": 6
 },
 {
-"source": "simultaneous",
-"target": "simultáneo",
-"level": 6
-},
-{
 "source": "ineffective",
 "target": "ineficaz",
 "level": 6
@@ -17277,16 +15637,6 @@
 {
 "source": "gangrene",
 "target": "gangrena",
-"level": 6
-},
-{
-"source": "tripe",
-"target": "mondongo",
-"level": 6
-},
-{
-"source": "sweeper",
-"target": "barrendero",
 "level": 6
 },
 {
@@ -17320,18 +15670,8 @@
 "level": 6
 },
 {
-"source": "sustenance",
-"target": "mantenencia",
-"level": 6
-},
-{
 "source": "desertion",
 "target": "deserción",
-"level": 6
-},
-{
-"source": "sledgehammer",
-"target": "almádena",
 "level": 6
 },
 {
@@ -17355,18 +15695,8 @@
 "level": 6
 },
 {
-"source": "bulky",
-"target": "voluminoso",
-"level": 6
-},
-{
 "source": "stethoscope",
 "target": "estetoscopio",
-"level": 6
-},
-{
-"source": "supersonic",
-"target": "supersónico",
 "level": 6
 },
 {
@@ -17385,33 +15715,13 @@
 "level": 6
 },
 {
-"source": "citrus",
-"target": "cítrico",
-"level": 6
-},
-{
 "source": "athletics",
 "target": "atletismo",
 "level": 6
 },
 {
-"source": "couscous",
-"target": "cuscús",
-"level": 6
-},
-{
-"source": "skylight",
-"target": "tragaluz",
-"level": 6
-},
-{
 "source": "cartilage",
 "target": "cartílago",
-"level": 6
-},
-{
-"source": "badminton",
-"target": "bádminton",
 "level": 6
 },
 {
@@ -17426,17 +15736,12 @@
 },
 {
 "source": "executor",
-"target": "albacea",
+"target": "ejecutor",
 "level": 6
 },
 {
 "source": "glider",
 "target": "planeador",
-"level": 6
-},
-{
-"source": "kibbutz",
-"target": "kibutz",
 "level": 6
 },
 {
@@ -17455,16 +15760,6 @@
 "level": 6
 },
 {
-"source": "disruptive",
-"target": "disruptivo",
-"level": 6
-},
-{
-"source": "sediment",
-"target": "sedimento",
-"level": 6
-},
-{
 "source": "amputation",
 "target": "amputación",
 "level": 6
@@ -17480,18 +15775,8 @@
 "level": 6
 },
 {
-"source": "wasteful",
-"target": "despilfarrador",
-"level": 6
-},
-{
 "source": "centipede",
 "target": "ciempiés",
-"level": 6
-},
-{
-"source": "toupee",
-"target": "bisoñé",
 "level": 6
 },
 {
@@ -17507,11 +15792,6 @@
 {
 "source": "paradigm",
 "target": "paradigma",
-"level": 6
-},
-{
-"source": "chutney",
-"target": "chatni",
 "level": 6
 },
 {
@@ -17537,11 +15817,6 @@
 {
 "source": "finite",
 "target": "finito",
-"level": 6
-},
-{
-"source": "platypus",
-"target": "ornitorrinco",
 "level": 6
 },
 {
@@ -17580,16 +15855,6 @@
 "level": 6
 },
 {
-"source": "cosmopolitan",
-"target": "cosmopolita",
-"level": 6
-},
-{
-"source": "expressive",
-"target": "expresivo",
-"level": 6
-},
-{
 "source": "validation",
 "target": "validación",
 "level": 6
@@ -17605,28 +15870,8 @@
 "level": 6
 },
 {
-"source": "sharif",
-"target": "jerife",
-"level": 6
-},
-{
 "source": "hibernation",
 "target": "hibernación",
-"level": 6
-},
-{
-"source": "reluctance",
-"target": "reluctancia",
-"level": 6
-},
-{
-"source": "ethereal",
-"target": "etéreo",
-"level": 6
-},
-{
-"source": "hairless",
-"target": "lampiño",
 "level": 6
 },
 {
@@ -17650,11 +15895,6 @@
 "level": 6
 },
 {
-"source": "rotary",
-"target": "rotatorio",
-"level": 6
-},
-{
 "source": "cobalt",
 "target": "cobalto",
 "level": 6
@@ -17662,11 +15902,6 @@
 {
 "source": "emancipation",
 "target": "emancipación",
-"level": 6
-},
-{
-"source": "harmonious",
-"target": "armonioso",
 "level": 6
 },
 {
@@ -17687,16 +15922,6 @@
 {
 "source": "dissection",
 "target": "disección",
-"level": 6
-},
-{
-"source": "archaic",
-"target": "arcaico",
-"level": 6
-},
-{
-"source": "uninhabited",
-"target": "deshabitado",
 "level": 6
 },
 {
@@ -17740,11 +15965,6 @@
 "level": 6
 },
 {
-"source": "derelict",
-"target": "derrelicto",
-"level": 6
-},
-{
 "source": "confederacy",
 "target": "confederación",
 "level": 6
@@ -17770,11 +15990,6 @@
 "level": 6
 },
 {
-"source": "arbor",
-"target": "pérgola",
-"level": 6
-},
-{
 "source": "thermostat",
 "target": "termostato",
 "level": 6
@@ -17785,23 +16000,8 @@
 "level": 6
 },
 {
-"source": "promiscuous",
-"target": "promiscuo",
-"level": 6
-},
-{
 "source": "flagpole",
 "target": "asta",
-"level": 6
-},
-{
-"source": "hinge",
-"target": "bisagra",
-"level": 6
-},
-{
-"source": "clipboard",
-"target": "portapapeles",
 "level": 6
 },
 {
@@ -17815,11 +16015,6 @@
 "level": 6
 },
 {
-"source": "crayon",
-"target": "crayón",
-"level": 6
-},
-{
 "source": "shipwrecked",
 "target": "náufrago",
 "level": 6
@@ -17827,16 +16022,6 @@
 {
 "source": "pedicure",
 "target": "pedicura",
-"level": 6
-},
-{
-"source": "postage",
-"target": "franqueo",
-"level": 6
-},
-{
-"source": "dimple",
-"target": "hoyuelo",
 "level": 6
 },
 {
@@ -17875,11 +16060,6 @@
 "level": 6
 },
 {
-"source": "myriad",
-"target": "miríada",
-"level": 6
-},
-{
 "source": "agility",
 "target": "agilidad",
 "level": 6
@@ -17907,11 +16087,6 @@
 {
 "source": "freshness",
 "target": "frescura",
-"level": 6
-},
-{
-"source": "subatomic",
-"target": "subatómico",
 "level": 6
 },
 {
@@ -17945,16 +16120,6 @@
 "level": 6
 },
 {
-"source": "gargoyle",
-"target": "gárgola",
-"level": 6
-},
-{
-"source": "epitome",
-"target": "epítome",
-"level": 6
-},
-{
 "source": "estrogen",
 "target": "estrógeno",
 "level": 6
@@ -17965,11 +16130,6 @@
 "level": 6
 },
 {
-"source": "ohm",
-"target": "ohmio",
-"level": 6
-},
-{
 "source": "arduous",
 "target": "arduo",
 "level": 6
@@ -17977,11 +16137,6 @@
 {
 "source": "consortium",
 "target": "consorcio",
-"level": 6
-},
-{
-"source": "goalkeeper",
-"target": "guardameta",
 "level": 6
 },
 {
@@ -18030,16 +16185,6 @@
 "level": 6
 },
 {
-"source": "whirlpool",
-"target": "vorágine",
-"level": 6
-},
-{
-"source": "blight",
-"target": "tizón",
-"level": 6
-},
-{
 "source": "priory",
 "target": "priorato",
 "level": 6
@@ -18080,18 +16225,8 @@
 "level": 6
 },
 {
-"source": "sieve",
-"target": "tamiz",
-"level": 6
-},
-{
 "source": "capricious",
 "target": "caprichoso",
-"level": 6
-},
-{
-"source": "pellet",
-"target": "egagrópila",
 "level": 6
 },
 {
@@ -18102,11 +16237,6 @@
 {
 "source": "idiocy",
 "target": "idiotez",
-"level": 6
-},
-{
-"source": "quince",
-"target": "membrillo",
 "level": 6
 },
 {
@@ -18122,11 +16252,6 @@
 {
 "source": "enigmatic",
 "target": "enigmático",
-"level": 6
-},
-{
-"source": "equinox",
-"target": "equinoccio",
 "level": 6
 },
 {
@@ -18160,8 +16285,8 @@
 "level": 6
 },
 {
-"source": "inefficient",
-"target": "ineficiente",
+"source": "sheath",
+"target": "vaina",
 "level": 6
 },
 {
@@ -18210,11 +16335,6 @@
 "level": 6
 },
 {
-"source": "livid",
-"target": "lívido",
-"level": 6
-},
-{
 "source": "impossibility",
 "target": "imposibilidad",
 "level": 6
@@ -18222,11 +16342,6 @@
 {
 "source": "tomboy",
 "target": "marimacho",
-"level": 6
-},
-{
-"source": "infestation",
-"target": "infestación",
 "level": 6
 },
 {
@@ -18255,23 +16370,8 @@
 "level": 6
 },
 {
-"source": "undivided",
-"target": "indiviso",
-"level": 6
-},
-{
 "source": "deterioration",
 "target": "deterioro",
-"level": 6
-},
-{
-"source": "cypress",
-"target": "ciprés",
-"level": 6
-},
-{
-"source": "metabolic",
-"target": "metabólico",
 "level": 6
 },
 {
@@ -18285,16 +16385,6 @@
 "level": 6
 },
 {
-"source": "mulberry",
-"target": "mora",
-"level": 6
-},
-{
-"source": "coercion",
-"target": "coerción",
-"level": 6
-},
-{
 "source": "prologue",
 "target": "prólogo",
 "level": 6
@@ -18302,21 +16392,6 @@
 {
 "source": "percussion",
 "target": "percusión",
-"level": 6
-},
-{
-"source": "haughty",
-"target": "altivo",
-"level": 6
-},
-{
-"source": "shortness",
-"target": "cortedad",
-"level": 6
-},
-{
-"source": "watchtower",
-"target": "atalaya",
 "level": 6
 },
 {
@@ -18330,11 +16405,6 @@
 "level": 6
 },
 {
-"source": "nexus",
-"target": "nexo",
-"level": 6
-},
-{
 "source": "aviator",
 "target": "aviador",
 "level": 6
@@ -18342,11 +16412,6 @@
 {
 "source": "thyme",
 "target": "tomillo",
-"level": 6
-},
-{
-"source": "boatman",
-"target": "balsero",
 "level": 6
 },
 {
@@ -18362,11 +16427,6 @@
 {
 "source": "nervousness",
 "target": "nerviosismo",
-"level": 6
-},
-{
-"source": "blogger",
-"target": "bloguero",
 "level": 6
 },
 {
@@ -18387,21 +16447,6 @@
 {
 "source": "aqueduct",
 "target": "acueducto",
-"level": 6
-},
-{
-"source": "zephyr",
-"target": "céfiro",
-"level": 6
-},
-{
-"source": "actin",
-"target": "actina",
-"level": 6
-},
-{
-"source": "codex",
-"target": "códice",
 "level": 6
 },
 {
@@ -18430,21 +16475,6 @@
 "level": 6
 },
 {
-"source": "hitchhiker",
-"target": "autoestopista",
-"level": 6
-},
-{
-"source": "punitive",
-"target": "punitivo",
-"level": 6
-},
-{
-"source": "congenital",
-"target": "congénito",
-"level": 6
-},
-{
 "source": "nuptial",
 "target": "nupcial",
 "level": 6
@@ -18462,11 +16492,6 @@
 {
 "source": "pathogen",
 "target": "patógeno",
-"level": 6
-},
-{
-"source": "parenthood",
-"target": "parentalidad",
 "level": 6
 },
 {
@@ -18495,11 +16520,6 @@
 "level": 6
 },
 {
-"source": "minstrel",
-"target": "juglar",
-"level": 6
-},
-{
 "source": "larynx",
 "target": "laringe",
 "level": 6
@@ -18512,21 +16532,6 @@
 {
 "source": "dauphin",
 "target": "delfín",
-"level": 6
-},
-{
-"source": "pigment",
-"target": "pigmento",
-"level": 6
-},
-{
-"source": "creole",
-"target": "criollo",
-"level": 6
-},
-{
-"source": "eyelid",
-"target": "párpado",
 "level": 6
 },
 {
@@ -18565,16 +16570,6 @@
 "level": 6
 },
 {
-"source": "zenith",
-"target": "cenit",
-"level": 6
-},
-{
-"source": "knoll",
-"target": "otero",
-"level": 6
-},
-{
 "source": "fess",
 "target": "faja",
 "level": 6
@@ -18582,16 +16577,6 @@
 {
 "source": "ukulele",
 "target": "ukelele",
-"level": 6
-},
-{
-"source": "abalone",
-"target": "abulón",
-"level": 6
-},
-{
-"source": "dugout",
-"target": "cayuco",
 "level": 6
 },
 {
@@ -18610,23 +16595,8 @@
 "level": 6
 },
 {
-"source": "geometric",
-"target": "geométrico",
-"level": 6
-},
-{
 "source": "trimester",
 "target": "trimestre",
-"level": 6
-},
-{
-"source": "wavy",
-"target": "undoso",
-"level": 6
-},
-{
-"source": "bionic",
-"target": "biónico",
 "level": 6
 },
 {
@@ -18635,18 +16605,8 @@
 "level": 6
 },
 {
-"source": "grassy",
-"target": "herboso",
-"level": 6
-},
-{
 "source": "pessimist",
 "target": "pesimista",
-"level": 6
-},
-{
-"source": "complacent",
-"target": "autocomplaciente",
 "level": 6
 },
 {
@@ -18665,33 +16625,13 @@
 "level": 6
 },
 {
-"source": "pancreatic",
-"target": "pancreático",
-"level": 6
-},
-{
-"source": "checkered",
-"target": "ajedrezado",
-"level": 6
-},
-{
 "source": "contusion",
 "target": "contusión",
 "level": 6
 },
 {
-"source": "abject",
-"target": "abyecto",
-"level": 6
-},
-{
 "source": "intolerance",
 "target": "intolerancia",
-"level": 6
-},
-{
-"source": "haddock",
-"target": "eglefino",
 "level": 6
 },
 {
@@ -18705,33 +16645,13 @@
 "level": 6
 },
 {
-"source": "oceanic",
-"target": "oceánico",
-"level": 6
-},
-{
 "source": "seashore",
 "target": "costa",
 "level": 6
 },
 {
-"source": "collusion",
-"target": "colusión",
-"level": 6
-},
-{
-"source": "snipe",
-"target": "agachadiza",
-"level": 6
-},
-{
 "source": "vizier",
 "target": "visir",
-"level": 6
-},
-{
-"source": "statesman",
-"target": "estadista",
 "level": 6
 },
 {
@@ -18772,6 +16692,11 @@
 {
 "source": "anecdote",
 "target": "anécdota",
+"level": 6
+},
+{
+"source": "clarification",
+"target": "aclaración",
 "level": 6
 },
 {
@@ -18825,11 +16750,6 @@
 "level": 6
 },
 {
-"source": "vaccination",
-"target": "vacunación",
-"level": 6
-},
-{
 "source": "artichoke",
 "target": "alcachofa",
 "level": 6
@@ -18860,16 +16780,6 @@
 "level": 6
 },
 {
-"source": "anemic",
-"target": "anémico",
-"level": 6
-},
-{
-"source": "modem",
-"target": "módem",
-"level": 6
-},
-{
 "source": "availability",
 "target": "disponibilidad",
 "level": 6
@@ -18880,8 +16790,8 @@
 "level": 6
 },
 {
-"source": "chevron",
-"target": "chevrón",
+"source": "ladle",
+"target": "cucharón",
 "level": 6
 },
 {
@@ -18910,16 +16820,6 @@
 "level": 6
 },
 {
-"source": "lymph",
-"target": "linfa",
-"level": 6
-},
-{
-"source": "pterodactyl",
-"target": "pterodáctilo",
-"level": 6
-},
-{
 "source": "subsidiary",
 "target": "filial",
 "level": 6
@@ -18942,11 +16842,6 @@
 {
 "source": "amplifier",
 "target": "amplificador",
-"level": 6
-},
-{
-"source": "absurdity",
-"target": "absurdidad",
 "level": 6
 },
 {
@@ -18975,11 +16870,6 @@
 "level": 6
 },
 {
-"source": "nostril",
-"target": "narina",
-"level": 6
-},
-{
 "source": "lamppost",
 "target": "farola",
 "level": 6
@@ -18997,21 +16887,6 @@
 {
 "source": "pariah",
 "target": "paria",
-"level": 6
-},
-{
-"source": "cameo",
-"target": "camafeo",
-"level": 6
-},
-{
-"source": "bilge",
-"target": "sentina",
-"level": 6
-},
-{
-"source": "stipend",
-"target": "estipendio",
 "level": 6
 },
 {
@@ -19035,18 +16910,13 @@
 "level": 6
 },
 {
-"source": "numbness",
-"target": "entumecimiento",
-"level": 6
-},
-{
 "source": "eyelash",
 "target": "pestaña",
 "level": 6
 },
 {
 "source": "displeasure",
-"target": "desplacer",
+"target": "desagrado",
 "level": 6
 },
 {
@@ -19075,18 +16945,8 @@
 "level": 6
 },
 {
-"source": "aggravation",
-"target": "agravamiento",
-"level": 6
-},
-{
 "source": "congestion",
 "target": "congestión",
-"level": 6
-},
-{
-"source": "plush",
-"target": "felpa",
 "level": 6
 },
 {
@@ -19095,28 +16955,8 @@
 "level": 6
 },
 {
-"source": "sullen",
-"target": "hosco",
-"level": 6
-},
-{
-"source": "idyllic",
-"target": "idílico",
-"level": 6
-},
-{
-"source": "typo",
-"target": "errata",
-"level": 6
-},
-{
 "source": "template",
 "target": "plantilla",
-"level": 6
-},
-{
-"source": "treble",
-"target": "triplete",
 "level": 6
 },
 {
@@ -19130,18 +16970,8 @@
 "level": 6
 },
 {
-"source": "namesake",
-"target": "tocayo",
-"level": 6
-},
-{
 "source": "nationalism",
 "target": "nacionalismo",
-"level": 6
-},
-{
-"source": "handball",
-"target": "balonmano",
 "level": 6
 },
 {
@@ -19157,16 +16987,6 @@
 {
 "source": "neutrality",
 "target": "neutralidad",
-"level": 6
-},
-{
-"source": "prolific",
-"target": "prolífico",
-"level": 6
-},
-{
-"source": "crossover",
-"target": "entrecruzamiento",
 "level": 6
 },
 {
@@ -19205,11 +17025,6 @@
 "level": 6
 },
 {
-"source": "sandstone",
-"target": "arenisca",
-"level": 6
-},
-{
 "source": "synergy",
 "target": "sinergia",
 "level": 6
@@ -19245,18 +17060,8 @@
 "level": 6
 },
 {
-"source": "lawnmower",
-"target": "cortacésped",
-"level": 6
-},
-{
 "source": "governmental",
 "target": "gubernamental",
-"level": 6
-},
-{
-"source": "tamer",
-"target": "amaestrador",
 "level": 6
 },
 {
@@ -19292,11 +17097,6 @@
 {
 "source": "notoriety",
 "target": "notoriedad",
-"level": 6
-},
-{
-"source": "skeletal",
-"target": "esquelético",
 "level": 6
 },
 {
@@ -19340,11 +17140,6 @@
 "level": 6
 },
 {
-"source": "tectonic",
-"target": "tectónico",
-"level": 6
-},
-{
 "source": "oregano",
 "target": "orégano",
 "level": 6
@@ -19362,11 +17157,6 @@
 {
 "source": "trilogy",
 "target": "trilogía",
-"level": 6
-},
-{
-"source": "evergreen",
-"target": "perennifolio",
 "level": 6
 },
 {
@@ -19400,16 +17190,6 @@
 "level": 6
 },
 {
-"source": "livery",
-"target": "librea",
-"level": 6
-},
-{
-"source": "rudd",
-"target": "gardí",
-"level": 6
-},
-{
 "source": "disobedient",
 "target": "desobediente",
 "level": 6
@@ -19425,16 +17205,6 @@
 "level": 6
 },
 {
-"source": "parameter",
-"target": "parámetro",
-"level": 6
-},
-{
-"source": "respectability",
-"target": "respetabilidad",
-"level": 6
-},
-{
 "source": "gatekeeper",
 "target": "portero",
 "level": 6
@@ -19442,11 +17212,6 @@
 {
 "source": "adoration",
 "target": "adoración",
-"level": 6
-},
-{
-"source": "hertz",
-"target": "hercio",
 "level": 6
 },
 {
@@ -19465,26 +17230,6 @@
 "level": 6
 },
 {
-"source": "cohesive",
-"target": "cohesivo",
-"level": 6
-},
-{
-"source": "sumptuous",
-"target": "suntuoso",
-"level": 6
-},
-{
-"source": "tentative",
-"target": "tentativo",
-"level": 6
-},
-{
-"source": "ebb",
-"target": "bajamar",
-"level": 6
-},
-{
 "source": "choral",
 "target": "coral",
 "level": 6
@@ -19492,11 +17237,6 @@
 {
 "source": "restlessness",
 "target": "inquietud",
-"level": 6
-},
-{
-"source": "conch",
-"target": "caracola",
 "level": 6
 },
 {
@@ -19525,11 +17265,6 @@
 "level": 6
 },
 {
-"source": "baguette",
-"target": "baguete",
-"level": 6
-},
-{
 "source": "inert",
 "target": "inerte",
 "level": 6
@@ -19550,11 +17285,6 @@
 "level": 6
 },
 {
-"source": "multiplication",
-"target": "multiplicación",
-"level": 6
-},
-{
 "source": "hazelnut",
 "target": "avellana",
 "level": 6
@@ -19565,18 +17295,8 @@
 "level": 6
 },
 {
-"source": "sinkhole",
-"target": "dolina",
-"level": 6
-},
-{
 "source": "inertia",
 "target": "inercia",
-"level": 6
-},
-{
-"source": "philistine",
-"target": "filisteo",
 "level": 6
 },
 {
@@ -19587,11 +17307,6 @@
 {
 "source": "entropy",
 "target": "entropía",
-"level": 6
-},
-{
-"source": "flatulence",
-"target": "flatulencia",
 "level": 6
 },
 {
@@ -19620,11 +17335,6 @@
 "level": 6
 },
 {
-"source": "hypnotist",
-"target": "hipnotizador",
-"level": 6
-},
-{
 "source": "compatibility",
 "target": "compatibilidad",
 "level": 6
@@ -19632,21 +17342,6 @@
 {
 "source": "implosion",
 "target": "implosión",
-"level": 6
-},
-{
-"source": "leaflet",
-"target": "folíolo",
-"level": 6
-},
-{
-"source": "requiem",
-"target": "réquiem",
-"level": 6
-},
-{
-"source": "placid",
-"target": "plácido",
 "level": 6
 },
 {
@@ -19670,11 +17365,6 @@
 "level": 6
 },
 {
-"source": "chia",
-"target": "chía",
-"level": 6
-},
-{
 "source": "sulfuric",
 "target": "sulfúrico",
 "level": 6
@@ -19682,11 +17372,6 @@
 {
 "source": "abnormality",
 "target": "anormalidad",
-"level": 6
-},
-{
-"source": "prophetic",
-"target": "profético",
 "level": 6
 },
 {
@@ -19725,11 +17410,6 @@
 "level": 6
 },
 {
-"source": "sturgeon",
-"target": "esturión",
-"level": 6
-},
-{
 "source": "ejaculation",
 "target": "eyaculación",
 "level": 6
@@ -19747,16 +17427,6 @@
 {
 "source": "cirrhosis",
 "target": "cirrosis",
-"level": 6
-},
-{
-"source": "transgression",
-"target": "transgresión",
-"level": 6
-},
-{
-"source": "calorie",
-"target": "caloría",
 "level": 6
 },
 {
@@ -19785,11 +17455,6 @@
 "level": 6
 },
 {
-"source": "uninterrupted",
-"target": "ininterrumpido",
-"level": 6
-},
-{
 "source": "pensive",
 "target": "pensativo",
 "level": 6
@@ -19800,33 +17465,8 @@
 "level": 6
 },
 {
-"source": "marzipan",
-"target": "mazapán",
-"level": 6
-},
-{
-"source": "valuation",
-"target": "valuación",
-"level": 6
-},
-{
-"source": "bidet",
-"target": "bidé",
-"level": 6
-},
-{
 "source": "ambiguity",
 "target": "ambigüedad",
-"level": 6
-},
-{
-"source": "psychosomatic",
-"target": "psicosomático",
-"level": 6
-},
-{
-"source": "masonic",
-"target": "masónico",
 "level": 6
 },
 {
@@ -19845,18 +17485,8 @@
 "level": 6
 },
 {
-"source": "husk",
-"target": "farfolla",
-"level": 6
-},
-{
 "source": "wormwood",
 "target": "ajenjo",
-"level": 6
-},
-{
-"source": "condolence",
-"target": "condolencia",
 "level": 6
 },
 {
@@ -19867,16 +17497,6 @@
 {
 "source": "fistful",
 "target": "puñado",
-"level": 6
-},
-{
-"source": "weightless",
-"target": "ingrávido",
-"level": 6
-},
-{
-"source": "fjord",
-"target": "fiordo",
 "level": 6
 },
 {
@@ -19915,33 +17535,13 @@
 "level": 6
 },
 {
-"source": "glade",
-"target": "calvero",
-"level": 6
-},
-{
 "source": "locust",
 "target": "langosta",
 "level": 6
 },
 {
-"source": "austerity",
-"target": "austeridad",
-"level": 6
-},
-{
 "source": "starlet",
 "target": "estrellita",
-"level": 6
-},
-{
-"source": "downpour",
-"target": "aguacero",
-"level": 6
-},
-{
-"source": "subterfuge",
-"target": "subterfugio",
 "level": 6
 },
 {
@@ -19975,28 +17575,1528 @@
 "level": 6
 },
 {
-"source": "juggler",
-"target": "malabarista",
-"level": 6
-},
-{
-"source": "checker",
-"target": "verificador",
-"level": 6
-},
-{
 "source": "oppress",
 "target": "oprimir",
 "level": 6
 },
 {
-"source": "redundancy",
-"target": "redundancia",
+"source": "frigate",
+"target": "fragata",
 "level": 6
 },
 {
-"source": "frigate",
-"target": "fragata",
+"source": "millet",
+"target": "mijo",
+"level": 6
+},
+{
+"source": "concise",
+"target": "conciso",
+"level": 6
+},
+{
+"source": "neurology",
+"target": "neurología",
+"level": 6
+},
+{
+"source": "savagery",
+"target": "salvajismo",
+"level": 6
+},
+{
+"source": "playoff",
+"target": "eliminatoria",
+"level": 6
+},
+{
+"source": "marauder",
+"target": "merodeador",
+"level": 6
+},
+{
+"source": "cardiology",
+"target": "cardiología",
+"level": 6
+},
+{
+"source": "orifice",
+"target": "orificio",
+"level": 6
+},
+{
+"source": "anagram",
+"target": "anagrama",
+"level": 6
+},
+{
+"source": "interrogator",
+"target": "interrogador",
+"level": 6
+},
+{
+"source": "plagiarism",
+"target": "plagio",
+"level": 6
+},
+{
+"source": "maize",
+"target": "maíz",
+"level": 6
+},
+{
+"source": "almanac",
+"target": "almanaque",
+"level": 6
+},
+{
+"source": "gravedigger",
+"target": "sepulturero",
+"level": 6
+},
+{
+"source": "sangria",
+"target": "sangría",
+"level": 6
+},
+{
+"source": "ejection",
+"target": "eyección",
+"level": 6
+},
+{
+"source": "reveille",
+"target": "diana",
+"level": 6
+},
+{
+"source": "infringement",
+"target": "infracción",
+"level": 6
+},
+{
+"source": "serotonin",
+"target": "serotonina",
+"level": 6
+},
+{
+"source": "flax",
+"target": "lino",
+"level": 6
+},
+{
+"source": "tracksuit",
+"target": "chándal",
+"level": 6
+},
+{
+"source": "thimble",
+"target": "dedal",
+"level": 6
+},
+{
+"source": "arbitration",
+"target": "arbitraje",
+"level": 6
+},
+{
+"source": "opportune",
+"target": "oportuno",
+"level": 6
+},
+{
+"source": "cutlet",
+"target": "chuleta",
+"level": 6
+},
+{
+"source": "ligament",
+"target": "ligamento",
+"level": 6
+},
+{
+"source": "helmsman",
+"target": "timonel",
+"level": 6
+},
+{
+"source": "caliphate",
+"target": "califato",
+"level": 6
+},
+{
+"source": "amphibious",
+"target": "anfibio",
+"level": 6
+},
+{
+"source": "ladybird",
+"target": "mariquita",
+"level": 6
+},
+{
+"source": "cosmology",
+"target": "cosmología",
+"level": 6
+},
+{
+"source": "ferocity",
+"target": "ferocidad",
+"level": 6
+},
+{
+"source": "insertion",
+"target": "inserción",
+"level": 6
+},
+{
+"source": "eloquence",
+"target": "elocuencia",
+"level": 6
+},
+{
+"source": "insecticide",
+"target": "insecticida",
+"level": 6
+},
+{
+"source": "hysterectomy",
+"target": "histerectomía",
+"level": 6
+},
+{
+"source": "carnivore",
+"target": "carnívoro",
+"level": 6
+},
+{
+"source": "cloister",
+"target": "claustro",
+"level": 6
+},
+{
+"source": "psychotherapy",
+"target": "psicoterapia",
+"level": 6
+},
+{
+"source": "milligram",
+"target": "miligramo",
+"level": 6
+},
+{
+"source": "fission",
+"target": "fisión",
+"level": 6
+},
+{
+"source": "tranquillity",
+"target": "tranquilidad",
+"level": 6
+},
+{
+"source": "antifreeze",
+"target": "anticongelante",
+"level": 6
+},
+{
+"source": "biochemistry",
+"target": "bioquímica",
+"level": 6
+},
+{
+"source": "croupier",
+"target": "crupier",
+"level": 6
+},
+{
+"source": "criminology",
+"target": "criminología",
+"level": 6
+},
+{
+"source": "temperate",
+"target": "templado",
+"level": 6
+},
+{
+"source": "absorption",
+"target": "absorción",
+"level": 6
+},
+{
+"source": "affirmation",
+"target": "afirmación",
+"level": 6
+},
+{
+"source": "hopelessness",
+"target": "desesperanza",
+"level": 6
+},
+{
+"source": "polygamy",
+"target": "poligamia",
+"level": 6
+},
+{
+"source": "tenuous",
+"target": "tenue",
+"level": 6
+},
+{
+"source": "flamethrower",
+"target": "lanzallamas",
+"level": 6
+},
+{
+"source": "cumin",
+"target": "comino",
+"level": 6
+},
+{
+"source": "synthesis",
+"target": "síntesis",
+"level": 6
+},
+{
+"source": "laudanum",
+"target": "láudano",
+"level": 6
+},
+{
+"source": "supposition",
+"target": "suposición",
+"level": 6
+},
+{
+"source": "retention",
+"target": "retención",
+"level": 6
+},
+{
+"source": "dilation",
+"target": "dilatación",
+"level": 6
+},
+{
+"source": "paperweight",
+"target": "pisapapeles",
+"level": 6
+},
+{
+"source": "mandible",
+"target": "mandíbula",
+"level": 6
+},
+{
+"source": "subsidy",
+"target": "subsidio",
+"level": 6
+},
+{
+"source": "bicarbonate",
+"target": "bicarbonato",
+"level": 6
+},
+{
+"source": "yore",
+"target": "antaño",
+"level": 6
+},
+{
+"source": "crockery",
+"target": "vajilla",
+"level": 6
+},
+{
+"source": "basilica",
+"target": "basílica",
+"level": 6
+},
+{
+"source": "erectile",
+"target": "eréctil",
+"level": 6
+},
+{
+"source": "anaphylactic",
+"target": "anafiláctico",
+"level": 6
+},
+{
+"source": "catechism",
+"target": "catecismo",
+"level": 6
+},
+{
+"source": "mysticism",
+"target": "misticismo",
+"level": 6
+},
+{
+"source": "legality",
+"target": "legalidad",
+"level": 6
+},
+{
+"source": "millimetre",
+"target": "milímetro",
+"level": 6
+},
+{
+"source": "bolus",
+"target": "bolo",
+"level": 6
+},
+{
+"source": "imperfection",
+"target": "imperfección",
+"level": 6
+},
+{
+"source": "castration",
+"target": "castración",
+"level": 6
+},
+{
+"source": "deficient",
+"target": "deficiente",
+"level": 6
+},
+{
+"source": "mandolin",
+"target": "mandolina",
+"level": 6
+},
+{
+"source": "ingratitude",
+"target": "ingratitud",
+"level": 6
+},
+{
+"source": "emitter",
+"target": "emisor",
+"level": 6
+},
+{
+"source": "normality",
+"target": "normalidad",
+"level": 6
+},
+{
+"source": "bricklayer",
+"target": "albañil",
+"level": 6
+},
+{
+"source": "abolition",
+"target": "abolición",
+"level": 6
+},
+{
+"source": "flagrant",
+"target": "flagrante",
+"level": 6
+},
+{
+"source": "submersible",
+"target": "sumergible",
+"level": 6
+},
+{
+"source": "emphysema",
+"target": "enfisema",
+"level": 6
+},
+{
+"source": "cataclysm",
+"target": "cataclismo",
+"level": 6
+},
+{
+"source": "effigy",
+"target": "efigie",
+"level": 6
+},
+{
+"source": "honeycomb",
+"target": "panal",
+"level": 6
+},
+{
+"source": "delinquency",
+"target": "delincuencia",
+"level": 6
+},
+{
+"source": "locality",
+"target": "localidad",
+"level": 6
+},
+{
+"source": "fortuitous",
+"target": "fortuito",
+"level": 6
+},
+{
+"source": "ewe",
+"target": "oveja",
+"level": 6
+},
+{
+"source": "coitus",
+"target": "coito",
+"level": 6
+},
+{
+"source": "incursion",
+"target": "incursión",
+"level": 6
+},
+{
+"source": "ricotta",
+"target": "requesón",
+"level": 6
+},
+{
+"source": "avarice",
+"target": "avaricia",
+"level": 6
+},
+{
+"source": "artisan",
+"target": "artesano",
+"level": 6
+},
+{
+"source": "encephalitis",
+"target": "encefalitis",
+"level": 6
+},
+{
+"source": "spoilsport",
+"target": "aguafiestas",
+"level": 6
+},
+{
+"source": "lascivious",
+"target": "lascivo",
+"level": 6
+},
+{
+"source": "buttock",
+"target": "nalga",
+"level": 6
+},
+{
+"source": "malady",
+"target": "aj",
+"level": 6
+},
+{
+"source": "gullet",
+"target": "esófago",
+"level": 6
+},
+{
+"source": "unequal",
+"target": "desigual",
+"level": 6
+},
+{
+"source": "reflux",
+"target": "reflujo",
+"level": 6
+},
+{
+"source": "romanticism",
+"target": "romanticismo",
+"level": 6
+},
+{
+"source": "astrophysics",
+"target": "astrofísica",
+"level": 6
+},
+{
+"source": "sine",
+"target": "seno",
+"level": 6
+},
+{
+"source": "bigamy",
+"target": "bigamia",
+"level": 6
+},
+{
+"source": "retrospective",
+"target": "retrospectiva",
+"level": 6
+},
+{
+"source": "trousseau",
+"target": "ajuar",
+"level": 6
+},
+{
+"source": "paintbrush",
+"target": "pincel",
+"level": 6
+},
+{
+"source": "jaundice",
+"target": "ictericia",
+"level": 6
+},
+{
+"source": "eardrum",
+"target": "tímpano",
+"level": 6
+},
+{
+"source": "accompaniment",
+"target": "acompañamiento",
+"level": 6
+},
+{
+"source": "dexterity",
+"target": "destreza",
+"level": 6
+},
+{
+"source": "vigour",
+"target": "vigor",
+"level": 6
+},
+{
+"source": "indisputable",
+"target": "indiscutible",
+"level": 6
+},
+{
+"source": "notepad",
+"target": "libreta",
+"level": 6
+},
+{
+"source": "troubadour",
+"target": "trovador",
+"level": 6
+},
+{
+"source": "microbe",
+"target": "microbio",
+"level": 6
+},
+{
+"source": "chaff",
+"target": "paja",
+"level": 6
+},
+{
+"source": "menstruation",
+"target": "menstruación",
+"level": 6
+},
+{
+"source": "freckle",
+"target": "peca",
+"level": 6
+},
+{
+"source": "uninhabitable",
+"target": "inhabitable",
+"level": 6
+},
+{
+"source": "bacterium",
+"target": "bacteria",
+"level": 6
+},
+{
+"source": "dentistry",
+"target": "odontología",
+"level": 6
+},
+{
+"source": "curate",
+"target": "cura",
+"level": 6
+},
+{
+"source": "gratuitous",
+"target": "gratuito",
+"level": 6
+},
+{
+"source": "exhumation",
+"target": "exhumación",
+"level": 6
+},
+{
+"source": "ulna",
+"target": "cúbito",
+"level": 6
+},
+{
+"source": "altruistic",
+"target": "altruista",
+"level": 6
+},
+{
+"source": "camomile",
+"target": "manzanilla",
+"level": 6
+},
+{
+"source": "treatise",
+"target": "tratado",
+"level": 6
+},
+{
+"source": "discotheque",
+"target": "discoteca",
+"level": 6
+},
+{
+"source": "nanotechnology",
+"target": "nanotecnología",
+"level": 6
+},
+{
+"source": "caiman",
+"target": "caimán",
+"level": 6
+},
+{
+"source": "urinary",
+"target": "urinario",
+"level": 6
+},
+{
+"source": "firmament",
+"target": "firmamento",
+"level": 6
+},
+{
+"source": "promiscuity",
+"target": "promiscuidad",
+"level": 6
+},
+{
+"source": "thorax",
+"target": "tórax",
+"level": 6
+},
+{
+"source": "authoritarian",
+"target": "autoritario",
+"level": 6
+},
+{
+"source": "tactile",
+"target": "táctil",
+"level": 6
+},
+{
+"source": "marksmanship",
+"target": "puntería",
+"level": 6
+},
+{
+"source": "ephemeral",
+"target": "efímero",
+"level": 6
+},
+{
+"source": "dissident",
+"target": "disidente",
+"level": 6
+},
+{
+"source": "sceptre",
+"target": "cetro",
+"level": 6
+},
+{
+"source": "condensation",
+"target": "condensación",
+"level": 6
+},
+{
+"source": "posthumous",
+"target": "póstumo",
+"level": 6
+},
+{
+"source": "rind",
+"target": "corteza",
+"level": 6
+},
+{
+"source": "contour",
+"target": "contorno",
+"level": 6
+},
+{
+"source": "julienne",
+"target": "juliana",
+"level": 6
+},
+{
+"source": "chalkboard",
+"target": "pizarra",
+"level": 6
+},
+{
+"source": "adage",
+"target": "refrán",
+"level": 6
+},
+{
+"source": "aerodynamics",
+"target": "aerodinámica",
+"level": 6
+},
+{
+"source": "altruism",
+"target": "altruismo",
+"level": 6
+},
+{
+"source": "epoch",
+"target": "época",
+"level": 6
+},
+{
+"source": "meteorological",
+"target": "meteorológico",
+"level": 6
+},
+{
+"source": "punctuation",
+"target": "puntuación",
+"level": 6
+},
+{
+"source": "transcription",
+"target": "transcripción",
+"level": 6
+},
+{
+"source": "segue",
+"target": "transición",
+"level": 6
+},
+{
+"source": "inexhaustible",
+"target": "inagotable",
+"level": 6
+},
+{
+"source": "acetone",
+"target": "acetona",
+"level": 6
+},
+{
+"source": "balaclava",
+"target": "pasamontañas",
+"level": 6
+},
+{
+"source": "ovary",
+"target": "ovario",
+"level": 6
+},
+{
+"source": "implicit",
+"target": "implícito",
+"level": 6
+},
+{
+"source": "amphibian",
+"target": "anfibio",
+"level": 6
+},
+{
+"source": "thrombosis",
+"target": "trombosis",
+"level": 6
+},
+{
+"source": "liquidation",
+"target": "liquidación",
+"level": 6
+},
+{
+"source": "thicket",
+"target": "matorral",
+"level": 6
+},
+{
+"source": "meteorologist",
+"target": "meteorólogo",
+"level": 6
+},
+{
+"source": "flaccid",
+"target": "flácido",
+"level": 6
+},
+{
+"source": "scabbard",
+"target": "vaina",
+"level": 6
+},
+{
+"source": "shrub",
+"target": "arbusto",
+"level": 6
+},
+{
+"source": "miniskirt",
+"target": "minifalda",
+"level": 6
+},
+{
+"source": "imprudent",
+"target": "imprudente",
+"level": 6
+},
+{
+"source": "boson",
+"target": "bosón",
+"level": 6
+},
+{
+"source": "denomination",
+"target": "denominación",
+"level": 6
+},
+{
+"source": "conspirator",
+"target": "conspirador",
+"level": 6
+},
+{
+"source": "avian",
+"target": "aviar",
+"level": 6
+},
+{
+"source": "obstetrics",
+"target": "obstetricia",
+"level": 6
+},
+{
+"source": "obstinacy",
+"target": "obstinación",
+"level": 6
+},
+{
+"source": "pessimism",
+"target": "pesimismo",
+"level": 6
+},
+{
+"source": "belfry",
+"target": "campanario",
+"level": 6
+},
+{
+"source": "baldness",
+"target": "calvicie",
+"level": 6
+},
+{
+"source": "myrrh",
+"target": "mirra",
+"level": 6
+},
+{
+"source": "coriander",
+"target": "cilantro",
+"level": 6
+},
+{
+"source": "humerus",
+"target": "húmero",
+"level": 6
+},
+{
+"source": "grimace",
+"target": "mueca",
+"level": 6
+},
+{
+"source": "phalanx",
+"target": "falange",
+"level": 6
+},
+{
+"source": "genus",
+"target": "género",
+"level": 6
+},
+{
+"source": "duchy",
+"target": "ducado",
+"level": 6
+},
+{
+"source": "facet",
+"target": "faceta",
+"level": 6
+},
+{
+"source": "daffodil",
+"target": "narciso",
+"level": 6
+},
+{
+"source": "crux",
+"target": "meollo",
+"level": 6
+},
+{
+"source": "modernity",
+"target": "modernidad",
+"level": 6
+},
+{
+"source": "approximation",
+"target": "aproximación",
+"level": 6
+},
+{
+"source": "savanna",
+"target": "sabana",
+"level": 6
+},
+{
+"source": "carbine",
+"target": "carabina",
+"level": 6
+},
+{
+"source": "median",
+"target": "mediana",
+"level": 6
+},
+{
+"source": "studious",
+"target": "estudioso",
+"level": 6
+},
+{
+"source": "reciprocal",
+"target": "recíproco",
+"level": 6
+},
+{
+"source": "letterbox",
+"target": "buzón",
+"level": 6
+},
+{
+"source": "linguistics",
+"target": "lingüística",
+"level": 6
+},
+{
+"source": "hardness",
+"target": "dureza",
+"level": 6
+},
+{
+"source": "photocopier",
+"target": "fotocopiadora",
+"level": 6
+},
+{
+"source": "regatta",
+"target": "regata",
+"level": 6
+},
+{
+"source": "preventive",
+"target": "preventivo",
+"level": 6
+},
+{
+"source": "mercantile",
+"target": "mercantil",
+"level": 6
+},
+{
+"source": "gratuity",
+"target": "gratificación",
+"level": 6
+},
+{
+"source": "fertilization",
+"target": "fertilización",
+"level": 6
+},
+{
+"source": "acrobatics",
+"target": "acrobacia",
+"level": 6
+},
+{
+"source": "wingspan",
+"target": "envergadura",
+"level": 6
+},
+{
+"source": "persimmon",
+"target": "caqui",
+"level": 6
+},
+{
+"source": "incontinence",
+"target": "incontinencia",
+"level": 6
+},
+{
+"source": "spongy",
+"target": "esponjoso",
+"level": 6
+},
+{
+"source": "fanaticism",
+"target": "fanatismo",
+"level": 6
+},
+{
+"source": "trigonometry",
+"target": "trigonometría",
+"level": 6
+},
+{
+"source": "epilogue",
+"target": "epílogo",
+"level": 6
+},
+{
+"source": "totality",
+"target": "totalidad",
+"level": 6
+},
+{
+"source": "nape",
+"target": "nuca",
+"level": 6
+},
+{
+"source": "asterisk",
+"target": "asterisco",
+"level": 6
+},
+{
+"source": "extremity",
+"target": "extremidad",
+"level": 6
+},
+{
+"source": "pedantic",
+"target": "pedante",
+"level": 6
+},
+{
+"source": "sacristy",
+"target": "sacristía",
+"level": 6
+},
+{
+"source": "indomitable",
+"target": "indomable",
+"level": 6
+},
+{
+"source": "counterproductive",
+"target": "contraproducente",
+"level": 6
+},
+{
+"source": "anise",
+"target": "anís",
+"level": 6
+},
+{
+"source": "galleon",
+"target": "galeón",
+"level": 6
+},
+{
+"source": "insinuation",
+"target": "insinuación",
+"level": 6
+},
+{
+"source": "vestibule",
+"target": "vestíbulo",
+"level": 6
+},
+{
+"source": "compote",
+"target": "compota",
+"level": 6
+},
+{
+"source": "philanderer",
+"target": "mujeriego",
+"level": 6
+},
+{
+"source": "innovator",
+"target": "innovador",
+"level": 6
+},
+{
+"source": "periphery",
+"target": "periferia",
+"level": 6
+},
+{
+"source": "polonium",
+"target": "polonio",
+"level": 6
+},
+{
+"source": "aggressiveness",
+"target": "agresividad",
+"level": 6
+},
+{
+"source": "irresponsibility",
+"target": "irresponsabilidad",
+"level": 6
+},
+{
+"source": "tariff",
+"target": "tarifa",
+"level": 6
+},
+{
+"source": "cartouche",
+"target": "cartucho",
+"level": 6
+},
+{
+"source": "deafness",
+"target": "sordera",
+"level": 6
+},
+{
+"source": "servile",
+"target": "servil",
+"level": 6
+},
+{
+"source": "viscous",
+"target": "viscoso",
+"level": 6
+},
+{
+"source": "lacquer",
+"target": "laca",
+"level": 6
+},
+{
+"source": "prosthesis",
+"target": "prótesis",
+"level": 6
+},
+{
+"source": "impetus",
+"target": "ímpetu",
+"level": 6
+},
+{
+"source": "lathe",
+"target": "torno",
+"level": 6
+},
+{
+"source": "disinformation",
+"target": "desinformación",
+"level": 6
+},
+{
+"source": "granary",
+"target": "granero",
+"level": 6
+},
+{
+"source": "clumsiness",
+"target": "torpeza",
+"level": 6
+},
+{
+"source": "scabies",
+"target": "sarna",
+"level": 6
+},
+{
+"source": "pyromaniac",
+"target": "pirómano",
+"level": 6
+},
+{
+"source": "atelier",
+"target": "taller",
+"level": 6
+},
+{
+"source": "propagation",
+"target": "propagación",
+"level": 6
+},
+{
+"source": "coffeemaker",
+"target": "cafetera",
+"level": 6
+},
+{
+"source": "handcrafted",
+"target": "artesanal",
+"level": 6
+},
+{
+"source": "irregularity",
+"target": "irregularidad",
+"level": 6
+},
+{
+"source": "omnipresent",
+"target": "omnipresente",
+"level": 6
+},
+{
+"source": "implausible",
+"target": "inverosímil",
+"level": 6
+},
+{
+"source": "exhibitionist",
+"target": "exhibicionista",
+"level": 6
+},
+{
+"source": "metaphysics",
+"target": "metafísica",
+"level": 6
+},
+{
+"source": "bluish",
+"target": "azulado",
+"level": 6
+},
+{
+"source": "sparkler",
+"target": "bengala",
+"level": 6
+},
+{
+"source": "tumult",
+"target": "tumulto",
+"level": 6
+},
+{
+"source": "saucepan",
+"target": "cacerola",
+"level": 6
+},
+{
+"source": "gestation",
+"target": "gestación",
+"level": 6
+},
+{
+"source": "domicile",
+"target": "domicilio",
+"level": 6
+},
+{
+"source": "asphyxia",
+"target": "asfixia",
+"level": 6
+},
+{
+"source": "chromium",
+"target": "cromo",
+"level": 6
+},
+{
+"source": "seashell",
+"target": "concha",
+"level": 6
+},
+{
+"source": "affable",
+"target": "afable",
+"level": 6
+},
+{
+"source": "minuscule",
+"target": "minúsculo",
+"level": 6
+},
+{
+"source": "climatic",
+"target": "climático",
+"level": 6
+},
+{
+"source": "abbreviation",
+"target": "abreviatura",
+"level": 6
+},
+{
+"source": "snowplow",
+"target": "quitanieves",
+"level": 6
+},
+{
+"source": "buttonhole",
+"target": "ojal",
+"level": 6
+},
+{
+"source": "lucidity",
+"target": "lucidez",
+"level": 6
+},
+{
+"source": "inhabitant",
+"target": "habitante",
+"level": 6
+},
+{
+"source": "undertow",
+"target": "resaca",
+"level": 6
+},
+{
+"source": "bassist",
+"target": "bajista",
+"level": 6
+},
+{
+"source": "frivolity",
+"target": "frivolidad",
+"level": 6
+},
+{
+"source": "hippodrome",
+"target": "hipódromo",
+"level": 6
+},
+{
+"source": "chamois",
+"target": "gamuza",
+"level": 6
+},
+{
+"source": "bookseller",
+"target": "librero",
+"level": 6
+},
+{
+"source": "personification",
+"target": "personificación",
+"level": 6
+},
+{
+"source": "constancy",
+"target": "constancia",
+"level": 6
+},
+{
+"source": "appropriation",
+"target": "apropiación",
+"level": 6
+},
+{
+"source": "rigidity",
+"target": "rigidez",
+"level": 6
+},
+{
+"source": "effusion",
+"target": "derrame",
+"level": 6
+},
+{
+"source": "tracheotomy",
+"target": "traqueotomía",
+"level": 6
+},
+{
+"source": "stratagem",
+"target": "estratagema",
+"level": 6
+},
+{
+"source": "chopstick",
+"target": "palillo",
+"level": 6
+},
+{
+"source": "sharpness",
+"target": "agudeza",
+"level": 6
+},
+{
+"source": "beefsteak",
+"target": "bistec",
+"level": 6
+},
+{
+"source": "deft",
+"target": "hábil",
+"level": 6
+},
+{
+"source": "immensity",
+"target": "inmensidad",
+"level": 6
+},
+{
+"source": "lethargy",
+"target": "letargo",
+"level": 6
+},
+{
+"source": "placard",
+"target": "pancarta",
+"level": 6
+},
+{
+"source": "paparazzo",
+"target": "paparazzi",
+"level": 6
+},
+{
+"source": "erudite",
+"target": "erudito",
+"level": 6
+},
+{
+"source": "storekeeper",
+"target": "tendero",
+"level": 6
+},
+{
+"source": "gypsum",
+"target": "yeso",
+"level": 6
+},
+{
+"source": "jurisprudence",
+"target": "jurisprudencia",
 "level": 6
 }
 ]

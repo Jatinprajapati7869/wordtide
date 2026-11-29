@@ -1,17 +1,26 @@
 """Build src/packs/en-es.json from openly licensed sources.
 
-Sources (both CC BY-SA 4.0, see NOTICE):
-  - English frequency: hermitdave/FrequencyWords, content/2018/en/en_50k.txt
+Sources (all CC BY-SA 4.0, see NOTICE):
+  - English and Spanish frequency: hermitdave/FrequencyWords, content/2018/{en,es}/*_50k.txt
   - English <-> Spanish translations: WikDict en-es and es-en (Wiktionary via DBnary)
 
-Usage: python3 scripts/build_pack.py <en_50k.txt> <en-es.sqlite3> <es-en.sqlite3>
+Usage: python3 scripts/build_pack.py <en_50k.txt> <en-es.sqlite3> <es-en.sqlite3> <es_50k.txt>
 Download the sqlite files from https://download.wikdict.com/dictionaries/sqlite/2/
 """
-import json, re, sqlite3, sys
+import json, os, re, sqlite3, sys
 from collections import defaultdict
 
 BANDS = [300, 300, 500, 700, 900, 1300]  # words per level, most frequent first
-KEEP_POS = {"Noun", "Adjective"}  # verbs and function words break sentences when swapped alone
+KEEP_POS = {"Noun", "Adjective"}
+MIN_COVERAGE = 0.5  # share of the word's senses the chosen Spanish word must fit
+MAX_ES_RANK = 50000  # the Spanish word must be common, or learners will not meet it again
+SYNONYM_SHARE = 0.6  # a Spanish word within this share of the best vote can win on frequency
+OVERRIDES = os.path.join(os.path.dirname(__file__), "en-es-overrides.json")
+# Senses WikDict marks as slang, vulgar and so on never decide a word's meaning.
+MINOR_SENSE = re.compile(
+    r"^\(?(slang|vulgar|obsolete|archaic|dated|rare|derogatory|offensive|euphemistic|colloquial|informal|pejorative|figurative)\b",
+    re.I,
+)  # verbs and function words break sentences when swapped alone
 WORD = re.compile(r"^[a-z]{3,}$")
 TARGET = re.compile(r"^[a-záéíóúüñ]{2,}$")
 # Function and modal words that Wiktionary also lists as nouns ("will", "even").
@@ -30,18 +39,18 @@ def round_trips(back, target, word):
     return any(r[0].split(" | ")[0].strip() == word for r in rows)
 
 
-def best_translation(db, back, word):
+def best_translation(db, back, spanish_rank, word):
     if word in STOP or word in PROFANITY or word.endswith("ing"):
         return None
     rows = db.execute(
-        "SELECT lexentry, trans_list, score, importance FROM translation"
+        "SELECT lexentry, sense, trans_list, score, importance FROM translation"
         " WHERE written_rep = ? AND is_good = 1",
         (word,),
     ).fetchall()
     if not rows:
         return None
     importance = defaultdict(float)
-    for lex, _, _, imp in rows:
+    for lex, _, _, _, imp in rows:
         importance[lex] = max(importance[lex], imp or 0)
     ranked = sorted(importance.items(), key=lambda kv: -kv[1])
     top_lex, top_imp = ranked[0]
@@ -51,26 +60,66 @@ def best_translation(db, back, word):
     # Skip words whose other parts of speech are nearly as common ("light", "left").
     if len(ranked) > 1 and ranked[1][1] * 2 > top_imp:
         return None
+    senses = [
+        (score or 0, [t.strip() for t in trans.split(" | ")])
+        for lex, sense, trans, score, _ in rows
+        if lex == top_lex and not MINOR_SENSE.match(sense or "")
+    ]
+    if not senses:
+        return None
     votes = defaultdict(float)
-    for lex, trans, score, _ in rows:
-        if lex != top_lex:
-            continue
-        for rank, t in enumerate(trans.split(" | ")):
-            votes[t.strip()] += (score or 0) / (rank + 1)
-    target = max(votes, key=votes.get)
-    ok = TARGET.match(target) and target != word and round_trips(back, target, word)
-    return target if ok else None
+    for score, translations in senses:
+        for rank, t in enumerate(translations):
+            votes[t] += score / (rank + 1)
+    best = max(votes.values())
+    # Among near-equal choices, take the Spanish word people actually use most.
+    candidates = [
+        t for t, v in votes.items()
+        if v >= SYNONYM_SHARE * best
+        and TARGET.match(t) and t != word
+        and spanish_rank.get(t, MAX_ES_RANK) < MAX_ES_RANK
+        and round_trips(back, t, word)
+    ]
+    if not candidates:
+        return None
+    target = min(candidates, key=lambda t: spanish_rank[t])
+    total = sum(score for score, _ in senses)
+    covered = sum(score for score, translations in senses if target in translations)
+    return target if covered >= MIN_COVERAGE * total else None
 
 
-def main(freq_path, db_path, back_path):
+def apply_overrides(db, word, target, overrides):
+    """Hand-reviewed fixes. A fix must be a translation WikDict already lists for the word."""
+    if word in overrides["drop"]:
+        return None
+    fix = overrides["fix"].get(word)
+    if fix is None:
+        return target
+    listed = {
+        t.strip()
+        for (trans,) in db.execute("SELECT trans_list FROM translation WHERE written_rep = ?", (word,))
+        for t in trans.split(" | ")
+    }
+    if fix not in listed:
+        sys.exit(f"override {word} -> {fix}: not a WikDict translation")
+    return fix
+
+
+def main(freq_path, db_path, back_path, spanish_path):
     db, back = sqlite3.connect(db_path), sqlite3.connect(back_path)
+    overrides = json.load(open(OVERRIDES, encoding="utf-8"))
+    spanish_rank = {}
+    with open(spanish_path, encoding="utf-8") as f:
+        for rank, line in enumerate(f):
+            spanish_rank.setdefault(line.split(" ")[0], rank)
     entries, total = [], sum(BANDS)
     with open(freq_path, encoding="utf-8") as f:
         for line in f:
             word = line.split(" ")[0]
             if not WORD.match(word):
                 continue
-            target = best_translation(db, back, word)
+            target = best_translation(db, back, spanish_rank, word)
+            target = apply_overrides(db, word, target, overrides) if target else None
             if target:
                 entries.append((word, target))
             if len(entries) == total:
