@@ -4,16 +4,43 @@ Thanks for helping. wordtide is an early test version, so small, focused changes
 
 By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-## Setup
+## Quick start
 
-Needs Node 20+ and Python 3 (only to rebuild word lists).
+You need [Node.js](https://nodejs.org/) 22 (the version CI uses; 20 or newer works, and `.nvmrc` is there if you use nvm) and Git. Python 3 is only needed to rebuild word lists. A [dev container](.devcontainer/devcontainer.json) with Node 22 is included if you would rather not install anything.
 
 ```sh
 git clone https://github.com/Jatinprajapati7869/wordtide.git
 cd wordtide
 npm ci
-npx playwright install chromium   # only for `npm run verify` and `npm run build:icons`
+npm test            # unit tests, about two seconds
+npm run typecheck   # strict TypeScript
+npm run build       # builds output/chrome-mv3 and output/firefox-mv3, plus zips
 ```
+
+If those three pass, your setup works.
+
+### Run it in a browser
+
+- **Live reload:** `npm run dev` opens Chrome with the extension loaded and reloads it when you save. `npm run dev:firefox` does the same in Firefox. Both need the browser installed.
+- **Load a build by hand:**
+  - Chrome or Edge: open `chrome://extensions`, turn on Developer mode, choose *Load unpacked* and pick `output/chrome-mv3`.
+  - Firefox: open `about:debugging#/runtime/this-firefox`, choose *Load Temporary Add-on* and pick `output/firefox-mv3/manifest.json`.
+- Open any English article and click a highlighted word. Use the toolbar popup to change language, level and density.
+
+### Checks before a pull request
+
+```sh
+npm run typecheck
+npm test
+npm run build
+npx web-ext lint -s output/firefox-mv3   # what CI runs against the Firefox build
+```
+
+Optional, and slower: `npx playwright install chromium` once, then `npm run verify`. It builds, loads the extension in headless Chromium, swaps a sample article, opens the card, marks a word and saves screenshots to `screenshots/`.
+
+### Where to start
+
+Look for [good first issues](https://github.com/Jatinprajapati7869/wordtide/labels/good%20first%20issue) and [help wanted](https://github.com/Jatinprajapati7869/wordtide/labels/help%20wanted). Comment on the issue to say you are taking it. If you want to work on something that has no issue, open one first so we can agree on the shape of the change. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how the pieces fit.
 
 ## Scripts
 
@@ -24,10 +51,31 @@ npx playwright install chromium   # only for `npm run verify` and `npm run build
 | `npm run typecheck` | Strict TypeScript check |
 | `npm run build` | Builds `output/chrome-mv3`, `output/firefox-mv3` and both zips |
 | `npm run verify` | Builds, loads the extension in headless Chromium and checks a sample article. Saves screenshots to `screenshots/` |
-| `npm run build:pack` / `npm run build:pack:ja` | Rebuild the Spanish or Japanese word list (see the README) |
+| `npm run build:pack` / `npm run build:pack:ja` | Rebuild the Spanish or Japanese word list |
 | `npm run build:icons` | Renders `assets/icon.svg` to `public/icons/` |
 
+## Rebuilding a word list
+
+The lists in `src/packs/` are generated. To change one, change the script or its `*-overrides.json` and rebuild. Review the diff, since it can be large. Run the commands from the repository root. The downloads are large, so keep them outside the repository.
+
+```sh
+mkdir -p ../wordtide-data && cd ../wordtide-data
+curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/en/en_50k.txt
+curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/es/es_50k.txt
+curl -LO https://download.wikdict.com/dictionaries/sqlite/2/en-es.sqlite3
+curl -LO https://download.wikdict.com/dictionaries/sqlite/2/es-en.sqlite3
+curl -LO https://www.edrdg.org/pub/Nihongo/JMdict_e.gz && gunzip JMdict_e.gz
+cd ../wordtide
+
+npm run build:pack -- ../wordtide-data/en_50k.txt ../wordtide-data/en-es.sqlite3 ../wordtide-data/es-en.sqlite3 ../wordtide-data/es_50k.txt
+npm run build:pack:ja -- ../wordtide-data/JMdict_e   # reads src/packs/en-es.json, so build Spanish first
+```
+
+The scripts print how many entries they wrote. The `tests` in `test/pack.test.ts` and `test/japanese.test.ts` check the result. To fix one wrong word, add it to the matching overrides file. The script stops with an error if your fix is not a translation in the source data, so the lists never contain words nobody checked.
+
 ## Layout
+
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) has the longer version.
 
 - `src/lib/swap.ts` decides which words to swap. Pure functions, no DOM.
 - `src/lib/dom.ts` finds readable text and applies or undoes swaps.
