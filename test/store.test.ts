@@ -46,4 +46,39 @@ describe('word marks', () => {
     expect(await getProgress('en-ja')).toEqual({ cat: 'learning' });
     expect(await getProgress('en-es')).toEqual({ dog: 'known' });
   });
+
+  it('levels up once enough level-1 words are marked known and stays put below the threshold', async () => {
+    const levelOneWords = [
+      'time', 'people', 'life', 'day', 'god',
+      'thought', 'new', 'money', 'place', 'father',
+    ];
+
+    for (const word of levelOneWords.slice(0, 9)) {
+      await markWord(word, 'known');
+    }
+    expect((await getSettings()).level).toBe(1);
+
+    await markWord(levelOneWords[9]!, 'known');
+    expect((await getSettings()).level).toBe(2);
+  });
+
+  it('waits until known words reach the required share before levelling up', async () => {
+    const learningWords = ['big', 'house', 'dad'];
+    const knownWords = [
+      'time', 'people', 'life', 'day', 'god',
+      'thought', 'new', 'money', 'place', 'father',
+      'world', 'bad',
+    ];
+
+    for (const word of learningWords) {
+      await markWord(word, 'learning');
+    }
+    for (const word of knownWords.slice(0, 11)) {
+      await markWord(word, 'known');
+    }
+    expect((await getSettings()).level).toBe(1);
+
+    await markWord(knownWords[11]!, 'known');
+    expect((await getSettings()).level).toBe(2);
+  });
 });
