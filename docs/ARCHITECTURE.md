@@ -60,5 +60,5 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | `test/welcome.test.ts` | The welcome demo has swaps at the starting levels of every pack |
 | `test/pack.test.ts`, `test/japanese.test.ts` | Properties of the bundled word lists |
 | `test/live.test.ts` | Text set in place, bare text nodes, bursts, the page budget, navigation, errors |
-| `scripts/bench.mjs` | `npm run bench`: a 750,000-word page, a feed that keeps adding posts, a single-page app that navigates, text rewritten in place. Fails on a main-thread block over 250 ms and on the two dynamic-page bugs |
+| `scripts/bench.mjs` | `npm run bench` (builds first): a 750,000-word page, a feed that keeps adding posts, a single-page app that navigates, text rewritten in place. Fails on a main-thread block over 250 ms and on the two dynamic-page bugs |
 | `scripts/screenshot.mjs` | Loads the built extension in headless Chromium and checks a sample article. Run with `npm run verify` |
