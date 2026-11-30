@@ -27,7 +27,7 @@ describe('backup file', () => {
       app: 'wordtide',
       version: 1,
       settings: { enabled: 'yes', disabledSites: ['https://Example.com/x', 'bad site', 7, 'example.com'], density: 'extreme', pack: 'en-es', levels: { 'en-es': 9, 'en-ja': 3, 'en-xx': 1 } },
-      progress: { 'en-es': { house: 'known', car: 'maybe', '<script>': 'known', dog: 'learning' }, 'en-xx': { a: 'known' } },
+      progress: { 'en-es': { house: 'known', car: 'maybe', '<script>': 'known', notinthelist: 'known', dog: 'learning' }, 'en-xx': { a: 'known' } },
     };
     const parsed = parseBackup(JSON.stringify(messy));
     expect(parsed.settings).toEqual({ enabled: true, disabledSites: ['example.com'], density: 'medium', pack: 'en-es', levels: { 'en-ja': 3 } });

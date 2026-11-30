@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isSiteDisabled, normalizeHost } from '../src/lib/sites';
+import { isSiteDisabled, normalizeHost, sitesWithout } from '../src/lib/sites';
 
 describe('normalizeHost', () => {
   it.each([
@@ -30,4 +30,22 @@ describe('isSiteDisabled', () => {
     expect(isSiteDisabled(sites, 'test.org')).toBe(false);
   });
   it('is off nowhere when the list is empty', () => expect(isSiteDisabled([], 'example.com')).toBe(false));
+});
+
+describe('a trailing dot and capitals in the address', () => {
+  const sites = ['example.com'];
+  it('still match', () => {
+    expect(isSiteDisabled(sites, 'example.com.')).toBe(true);
+    expect(isSiteDisabled(sites, 'www.example.com.')).toBe(true);
+    expect(isSiteDisabled(sites, 'WWW.Example.COM')).toBe(true);
+    expect(isSiteDisabled(sites, 'notexample.com.')).toBe(false);
+  });
+});
+
+describe('sitesWithout', () => {
+  it('takes out the host and every parent domain above it, and nothing else', () => {
+    expect(sitesWithout(['example.com', 'www.example.com', 'other.org', 'blog.example.com'], 'www.example.com')).toEqual(['other.org', 'blog.example.com']);
+    expect(sitesWithout(['example.com'], 'example.com.')).toEqual([]);
+    expect(sitesWithout(['example.com'], 'notexample.com')).toEqual(['example.com']);
+  });
 });

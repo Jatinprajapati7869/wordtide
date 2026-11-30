@@ -16,10 +16,8 @@ export interface Backup {
 export class BackupError extends Error {}
 
 const MAX_SITES = 2000;
-const MAX_WORDS = 100_000;
 const DENSITIES: readonly Density[] = ['low', 'medium', 'high'];
 const STATES: readonly WordState[] = ['known', 'learning'];
-const WORD = /^[\p{L}\p{M}'-]{1,60}$/u;
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -32,7 +30,7 @@ export function createBackup(settings: Omit<Stored, 'level'>, progress: Partial<
 /**
  * Reads a backup file. Throws a BackupError with a message fit to show a person when the file is not
  * a wordtide backup. Anything it does not recognise inside a real backup (a language this version does
- * not have, a bad site name, a mark that is not known or learning) is left out rather than failing the import.
+ * not have, a bad site name, a word that is not in the language's list, a mark that is not known or learning) is left out rather than failing the import.
  */
 export function parseBackup(text: string): Backup {
   let raw: unknown;
@@ -61,14 +59,13 @@ export function parseBackup(text: string): Backup {
 
   const progress: Partial<Record<PackId, Progress>> = {};
   if (isRecord(raw.progress)) {
-    let total = 0;
     for (const id of packIds) {
       const marks = raw.progress[id];
       if (!isRecord(marks)) continue;
       const clean: Record<string, WordState> = {};
       for (const [word, state] of Object.entries(marks)) {
         const valid = STATES.find((v) => v === state);
-        if (!valid || !WORD.test(word) || ++total > MAX_WORDS) continue;
+        if (!valid || !PACKS[id].entries.has(word)) continue;
         clean[word] = valid;
       }
       progress[id] = clean;
