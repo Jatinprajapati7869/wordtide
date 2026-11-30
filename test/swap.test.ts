@@ -3,10 +3,16 @@ import { PACKS, type Entry, type LanguagePack } from '../src/lib/pack';
 import { createPlanner, nextLevel, type Progress } from '../src/lib/swap';
 
 const entries: Entry[] = [
-  { source: 'house', target: 'casa', level: 1 },
-  { source: 'dog', target: 'perro', level: 1 },
-  { source: 'city', target: 'ciudad', level: 2 },
-  { source: 'mountain', target: 'montaña', level: 3 },
+  { source: 'house', target: 'casa', level: 1, partOfSpeech: 'noun' },
+  { source: 'dog', target: 'perro', level: 1, partOfSpeech: 'noun' },
+  { source: 'city', target: 'ciudad', level: 2, partOfSpeech: 'noun' },
+  { source: 'mountain', target: 'montaña', level: 3, partOfSpeech: 'noun' },
+  { source: 'song', target: 'canción', level: 1, partOfSpeech: 'noun' },
+  { source: 'bus', target: 'autobús', level: 1, partOfSpeech: 'noun' },
+  { source: 'run', target: 'correr', level: 1, partOfSpeech: 'verb' },
+  { source: 'make', target: 'hacer', level: 1, partOfSpeech: 'verb' },
+  { source: 'quick', target: 'rápido', level: 1, partOfSpeech: 'adjective' },
+  { source: 'friend', target: 'amigo', level: 1, partOfSpeech: 'noun' },
 ];
 const pack: LanguagePack = { ...PACKS['en-es'], entries: new Map(entries.map((e) => [e.source, e])) };
 
@@ -57,7 +63,29 @@ describe('createPlanner', () => {
 
   it('works with the bundled English to Spanish pack', () => {
     const plan = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
-    expect(plan('my house').map((s) => s.shown)).toEqual(['casa']);
+    expect(plan('my houses and songs').map((s) => s.shown)).toEqual(['casas']);
+  });
+
+  it('swaps regular plurals while keeping the singular entry for progress', () => {
+    const [house] = createPlanner(pack, { level: 1, progress: {}, density: 'high' })('houses');
+    const [city] = createPlanner(pack, { level: 2, progress: {}, density: 'high' })('cities');
+    expect(house).toMatchObject({ original: 'houses', shown: 'casas', entry: entries[0], lang: 'es' });
+    expect(city).toMatchObject({ original: 'cities', shown: 'ciudades', entry: entries[2], lang: 'es' });
+  });
+
+  it('keeps plural capitalisation and respects known singular marks', () => {
+    expect(swapped('HOUSES')).toEqual(['CASAS']);
+    expect(swapped('houses', { progress: { house: 'known' } })).toEqual([]);
+  });
+
+  it('handles -es words and removes Spanish written accents when needed', () => {
+    expect(swapped('buses')).toEqual(['autobuses']);
+    expect(swapped('songs')).toEqual(['canciones']);
+    expect(swapped('friends')).toEqual(['amigos']);
+  });
+
+  it('leaves verbs, adjectives, and irregular plurals alone', () => {
+    expect(swapped('runs makes quicks children mice')).toEqual([]);
   });
 });
 

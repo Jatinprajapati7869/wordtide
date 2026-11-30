@@ -12,6 +12,8 @@ from collections import defaultdict
 
 BANDS = [300, 300, 500, 700, 900, 1300]  # words per level, most frequent first
 KEEP_POS = {"Noun", "Adjective"}
+# A small reviewed set enabled for conservative regular-plural fallback.
+PLURAL_NOUNS = {"city", "dog", "friend", "house", "mountain", "song"}
 MIN_COVERAGE = 0.5  # share of the word's senses the chosen Spanish word must fit
 MAX_ES_RANK = 50000  # the Spanish word must be common, or learners will not meet it again
 SYNONYM_SHARE = 0.6  # a Spanish word within this share of the best vote can win on frequency
@@ -56,6 +58,8 @@ def best_translation(db, back, spanish_rank, word):
     top_lex, top_imp = ranked[0]
     pos = top_lex.split("__")[1] if "__" in top_lex else ""
     if pos not in KEEP_POS or (word.endswith("ed") and pos != "Adjective"):
+        return None
+    if word in PLURAL_NOUNS and pos != "Noun":
         return None
     # Skip words whose other parts of speech are nearly as common ("light", "left").
     if len(ranked) > 1 and ranked[1][1] * 2 > top_imp:
@@ -135,7 +139,10 @@ def main(freq_path, db_path, back_path, spanish_path):
     out, i = [], 0
     for band, size in enumerate(BANDS, start=1):
         for source, target in entries[i : i + size]:
-            out.append({"source": source, "target": target, "level": band})
+            entry = {"source": source, "target": target, "level": band}
+            if source in PLURAL_NOUNS:
+                entry["partOfSpeech"] = "noun"
+            out.append(entry)
         i += size
     json.dump(out, open("src/packs/en-es.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print(f"wrote {len(out)} entries")

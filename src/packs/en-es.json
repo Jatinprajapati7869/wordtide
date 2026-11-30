@@ -57,7 +57,8 @@
 {
 "source": "house",
 "target": "casa",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "dad",
@@ -92,7 +93,8 @@
 {
 "source": "friend",
 "target": "amigo",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "job",
@@ -272,7 +274,8 @@
 {
 "source": "city",
 "target": "ciudad",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "office",
@@ -327,7 +330,8 @@
 {
 "source": "dog",
 "target": "perro",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "fact",
@@ -437,7 +441,8 @@
 {
 "source": "song",
 "target": "canción",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "road",
@@ -1367,7 +1372,8 @@
 {
 "source": "mountain",
 "target": "montaña",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "audience",
