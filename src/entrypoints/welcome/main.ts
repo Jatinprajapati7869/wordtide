@@ -3,7 +3,7 @@ import { createCard } from '@/entrypoints/content/card';
 import { applySwaps, readableTextNodes, restore } from '@/lib/dom';
 import { PACKS, type Level, type PackId } from '@/lib/pack';
 import { getSettings, setSettings } from '@/lib/store';
-import { createPlanner } from '@/lib/swap';
+import { createPlanner, type Progress } from '@/lib/swap';
 import { DEMO_TEXT } from './demo';
 
 const demo = document.getElementById('demo')!;
@@ -14,14 +14,18 @@ const chosenLevel = () => Number(choices().find((c) => c.checked)?.value ?? 1) a
 pack.replaceChildren(...Object.values(PACKS).map((p) => new Option(p.label, p.id)));
 
 /** The demo uses the real planner and DOM code, with the pack and level the person picked. */
+let demoMarks: Progress = {}; // marks made on the demo are for the demo only; nothing is saved
 function renderDemo() {
   restore(demo);
   demo.textContent = DEMO_TEXT;
-  const plan = createPlanner(PACKS[pack.value as PackId], { level: chosenLevel(), progress: {}, density: 'high' });
+  const plan = createPlanner(PACKS[pack.value as PackId], { level: chosenLevel(), progress: demoMarks, density: 'high' });
   for (const node of readableTextNodes(demo)) applySwaps(node, plan(node.data));
 }
 
-const card = createCard(async () => {}); // marking is for real pages; the demo only shows the card
+const card = createCard(async (el, state) => {
+  demoMarks = { ...demoMarks, [el.dataset.source!]: state };
+  renderDemo();
+});
 document.addEventListener('click', (event) => {
   const el = (event.target as Element).closest<HTMLElement>('.wordtide-word');
   if (el) card.show(el);
@@ -29,6 +33,7 @@ document.addEventListener('click', (event) => {
 });
 
 async function save() {
+  demoMarks = {};
   await setSettings({ pack: pack.value as PackId, level: chosenLevel() });
   renderDemo();
 }

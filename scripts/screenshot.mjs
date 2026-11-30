@@ -33,6 +33,7 @@ if ((await page.$$('code .wordtide-word')).length) fail('swapped inside <code>')
 if ((await page.inputValue('input')) !== 'house and garden') fail('changed an input');
 await page.screenshot({ path: join(outDir, 'article-swapped.png') });
 
+const sourcesBefore = await page.$$eval('.wordtide-word', (els) => els.map((el) => el.dataset.source));
 const first = page.locator('.wordtide-word').first();
 const source = await first.getAttribute('data-source');
 await first.click();
@@ -43,6 +44,8 @@ await page.locator('wordtide-card button.known').click();
 await page.waitForTimeout(300);
 const left = await page.$$eval(`.wordtide-word[data-source="${source}"]`, (els) => els.length);
 if (left !== 0) fail(`"${source}" still swapped after "I know it"`);
+const sourcesAfter = await page.$$eval('.wordtide-word', (els) => els.map((el) => el.dataset.source));
+if (sourcesAfter.join() !== sourcesBefore.filter((w) => w !== source).join()) fail(`marking "${source}" changed the other swaps: ${sourcesBefore.join()} -> ${sourcesAfter.join()}`);
 await page.reload();
 await page.waitForSelector('.wordtide-word');
 if (await page.$(`.wordtide-word[data-source="${source}"]`)) fail(`"${source}" swapped again after reload`);
@@ -106,6 +109,33 @@ await options.waitForFunction((w) => ![...document.querySelectorAll('#known butt
 console.log(`"${source}" taken back in options`);
 await options.locator('#known button').first().waitFor({ state: 'detached', timeout: 1000 }).catch(() => {});
 
+// A page that is already open follows marks made elsewhere, and marking on the page does not reshuffle the other swaps.
+await page.bringToFront();
+await page.waitForSelector('.wordtide-word');
+const before = await page.$$eval('.wordtide-word', (els) => els.map((el) => el.dataset.source));
+const w2 = before[0];
+await page.locator('.wordtide-word').first().click();
+await page.locator('wordtide-card button.known').click();
+await page.waitForTimeout(500);
+const after = await page.$$eval('.wordtide-word', (els) => els.map((el) => el.dataset.source));
+if (after.join() !== before.filter((w) => w !== w2).join()) fail(`marking "${w2}" changed other swaps: ${before.join()} -> ${after.join()}`);
+await options.locator('#known button', { hasText: w2 }).first().click();
+await page.waitForSelector(`.wordtide-word[data-source="${w2}"]`, { timeout: 5000 }).catch(() => fail(`"${w2}" did not come back on the open page after taking its mark back`));
+console.log(`"${w2}" taken back in options: the open page swapped it again`);
+
+// Two settings changed in the same instant both stick.
+await options.evaluate(() => {
+  const set = (id, value) => { const el = document.getElementById(id); el.value = value; el.dispatchEvent(new Event('change')); };
+  set('pack', 'en-ja');
+  set('level', '4');
+});
+await options.waitForTimeout(500);
+const quick = await ext.evaluate(async () => (await chrome.storage.local.get('settings')).settings);
+if (quick.pack !== 'en-ja' || quick.levels['en-ja'] !== 4) fail(`quick changes lost one: ${JSON.stringify(quick)}`);
+else console.log('two quick changes in options both saved');
+await options.evaluate(() => { const el = document.getElementById('pack'); el.value = 'en-es'; el.dispatchEvent(new Event('change')); });
+await options.waitForTimeout(500);
+
 await ext.check('#enabled');
 await options.reload();
 const [download] = await Promise.all([options.waitForEvent('download'), options.click('#export')]);
@@ -151,6 +181,12 @@ else {
   await welcome.locator('#demo .wordtide-word').first().click();
   if (!(await welcome.locator('wordtide-card .card').isVisible())) fail('card did not open on the welcome page');
   await welcome.screenshot({ path: join(outDir, 'welcome-japanese.png') });
+  const demoSource = await welcome.locator('#demo .wordtide-word').first().getAttribute('data-source');
+  await welcome.locator('wordtide-card button.known').click();
+  if (await welcome.$(`#demo .wordtide-word[data-source="${demoSource}"]`)) fail('marking a word in the welcome demo changed nothing');
+  const demoSaved = await ext.evaluate(async () => (await chrome.storage.local.get('progress:en-ja'))['progress:en-ja']);
+  if (demoSaved && Object.keys(demoSaved).length) fail(`a mark in the welcome demo was saved: ${JSON.stringify(demoSaved)}`);
+  else console.log('welcome demo: a mark shows in the demo and is not saved');
   const saved = await ext.evaluate(async () => (await chrome.storage.local.get('settings')).settings);
   if (saved.pack !== 'en-ja' || saved.levels['en-ja'] !== 3) fail(`welcome choices not saved: ${JSON.stringify(saved)}`);
   await Promise.all([welcome.waitForEvent('close', { timeout: 3000 }), welcome.click('#done')]).catch(() => fail('"Start reading" did not close the welcome tab'));

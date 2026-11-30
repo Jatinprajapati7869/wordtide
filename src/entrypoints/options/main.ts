@@ -2,7 +2,7 @@ import { browser } from 'wxt/browser';
 import { LEVELS, PACKS, type PackId } from '@/lib/pack';
 import { BackupError, parseBackup } from '@/lib/backup';
 import { normalizeHost } from '@/lib/sites';
-import { clearWord, exportBackup, getProgress, getSettings, importBackup, resetProgress, setSettings } from '@/lib/store';
+import { clearWord, exportBackup, getProgress, getSettings, importBackup, resetProgress, setSettings, updateSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
 import type { Level } from '@/lib/pack';
 
@@ -28,9 +28,12 @@ function chip(label: string, onClick: () => void, title: string) {
   return li;
 }
 
+let latest = 0; // the newest refresh, so a slower older one does not paint over it
 async function show() {
+  const mine = ++latest;
   const settings = await getSettings();
   const progress = await getProgress(settings.pack);
+  if (mine !== latest) return;
   pack.value = settings.pack;
   $<HTMLInputElement>('enabled').checked = settings.enabled;
   level.value = String(settings.level);
@@ -39,7 +42,7 @@ async function show() {
   $('sites').replaceChildren(
     ...settings.disabledSites.map((site) =>
       chip(site, async () => {
-        await setSettings({ disabledSites: settings.disabledSites.filter((s) => s !== site) });
+        await updateSettings((now) => ({ disabledSites: now.disabledSites.filter((s) => s !== site) }));
         setStatus('site-status', `wordtide is back on at ${site}.`);
       }, `Turn wordtide back on at ${site}`),
     ),
@@ -65,7 +68,7 @@ $<HTMLFormElement>('add-site').onsubmit = async (event) => {
   if (!host) return setStatus('site-status', 'That is not a site name. Try something like example.com.', true);
   const { disabledSites } = await getSettings();
   if (disabledSites.includes(host)) return setStatus('site-status', `wordtide is already off at ${host}.`);
-  await setSettings({ disabledSites: [...disabledSites, host] });
+  await updateSettings((now) => ({ disabledSites: [...new Set([...now.disabledSites, host])] }));
   input.value = '';
   setStatus('site-status', `wordtide is off at ${host}.`);
 };
@@ -73,9 +76,11 @@ $<HTMLFormElement>('add-site').onsubmit = async (event) => {
 $('export').onclick = async () => {
   const backup = await exportBackup();
   const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }));
-  const link = Object.assign(document.createElement('a'), { href: url, download: `wordtide-backup-${backup.exportedAt.slice(0, 10)}.json` });
+  const link = Object.assign(document.createElement('a'), { href: url, download: `wordtide-backup-${backup.exportedAt.slice(0, 10)}.json`, hidden: true });
+  document.body.append(link);
   link.click();
-  URL.revokeObjectURL(url);
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000); // Firefox starts the download after the click returns
   setStatus('data-status', 'Backup saved to your downloads.');
 };
 

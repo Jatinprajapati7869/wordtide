@@ -1,6 +1,7 @@
 import { browser } from 'wxt/browser';
 import { PACKS, type Level, type PackId } from '@/lib/pack';
-import { getProgress, getSettings, setSettings } from '@/lib/store';
+import { canonicalHost, isSiteDisabled, sitesWithout } from '@/lib/sites';
+import { getProgress, getSettings, setSettings, updateSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -20,7 +21,7 @@ async function show() {
   $('site').textContent = host ?? 'this page';
   enabled.checked = settings.enabled;
   siteOff.disabled = host === null;
-  siteOff.checked = host !== null && settings.disabledSites.includes(host);
+  siteOff.checked = host !== null && isSiteDisabled(settings.disabledSites, host);
   level.value = String(settings.level);
   density.value = settings.density;
   $('known').textContent = String(progress.filter((s) => s === 'known').length);
@@ -39,10 +40,10 @@ level.onchange = () => setSettings({ level: Number(level.value) as Level });
 density.onchange = () => setSettings({ density: density.value as Density });
 siteOff.onchange = async () => {
   if (!host) return;
-  const sites = new Set((await getSettings()).disabledSites);
-  if (siteOff.checked) sites.add(host);
-  else sites.delete(host);
-  await setSettings({ disabledSites: [...sites] });
+  // Turning it back on also removes a parent domain that keeps it off here, such as example.com for www.example.com.
+  await updateSettings((now) => ({
+    disabledSites: siteOff.checked ? [...new Set([...now.disabledSites, canonicalHost(host)])] : sitesWithout(now.disabledSites, host),
+  }));
 };
 
 $<HTMLAnchorElement>('settings').onclick = async (event) => {
