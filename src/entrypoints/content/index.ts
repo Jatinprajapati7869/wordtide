@@ -25,6 +25,7 @@ export default defineContentScript({
       if (!plan) return 0;
       let count = 0;
       for (const node of readableTextNodes(root)) {
+        if (swapped + count >= pageCap) break; // no swaps left: reading the rest of a long page would only cost time
         const swaps = plan(node.data);
         applySwaps(node, swaps);
         count += swaps.length;
@@ -56,7 +57,8 @@ export default defineContentScript({
       const progress = await getProgress(settings.pack);
       if (mine !== latest) return;
       shown = progress;
-      makePlan = () => createPlanner(PACKS[settings.pack], { ...settings, progress });
+      // A new view of a single-page app is planned from the marks as they are now, not as they were when the page loaded.
+      makePlan = () => createPlanner(PACKS[settings.pack], { ...settings, progress: shown });
       plan = makePlan();
       pageCap = DENSITY[settings.density].max;
       swapped = 0;

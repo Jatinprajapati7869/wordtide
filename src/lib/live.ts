@@ -12,7 +12,7 @@ export interface LiveOptions {
   href: () => string;
   /** Called when the address changed, before the changes are scanned. */
   onNavigate: () => void;
-  /** Swaps this page can still take. At zero the changes are not scanned at all. */
+  /** Swaps this page can still take. At zero the rest of the changes are not scanned. */
   left: () => number;
   /** How long to gather changes before scanning them, in milliseconds. */
   delay?: number;
@@ -56,16 +56,23 @@ export function createLive(options: LiveOptions): Live {
       lastHref = href;
       options.onNavigate();
     }
-    if (options.left() > 0) {
+    let failed: unknown;
+    let hadFailure = false;
+    for (const node of changed) {
+      if (options.left() <= 0) break; // the page has used its swaps; the rest of the batch is not worth reading
+      if (hasChangedAncestor(node, changed)) continue;
       try {
-        for (const node of changed) if (!hasChangedAncestor(node, changed)) options.scan(node);
-        failures = 0;
+        options.scan(node);
       } catch (error) {
-        if (++failures >= MAX_FAILURES) {
-          stop();
-          console.warn('[wordtide] stopped on this page after repeated errors', error);
-        }
+        // One bad node must not cost the rest of the batch its swaps.
+        hadFailure = true;
+        failed = error;
       }
+    }
+    if (!hadFailure) failures = 0;
+    else if (++failures >= MAX_FAILURES) {
+      stop();
+      console.warn('[wordtide] stopped on this page after repeated errors', failed);
     }
     observer.takeRecords(); // our own edits are not new page content
   }

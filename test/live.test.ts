@@ -151,6 +151,27 @@ describe('page budget', () => {
     expect(scan).not.toHaveBeenCalled();
   });
 
+  it('stops reading a batch once its swaps are used up', async () => {
+    const seen: string[] = [];
+    let left = 1;
+    live = createLive({
+      root: document.body,
+      scan: (node) => {
+        seen.push(node.textContent ?? '');
+        left--; // the first change uses the last swap
+        return 1;
+      },
+      href: () => 'https://example.com/',
+      onNavigate: () => {},
+      left: () => left,
+      delay: 50,
+    });
+    live.start();
+    for (const text of ['one', 'two', 'three']) document.body.append(Object.assign(document.createElement('p'), { textContent: text }));
+    await later();
+    expect(seen).toEqual(['one']);
+  });
+
   it('gives a single-page app a new budget when its address changes', async () => {
     let href = 'https://example.com/a';
     const { state, live: l } = wire({ cap: 1, href: () => href });
@@ -186,6 +207,24 @@ describe('errors', () => {
     }
     expect(scan).toHaveBeenCalledTimes(3);
     expect(warn).toHaveBeenCalledTimes(1);
+    warn.mockRestore();
+  });
+
+  it('still scans the other changes in a batch when one of them fails', async () => {
+    const seen: string[] = [];
+    const { live: l } = wire({
+      scan: (node) => {
+        seen.push(node.textContent ?? '');
+        if (node.textContent === 'bad') throw new Error('bad node');
+        return 0;
+      },
+    });
+    live = l;
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    live.start();
+    for (const text of ['first', 'bad', 'last']) document.body.append(Object.assign(document.createElement('p'), { textContent: text }));
+    await later();
+    expect(seen).toEqual(['first', 'bad', 'last']);
     warn.mockRestore();
   });
 

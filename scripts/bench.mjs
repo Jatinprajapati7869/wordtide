@@ -1,5 +1,5 @@
 // Measures what wordtide costs a page, with the built extension loaded in headless Chromium.
-// Run after `npm run build`: node scripts/bench.mjs [--json]
+// Run with `npm run bench` (it builds first), or `node scripts/bench.mjs [--json]` after `npm run build`.
 //
 // Three pages: a very long static one, a page that keeps adding text, and a single-page app that
 // swaps its content on navigation. For each it reports how long the main thread was blocked
@@ -139,6 +139,23 @@ for (const n of [3000, 15000]) {
   await p.close();
 }
 
+{
+  // A word marked "I know it" on one view of a single-page app must stay out of the next view.
+  const p = await context.newPage();
+  await p.goto(`${base}/spa`);
+  await p.waitForSelector('.wordtide-word');
+  await settle(p);
+  const source = await p.locator('.wordtide-word').first().getAttribute('data-source');
+  await p.locator('.wordtide-word').first().click();
+  await p.locator('wordtide-card button.known').click();
+  await p.waitForTimeout(300);
+  await p.evaluate(() => window.go());
+  await p.waitForTimeout(500);
+  await settle(p);
+  results['known word on the next view'] = { source, swappedAgain: await p.$$eval(`.wordtide-word[data-source="${source}"]`, (els) => els.length) };
+  await p.close();
+}
+
 await context.close();
 server.close();
 if (asJson) console.log(JSON.stringify(results, null, 2));
@@ -148,6 +165,7 @@ else for (const [name, r] of Object.entries(results)) console.log(`${name.padEnd
 const spa = results['app navigating 10 times'];
 if (spa.swapsOnTenthView === 0) { console.error('FAIL a single-page app stopped getting swaps after a few navigations'); process.exitCode = 1; }
 if (results['text rewritten in place'].swapsInRewrittenText === 0) { console.error('FAIL text rewritten in place was never swapped'); process.exitCode = 1; }
+if (results['known word on the next view'].swappedAgain > 0) { console.error('FAIL a word marked known came back on the next view of a single-page app'); process.exitCode = 1; }
 for (const [name, r] of Object.entries(results)) {
   if (r.longestMs > 250) { console.error(`FAIL ${name}: the main thread was blocked for ${r.longestMs} ms at once`); process.exitCode = 1; }
 }
