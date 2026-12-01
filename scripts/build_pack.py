@@ -12,8 +12,7 @@ from collections import defaultdict
 
 BANDS = [300, 300, 500, 700, 900, 1300]  # words per level, most frequent first
 KEEP_POS = {"Noun", "Adjective"}
-# A small reviewed set enabled for conservative regular-plural fallback.
-PLURAL_NOUNS = {"city", "dog", "friend", "house", "mountain", "song"}
+# Keep the WikDict part of speech with each entry so the planner can safely limit plural fallback to nouns.
 MIN_COVERAGE = 0.5  # share of the word's senses the chosen Spanish word must fit
 MAX_ES_RANK = 50000  # the Spanish word must be common, or learners will not meet it again
 SYNONYM_SHARE = 0.6  # a Spanish word within this share of the best vote can win on frequency
@@ -59,8 +58,6 @@ def best_translation(db, back, spanish_rank, word):
     pos = top_lex.split("__")[1] if "__" in top_lex else ""
     if pos not in KEEP_POS or (word.endswith("ed") and pos != "Adjective"):
         return None
-    if word in PLURAL_NOUNS and pos != "Noun":
-        return None
     # Skip words whose other parts of speech are nearly as common ("light", "left").
     if len(ranked) > 1 and ranked[1][1] * 2 > top_imp:
         return None
@@ -89,7 +86,7 @@ def best_translation(db, back, spanish_rank, word):
     target = min(candidates, key=lambda t: spanish_rank[t])
     total = sum(score for score, _ in senses)
     covered = sum(score for score, translations in senses if target in translations)
-    return target if covered >= MIN_COVERAGE * total else None
+    return (target, pos.lower()) if covered >= MIN_COVERAGE * total else None
 
 
 def apply_overrides(db, word, target, overrides):
@@ -130,18 +127,19 @@ def main(freq_path, db_path, back_path, spanish_path):
             word = line.split(" ")[0]
             if not WORD.match(word):
                 continue
-            target = best_translation(db, back, spanish_rank, word)
-            target = apply_overrides(db, word, target, overrides) if target else None
-            if target:
-                entries.append((word, target))
+            match = best_translation(db, back, spanish_rank, word)
+            if match:
+                target, part_of_speech = match
+                target = apply_overrides(db, word, target, overrides)
+                if target:
+                    entries.append((word, target, part_of_speech))
             if len(entries) == total:
                 break
     out, i = [], 0
     for band, size in enumerate(BANDS, start=1):
-        for source, target in entries[i : i + size]:
+        for source, target, part_of_speech in entries[i : i + size]:
             entry = {"source": source, "target": target, "level": band}
-            if source in PLURAL_NOUNS:
-                entry["partOfSpeech"] = "noun"
+            entry["partOfSpeech"] = part_of_speech
             out.append(entry)
         i += size
     json.dump(out, open("src/packs/en-es.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
