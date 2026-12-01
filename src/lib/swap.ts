@@ -52,9 +52,11 @@ export function createPlanner(
       if (used >= max || sinceLast < gap) continue;
       const word = match[0];
       const start = match.index;
-      const entry = pack.entries.get(word.toLowerCase());
+      const resolved = resolveEntry(pack, word);
+      const entry = resolved?.entry;
       if (!entry || !isEligible(entry, options.level, options.progress)) continue;
-      const shown = matchCase(word, entry.target, isSentenceStart(text, start));
+      const target = resolved.plural ? pluralizeSpanish(entry.target) : entry.target;
+      const shown = matchCase(word, target, isSentenceStart(text, start));
       if (shown === null) continue;
       const learning = options.progress[entry.source] === 'learning';
       swaps.push({ start, end: start + word.length, original: word, shown, entry, learning, lang: pack.targetLang });
@@ -63,6 +65,52 @@ export function createPlanner(
     }
     return swaps;
   };
+}
+
+/** Prefer an exact dictionary entry, then try safe regular noun plural forms. */
+function resolveEntry(
+  pack: LanguagePack,
+  word: string,
+): { entry: Entry; plural: boolean } | undefined {
+  const lower = word.toLowerCase();
+  const exact = pack.entries.get(lower);
+  if (exact) return { entry: exact, plural: false };
+  if (pack.targetLang !== 'es') return undefined;
+
+  const singulars: string[] = [];
+  if (lower.endsWith('ies') && lower.length > 3) singulars.push(`${lower.slice(0, -3)}y`);
+  if (/(?:s|x|z|ch|sh)es$/.test(lower)) singulars.push(lower.slice(0, -2));
+  if (lower.endsWith('s') && lower.length > 1) singulars.push(lower.slice(0, -1));
+
+  for (const singular of new Set(singulars)) {
+    const entry = pack.entries.get(singular);
+    if (entry?.partOfSpeech === 'noun') return { entry, plural: true };
+  }
+  return undefined;
+}
+
+const ACCENTS: Record<string, string> = {
+  á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u',
+  Á: 'A', É: 'E', Í: 'I', Ó: 'O', Ú: 'U',
+};
+
+function removeWrittenAccents(word: string): string {
+  return word.replace(/[áéíóúÁÉÍÓÚ]/g, (letter) => ACCENTS[letter]!);
+}
+
+/** Inflect a Spanish noun using conservative regular plural rules. */
+function pluralizeSpanish(word: string): string {
+  if (/z$/i.test(word)) return `${word.slice(0, -1)}ces`;
+  if (/[aeiouáéíóú]$/i.test(word)) return `${word}s`;
+  if (/[áéóú]s$/i.test(word)) return `${removeWrittenAccents(word)}es`;
+  // Final-stressed -ís nouns retain the accent when -es is added (país → países).
+  if (/ís$/i.test(word)) return `${word}es`;
+  if (/[sx]$/i.test(word)) {
+    // Monosyllables take -es (mes → meses); multi-syllable words such as lunes/crisis are invariant.
+    const vowelCount = (word.match(/[aeiouáéíóúü]/gi) ?? []).length;
+    return vowelCount === 1 ? `${word}es` : word;
+  }
+  return `${removeWrittenAccents(word)}es`;
 }
 
 function isSentenceStart(text: string, index: number): boolean {

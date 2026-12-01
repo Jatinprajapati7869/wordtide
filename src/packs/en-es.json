@@ -2,7 +2,8 @@
 {
 "source": "time",
 "target": "tiempo",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "people",
@@ -17,7 +18,8 @@
 {
 "source": "day",
 "target": "día",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "god",
@@ -42,12 +44,14 @@
 {
 "source": "place",
 "target": "lugar",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "father",
 "target": "padre",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "big",
@@ -57,17 +61,20 @@
 {
 "source": "house",
 "target": "casa",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "dad",
 "target": "papá",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "world",
 "target": "mundo",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "bad",
@@ -77,7 +84,8 @@
 {
 "source": "car",
 "target": "coche",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "woman",
@@ -92,22 +100,26 @@
 {
 "source": "friend",
 "target": "amigo",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "job",
 "target": "trabajo",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "family",
 "target": "familia",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "room",
 "target": "habitación",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "happy",
@@ -117,7 +129,8 @@
 {
 "source": "door",
 "target": "puerta",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "wife",
@@ -127,7 +140,8 @@
 {
 "source": "problem",
 "target": "problema",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "lost",
@@ -147,7 +161,8 @@
 {
 "source": "business",
 "target": "negocio",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "true",
@@ -157,12 +172,14 @@
 {
 "source": "heart",
 "target": "corazón",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "year",
 "target": "año",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "music",
@@ -182,12 +199,14 @@
 {
 "source": "person",
 "target": "persona",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "death",
 "target": "muerte",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "different",
@@ -197,7 +216,8 @@
 {
 "source": "body",
 "target": "cuerpo",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "dear",
@@ -207,7 +227,8 @@
 {
 "source": "word",
 "target": "palabra",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "important",
@@ -217,12 +238,14 @@
 {
 "source": "number",
 "target": "número",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "moment",
 "target": "momento",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "fight",
@@ -232,7 +255,8 @@
 {
 "source": "week",
 "target": "semana",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "married",
@@ -242,12 +266,14 @@
 {
 "source": "game",
 "target": "juego",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "side",
 "target": "lado",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "child",
@@ -262,7 +288,8 @@
 {
 "source": "reason",
 "target": "razón",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "war",
@@ -272,12 +299,14 @@
 {
 "source": "city",
 "target": "ciudad",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "office",
 "target": "oficina",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "high",
@@ -287,7 +316,8 @@
 {
 "source": "couple",
 "target": "pareja",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "honey",
@@ -297,12 +327,14 @@
 {
 "source": "team",
 "target": "equipo",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "line",
 "target": "línea",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "news",
@@ -327,12 +359,14 @@
 {
 "source": "dog",
 "target": "perro",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "fact",
 "target": "hecho",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "funny",
@@ -347,12 +381,14 @@
 {
 "source": "cause",
 "target": "causa",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "dinner",
 "target": "cena",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "promise",
@@ -362,12 +398,14 @@
 {
 "source": "book",
 "target": "libro",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "hour",
 "target": "hora",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "small",
@@ -377,12 +415,14 @@
 {
 "source": "company",
 "target": "compañía",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "uncle",
 "target": "tío",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "earth",
@@ -407,7 +447,8 @@
 {
 "source": "street",
 "target": "calle",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "sex",
@@ -417,12 +458,14 @@
 {
 "source": "dream",
 "target": "sueño",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "voice",
 "target": "voz",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "bet",
@@ -437,12 +480,14 @@
 {
 "source": "song",
 "target": "canción",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "road",
 "target": "camino",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "wonderful",
@@ -452,7 +497,8 @@
 {
 "source": "eye",
 "target": "ojo",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "quick",
@@ -462,7 +508,8 @@
 {
 "source": "state",
 "target": "estado",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "weird",
@@ -472,7 +519,8 @@
 {
 "source": "law",
 "target": "ley",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "strange",
@@ -482,7 +530,8 @@
 {
 "source": "class",
 "target": "clase",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "age",
@@ -492,12 +541,14 @@
 {
 "source": "ship",
 "target": "nave",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "system",
 "target": "sistema",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "evidence",
@@ -507,12 +558,14 @@
 {
 "source": "movie",
 "target": "película",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "mouth",
 "target": "boca",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "birthday",
@@ -527,17 +580,20 @@
 {
 "source": "film",
 "target": "película",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "month",
 "target": "mes",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "train",
 "target": "tren",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "clothes",
@@ -547,22 +603,26 @@
 {
 "source": "bag",
 "target": "bolsa",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "history",
 "target": "historia",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "station",
 "target": "estación",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "message",
 "target": "mensaje",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "rock",
@@ -572,12 +632,14 @@
 {
 "source": "floor",
 "target": "suelo",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "situation",
 "target": "situación",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "dangerous",
@@ -587,12 +649,14 @@
 {
 "source": "army",
 "target": "ejército",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "letter",
 "target": "carta",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "fool",
@@ -607,7 +671,8 @@
 {
 "source": "marriage",
 "target": "matrimonio",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "peace",
@@ -622,7 +687,8 @@
 {
 "source": "area",
 "target": "área",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "idiot",
@@ -632,22 +698,26 @@
 {
 "source": "paper",
 "target": "papel",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "boat",
 "target": "barca",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "accident",
 "target": "accidente",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "government",
 "target": "gobierno",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "interested",
@@ -662,17 +732,20 @@
 {
 "source": "star",
 "target": "estrella",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "sea",
 "target": "mar",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "prison",
 "target": "prisión",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "difficult",
@@ -682,17 +755,20 @@
 {
 "source": "list",
 "target": "lista",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "afternoon",
 "target": "tarde",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "brain",
 "target": "cerebro",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "proud",
@@ -712,7 +788,8 @@
 {
 "source": "soul",
 "target": "alma",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "rich",
@@ -722,7 +799,8 @@
 {
 "source": "agent",
 "target": "agente",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "ice",
@@ -732,7 +810,8 @@
 {
 "source": "church",
 "target": "iglesia",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "sad",
@@ -742,17 +821,20 @@
 {
 "source": "camera",
 "target": "cámara",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "card",
 "target": "tarjeta",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "mum",
 "target": "mamá",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "honest",
@@ -767,7 +849,8 @@
 {
 "source": "window",
 "target": "ventana",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "hungry",
@@ -777,7 +860,8 @@
 {
 "source": "wall",
 "target": "pared",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "position",
@@ -787,7 +871,8 @@
 {
 "source": "machine",
 "target": "máquina",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "art",
@@ -797,27 +882,32 @@
 {
 "source": "pleasure",
 "target": "placer",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "teacher",
 "target": "profesor",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "apartment",
 "target": "apartamento",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "professor",
 "target": "profesor",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "contact",
 "target": "contacto",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "huge",
@@ -832,22 +922,26 @@
 {
 "source": "lawyer",
 "target": "abogado",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "shop",
 "target": "tienda",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "village",
 "target": "pueblo",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "field",
 "target": "campo",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "wine",
@@ -857,7 +951,8 @@
 {
 "source": "decision",
 "target": "decisión",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "slow",
@@ -867,12 +962,14 @@
 {
 "source": "island",
 "target": "isla",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "difference",
 "target": "diferencia",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "tree",
@@ -887,12 +984,14 @@
 {
 "source": "gift",
 "target": "regalo",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "truck",
 "target": "camión",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "beer",
@@ -1362,12 +1461,14 @@
 {
 "source": "chair",
 "target": "silla",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "mountain",
 "target": "montaña",
-"level": 1
+"level": 1,
+"partOfSpeech": "noun"
 },
 {
 "source": "audience",
