@@ -102,8 +102,14 @@ function removeWrittenAccents(word: string): string {
 function pluralizeSpanish(word: string): string {
   if (/z$/i.test(word)) return `${word.slice(0, -1)}ces`;
   if (/[aeiouáéíóú]$/i.test(word)) return `${word}s`;
-  if (/[áéíóú]s$/i.test(word)) return `${removeWrittenAccents(word)}es`;
-  if (/[sx]$/i.test(word)) return word;
+  if (/[áéóú]s$/i.test(word)) return `${removeWrittenAccents(word)}es`;
+  // Final-stressed -ís nouns retain the accent when -es is added (país → países).
+  if (/ís$/i.test(word)) return `${word}es`;
+  if (/[sx]$/i.test(word)) {
+    // Monosyllables take -es (mes → meses); multi-syllable words such as lunes/crisis are invariant.
+    const vowelCount = (word.match(/[aeiouáéíóúü]/gi) ?? []).length;
+    return vowelCount === 1 ? `${word}es` : word;
+  }
   return `${removeWrittenAccents(word)}es`;
 }
 

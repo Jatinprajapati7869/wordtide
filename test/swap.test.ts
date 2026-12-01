@@ -9,6 +9,9 @@ const entries: Entry[] = [
   { source: 'mountain', target: 'montaña', level: 3, partOfSpeech: 'noun' },
   { source: 'song', target: 'canción', level: 1, partOfSpeech: 'noun' },
   { source: 'bus', target: 'autobús', level: 1, partOfSpeech: 'noun' },
+  { source: 'month', target: 'mes', level: 1, partOfSpeech: 'noun' },
+  { source: 'monday', target: 'lunes', level: 1, partOfSpeech: 'noun' },
+  { source: 'country', target: 'país', level: 1, partOfSpeech: 'noun' },
   { source: 'run', target: 'correr', level: 1, partOfSpeech: 'verb' },
   { source: 'make', target: 'hacer', level: 1, partOfSpeech: 'verb' },
   { source: 'quick', target: 'rápido', level: 1, partOfSpeech: 'adjective' },
@@ -64,6 +67,7 @@ describe('createPlanner', () => {
   it('works with the bundled English to Spanish pack', () => {
     const plan = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
     expect(plan('my houses and songs').map((s) => s.shown)).toEqual(['casas']);
+    expect(createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' })('months').map((s) => s.shown)).toEqual(['meses']);
   });
 
   it('marks common generated nouns for regular plural fallback', () => {
@@ -95,6 +99,12 @@ describe('createPlanner', () => {
     expect(swapped('buses')).toEqual(['autobuses']);
     expect(swapped('songs')).toEqual(['canciones']);
     expect(swapped('friends')).toEqual(['amigos']);
+  });
+
+  it('handles Spanish nouns ending in s without changing invariable plurals', () => {
+    expect(swapped('months')).toEqual(['meses']);
+    expect(swapped('mondays')).toEqual(['lunes']);
+    expect(swapped('countries')).toEqual(['países']);
   });
 
   it('leaves verbs, adjectives, and irregular plurals alone', () => {
