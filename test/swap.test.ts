@@ -66,6 +66,19 @@ describe('createPlanner', () => {
     expect(plan('my houses and songs').map((s) => s.shown)).toEqual(['casas']);
   });
 
+  it('marks common generated nouns for regular plural fallback', () => {
+    const nounSources = ['dad', 'car', 'job', 'family', 'room', 'door', 'business', 'teacher', 'apartment'];
+    for (const source of nounSources) {
+      expect(PACKS['en-es'].entries.get(source)?.partOfSpeech).toBe('noun');
+    }
+
+    const plural = (word: string) =>
+      createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' })(word).map((s) => s.shown);
+    expect(plural('dads')).toEqual(['papás']);
+    expect(plural('jobs')).toEqual(['trabajos']);
+    expect(plural('teachers')).toEqual(['profesores']);
+  });
+
   it('swaps regular plurals while keeping the singular entry for progress', () => {
     const [house] = createPlanner(pack, { level: 1, progress: {}, density: 'high' })('houses');
     const [city] = createPlanner(pack, { level: 2, progress: {}, density: 'high' })('cities');
