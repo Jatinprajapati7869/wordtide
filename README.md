@@ -96,6 +96,10 @@ curl -LO https://www.edrdg.org/pub/Nihongo/JMdict_e.gz && gunzip JMdict_e.gz
 npm run build:pack:ja -- JMdict_e
 ```
 
+## Store listing
+
+Text for the Chrome Web Store and Firefox Add-ons, including each permission and the privacy statement, is in [docs/store-listing.md](docs/store-listing.md).
+
 ## Roadmap
 
 1. Better grammar fit: plurals, word forms, and articles that match the Spanish noun's gender.
