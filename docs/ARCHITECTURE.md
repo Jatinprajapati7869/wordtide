@@ -34,7 +34,7 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | `src/lib/sites.ts` | `normalizeHost` turns what a person types into a host name. `isSiteDisabled` matches a site and its subdomains. | No |
 | `src/lib/backup.ts` | The backup file: `createBackup`, and `parseBackup`, which refuses files that are not wordtide backups and drops what it does not recognise inside real ones. | No |
 | `src/entrypoints/background.ts` | Opens the welcome page on a fresh install. Nothing else runs in the background. | No |
-| `src/entrypoints/options/` | The settings page: language, level, density, sites where wordtide is off, your marked words (click one to take the mark back), export, import and reset. | Yes |
+| `src/entrypoints/options/` | The settings page: language, level, density, sites where wordtide is off, your marked words (search them, click one to take the mark back), export, import and reset. `words.ts` filters the two lists. | Yes |
 | `src/entrypoints/welcome/` | The page shown once after install, with a live demo built from the real planner and DOM code. `demo.ts` holds the demo text, which `test/welcome.test.ts` checks swaps at the starting levels of every pack. | Yes |
 | `src/entrypoints/popup/` | The toolbar popup: language, on/off, off on this site, level, words per page, known and learning counts. | Yes |
 | `src/packs/*.json` | Generated word lists: `{ source, target, level, reading? }`. Do not edit by hand. | No |
@@ -58,6 +58,7 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | `test/store.test.ts` | Settings, per-language levels, the 0.1.0 migration, word marks (with `browser.storage` mocked) |
 | `test/sites.test.ts`, `test/backup.test.ts`, `test/store-data.test.ts` | Host names and subdomains, reading and refusing backup files, un-marking words, export then import |
 | `test/welcome.test.ts` | The welcome demo has swaps at the starting levels of every pack |
+| `test/options-words.test.ts` | Search on the settings page filters Known and Still learning, updates the counts, and still takes a mark back |
 | `test/pack.test.ts`, `test/japanese.test.ts` | Properties of the bundled word lists |
 | `test/live.test.ts` | Text set in place, bare text nodes, bursts, the page budget, navigation, errors |
 | `scripts/bench.mjs` | `npm run bench` (builds first): a 750,000-word page, a feed that keeps adding posts, a single-page app that navigates, text rewritten in place. Fails on a main-thread block over 250 ms and on the two dynamic-page bugs |
