@@ -39,6 +39,21 @@ describe('en-ja word list', () => {
       expect(pack.entries.has(word)).toBe(false);
     }
   });
+
+  it('uses the reviewed word where levels 4 to 6 had a different sense', () => {
+    expect(pack.entries.get('tool')).toMatchObject({ target: '道具', reading: 'どうぐ' });
+    expect(pack.entries.get('distinction')).toMatchObject({ target: '区別', reading: 'くべつ' });
+    expect(pack.entries.get('physiology')).toMatchObject({ target: '生理学', reading: 'せいりがく' });
+    expect(pack.entries.get('execution')).toMatchObject({ target: '実行', reading: 'じっこう' });
+    expect(pack.entries.get('password')!.target).toBe('パスワード');
+    expect(pack.entries.get('injury')!.target).toBe('けが');
+  });
+
+  it('drops level 4 to 6 matches that are the wrong sense or adult', () => {
+    for (const word of ['kindness', 'erection', 'feces', 'yearly', 'fidelity', 'offensive']) {
+      expect(pack.entries.has(word)).toBe(false);
+    }
+  });
 });
 
 describe('swapping into Japanese', () => {

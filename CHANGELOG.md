@@ -22,6 +22,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Text a page changes in place, such as a headline or a counter, is now swapped. Changes are gathered and handled together, so a page that updates constantly costs one pass.
 - An error while swapping can no longer reach the page. After repeated errors wordtide stops on that page.
 - The English to Spanish word list now leaves out words whose meaning depends on the sentence ("staff", "feel", "nut"), picks the most common Spanish word, and drops names and adult terms.
+- The English to Japanese list, levels 4 to 6, replaces clearly wrong or unnatural matches (for example "tool" is 道具, "distinction" is 区別, "physiology" is 生理学) and drops words whose only match was a different sense or an adult term.
 
 ## [0.1.0] - 2026-11-28
 
