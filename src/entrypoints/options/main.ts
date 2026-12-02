@@ -2,7 +2,7 @@ import { browser } from 'wxt/browser';
 import { LEVELS, PACKS, type PackId } from '@/lib/pack';
 import { BackupError, parseBackup } from '@/lib/backup';
 import { normalizeHost } from '@/lib/sites';
-import { clearWord, exportBackup, getProgress, getSettings, importBackup, resetProgress, setSettings, updateSettings } from '@/lib/store';
+import { clearWord, exportBackup, getProgress, getSettings, getSyncEnabled, importBackup, resetProgress, setSettings, setSyncEnabled, updateSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
 import type { Level } from '@/lib/pack';
 
@@ -32,10 +32,11 @@ let latest = 0; // the newest refresh, so a slower older one does not paint over
 async function show() {
   const mine = ++latest;
   const settings = await getSettings();
-  const progress = await getProgress(settings.pack);
+  const [progress, syncing] = await Promise.all([getProgress(settings.pack), getSyncEnabled()]);
   if (mine !== latest) return;
   pack.value = settings.pack;
   $<HTMLInputElement>('enabled').checked = settings.enabled;
+  $<HTMLInputElement>('sync').checked = syncing;
   level.value = String(settings.level);
   $<HTMLSelectElement>('density').value = settings.density;
 
@@ -55,6 +56,23 @@ async function show() {
     $(state).replaceChildren(...words.map((w) => chip(w, () => clearWord(settings.pack, w), `Take back the mark on “${w}”`)));
   }
 }
+
+$<HTMLInputElement>('sync').onchange = async (event) => {
+  const box = event.target as HTMLInputElement;
+  const want = box.checked;
+  try {
+    const result = await setSyncEnabled(want);
+    if (want && !result.synced) {
+      box.checked = false;
+      setStatus('sync-status', 'These settings are too big to sync. They stay on this browser.', true);
+      return;
+    }
+    setStatus('sync-status', want ? 'On. Browsers where you turn this on will follow these settings.' : 'Off. Nothing new is copied.');
+  } catch {
+    box.checked = !want;
+    setStatus('sync-status', 'Could not change sync. Try again.', true);
+  }
+};
 
 pack.onchange = () => setSettings({ pack: pack.value as PackId });
 $<HTMLInputElement>('enabled').onchange = (e) => setSettings({ enabled: (e.target as HTMLInputElement).checked });

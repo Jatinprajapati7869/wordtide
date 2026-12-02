@@ -46,6 +46,10 @@ siteOff.onchange = async () => {
   }));
 };
 
+browser.storage.onChanged.addListener((_changes, area) => {
+  if (area === 'local') void show();
+});
+
 $<HTMLAnchorElement>('settings').onclick = async (event) => {
   event.preventDefault();
   await browser.runtime.openOptionsPage();

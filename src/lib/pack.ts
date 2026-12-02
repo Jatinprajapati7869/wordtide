@@ -1,9 +1,8 @@
 import enEs from '../packs/en-es.json';
 import enJa from '../packs/en-ja.json';
+import { type Level, type PackId } from './pack-ids';
 
-/** Levels are frequency bands: 1 holds the most common words, 6 the rarest. */
-export const LEVELS = [1, 2, 3, 4, 5, 6] as const;
-export type Level = (typeof LEVELS)[number];
+export { LEVELS, type Level, type PackId } from './pack-ids';
 
 export interface Entry {
   /** Lowercase word as it appears on pages in the pack's source language. */
@@ -34,6 +33,4 @@ function pack(id: string, label: string, targetLang: string, wordPattern: RegExp
 export const PACKS = {
   'en-es': pack('en-es', 'English → Spanish', 'es', ENGLISH_WORD, enEs as Entry[]),
   'en-ja': pack('en-ja', 'English → Japanese', 'ja', ENGLISH_WORD, enJa as Entry[]),
-} satisfies Record<string, LanguagePack>;
-
-export type PackId = keyof typeof PACKS;
+} satisfies Record<PackId, LanguagePack>;

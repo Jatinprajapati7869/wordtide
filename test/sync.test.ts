@@ -1,0 +1,392 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  SYNC_QUOTA_BYTES_PER_ITEM,
+  SYNC_SETTINGS_KEY,
+  decideSync,
+  nextTimestamp,
+  syncItemBytes,
+  toSyncable,
+  withinSyncQuota,
+  type SyncPayload,
+  type SyncableSettings,
+} from '../src/lib/sync';
+
+const memory = vi.hoisted(() => {
+  const local = new Map<string, unknown>();
+  const sync = new Map<string, unknown>();
+  const listeners: Array<(changes: Record<string, { newValue?: unknown }>, area: string) => void> = [];
+  const counts = { syncWrites: 0, syncReads: 0 };
+  const clone = <T>(value: T): T => structuredClone(value);
+  const read = (area: Map<string, unknown>, key: string) => (area.has(key) ? { [key]: clone(area.get(key)) } : {});
+  return { local, sync, listeners, counts, clone, read };
+});
+
+vi.mock('wxt/browser', () => ({
+  browser: {
+    storage: {
+      onChanged: {
+        addListener: (listener: (changes: Record<string, { newValue?: unknown }>, area: string) => void) => {
+          memory.listeners.push(listener);
+        },
+      },
+      local: {
+        get: async (key: string) => memory.read(memory.local, key),
+        set: async (items: Record<string, unknown>) => {
+          for (const [key, value] of Object.entries(items)) memory.local.set(key, memory.clone(value));
+        },
+        remove: async (key: string) => {
+          memory.local.delete(key);
+        },
+      },
+      sync: {
+        QUOTA_BYTES: 102400,
+        QUOTA_BYTES_PER_ITEM: 8192,
+        get: async (key: string) => {
+          memory.counts.syncReads += 1;
+          return memory.read(memory.sync, key);
+        },
+        set: async (items: Record<string, unknown>) => {
+          memory.counts.syncWrites += 1;
+          const changes: Record<string, { newValue?: unknown }> = {};
+          for (const [key, value] of Object.entries(items)) {
+            const stored = memory.clone(value);
+            memory.sync.set(key, stored);
+            changes[key] = { newValue: stored };
+          }
+          queueMicrotask(() => {
+            for (const listener of [...memory.listeners]) listener(changes, 'sync');
+          });
+        },
+      },
+    },
+  },
+}));
+
+const {
+  catchUpSettingsSync,
+  getProgress,
+  getSettings,
+  getSyncEnabled,
+  importBackup,
+  markWord,
+  setSettings,
+  setSyncEnabled,
+  watchSettingsSync,
+  whenStored,
+} = await import('../src/lib/store');
+const { parseBackup } = await import('../src/lib/backup');
+
+watchSettingsSync();
+
+const saved = (): SyncPayload => {
+  const value = memory.sync.get(SYNC_SETTINGS_KEY);
+  if (!value || typeof value !== 'object') throw new Error('nothing is in sync storage');
+  return value as SyncPayload;
+};
+
+/** A value arriving from another browser: already stored, then announced. */
+function arrive(value: unknown) {
+  memory.sync.set(SYNC_SETTINGS_KEY, value);
+  for (const listener of memory.listeners) listener({ [SYNC_SETTINGS_KEY]: { newValue: value } }, 'sync');
+}
+
+async function settle() {
+  let seen = -1;
+  for (let i = 0; i < 8; i++) {
+    await whenStored();
+    if (memory.counts.syncWrites === seen) return;
+    seen = memory.counts.syncWrites;
+  }
+  throw new Error(`sync writes did not settle (${memory.counts.syncWrites})`);
+}
+
+const manySites = (count: number) => Array.from({ length: count }, (_, index) => `s${String(index).padStart(4, '0')}.example.com`);
+
+function valueOfByteSize(bytes: number): string {
+  return 'a'.repeat(bytes - SYNC_SETTINGS_KEY.length - 2);
+}
+
+const spanish: SyncableSettings = {
+  enabled: true,
+  disabledSites: ['example.com'],
+  density: 'medium',
+  pack: 'en-es',
+  levels: { 'en-es': 2 },
+};
+
+beforeEach(async () => {
+  await settle();
+  memory.local.clear();
+  memory.sync.clear();
+  memory.counts.syncReads = 0;
+  memory.counts.syncWrites = 0;
+});
+
+describe('which copy wins', () => {
+  it('uses the later stamp, and one past the previous stamp when the clock is behind', () => {
+    expect(nextTimestamp(10, 4)).toBe(10);
+    expect(nextTimestamp(4, 10)).toBe(11);
+    expect(nextTimestamp(10, 10)).toBe(11);
+  });
+
+  it('takes the remote settings when they were saved later', () => {
+    const remote: SyncableSettings = { ...spanish, pack: 'en-ja', density: 'low', levels: { 'en-ja': 4 } };
+    expect(decideSync(100, { updatedAt: 200, settings: remote })).toEqual({
+      kind: 'take-remote',
+      payload: { updatedAt: 200, settings: remote },
+    });
+  });
+
+  it('keeps the local settings when the remote stamp is older, and writes them back', () => {
+    expect(decideSync(200, { updatedAt: 100, settings: spanish })).toEqual({ kind: 'keep-local', push: true });
+  });
+
+  it('keeps the local settings when the stamps match, without writing again', () => {
+    expect(decideSync(200, { updatedAt: 200, settings: spanish })).toEqual({ kind: 'keep-local', push: false });
+  });
+
+  it('writes the local settings up when sync storage is empty', () => {
+    expect(decideSync(0, undefined)).toEqual({ kind: 'keep-local', push: true });
+    expect(decideSync(0, null)).toEqual({ kind: 'keep-local', push: true });
+  });
+
+  it('drops a site or a level it cannot use, and ignores a value that is not settings', () => {
+    expect(decideSync(0, {
+      updatedAt: 5,
+      settings: { ...spanish, disabledSites: ['https://Example.com/x', 'not a site', 'example.com'], levels: { 'en-es': 9, 'en-ja': 3 } },
+    })).toEqual({
+      kind: 'take-remote',
+      payload: {
+        updatedAt: 5,
+        settings: { ...spanish, disabledSites: ['example.com'], levels: { 'en-ja': 3 } },
+      },
+    });
+    expect(decideSync(0, { updatedAt: 5, settings: { pack: 'en-xx' } })).toEqual({ kind: 'ignore' });
+    expect(decideSync(0, { hello: 'there' })).toEqual({ kind: 'ignore' });
+  });
+
+  it('folds the level saved by version 0.1.0 into Spanish, and does not let it replace a per-language level', () => {
+    expect(toSyncable({ enabled: false, disabledSites: [], density: 'low', pack: 'en-es', levels: {}, level: 3 })).toEqual({
+      enabled: false, disabledSites: [], density: 'low', pack: 'en-es', levels: { 'en-es': 3 },
+    });
+    expect(toSyncable({ enabled: true, disabledSites: [], density: 'medium', pack: 'en-es', levels: { 'en-es': 2 }, level: 4 }).levels).toEqual({ 'en-es': 2 });
+  });
+});
+
+describe('the sync limits', () => {
+  it('allows an item of exactly 8 KB and refuses one byte more', () => {
+    const atLimit = valueOfByteSize(SYNC_QUOTA_BYTES_PER_ITEM);
+    expect(syncItemBytes(SYNC_SETTINGS_KEY, atLimit)).toBe(SYNC_QUOTA_BYTES_PER_ITEM);
+    expect(withinSyncQuota(SYNC_SETTINGS_KEY, atLimit)).toBe(true);
+    expect(withinSyncQuota(SYNC_SETTINGS_KEY, valueOfByteSize(SYNC_QUOTA_BYTES_PER_ITEM + 1))).toBe(false);
+  });
+
+  it('also refuses an item that fits in 8 KB but not in the 100 KB total', () => {
+    const value = valueOfByteSize(200);
+    expect(withinSyncQuota(SYNC_SETTINGS_KEY, value, { perItem: SYNC_QUOTA_BYTES_PER_ITEM, total: 100 })).toBe(false);
+    expect(withinSyncQuota(SYNC_SETTINGS_KEY, value, { perItem: SYNC_QUOTA_BYTES_PER_ITEM, total: 200 })).toBe(true);
+  });
+
+  it('ignores a remote value that is over the quota, even when its stamp is later', () => {
+    const huge = { updatedAt: 50, settings: spanish, pad: 'x'.repeat(9_000) };
+    expect(withinSyncQuota(SYNC_SETTINGS_KEY, huge)).toBe(false);
+    expect(decideSync(0, huge)).toEqual({ kind: 'ignore' });
+  });
+
+  it('fits ordinary settings, and not a few hundred turned-off sites', () => {
+    const ordinary = { updatedAt: 1, settings: spanish };
+    expect(withinSyncQuota(SYNC_SETTINGS_KEY, ordinary)).toBe(true);
+    expect(syncItemBytes(SYNC_SETTINGS_KEY, ordinary)).toBeLessThan(500);
+    expect(withinSyncQuota(SYNC_SETTINGS_KEY, { updatedAt: 1, settings: { ...spanish, disabledSites: manySites(450) } })).toBe(false);
+  });
+});
+
+describe('sync while it is off', () => {
+  it('starts off, and a settings change or a mark writes nothing to sync storage', async () => {
+    expect(await getSyncEnabled()).toBe(false);
+    await setSettings({ level: 3, density: 'high', disabledSites: ['example.com'] });
+    await markWord('dog', 'known');
+    await settle();
+    expect(memory.counts.syncReads).toBe(0);
+    expect(memory.counts.syncWrites).toBe(0);
+    expect(memory.sync.size).toBe(0);
+    expect(await getProgress('en-es')).toEqual({ dog: 'known' });
+  });
+
+  it('does not apply a copy that arrives from another browser', async () => {
+    await setSettings({ level: 3, density: 'high' });
+    arrive({ updatedAt: 9_000, settings: { ...spanish, enabled: false, pack: 'en-ja', density: 'low', levels: {} } });
+    await settle();
+    expect(await getSettings()).toMatchObject({ level: 3, density: 'high', pack: 'en-es', enabled: true });
+    expect(memory.counts.syncWrites).toBe(0);
+    expect(memory.counts.syncReads).toBe(0);
+  });
+
+  it('does not read sync storage while catching up', async () => {
+    await catchUpSettingsSync();
+    expect(memory.counts.syncReads).toBe(0);
+    expect(memory.counts.syncWrites).toBe(0);
+  });
+});
+
+describe('sync once it is on', () => {
+  it('copies the current settings up, including a level saved by version 0.1.0', async () => {
+    memory.local.set('settings', { enabled: true, disabledSites: ['example.com'], density: 'low', pack: 'en-es', level: 3 });
+    const result = await setSyncEnabled(true, 50);
+    await settle();
+    expect(result).toEqual({ on: true, synced: true });
+    expect(saved()).toEqual({
+      updatedAt: 50,
+      settings: { enabled: true, disabledSites: ['example.com'], density: 'low', pack: 'en-es', levels: { 'en-es': 3 } },
+    });
+    expect(saved().settings).not.toHaveProperty('level');
+    expect(memory.counts.syncWrites).toBe(1);
+    expect(memory.listeners).toHaveLength(1);
+  });
+
+  it('still copies this browser up when the other browser saved more recently', async () => {
+    memory.sync.set(SYNC_SETTINGS_KEY, {
+      updatedAt: 5_000,
+      settings: { enabled: false, disabledSites: [], density: 'high', pack: 'en-ja', levels: { 'en-ja': 6 } },
+    });
+    await setSettings({ level: 4, density: 'low', disabledSites: ['example.com'] });
+    const result = await setSyncEnabled(true, 100);
+    await settle();
+    expect(result).toEqual({ on: true, synced: true });
+    expect(saved().updatedAt).toBe(5_001);
+    expect(saved().settings).toMatchObject({ pack: 'en-es', density: 'low', disabledSites: ['example.com'], levels: { 'en-es': 4 }, enabled: true });
+    expect(await getSettings()).toMatchObject({ pack: 'en-es', level: 4, density: 'low' });
+  });
+
+  it('sends a later change, and keeps several quick changes', async () => {
+    await setSyncEnabled(true, 1_000);
+    await Promise.all([setSettings({ pack: 'en-ja' }), setSettings({ level: 5 }), setSettings({ density: 'high' })]);
+    await settle();
+    expect(await getSettings()).toMatchObject({ pack: 'en-ja', level: 5, density: 'high' });
+    expect(saved().settings).toMatchObject({ pack: 'en-ja', density: 'high', levels: { 'en-ja': 5 } });
+    expect(saved().updatedAt).toBeGreaterThan(1_000);
+  });
+
+  it('applies a later copy from another browser without touching word marks', async () => {
+    await markWord('dog', 'known');
+    await setSyncEnabled(true, 1_000);
+    await settle();
+    const writes = memory.counts.syncWrites;
+    arrive({
+      updatedAt: 2_000,
+      settings: {
+        enabled: false,
+        disabledSites: ['https://News.Example/path'],
+        density: 'low',
+        pack: 'en-ja',
+        levels: { 'en-ja': 3, 'en-es': 9 },
+      },
+    });
+    await settle();
+    expect(await getSettings()).toMatchObject({ enabled: false, disabledSites: ['news.example'], density: 'low', pack: 'en-ja', level: 3 });
+    expect(await getProgress('en-es')).toEqual({ dog: 'known' });
+    expect([...memory.sync.keys()]).toEqual([SYNC_SETTINGS_KEY]);
+    expect(memory.counts.syncWrites).toBe(writes);
+  });
+
+  it('writes an older copy back, so a slow clock on the other browser does not stick', async () => {
+    await setSettings({ level: 4, density: 'low', disabledSites: ['example.com'] });
+    await setSyncEnabled(true, 3_000);
+    await settle();
+    const writes = memory.counts.syncWrites;
+    arrive({ updatedAt: 10, settings: { enabled: true, disabledSites: [], density: 'high', pack: 'en-ja', levels: {} } });
+    await settle();
+    expect(await getSettings()).toMatchObject({ pack: 'en-es', level: 4, density: 'low', disabledSites: ['example.com'] });
+    expect(saved().updatedAt).toBe(3_000);
+    expect(saved().settings).toMatchObject({ pack: 'en-es', density: 'low', levels: { 'en-es': 4 } });
+    expect(memory.counts.syncWrites).toBe(writes + 1);
+  });
+
+  it('does not write again when the arriving copy has the same stamp', async () => {
+    await setSyncEnabled(true, 2_000);
+    await settle();
+    const writes = memory.counts.syncWrites;
+    arrive({ updatedAt: 2_000, settings: { enabled: true, disabledSites: [], density: 'high', pack: 'en-ja', levels: {} } });
+    await settle();
+    expect(await getSettings()).toMatchObject({ pack: 'en-es', density: 'medium', level: 1 });
+    expect(memory.counts.syncWrites).toBe(writes);
+    expect(saved().settings.pack).toBe('en-ja');
+  });
+
+  it('catches up with a copy that arrived while this page was not listening', async () => {
+    await setSyncEnabled(true, 1_000);
+    await settle();
+    memory.sync.set(SYNC_SETTINGS_KEY, {
+      updatedAt: 4_000,
+      settings: { enabled: true, disabledSites: ['news.example'], density: 'high', pack: 'en-es', levels: { 'en-es': 5 } },
+    });
+    await catchUpSettingsSync();
+    await settle();
+    expect(await getSettings()).toMatchObject({ level: 5, density: 'high', disabledSites: ['news.example'] });
+  });
+
+  it('does not copy word marks, including when a backup brings new ones', async () => {
+    await setSyncEnabled(true, 1_000);
+    await markWord('dog', 'known');
+    await settle();
+    const writes = memory.counts.syncWrites;
+    expect([...memory.sync.keys()]).toEqual([SYNC_SETTINGS_KEY]);
+    expect(saved().settings).not.toHaveProperty('progress');
+
+    const backup = parseBackup(JSON.stringify({
+      app: 'wordtide',
+      version: 1,
+      settings: { enabled: true, disabledSites: ['example.com'], density: 'low', pack: 'en-ja', levels: { 'en-ja': 2 } },
+      progress: { 'en-ja': { book: 'learning' }, 'en-es': { dog: 'known' } },
+    }));
+    await importBackup(backup);
+    await settle();
+    expect(await getSettings()).toMatchObject({ pack: 'en-ja', level: 2, density: 'low', disabledSites: ['example.com'] });
+    expect(await getProgress('en-ja')).toEqual({ book: 'learning' });
+    expect(await getProgress('en-es')).toEqual({ dog: 'known' });
+    expect(saved().settings).toMatchObject({ pack: 'en-ja', density: 'low', levels: { 'en-ja': 2 } });
+    expect([...memory.sync.keys()]).toEqual([SYNC_SETTINGS_KEY]);
+    expect(memory.counts.syncWrites).toBe(writes + 1);
+  });
+
+  it('stops writing when sync is turned off, and leaves the copy that is already there', async () => {
+    await setSyncEnabled(true, 1_000);
+    await setSettings({ density: 'low' });
+    await settle();
+    const writes = memory.counts.syncWrites;
+    const remote = structuredClone(saved());
+    await setSyncEnabled(false);
+    await setSettings({ density: 'high', level: 6 });
+    await settle();
+    expect(await getSyncEnabled()).toBe(false);
+    expect(memory.counts.syncWrites).toBe(writes);
+    expect(saved()).toEqual(remote);
+    expect(await getSettings()).toMatchObject({ density: 'high', level: 6 });
+  });
+
+  it('refuses to turn on when the settings do not fit, and skips a later change until they fit again', async () => {
+    await setSettings({ disabledSites: manySites(450) });
+    const refused = await setSyncEnabled(true, 1_000);
+    await settle();
+    expect(refused).toEqual({ on: false, synced: false });
+    expect(await getSyncEnabled()).toBe(false);
+    expect(memory.counts.syncWrites).toBe(0);
+    expect(memory.sync.size).toBe(0);
+    expect((await getSettings()).disabledSites).toHaveLength(450);
+
+    await setSettings({ disabledSites: [] });
+    await setSyncEnabled(true, 1_000);
+    await settle();
+    const before = structuredClone(saved());
+    const writes = memory.counts.syncWrites;
+    await setSettings({ disabledSites: manySites(450) });
+    await settle();
+    expect(memory.counts.syncWrites).toBe(writes);
+    expect(saved()).toEqual(before);
+    expect((await getSettings()).disabledSites).toHaveLength(450);
+
+    await setSettings({ disabledSites: ['example.com'] });
+    await settle();
+    expect(saved().settings.disabledSites).toEqual(['example.com']);
+  });
+});

@@ -90,7 +90,7 @@ A pack is a word list plus a pattern that matches one word in the source languag
 
 1. Find openly licensed sources for word frequency and translations. Record them in `NOTICE` with their licenses. Do not invent data.
 2. Write a script in `scripts/` that generates `src/packs/<source>-<target>.json` as an array of `{ "source", "target", "level" }`. Levels are 1 to 6. Add `reading` when the target needs one, such as kana. `scripts/build_pack.py` (Spanish) and `scripts/build_pack_ja.py` (Japanese) are the two examples. Keep hand-made fixes in an `*-overrides.json` next to the script, and make the script fail if a fix is not in the source data.
-3. Register the pack in `src/lib/pack.ts` with `pack(id, label, targetLang, wordPattern, entries)`. The pattern must use the `g` flag. It then shows up in the popup's language picker.
+3. Register the pack in `src/lib/pack.ts` with `pack(id, label, targetLang, wordPattern, entries)`, and add its id to `PACK_IDS` in `src/lib/pack-ids.ts` (sync recognises a language from that list). The pattern must use the `g` flag. It then shows up in the popup's language picker.
 4. Add tests next to the existing ones in `test/`. Cover behavior a user would see, such as which words swap and how levels move.
 5. Update the README's data and license section.
 
