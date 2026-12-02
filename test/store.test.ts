@@ -18,7 +18,7 @@ beforeEach(() => data.clear());
 
 describe('settings', () => {
   it('starts at level 1 of English to Spanish', async () => {
-    expect(await getSettings()).toMatchObject({ enabled: true, pack: 'en-es', level: 1, density: 'medium' });
+    expect(await getSettings()).toMatchObject({ enabled: true, pack: 'en-es', level: 1, density: 'medium', furigana: false });
   });
 
   it('keeps a separate level for each language', async () => {
@@ -32,9 +32,18 @@ describe('settings', () => {
 
   it('keeps the level saved by version 0.1.0 for Spanish only', async () => {
     data.set('settings', { enabled: false, disabledSites: ['a.com'], level: 3, density: 'low', pack: 'en-es' });
-    expect(await getSettings()).toMatchObject({ enabled: false, level: 3, density: 'low' });
+    expect(await getSettings()).toMatchObject({ enabled: false, level: 3, density: 'low', furigana: false });
     await setSettings({ pack: 'en-ja' });
     expect((await getSettings()).level).toBe(1);
+  });
+});
+
+describe('furigana', () => {
+  it('stays off until it is turned on, and stays on when the language changes', async () => {
+    expect((await getSettings()).furigana).toBe(false);
+    await setSettings({ furigana: true });
+    await setSettings({ pack: 'en-ja' });
+    expect(await getSettings()).toMatchObject({ pack: 'en-ja', furigana: true });
   });
 });
 

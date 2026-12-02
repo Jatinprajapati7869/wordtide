@@ -76,7 +76,7 @@ export function parseBackup(text: string): Backup {
     app: 'wordtide',
     version: 1,
     exportedAt: typeof raw.exportedAt === 'string' ? raw.exportedAt : '',
-    settings: { enabled: s.enabled !== false, disabledSites, density, pack, levels },
+    settings: { enabled: s.enabled !== false, disabledSites, density, pack, levels, furigana: s.furigana === true },
     progress,
   };
 }

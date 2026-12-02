@@ -70,15 +70,50 @@ await page.waitForFunction(() => document.querySelector('.wordtide-word')?.lang 
 const ja = await page.$$eval('.wordtide-word', (els) => els.map((el) => `${el.dataset.original}→${el.textContent}(${el.dataset.reading ?? ''})`));
 console.log(`japanese swapped ${ja.length}: ${ja.join(', ')}`);
 if (ja.length < 3) fail('expected at least 3 Japanese swaps at level 1');
+await ext.locator('#furigana-row').waitFor({ state: 'visible', timeout: 5000 }).catch(() => fail('furigana switch hidden for Japanese'));
+if (await page.locator('.wordtide-word ruby').count()) fail('ruby shown while furigana is off');
+await ext.setViewportSize({ width: 300, height: 400 });
 await ext.screenshot({ path: join(outDir, 'popup-japanese.png') });
 await page.screenshot({ path: join(outDir, 'article-japanese.png') });
 const withReading = page.locator('.wordtide-word[data-reading]').first();
 await withReading.click();
 await page.waitForTimeout(200);
 if (!(await page.locator('wordtide-card .reading').isVisible())) fail('card did not show a reading');
+const cardTargetOff = await page.locator('wordtide-card .target').textContent();
+const cardReadingOff = await page.locator('wordtide-card .reading').textContent();
+if (cardTargetOff !== await withReading.getAttribute('data-target') || cardReadingOff !== await withReading.getAttribute('data-reading')) {
+  fail(`card showed "${cardTargetOff}" / "${cardReadingOff}" before furigana`);
+}
 await page.screenshot({ path: join(outDir, 'word-card-japanese.png') });
+
+// Furigana: the open page grows ruby text when the popup switch goes on, and loses it when it goes off.
+await ext.check('#furigana');
+await page.waitForFunction(() => document.querySelector('.wordtide-word ruby rt'), null, { timeout: 5000 }).catch(() => fail('turning furigana on did not re-render'));
+const furiganaOk = await page.$$eval('.wordtide-word', (els) => els.every((el) => {
+  const rt = el.querySelector('rt');
+  if (!el.dataset.reading) return !rt && el.textContent === el.dataset.target;
+  const base = [...(el.querySelector('ruby')?.childNodes ?? [])].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join('');
+  return rt?.textContent === el.dataset.reading && base === el.dataset.target;
+}));
+if (!furiganaOk) fail('furigana text did not match the word and its reading');
+await page.locator('h1').click(); // close the card left open by the check above, so the article shot shows the readings
+await page.screenshot({ path: join(outDir, 'article-furigana.png') });
+const rubyWord = page.locator('.wordtide-word[data-reading]').first();
+const expectTarget = await rubyWord.getAttribute('data-target');
+const expectReading = await rubyWord.getAttribute('data-reading');
+await rubyWord.click();
+await page.waitForTimeout(200);
+const cardTarget = await page.locator('wordtide-card .target').textContent();
+const cardReading = await page.locator('wordtide-card .reading').textContent();
+if (cardTarget !== expectTarget || cardReading !== expectReading) fail(`card showed "${cardTarget}" / "${cardReading}", wanted "${expectTarget}" / "${expectReading}"`);
+await page.screenshot({ path: join(outDir, 'word-card-furigana.png') });
+await ext.screenshot({ path: join(outDir, 'popup-furigana.png') });
+await ext.uncheck('#furigana');
+await page.waitForFunction(() => !document.querySelector('.wordtide-word ruby'), null, { timeout: 5000 }).catch(() => fail('turning furigana off left the readings on the page'));
+
 await ext.selectOption('#pack', 'en-es');
 await page.waitForFunction(() => document.querySelector('.wordtide-word')?.lang === 'es', null, { timeout: 5000 }).catch(() => fail('page did not switch back to Spanish'));
+await ext.locator('#furigana-row').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('furigana switch still shown for Spanish'));
 
 // Options page: sites, words, export and import.
 const options = await context.newPage();
