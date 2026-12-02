@@ -8,6 +8,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- A Spanish variety in the popup and on the settings page: Spain or Latin America. Words that differ (such as computer, car and potato) follow the one you pick, and the page is tagged `es-ES` or `es-419`. Until you pick, the word list stays as it was. Word marks stay on the English word.
 - English to Japanese word list of about 1,900 nouns and adjectives from JMdict, with the kana reading on the card.
 - Language picker in the popup. Each language keeps its own level and word marks.
 - A line in the popup linking to the data sources and their licenses.
@@ -17,6 +18,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The Spanish word for toilet is now inodoro. retrete is old-fashioned in Spain and in Latin America.
 - Turning off a site now also turns it off on its subdomains.
 - Single-page apps keep getting swaps as you move between views. Before, a page's swaps were used up after a few views and never came back.
 - Text a page changes in place, such as a headline or a counter, is now swapped. Changes are gathered and handled together, so a page that updates constantly costs one pass.

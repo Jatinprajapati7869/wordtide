@@ -1,11 +1,13 @@
 import { browser } from 'wxt/browser';
-import { PACKS, type Level, type PackId } from '@/lib/pack';
+import { isSpanishVariant, PACKS, type Level, type PackId } from '@/lib/pack';
 import { canonicalHost, isSiteDisabled, sitesWithout } from '@/lib/sites';
 import { getProgress, getSettings, setSettings, updateSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const pack = $<HTMLSelectElement>('pack');
+const variantRow = $<HTMLLabelElement>('variantRow');
+const variant = $<HTMLSelectElement>('variant');
 const enabled = $<HTMLInputElement>('enabled');
 const siteOff = $<HTMLInputElement>('siteOff');
 const level = $<HTMLSelectElement>('level');
@@ -18,6 +20,8 @@ async function show() {
   const settings = await getSettings();
   const progress = Object.values(await getProgress(settings.pack));
   pack.value = settings.pack;
+  variantRow.hidden = settings.pack !== 'en-es';
+  variant.value = settings.variant ?? '';
   $('site').textContent = host ?? 'this page';
   enabled.checked = settings.enabled;
   siteOff.disabled = host === null;
@@ -35,6 +39,7 @@ pack.onchange = async () => {
   await setSettings({ pack: pack.value as PackId });
   await show();
 };
+variant.onchange = () => setSettings({ variant: isSpanishVariant(variant.value) ? variant.value : undefined });
 enabled.onchange = () => setSettings({ enabled: enabled.checked });
 level.onchange = () => setSettings({ level: Number(level.value) as Level });
 density.onchange = () => setSettings({ density: density.value as Density });

@@ -22,6 +22,14 @@ describe('backup file', () => {
     expect(() => parseBackup(text)).toThrow(reason);
   });
 
+  it('keeps a Spanish variety and drops one it does not know', () => {
+    const withVariety = { ...settings, pack: 'en-es' as const, variant: 'latam' as const };
+    const backup = createBackup(withVariety, progress, new Date('2026-11-30T10:00:00Z'));
+    expect(parseBackup(JSON.stringify(backup)).settings.variant).toBe('latam');
+    const unknown = { app: 'wordtide', version: 1, settings: { ...settings, variant: 'mx' } };
+    expect(parseBackup(JSON.stringify(unknown)).settings.variant).toBeUndefined();
+  });
+
   it('drops what it does not recognise and keeps the rest', () => {
     const messy = {
       app: 'wordtide',

@@ -1,13 +1,14 @@
 import { browser } from 'wxt/browser';
-import { LEVELS, PACKS, type PackId } from '@/lib/pack';
+import { isSpanishVariant, LEVELS, PACKS, type Level, type PackId } from '@/lib/pack';
 import { BackupError, parseBackup } from '@/lib/backup';
 import { normalizeHost } from '@/lib/sites';
 import { clearWord, exportBackup, getProgress, getSettings, importBackup, resetProgress, setSettings, updateSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
-import type { Level } from '@/lib/pack';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const pack = $<HTMLSelectElement>('pack');
+const variantRow = $<HTMLLabelElement>('variantRow');
+const variant = $<HTMLSelectElement>('variant');
 const level = $<HTMLSelectElement>('level');
 
 pack.replaceChildren(...Object.values(PACKS).map((p) => new Option(p.label, p.id)));
@@ -35,6 +36,8 @@ async function show() {
   const progress = await getProgress(settings.pack);
   if (mine !== latest) return;
   pack.value = settings.pack;
+  variantRow.hidden = settings.pack !== 'en-es';
+  variant.value = settings.variant ?? '';
   $<HTMLInputElement>('enabled').checked = settings.enabled;
   level.value = String(settings.level);
   $<HTMLSelectElement>('density').value = settings.density;
@@ -57,6 +60,7 @@ async function show() {
 }
 
 pack.onchange = () => setSettings({ pack: pack.value as PackId });
+variant.onchange = () => setSettings({ variant: isSpanishVariant(variant.value) ? variant.value : undefined });
 $<HTMLInputElement>('enabled').onchange = (e) => setSettings({ enabled: (e.target as HTMLInputElement).checked });
 level.onchange = () => setSettings({ level: Number(level.value) as Level });
 $<HTMLSelectElement>('density').onchange = (e) => setSettings({ density: (e.target as HTMLSelectElement).value as Density });

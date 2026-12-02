@@ -1,5 +1,5 @@
 import { browser } from 'wxt/browser';
-import { PACKS, type Level, type PackId } from './pack';
+import { isSpanishVariant, PACKS, type Level, type PackId, type SpanishVariant } from './pack';
 import { createBackup, type Backup } from './backup';
 import { nextLevel, type Density, type Progress, type WordState } from './swap';
 
@@ -11,6 +11,8 @@ export interface Settings {
   level: Level;
   density: Density;
   pack: PackId;
+  /** Spain or Latin America. Missing means the word list's own `target`, which is what older saves did. */
+  variant?: SpanishVariant;
 }
 
 /** What is saved. Each pack keeps its own level. `level` is the single level that version 0.1.0 saved for English to Spanish. */
@@ -28,8 +30,9 @@ async function getStored(): Promise<Stored> {
 }
 
 export async function getSettings(): Promise<Settings> {
-  const { level: legacy, levels, ...rest } = await getStored();
-  return { ...rest, level: levels[rest.pack] ?? (rest.pack === 'en-es' ? legacy : undefined) ?? 1 };
+  const { level: legacy, levels, variant: saved, ...rest } = await getStored();
+  const variant = isSpanishVariant(saved) ? saved : undefined;
+  return { ...rest, ...(variant ? { variant } : {}), level: levels[rest.pack] ?? (rest.pack === 'en-es' ? legacy : undefined) ?? 1 };
 }
 
 /**
@@ -49,6 +52,8 @@ async function writeSettings(patch: Partial<Settings>): Promise<Settings> {
   const pack = rest.pack ?? stored.pack;
   const next: Stored = { ...stored, ...rest };
   if (level !== undefined) next.levels = { ...stored.levels, [pack]: level };
+  // A cleared or unknown variety is left unset, so the word list keeps its current targets.
+  if (!isSpanishVariant(next.variant)) delete next.variant;
   await browser.storage.local.set({ settings: next });
   return getSettings();
 }

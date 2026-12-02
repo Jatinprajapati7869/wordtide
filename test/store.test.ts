@@ -30,6 +30,18 @@ describe('settings', () => {
     expect((await getSettings()).level).toBe(4);
   });
 
+  it('leaves the Spanish variety unset for an older save, and can clear it again', async () => {
+    data.set('settings', { enabled: true, disabledSites: [], level: 2, density: 'medium', pack: 'en-es' });
+    expect((await getSettings()).variant).toBeUndefined();
+    data.set('settings', { enabled: true, disabledSites: [], density: 'medium', pack: 'en-es', levels: { 'en-es': 2 }, variant: 'mx' });
+    expect((await getSettings()).variant).toBeUndefined();
+    await setSettings({ variant: 'latam' });
+    expect((await getSettings()).variant).toBe('latam');
+    await setSettings({ variant: undefined });
+    expect((await getSettings()).variant).toBeUndefined();
+    expect((await getSettings()).level).toBe(2);
+  });
+
   it('keeps the level saved by version 0.1.0 for Spanish only', async () => {
     data.set('settings', { enabled: false, disabledSites: ['a.com'], level: 3, density: 'low', pack: 'en-es' });
     expect(await getSettings()).toMatchObject({ enabled: false, level: 3, density: 'low' });

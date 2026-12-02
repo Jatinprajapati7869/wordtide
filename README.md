@@ -25,7 +25,8 @@ Japanese it is "My **父親** told a story...", and the card shows the reading (
 - Everything runs in your browser. No API key, no sign-in, no network calls. Your marks stay in `chrome.storage.local`.
 
 The popup has a language picker, an on/off switch, a per-site switch, your level (kept separately for each language), how many words to swap
-per page, and how many words you know and are learning.
+per page, and how many words you know and are learning. For Spanish it also lets you choose Spain or Latin America. A few everyday words
+then change (computer is ordenador or computadora). Your word marks stay on the English word.
 
 ## How the levels work
 
@@ -110,6 +111,7 @@ Bug reports, bad-swap reports and language packs are welcome. See [CONTRIBUTING.
 ## Known rough edges
 
 - One meaning per word. Words with several common meanings ("staff", "feel", "nut") are left out, but a few that remain can still be off for the sentence.
+- Latin America is one choice. Words that split further inside it (cake, apartment, banana, and others) stay as the list has them. A few of the Latin America words are the widespread one, not every country's.
 - Japanese is nouns and adjectives only, and some picks are the formal word rather than the everyday one. Furigana is on the card, not over the word on the page.
 - Only exact word forms swap: "house" does, "houses" doesn't.
 - The frequency list comes from film subtitles, so it leans conversational.
