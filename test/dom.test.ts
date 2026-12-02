@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { applySwaps, readableTextNodes, restore, SWAP_CLASS } from '../src/lib/dom';
+import { readableTextNodes, restore, SWAP_CLASS, swapReadable, swapTarget } from '../src/lib/dom';
 import { PACKS } from '../src/lib/pack';
-import { createPlanner } from '../src/lib/swap';
+import { DENSITY, createPlanner } from '../src/lib/swap';
 
 function swapPage() {
   const plan = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
-  for (const node of readableTextNodes(document.body)) applySwaps(node, plan(node.data));
+  swapReadable(document.body, plan, { swapped: 0, cap: DENSITY.high.max });
 }
 const shown = () => [...document.querySelectorAll(`.${SWAP_CLASS}`)].map((el) => el.textContent);
 
@@ -59,5 +59,192 @@ describe('swapping a page', () => {
     const [prose, code] = [document.querySelector('p')!.firstChild!, document.querySelector('code')!.firstChild!];
     expect(readableTextNodes(prose)).toEqual([prose]);
     expect(readableTextNodes(code)).toEqual([]);
+  });
+});
+
+describe('shadow roots and frames', () => {
+  const textOf = (root: ParentNode) => readableTextNodes(root).map((node) => node.data);
+
+  it('reads an open shadow root in page order and swaps inside it', () => {
+    document.body.innerHTML = '<p>one house</p><div id="host"></div><p>two dog</p>';
+    const shadow = document.getElementById('host')!.attachShadow({ mode: 'open' });
+    shadow.innerHTML = '<p>three father</p>';
+    expect(textOf(document.body)).toEqual(['one house', 'three father', 'two dog']);
+    swapPage();
+    // "house" swaps, so "father" in the shadow root is still inside the gap. Spacing does not restart there.
+    expect(document.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('casa');
+    expect(shadow.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    document.body.innerHTML = '<div id="only"></div>';
+    const only = document.getElementById('only')!.attachShadow({ mode: 'open' });
+    only.innerHTML = '<p>The father</p>';
+    swapPage();
+    expect(only.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('padre');
+  });
+
+  it('leaves a closed shadow root untouched', () => {
+    const host = document.createElement('div');
+    document.body.append(host);
+    const closed = host.attachShadow({ mode: 'closed' });
+    closed.innerHTML = '<p>The house</p>';
+    const before = closed.innerHTML;
+    expect(() => swapPage()).not.toThrow();
+    expect(closed.innerHTML).toBe(before);
+    expect(closed.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(host.shadowRoot).toBeNull();
+  });
+
+  it('reads a same-origin frame in page order and swaps inside it', () => {
+    document.body.innerHTML = '<p>one house</p>';
+    const frame = document.createElement('iframe');
+    document.body.append(frame);
+    frame.contentDocument!.body.innerHTML = '<p>two father</p>';
+    document.body.insertAdjacentHTML('beforeend', '<p>three dog</p>');
+    expect(textOf(document.body)).toEqual(['one house', 'two father', 'three dog']);
+    swapPage();
+    // The frame continues the page's spacing, so "father" does not swap again on its own.
+    expect(document.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('casa');
+    expect(frame.contentDocument!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+  });
+
+  it('swaps text in a frame inside an open shadow root', () => {
+    const host = document.createElement('div');
+    document.body.append(host);
+    const shadow = host.attachShadow({ mode: 'open' });
+    const frame = document.createElement('iframe');
+    shadow.append(frame);
+    frame.contentDocument!.body.innerHTML = '<p>The house</p>';
+    expect(textOf(document.body)).toEqual(['The house']);
+    swapPage();
+    expect(frame.contentDocument!.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('casa');
+  });
+
+  it('leaves a cross-origin frame alone and still swaps the rest of the page', () => {
+    document.body.innerHTML = '<p>The house</p>';
+    const frame = document.createElement('iframe');
+    document.body.append(frame);
+    const inner = frame.contentDocument!;
+    inner.body.innerHTML = '<p>The father</p>';
+    const before = inner.body.innerHTML;
+    Object.defineProperty(frame, 'contentDocument', {
+      configurable: true,
+      get() {
+        throw new DOMException('Blocked', 'SecurityError');
+      },
+    });
+    expect(() => swapPage()).not.toThrow();
+    expect(document.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('casa');
+    expect(inner.body.innerHTML).toBe(before);
+  });
+
+  it('ignores code, fields and editable text inside a shadow root and a frame', () => {
+    const host = document.createElement('div');
+    document.body.append(host);
+    const shadow = host.attachShadow({ mode: 'open' });
+    shadow.innerHTML = '<code>house</code><pre>house</pre><input value="house and garden"><div contenteditable="true">house</div>';
+    const frame = document.createElement('iframe');
+    document.body.append(frame);
+    frame.contentDocument!.body.innerHTML = '<code>house</code><input value="house and garden"><div contenteditable="true">house</div><p>The dog</p>';
+    const shadowBefore = shadow.innerHTML;
+    const frameBefore = frame.contentDocument!.body.innerHTML;
+    swapPage();
+    expect(shadow.innerHTML).toBe(shadowBefore);
+    expect(shadow.querySelector('input')!.value).toBe('house and garden');
+    expect(frame.contentDocument!.querySelector('code')!.textContent).toBe('house');
+    expect(frame.contentDocument!.querySelector('input')!.value).toBe('house and garden');
+    expect(frame.contentDocument!.querySelector('[contenteditable]')!.textContent).toBe('house');
+    expect(frame.contentDocument!.body.innerHTML).not.toBe(frameBefore);
+    expect(frame.contentDocument!.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('perro');
+  });
+
+  it('skips a shadow root whose host sits in code, an editor, or translate="no"', () => {
+    document.body.innerHTML = '<div id="no" translate="no"></div><div id="edit" contenteditable="true"></div><pre id="code"></pre>';
+    for (const id of ['no', 'edit', 'code']) {
+      const host = document.createElement('span');
+      document.getElementById(id)!.append(host);
+      host.attachShadow({ mode: 'open' }).innerHTML = '<p>The house</p>';
+    }
+    swapPage();
+    for (const id of ['no', 'edit', 'code']) {
+      const shadow = document.getElementById(id)!.querySelector('span')!.shadowRoot!;
+      expect(shadow.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+      expect(shadow.textContent).toBe('The house');
+    }
+  });
+
+  it('does not restart spacing in each frame, and stops at one page cap', () => {
+    for (const word of ['house', 'father', 'mother', 'book', 'water']) {
+      const frame = document.createElement('iframe');
+      document.body.append(frame);
+      frame.contentDocument!.body.textContent = word;
+    }
+    const plan = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
+    const budget = { swapped: 0, cap: DENSITY.high.max };
+    swapReadable(document.body, plan, budget);
+    const swapped = [...document.querySelectorAll('iframe')].filter((frame) => frame.contentDocument!.querySelector(`.${SWAP_CLASS}`));
+    expect(swapped).toHaveLength(1);
+    expect(budget.swapped).toBe(1);
+
+    document.body.innerHTML = '';
+    const chunk = 'The house stood by the river while a friend told a story about the family dog and the car. ';
+    for (let i = 0; i < 5; i++) {
+      const frame = document.createElement('iframe');
+      document.body.append(frame);
+      frame.contentDocument!.body.innerHTML = `<p>${chunk.repeat(40)}</p>`;
+    }
+    const shared = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
+    const page = { swapped: 0, cap: DENSITY.high.max };
+    swapReadable(document.body, shared, page);
+    const total = [...document.querySelectorAll('iframe')].reduce(
+      (sum, frame) => sum + frame.contentDocument!.querySelectorAll(`.${SWAP_CLASS}`).length,
+      0,
+    );
+    expect(page.swapped).toBe(DENSITY.high.max);
+    expect(total).toBe(DENSITY.high.max);
+  });
+
+  it('restores swaps inside a shadow root and a frame', () => {
+    const host = document.createElement('div');
+    document.body.append(host);
+    const shadow = host.attachShadow({ mode: 'open' });
+    shadow.innerHTML = '<p>The house</p>';
+    const frame = document.createElement('iframe');
+    document.body.append(frame);
+    const frameText = 'one two three four five six seven eight nine ten The dog';
+    frame.contentDocument!.body.innerHTML = `<p>${frameText}</p>`;
+    swapPage();
+    expect(shadow.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('casa');
+    expect(frame.contentDocument!.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('perro');
+    restore(document.body);
+    expect(shadow.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(shadow.textContent).toBe('The house');
+    expect(frame.contentDocument!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(frame.contentDocument!.body.textContent).toBe(frameText);
+  });
+
+  it('finds a clicked word inside an open shadow root', () => {
+    const host = document.createElement('div');
+    document.body.append(host);
+    const shadow = host.attachShadow({ mode: 'open' });
+    shadow.innerHTML = '<p>The house</p>';
+    swapPage();
+    const word = shadow.querySelector<HTMLElement>(`.${SWAP_CLASS}`)!;
+    let found: HTMLElement | null = null;
+    document.addEventListener('click', (event) => {
+      found = swapTarget(event);
+    });
+    word.click();
+    expect(found).toBe(word);
+  });
+
+  it('does not swap the card, and keeps its stylesheet text equal to the page stylesheet', () => {
+    const card = document.createElement('wordtide-card');
+    document.body.append(card);
+    const shadow = card.attachShadow({ mode: 'open' });
+    shadow.innerHTML = '<p>The house</p>';
+    const frame = document.createElement('iframe');
+    document.body.append(frame);
+    frame.contentDocument!.body.innerHTML = '<p>The dog</p>';
+    swapPage();
+    expect(shadow.querySelector(`.${SWAP_CLASS}`)).toBeNull();
   });
 });

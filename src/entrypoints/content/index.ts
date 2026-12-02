@@ -1,37 +1,56 @@
 import './style.css';
 import { browser } from 'wxt/browser';
 import { defineContentScript } from 'wxt/utils/define-content-script';
-import { SWAP_CLASS, applySwaps, readableTextNodes, restore } from '@/lib/dom';
+import { isShadowRootNode, restore, swapElements, swapReadable, swapTarget, visitEmbedded } from '@/lib/dom';
 import { createLive } from '@/lib/live';
 import { PACKS, type PackId } from '@/lib/pack';
 import { isSiteDisabled } from '@/lib/sites';
 import { changesAffectPage, getProgress, getSettings, markWord } from '@/lib/store';
 import { DENSITY, createPlanner, type Progress, type Swap, type WordState } from '@/lib/swap';
 import { createCard } from './card';
+import { styleShadowRoot } from './word-css';
 
 export default defineContentScript({
   matches: ['<all_urls>'],
+  // Frames get the stylesheet. The top frame does the swapping, so cross-origin frames are not edited.
+  allFrames: true,
+  matchAboutBlank: true,
   runAt: 'document_idle',
   async main() {
+    // One planner for the tab. A same-origin frame is walked from here, so five frames share one cap.
+    if (!isTopFrame()) return;
+
     let plan: ((text: string) => Swap[]) | null = null;
     let makePlan: (() => (text: string) => Swap[]) | null = null;
-    let pageCap = 0;
-    let swapped = 0;
+    const budget = { swapped: 0, cap: 0 };
     let pack: PackId = 'en-es'; // the language the page is swapped for now
     let shown: Progress = {}; // the marks the page is swapped from
     let latest = 0; // the newest render, so a slower older one does not paint over it
+    const bound = new Set<Document>();
+    const cards = new Map<Document, ReturnType<typeof createCard>>();
 
     function swapIn(root: Node): number {
       if (!plan) return 0;
-      let count = 0;
-      for (const node of readableTextNodes(root)) {
-        if (swapped + count >= pageCap) break; // no swaps left: reading the rest of a long page would only cost time
-        const swaps = plan(node.data);
-        applySwaps(node, swaps);
-        count += swaps.length;
-      }
-      swapped += count;
-      return count;
+      visitEmbedded(root, (node) => {
+        if (isShadowRootNode(node)) styleShadowRoot(node);
+      });
+      return swapReadable(root, plan, budget);
+    }
+
+    function bindDocument(doc: Document) {
+      if (bound.has(doc)) return;
+      bound.add(doc);
+      const card = createCard(onMark, doc);
+      cards.set(doc, card);
+      doc.addEventListener('click', (event) => {
+        const el = swapTarget(event);
+        if (el) {
+          event.preventDefault();
+          event.stopPropagation();
+          for (const other of cards.values()) if (other !== card) other.hide();
+          card.show(el);
+        } else if (!card.contains(event.target)) card.hide();
+      }, true);
     }
 
     const live = createLive({
@@ -41,9 +60,10 @@ export default defineContentScript({
       // A single-page app replaced its content: give the new view its own share of swaps.
       onNavigate: () => {
         if (makePlan) plan = makePlan();
-        swapped = 0;
+        budget.swapped = 0;
       },
-      left: () => (plan ? pageCap - swapped : 0),
+      left: () => (plan ? budget.cap - budget.swapped : 0),
+      onFrame: bindDocument,
     });
 
     async function render() {
@@ -60,31 +80,27 @@ export default defineContentScript({
       // A new view of a single-page app is planned from the marks as they are now, not as they were when the page loaded.
       makePlan = () => createPlanner(PACKS[settings.pack], { ...settings, progress: shown });
       plan = makePlan();
-      pageCap = DENSITY[settings.density].max;
-      swapped = 0;
-      swapIn(document.body ?? document.documentElement);
+      budget.cap = DENSITY[settings.density].max;
+      budget.swapped = 0;
+      const page = document.body ?? document.documentElement;
+      bindDocument(document);
+      visitEmbedded(page, (node) => {
+        if (node.nodeType === Node.DOCUMENT_NODE) bindDocument(node as Document);
+      });
+      swapIn(page);
       live.start();
     }
 
-    const card = createCard(async (el, state: WordState) => {
+    async function onMark(el: HTMLElement, state: WordState) {
       const source = el.dataset.source!;
       if (state === 'known') {
         live.stop();
         restore(document.documentElement, source);
         live.start();
-      } else for (const same of document.querySelectorAll<HTMLElement>(`.${SWAP_CLASS}[data-source="${source}"]`)) same.dataset.state = 'learning';
+      } else for (const same of swapElements(document.documentElement, source)) same.dataset.state = 'learning';
       shown = { ...shown, [source]: state };
       await markWord(source, state);
-    });
-
-    document.addEventListener('click', (event) => {
-      const el = (event.target as Element | null)?.closest?.(`.${SWAP_CLASS}`);
-      if (el instanceof HTMLElement) {
-        event.preventDefault();
-        event.stopPropagation();
-        card.show(el);
-      } else if (!card.contains(event.target)) card.hide();
-    }, true);
+    }
 
     browser.storage.onChanged.addListener((changes, area) => {
       if (area === 'local' && changesAffectPage(changes, pack, shown)) void render();
@@ -92,3 +108,12 @@ export default defineContentScript({
     await render();
   },
 });
+
+/** The top frame swaps the tab. Every other frame returns, so a cross-origin frame is left as it is. */
+function isTopFrame(): boolean {
+  try {
+    return window.top == null || window.top === window;
+  } catch {
+    return false;
+  }
+}

@@ -9,10 +9,27 @@ import { join, resolve } from 'node:path';
 
 const outDir = resolve(process.argv[2] ?? 'screenshots');
 const extension = resolve('output/chrome-mv3');
-const html = readFileSync('scripts/fixtures/article.html');
+const article = readFileSync('scripts/fixtures/article.html');
+const frameHtml = readFileSync('scripts/fixtures/frame.html');
+const crossHtml = readFileSync('scripts/fixtures/cross.html');
+const embeddedTemplate = readFileSync('scripts/fixtures/embedded.html', 'utf8');
 mkdirSync(outDir, { recursive: true });
 
-const server = createServer((_, res) => res.end(html)).listen(0);
+const crossServer = createServer((_, res) => {
+  res.setHeader('content-type', 'text/html; charset=utf-8');
+  res.end(crossHtml);
+});
+await new Promise((resolve) => crossServer.listen(0, '127.0.0.1', resolve));
+const embeddedHtml = embeddedTemplate.replaceAll('__CROSS_SRC__', `http://127.0.0.1:${crossServer.address().port}/cross.html`);
+
+const server = createServer((req, res) => {
+  const path = new URL(req.url ?? '/', 'http://localhost').pathname;
+  res.setHeader('content-type', 'text/html; charset=utf-8');
+  if (path === '/frame.html') return res.end(frameHtml);
+  if (path === '/embedded.html') return res.end(embeddedHtml);
+  res.end(article);
+});
+await new Promise((resolve) => server.listen(0, resolve));
 const url = `http://localhost:${server.address().port}/`;
 const context = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), 'wordtide-')), {
   channel: 'chromium',
@@ -192,11 +209,93 @@ else {
   await Promise.all([welcome.waitForEvent('close', { timeout: 3000 }), welcome.click('#done')]).catch(() => fail('"Start reading" did not close the welcome tab'));
 }
 
+// A same-origin frame and an open shadow root get swaps. A closed shadow root and a cross-origin frame do not.
+await ext.selectOption('#pack', 'en-es');
+await ext.selectOption('#level', '1');
+await ext.selectOption('#density', 'high');
+await ext.waitForFunction(async () => {
+  const settings = (await chrome.storage.local.get('settings')).settings;
+  return settings.pack === 'en-es' && settings.levels['en-es'] === 1 && settings.density === 'high';
+});
+const embeddedErrors = [];
+const onPageError = (err) => embeddedErrors.push(String(err));
+page.on('pageerror', onPageError);
+await page.goto(`${url}embedded.html`);
+await page.waitForFunction(() => {
+  const word = document.getElementById('open-host')?.shadowRoot?.querySelector('.wordtide-word');
+  return word?.lang === 'es';
+}, null, { timeout: 10_000 }).catch(() => fail('open shadow root was not swapped'));
+const shadowFields = await page.evaluate(() => {
+  const root = document.getElementById('open-host').shadowRoot;
+  return {
+    swaps: root.querySelectorAll('.wordtide-word').length,
+    code: root.querySelector('code').textContent,
+    input: root.querySelector('input').value,
+    edit: root.querySelector('#shadow-edit').textContent,
+  };
+});
+if (shadowFields.swaps < 1) fail('open shadow root has no swaps');
+if (shadowFields.code !== 'const house = 1') fail(`swapped code inside a shadow root: ${shadowFields.code}`);
+if (shadowFields.input !== 'house and garden') fail('changed an input inside a shadow root');
+if (shadowFields.edit !== 'house') fail('changed editable text inside a shadow root');
+else console.log(`open shadow swaps: ${shadowFields.swaps}`);
+await page.locator('#open-host').locator('.wordtide-word').first().click();
+await page.waitForTimeout(200);
+if (!(await page.locator('wordtide-card .card').isVisible())) fail('card did not open for a shadow word');
+else console.log('card opened for a shadow word');
+
+const sameFrame = page.frame({ name: 'same' });
+if (!sameFrame) fail('same-origin frame did not load');
+else {
+  await sameFrame.waitForSelector('.wordtide-word', { timeout: 10_000 }).catch(() => fail('same-origin frame was not swapped'));
+  const frameFields = await sameFrame.evaluate(() => ({
+    code: document.querySelector('code')?.textContent ?? '',
+    input: document.querySelector('input')?.value ?? '',
+    edit: document.querySelector('[contenteditable]')?.textContent ?? '',
+    swaps: document.querySelectorAll('.wordtide-word').length,
+  }));
+  if (frameFields.swaps < 1) fail('same-origin frame has no swaps');
+  if (frameFields.code !== 'const house = new Room()') fail(`swapped code inside a frame: ${frameFields.code}`);
+  if (frameFields.input !== 'house and garden') fail('changed an input inside a frame');
+  if (frameFields.edit !== 'house') fail('changed editable text inside a frame');
+  else console.log(`same-origin frame swaps: ${frameFields.swaps}`);
+  await sameFrame.locator('.wordtide-word').first().click();
+  await sameFrame.waitForTimeout(200);
+  if (!(await sameFrame.locator('wordtide-card .card').isVisible())) fail('card did not open in the frame');
+  else console.log('card opened in the same-origin frame');
+}
+
+const closed = await page.evaluate(() => ({
+  text: window.__closedRoot.querySelector('#closed-text').textContent,
+  swaps: window.__closedRoot.querySelectorAll('.wordtide-word').length,
+}));
+if (closed.swaps !== 0 || closed.text !== 'The dog slept in the house.') fail(`closed shadow root was changed: ${JSON.stringify(closed)}`);
+else console.log('closed shadow root left alone');
+
+const crossFrame = page.frame({ name: 'cross' });
+if (!crossFrame) fail('cross-origin frame did not load');
+else {
+  await crossFrame.waitForSelector('#cross-text', { timeout: 10_000 }).catch(() => fail('cross-origin frame has no text'));
+  const crossText = await crossFrame.locator('#cross-text').innerText();
+  const crossSwaps = await crossFrame.$$eval('.wordtide-word', (els) => els.length);
+  if (crossSwaps !== 0 || crossText !== 'The house across the road.') fail(`cross-origin frame was changed: ${crossSwaps} swaps, text "${crossText}"`);
+  else console.log('cross-origin frame left alone');
+}
+page.off('pageerror', onPageError);
+if (embeddedErrors.length) fail(`errors on the embedded page: ${embeddedErrors.join(' | ')}`);
+await page.screenshot({ path: join(outDir, 'embedded-swapped.png') });
+
 await ext.uncheck('#enabled');
 await page.waitForTimeout(500);
-if (await page.$('.wordtide-word')) fail('words still swapped after turning off');
+const leftOn = await page.evaluate(() => {
+  const shadow = document.getElementById('open-host')?.shadowRoot?.querySelectorAll('.wordtide-word').length ?? 0;
+  return shadow + document.querySelectorAll('.wordtide-word').length;
+});
+const frameLeft = sameFrame ? await sameFrame.$$eval('.wordtide-word', (els) => els.length) : 0;
+if (leftOn || frameLeft) fail('words still swapped after turning off');
 else console.log('turning off restores the page');
 
 await context.close();
 server.close();
+crossServer.close();
 console.log(process.exitCode ? 'FAILED' : `ok, screenshots in ${outDir}`);

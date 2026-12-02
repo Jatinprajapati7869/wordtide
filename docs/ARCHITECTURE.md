@@ -5,7 +5,7 @@ wordtide swaps a few words on the page you are reading into the language you are
 ## How a page gets swapped
 
 ```text
-page text ──► readableTextNodes (dom.ts)
+page text ──► readableTextNodes (dom.ts)   // also open shadow roots and same-origin frames
                     │ one text node at a time
                     ▼
               plan(text) (swap.ts)  ◄── pack (pack.ts), level + density + word marks (store.ts)
@@ -17,7 +17,7 @@ page text ──► readableTextNodes (dom.ts)
               card (card.ts) ──► "I know it" / "Still learning" ──► markWord (store.ts) ──► level may go up
 ```
 
-The content script (`src/entrypoints/content/index.ts`) wires these together. It re-renders whenever the saved settings change, and uses a `MutationObserver` to swap text that the page adds later.
+The content script (`src/entrypoints/content/index.ts`) wires these together. It re-renders whenever the saved settings change, and uses a `MutationObserver` to swap text that the page adds later. The script is injected into every frame so each one gets the highlight stylesheet. Only the top frame swaps: it walks same-origin frames and open shadow roots with one planner, so the spacing and the page cap stay one page's worth. A cross-origin frame returns without editing its text. Each frame document has its own card, because a click inside a frame does not reach the parent.
 
 ## Module map
 
@@ -25,10 +25,10 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | --- | --- | --- |
 | `src/lib/pack.ts` | The `Entry` and `LanguagePack` types, the six frequency levels, and the bundled packs (`PACKS`). Add a language here. | No |
 | `src/lib/swap.ts` | Decides which words to swap. `createPlanner` returns a function that turns a text into `Swap`s, keeping the spacing (`DENSITY`) and the per-page cap across calls. `isEligible` says whether an entry shows at your level. `nextLevel` moves you up when you know most of the words you marked. Also keeps the page's capitalisation and skips capitalised mid-sentence words, which are usually names. | No |
-| `src/lib/dom.ts` | `readableTextNodes` finds prose and skips code, form fields, editors, scripts and anything marked `translate="no"` or `aria-hidden`. `applySwaps` replaces ranges of a text node with `<span class="wordtide-word">`. `restore` puts the page's own words back. | Yes |
+| `src/lib/dom.ts` | `readableTextNodes` finds prose and skips code, form fields, editors, scripts and anything marked `translate="no"` or `aria-hidden`. It also walks open shadow roots and same-origin frames. Closed shadow roots and cross-origin frames are skipped. `applySwaps` replaces ranges of a text node with `<span class="wordtide-word">`. `restore` puts the page's own words back, including inside those trees. | Yes |
 | `src/lib/store.ts` | Reads and writes settings and word marks in `browser.storage.local`. Each pack has its own level (`levels`) and its own marks (`progress:<pack id>`). A level saved by 0.1.0 still applies to Spanish. | No (storage only) |
-| `src/lib/live.ts` | `createLive` keeps a page swapped while it changes. It gathers added nodes and text changes for 100 ms and scans each once, skips work when the page has used its swaps, starts a new budget when the address changes (single-page apps), ignores its own edits, and stops after repeated errors so a bug never breaks the page. | No (watches it) |
-| `src/entrypoints/content/index.ts` | The content script. Plans and applies swaps, restores the page, watches for new content, opens the card on click. | Yes |
+| `src/lib/live.ts` | `createLive` keeps a page swapped while it changes. It gathers added nodes and text changes for 100 ms and scans each once, skips work when the page has used its swaps, starts a new budget when the address changes (single-page apps), ignores its own edits, and stops after repeated errors so a bug never breaks the page. It also watches open shadow roots and same-origin frame documents, which a single observer cannot see. | No (watches it) |
+| `src/entrypoints/content/index.ts` | The content script. Runs in every frame. The top frame plans and applies swaps for the page and its same-origin frames, restores the page, watches for new content, and gives each frame document a card. Other frames do nothing. | Yes |
 | `src/entrypoints/content/card.ts` | The small card under a clicked word, in a shadow root so page styles do not leak in. Shows the target, its `reading` (kana for Japanese) and the original. | Yes |
 | `src/entrypoints/content/style.css` | How swapped words look on the page. | Yes |
 | `src/lib/sites.ts` | `normalizeHost` turns what a person types into a host name. `isSiteDisabled` matches a site and its subdomains. | No |
@@ -54,11 +54,11 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | Test | Covers |
 | --- | --- |
 | `test/swap.test.ts` | The planner and `nextLevel`, with small fake packs |
-| `test/dom.test.ts` | Applying and restoring swaps in jsdom, and which nodes are skipped |
+| `test/dom.test.ts` | Applying and restoring swaps in jsdom, which nodes are skipped, and shadow roots and frames |
 | `test/store.test.ts` | Settings, per-language levels, the 0.1.0 migration, word marks (with `browser.storage` mocked) |
 | `test/sites.test.ts`, `test/backup.test.ts`, `test/store-data.test.ts` | Host names and subdomains, reading and refusing backup files, un-marking words, export then import |
 | `test/welcome.test.ts` | The welcome demo has swaps at the starting levels of every pack |
 | `test/pack.test.ts`, `test/japanese.test.ts` | Properties of the bundled word lists |
-| `test/live.test.ts` | Text set in place, bare text nodes, bursts, the page budget, navigation, errors |
+| `test/live.test.ts` | Text set in place, bare text nodes, bursts, the page budget, navigation, errors, shadow roots and frames |
 | `scripts/bench.mjs` | `npm run bench` (builds first): a 750,000-word page, a feed that keeps adding posts, a single-page app that navigates, text rewritten in place. Fails on a main-thread block over 250 ms and on the two dynamic-page bugs |
 | `scripts/screenshot.mjs` | Loads the built extension in headless Chromium and checks a sample article. Run with `npm run verify` |

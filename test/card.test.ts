@@ -64,6 +64,21 @@ describe('word card', () => {
     expect(dialog.hidden).toBe(true);
   });
 
+  it('places the card in the document it was given', () => {
+    const frame = document.createElement('iframe');
+    document.body.append(frame);
+    const doc = frame.contentDocument!;
+    doc.body.innerHTML = '<p>house</p>';
+    const plan = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
+    for (const node of readableTextNodes(doc.body)) applySwaps(node, plan(node.data));
+    const word = doc.querySelector<HTMLElement>(`.${SWAP_CLASS}`)!;
+    const card = createCard(async () => {}, doc);
+    card.show(word);
+    expect(doc.querySelector('wordtide-card')).not.toBeNull();
+    expect(document.querySelector('wordtide-card')).toBeNull();
+    expect(card.contains(doc.querySelector('wordtide-card'))).toBe(true);
+  });
+
   it('reports contains true only for the card host element', () => {
     const card = createCard(async () => {});
     const wordEl = swapSingleWord('en-es', 'house');
