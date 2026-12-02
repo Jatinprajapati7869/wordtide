@@ -11,7 +11,7 @@ page text ──► readableTextNodes (dom.ts)
               plan(text) (swap.ts)  ◄── pack (pack.ts), level + density + word marks (store.ts)
                     │ list of Swap { start, end, shown, entry, ... }
                     ▼
-              applySwaps (dom.ts)  ──►  <span class="wordtide-word" data-source data-original data-reading>
+              applySwaps (dom.ts)  ──►  <span class="wordtide-word" data-source data-original data-target data-reading>
                     │
                     ▼  click
               card (card.ts) ──► "I know it" / "Still learning" ──► markWord (store.ts) ──► level may go up
@@ -25,7 +25,7 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | --- | --- | --- |
 | `src/lib/pack.ts` | The `Entry` and `LanguagePack` types, the six frequency levels, and the bundled packs (`PACKS`). Add a language here. | No |
 | `src/lib/swap.ts` | Decides which words to swap. `createPlanner` returns a function that turns a text into `Swap`s, keeping the spacing (`DENSITY`) and the per-page cap across calls. `isEligible` says whether an entry shows at your level. `nextLevel` moves you up when you know most of the words you marked. Also keeps the page's capitalisation and skips capitalised mid-sentence words, which are usually names. | No |
-| `src/lib/dom.ts` | `readableTextNodes` finds prose and skips code, form fields, editors, scripts and anything marked `translate="no"` or `aria-hidden`. `applySwaps` replaces ranges of a text node with `<span class="wordtide-word">`. `restore` puts the page's own words back. | Yes |
+| `src/lib/dom.ts` | `readableTextNodes` finds prose and skips code, form fields, editors, scripts and anything marked `translate="no"` or `aria-hidden`. `applySwaps` replaces ranges of a text node with `<span class="wordtide-word">`, and with furigana on wraps a word that has a reading in `<ruby>`. `restore` puts the page's own words back. | Yes |
 | `src/lib/store.ts` | Reads and writes settings and word marks in `browser.storage.local`. Each pack has its own level (`levels`) and its own marks (`progress:<pack id>`). A level saved by 0.1.0 still applies to Spanish. | No (storage only) |
 | `src/lib/live.ts` | `createLive` keeps a page swapped while it changes. It gathers added nodes and text changes for 100 ms and scans each once, skips work when the page has used its swaps, starts a new budget when the address changes (single-page apps), ignores its own edits, and stops after repeated errors so a bug never breaks the page. | No (watches it) |
 | `src/entrypoints/content/index.ts` | The content script. Plans and applies swaps, restores the page, watches for new content, opens the card on click. | Yes |

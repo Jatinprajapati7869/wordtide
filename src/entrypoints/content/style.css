@@ -10,3 +10,11 @@
   background: rgba(217, 119, 6, 0.14);
   border-bottom-color: #d97706;
 }
+.wordtide-word ruby {
+  ruby-position: over;
+}
+.wordtide-word rt {
+  font-size: 0.55em;
+  line-height: 1;
+  color: #0f766e;
+}
