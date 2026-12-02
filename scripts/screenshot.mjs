@@ -77,6 +77,14 @@ await withReading.click();
 await page.waitForTimeout(200);
 if (!(await page.locator('wordtide-card .reading').isVisible())) fail('card did not show a reading');
 await page.screenshot({ path: join(outDir, 'word-card-japanese.png') });
+// German: nouns keep their capital and there is no kana reading to show.
+await ext.selectOption('#pack', 'en-de');
+await page.waitForFunction(() => document.querySelector('.wordtide-word')?.lang === 'de', null, { timeout: 5000 }).catch(() => fail('page did not switch to German'));
+const de = await page.$$eval('.wordtide-word', (els) => els.map((el) => `${el.dataset.original}→${el.textContent}`));
+console.log(`german swapped ${de.length}: ${de.join(', ')}`);
+if (de.length < 3) fail('expected at least 3 German swaps at level 1');
+await ext.screenshot({ path: join(outDir, 'popup-german.png') });
+await page.screenshot({ path: join(outDir, 'article-german.png') });
 await ext.selectOption('#pack', 'en-es');
 await page.waitForFunction(() => document.querySelector('.wordtide-word')?.lang === 'es', null, { timeout: 5000 }).catch(() => fail('page did not switch back to Spanish'));
 
@@ -178,6 +186,14 @@ else {
   const jaDemo = await demoWords();
   console.log(`welcome demo: ${level1.join(', ')} | level 3 Japanese: ${jaDemo.join(', ')}`);
   if (level1.length < 3 || jaDemo.length < 3) fail('welcome demo has too few swaps');
+  await welcome.selectOption('#pack', 'en-de');
+  await welcome.waitForFunction(() => document.querySelector('#demo .wordtide-word')?.lang === 'de');
+  const deDemo = await demoWords();
+  console.log(`welcome demo German: ${deDemo.join(', ')}`);
+  if (deDemo.length < 3) fail('welcome demo has too few German swaps');
+  await welcome.screenshot({ path: join(outDir, 'welcome-german.png') });
+  await welcome.selectOption('#pack', 'en-ja');
+  await welcome.waitForFunction(() => document.querySelector('#demo .wordtide-word')?.lang === 'ja');
   await welcome.locator('#demo .wordtide-word').first().click();
   if (!(await welcome.locator('wordtide-card .card').isVisible())) fail('card did not open on the welcome page');
   await welcome.screenshot({ path: join(outDir, 'welcome-japanese.png') });

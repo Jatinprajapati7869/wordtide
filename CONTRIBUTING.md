@@ -51,7 +51,7 @@ Look for [good first issues](https://github.com/Jatinprajapati7869/wordtide/labe
 | `npm run typecheck` | Strict TypeScript check |
 | `npm run build` | Builds `output/chrome-mv3`, `output/firefox-mv3` and both zips |
 | `npm run verify` | Builds, loads the extension in headless Chromium and checks a sample article. Saves screenshots to `screenshots/` |
-| `npm run build:pack` / `npm run build:pack:ja` | Rebuild the Spanish or Japanese word list |
+| `npm run build:pack` / `npm run build:pack:ja` / `npm run build:pack:de` | Rebuild the Spanish, Japanese or German word list |
 | `npm run build:icons` | Renders `assets/icon.svg` to `public/icons/` |
 
 ## Rebuilding a word list
@@ -65,13 +65,17 @@ curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/cont
 curl -LO https://download.wikdict.com/dictionaries/sqlite/2/en-es.sqlite3
 curl -LO https://download.wikdict.com/dictionaries/sqlite/2/es-en.sqlite3
 curl -LO https://www.edrdg.org/pub/Nihongo/JMdict_e.gz && gunzip JMdict_e.gz
+curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/de/de_50k.txt
+curl -LO https://download.wikdict.com/dictionaries/sqlite/2/en-de.sqlite3
+curl -LO https://download.wikdict.com/dictionaries/sqlite/2/de-en.sqlite3
 cd ../wordtide
 
 npm run build:pack -- ../wordtide-data/en_50k.txt ../wordtide-data/en-es.sqlite3 ../wordtide-data/es-en.sqlite3 ../wordtide-data/es_50k.txt
 npm run build:pack:ja -- ../wordtide-data/JMdict_e   # reads src/packs/en-es.json, so build Spanish first
+npm run build:pack:de -- ../wordtide-data/en_50k.txt ../wordtide-data/en-de.sqlite3 ../wordtide-data/de-en.sqlite3 ../wordtide-data/de_50k.txt
 ```
 
-The scripts print how many entries they wrote. The `tests` in `test/pack.test.ts` and `test/japanese.test.ts` check the result. To fix one wrong word, add it to the matching overrides file. The script stops with an error if your fix is not a translation in the source data, so the lists never contain words nobody checked.
+The scripts print how many entries they wrote. The tests in `test/pack.test.ts`, `test/japanese.test.ts` and `test/german.test.ts` check the result. To fix one wrong word, add it to the matching overrides file. The script stops with an error if your fix is not a translation in the source data, so the lists never contain words nobody checked.
 
 ## Layout
 

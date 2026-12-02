@@ -12,7 +12,7 @@ Swap a few words on the pages you already read into the language you're learning
 > **Demo GIF goes here.** Record one with `npm run dev`, a real article, and a click on a swapped word.
 
 > **Test version.** This is a one-week experiment to find out whether people keep it switched on.
-> It ships English → Spanish and English → Japanese, the word lists have rough edges, and nothing is on a store yet.
+> It ships English → Spanish, English → Japanese and English → German, the word lists have rough edges, and nothing is on a store yet.
 
 ## What it does
 
@@ -29,7 +29,7 @@ per page, and how many words you know and are learning.
 
 ## How the levels work
 
-The Spanish list has about 3,800 words, grouped into six levels by how common they are in English. The Japanese list has about 1,900 of the same words, grouped the same way, in the same proportions. The examples are for Spanish:
+The Spanish list has about 3,800 words, grouped into six levels by how common they are in English. The German list has 4,000 words in those same bands. The Japanese list has about 1,900 of the Spanish list's words, grouped the same way, in the same proportions. The examples are for Spanish:
 
 | Level | Words | Examples |
 | --- | --- | --- |
@@ -80,7 +80,8 @@ npm run dev          # live-reloading dev browser
 The code is MIT (see `LICENSE`). The word lists in `src/packs/` are CC BY-SA 4.0. The Spanish list
 is built by `scripts/build_pack.py` from [FrequencyWords](https://github.com/hermitdave/FrequencyWords)
 (OpenSubtitles frequencies, English and Spanish) and [WikDict](https://www.wikdict.com/) (Wiktionary translations).
-The Japanese list is built by `scripts/build_pack_ja.py` from [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project)
+The German list is built by `scripts/build_pack_de.py` from the same FrequencyWords project (English and German)
+and WikDict (English to German). The Japanese list is built by `scripts/build_pack_ja.py` from [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project)
 (© the Electronic Dictionary Research and Development Group, CC BY-SA 4.0).
 See `NOTICE` for attribution and what was changed. To rebuild them:
 
@@ -94,6 +95,12 @@ npm run build:pack -- en_50k.txt en-es.sqlite3 es-en.sqlite3 es_50k.txt
 # Japanese reads the Spanish list for its English words, so build that first
 curl -LO https://www.edrdg.org/pub/Nihongo/JMdict_e.gz && gunzip JMdict_e.gz
 npm run build:pack:ja -- JMdict_e
+
+# German
+curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/de/de_50k.txt
+curl -LO https://download.wikdict.com/dictionaries/sqlite/2/en-de.sqlite3
+curl -LO https://download.wikdict.com/dictionaries/sqlite/2/de-en.sqlite3
+npm run build:pack:de -- en_50k.txt en-de.sqlite3 de-en.sqlite3 de_50k.txt
 ```
 
 ## Roadmap
@@ -111,5 +118,6 @@ Bug reports, bad-swap reports and language packs are welcome. See [CONTRIBUTING.
 
 - One meaning per word. Words with several common meanings ("staff", "feel", "nut") are left out, but a few that remain can still be off for the sentence.
 - Japanese is nouns and adjectives only, and some picks are the formal word rather than the everyday one. Furigana is on the card, not over the word on the page.
+- German nouns are shown without their article, so the gender is not on the page ("Haus", not "das Haus"). Compounds stay one word ("Handschuh"). Verbs, including separable verbs, are left out.
 - Only exact word forms swap: "house" does, "houses" doesn't.
 - The frequency list comes from film subtitles, so it leans conversational.
