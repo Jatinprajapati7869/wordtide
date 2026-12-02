@@ -1,0 +1,156 @@
+"""Build src/packs/en-fr.json from openly licensed sources.
+
+Sources (all CC BY-SA 4.0, see NOTICE):
+  - English and French frequency: hermitdave/FrequencyWords, content/2018/{en,fr}/*_50k.txt
+  - English <-> French translations: WikDict en-fr and fr-en (Wiktionary via DBnary)
+
+Usage: python3 scripts/build_pack_fr.py <en_50k.txt> <en-fr.sqlite3> <fr-en.sqlite3> <fr_50k.txt>
+Download the sqlite files from https://download.wikdict.com/dictionaries/sqlite/2/
+
+The swap is the dictionary headword only. Articles and gender agreement are out of scope,
+same as the Spanish list: "maison", not "la maison".
+"""
+import json, os, re, sqlite3, sys
+from collections import defaultdict
+
+BANDS = [300, 300, 500, 700, 900, 1300]  # words per level, most frequent first
+KEEP_POS = {"Noun", "Adjective"}
+MIN_COVERAGE = 0.5  # share of the word's senses the chosen French word must fit
+MAX_FR_RANK = 50000  # the French word must be common, or learners will not meet it again
+SYNONYM_SHARE = 0.6  # a French word within this share of the best vote can win on frequency
+OVERRIDES = os.path.join(os.path.dirname(__file__), "en-fr-overrides.json")
+# Senses WikDict marks as slang, vulgar and so on never decide a word's meaning.
+MINOR_SENSE = re.compile(
+    r"^\(?(slang|vulgar|obsolete|archaic|dated|rare|derogatory|offensive|euphemistic|colloquial|informal|pejorative|figurative)\b",
+    re.I,
+)  # verbs and function words break sentences when swapped alone
+WORD = re.compile(r"^[a-z]{3,}$")
+# One French word. Accents and ligatures stay; spaces, hyphens and apostrophes do not,
+# so phrases ("pomme de terre") and elided articles ("l'eau") never become the swap.
+TARGET = re.compile(r"^[a-zàâäæçéèêëïîôöùûüÿœ]{2,}$")
+# Function and modal words that Wiktionary also lists as nouns ("will", "even").
+STOP = {"will", "even", "well", "may", "might", "can", "must", "shall", "like", "just", "still", "mean", "kind", "sort", "pretty", "fine", "sure", "lot", "bit", "okay", "yes", "hey", "too", "own"}
+
+
+# The frequency list comes from film subtitles; keep swaps safe for any page.
+PROFANITY = {"fucked", "fuck", "shit", "bitch", "damn", "bloody", "ass", "bastard", "dick", "cock", "pussy", "whore", "slut", "crap", "hell", "piss", "screwed"}
+# A mild English word can still vote for a vulgar French headword. Never show these.
+VULGAR_FR = {
+    "putain", "pute", "merde", "bordel", "connard", "connasse", "salope", "salaud",
+    "bite", "couille", "couilles", "enculé", "enculer", "niquer", "foutre", "pédé",
+    "pede", "negro", "nègre",
+}
+
+
+def round_trips(back, target, word):
+    """The French word must translate back to the English word as a first sense."""
+    rows = back.execute(
+        "SELECT trans_list FROM translation WHERE written_rep = ? AND is_good = 1", (target,)
+    ).fetchall()
+    return any(r[0].split(" | ")[0].strip() == word for r in rows)
+
+
+def best_translation(db, back, french_rank, word):
+    if word in STOP or word in PROFANITY or word.endswith("ing"):
+        return None
+    rows = db.execute(
+        "SELECT lexentry, sense, trans_list, score, importance FROM translation"
+        " WHERE written_rep = ? AND is_good = 1",
+        (word,),
+    ).fetchall()
+    if not rows:
+        return None
+    importance = defaultdict(float)
+    for lex, _, _, _, imp in rows:
+        importance[lex] = max(importance[lex], imp or 0)
+    ranked = sorted(importance.items(), key=lambda kv: -kv[1])
+    top_lex, top_imp = ranked[0]
+    pos = top_lex.split("__")[1] if "__" in top_lex else ""
+    if pos not in KEEP_POS or (word.endswith("ed") and pos != "Adjective"):
+        return None
+    # Skip words whose other parts of speech are nearly as common ("light", "left").
+    if len(ranked) > 1 and ranked[1][1] * 2 > top_imp:
+        return None
+    senses = [
+        (score or 0, [t.strip() for t in trans.split(" | ")])
+        for lex, sense, trans, score, _ in rows
+        if lex == top_lex and not MINOR_SENSE.match(sense or "")
+    ]
+    if not senses:
+        return None
+    votes = defaultdict(float)
+    for score, translations in senses:
+        for rank, t in enumerate(translations):
+            votes[t] += score / (rank + 1)
+    best = max(votes.values())
+    # Among near-equal choices, take the French word people actually use most.
+    candidates = [
+        t for t, v in votes.items()
+        if v >= SYNONYM_SHARE * best
+        and TARGET.match(t) and t != word and t not in VULGAR_FR
+        and french_rank.get(t, MAX_FR_RANK) < MAX_FR_RANK
+        and round_trips(back, t, word)
+    ]
+    if not candidates:
+        return None
+    target = min(candidates, key=lambda t: french_rank[t])
+    total = sum(score for score, _ in senses)
+    covered = sum(score for score, translations in senses if target in translations)
+    return target if covered >= MIN_COVERAGE * total else None
+
+
+def apply_overrides(db, word, target, overrides):
+    """Hand-reviewed fixes. A fix must be a translation WikDict already lists for the word."""
+    if word in overrides["drop"]:
+        return None
+    fix = overrides["fix"].get(word)
+    if fix is None:
+        return target
+    listed = {
+        t.strip()
+        for (trans,) in db.execute("SELECT trans_list FROM translation WHERE written_rep = ?", (word,))
+        for t in trans.split(" | ")
+    }
+    if fix not in listed:
+        sys.exit(f"override {word} -> {fix}: not a WikDict translation")
+    return fix
+
+
+def open_indexed(path):
+    """WikDict ships without an index on the looked-up column, which makes every query scan the table."""
+    db = sqlite3.connect(path)
+    db.execute("CREATE INDEX IF NOT EXISTS translation_written_rep ON translation(written_rep)")
+    db.commit()
+    return db
+
+
+def main(freq_path, db_path, back_path, french_path):
+    db, back = open_indexed(db_path), open_indexed(back_path)
+    overrides = json.load(open(OVERRIDES, encoding="utf-8"))
+    french_rank = {}
+    with open(french_path, encoding="utf-8") as f:
+        for rank, line in enumerate(f):
+            french_rank.setdefault(line.split(" ")[0], rank)
+    entries, total = [], sum(BANDS)
+    with open(freq_path, encoding="utf-8") as f:
+        for line in f:
+            word = line.split(" ")[0]
+            if not WORD.match(word):
+                continue
+            target = best_translation(db, back, french_rank, word)
+            target = apply_overrides(db, word, target, overrides) if target else None
+            if target:
+                entries.append((word, target))
+            if len(entries) == total:
+                break
+    out, i = [], 0
+    for band, size in enumerate(BANDS, start=1):
+        for source, target in entries[i : i + size]:
+            out.append({"source": source, "target": target, "level": band})
+        i += size
+    json.dump(out, open("src/packs/en-fr.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    print(f"wrote {len(out)} entries")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])

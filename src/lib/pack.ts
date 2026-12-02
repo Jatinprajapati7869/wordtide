@@ -1,4 +1,5 @@
 import enEs from '../packs/en-es.json';
+import enFr from '../packs/en-fr.json';
 import enJa from '../packs/en-ja.json';
 
 /** Levels are frequency bands: 1 holds the most common words, 6 the rarest. */
@@ -33,6 +34,7 @@ function pack(id: string, label: string, targetLang: string, wordPattern: RegExp
 
 export const PACKS = {
   'en-es': pack('en-es', 'English → Spanish', 'es', ENGLISH_WORD, enEs as Entry[]),
+  'en-fr': pack('en-fr', 'English → French', 'fr', ENGLISH_WORD, enFr as Entry[]),
   'en-ja': pack('en-ja', 'English → Japanese', 'ja', ENGLISH_WORD, enJa as Entry[]),
 } satisfies Record<string, LanguagePack>;
 

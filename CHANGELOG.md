@@ -8,6 +8,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- English to French word list of 4,000 nouns and adjectives from FrequencyWords and WikDict. The swap is the bare word, without an article or gender agreement.
 - English to Japanese word list of about 1,900 nouns and adjectives from JMdict, with the kana reading on the card.
 - Language picker in the popup. Each language keeps its own level and word marks.
 - A line in the popup linking to the data sources and their licenses.

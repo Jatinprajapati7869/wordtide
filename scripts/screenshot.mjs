@@ -77,6 +77,16 @@ await withReading.click();
 await page.waitForTimeout(200);
 if (!(await page.locator('wordtide-card .reading').isVisible())) fail('card did not show a reading');
 await page.screenshot({ path: join(outDir, 'word-card-japanese.png') });
+// French: the bare word, with no kana reading on the card.
+await ext.selectOption('#pack', 'en-fr');
+await page.waitForFunction(() => document.querySelector('.wordtide-word')?.lang === 'fr', null, { timeout: 5000 }).catch(() => fail('page did not switch to French'));
+const fr = await page.$$eval('.wordtide-word', (els) => els.map((el) => `${el.dataset.original}→${el.textContent}`));
+console.log(`french swapped ${fr.length}: ${fr.join(', ')}`);
+if (fr.length < 3) fail('expected at least 3 French swaps at level 1');
+await page.locator('.wordtide-word').first().click();
+await page.waitForTimeout(200);
+if (await page.locator('wordtide-card .reading').isVisible()) fail('French card showed a reading');
+await page.screenshot({ path: join(outDir, 'article-french.png') });
 await ext.selectOption('#pack', 'en-es');
 await page.waitForFunction(() => document.querySelector('.wordtide-word')?.lang === 'es', null, { timeout: 5000 }).catch(() => fail('page did not switch back to Spanish'));
 
