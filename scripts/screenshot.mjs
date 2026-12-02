@@ -1,5 +1,6 @@
 // Loads the built Chrome extension in headless Chromium, opens a sample article,
-// and checks that words are swapped, the card opens, and "I know it" works.
+// and checks that words are swapped, the card opens, "I know it" works, and the
+// settings page can search the word lists.
 // Run after `npm run build`: node scripts/screenshot.mjs [outDir]
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
@@ -157,6 +158,45 @@ await options.setInputFiles('#import-file', good);
 await options.waitForFunction(() => document.getElementById('learning').textContent.includes('dog'), null, { timeout: 5000 }).catch(() => fail('import did not show the imported words'));
 await options.screenshot({ path: join(outDir, 'options-imported.png') });
 console.log('import replaced the word marks');
+
+// One search filters both lists. A miss shows the empty message; a hit leaves the take-back button.
+const query = options.locator('#word-query');
+const labelled = await query.evaluate((input) => input.labels?.[0]?.textContent === 'Search your words');
+if (!labelled) fail('the word search box has no label');
+await query.focus();
+await options.keyboard.type('zzz');
+const listsEmpty = () => {
+  const empty = (id) => {
+    const list = document.getElementById(id);
+    return list.children.length === 0 && getComputedStyle(list, '::after').content.includes('None yet');
+  };
+  return empty('known') && empty('learning')
+    && document.getElementById('known-count').textContent === '0'
+    && document.getElementById('learning-count').textContent === '0';
+};
+await options.waitForFunction(listsEmpty, null, { timeout: 5000 }).catch(() => fail('a search with no match did not show the empty message'));
+for (let i = 0; i < 3; i++) await options.keyboard.press('Backspace');
+await options.keyboard.type('do');
+await options.waitForFunction(() => {
+  const learning = [...document.querySelectorAll('#learning button')].map((b) => b.textContent);
+  return learning.join() === 'dog'
+    && document.querySelectorAll('#known button').length === 0
+    && document.getElementById('known-count').textContent === '0'
+    && document.getElementById('learning-count').textContent === '1';
+}, null, { timeout: 5000 }).catch(() => fail('search did not narrow both word lists'));
+await options.screenshot({ path: join(outDir, 'options-search.png') });
+await options.emulateMedia({ colorScheme: 'dark' });
+await options.screenshot({ path: join(outDir, 'options-search-dark.png') });
+await options.emulateMedia({ colorScheme: 'light' });
+await options.locator('#learning button', { hasText: 'dog' }).click();
+await options.waitForFunction(() => document.querySelectorAll('#learning button').length === 0, null, { timeout: 5000 }).catch(() => fail('take-back did not work while the list was filtered'));
+await query.fill('');
+await options.waitForFunction(() => {
+  const known = [...document.querySelectorAll('#known button')].map((b) => b.textContent);
+  return known.includes('house') && document.querySelectorAll('#learning button').length === 0;
+}, null, { timeout: 5000 }).catch(() => fail('clearing the search did not bring the remaining words back'));
+console.log('word search filters both lists');
+
 await options.click('#reset');
 await options.waitForFunction(() => document.getElementById('known-count').textContent === '0', null, { timeout: 5000 }).catch(() => fail('reset did not clear the words'));
 console.log('reset cleared the words');
