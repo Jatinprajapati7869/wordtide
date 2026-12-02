@@ -1,19 +1,21 @@
 wordtide
 Copyright (c) 2026 Jatin Prajapati. Code licensed under the MIT License (see LICENSE).
 
-The word lists in src/packs/en-es.json and src/packs/en-ja.json are NOT covered by the MIT
-License. They are derived works licensed under the Creative Commons Attribution-ShareAlike 4.0
-International License (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
-They were generated from the sources below by scripts/build_pack.py (English to Spanish)
-and scripts/build_pack_ja.py (English to Japanese).
+The word lists in src/packs/en-es.json, src/packs/en-ja.json and src/packs/en-de.json are NOT
+covered by the MIT License. They are derived works licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/
+They were generated from the sources below by scripts/build_pack.py (English to Spanish),
+scripts/build_pack_ja.py (English to Japanese) and scripts/build_pack_de.py (English to German).
 
-1. FrequencyWords by Hermit Dave, files content/2018/en/en_50k.txt and
-   content/2018/es/es_50k.txt
+1. FrequencyWords by Hermit Dave, files content/2018/en/en_50k.txt,
+   content/2018/es/es_50k.txt and content/2018/de/de_50k.txt
    https://github.com/hermitdave/FrequencyWords
    Content license: CC BY-SA 4.0. Built from the OpenSubtitles 2018 corpus
    (http://opus.nlpl.eu/OpenSubtitles2018.php).
 
-2. WikDict by Karl Bartel (English to Spanish only), dictionaries en-es and es-en (sqlite, version 2)
+2. WikDict by Karl Bartel (English to Spanish and English to German), dictionaries en-es,
+   es-en, en-de and de-en (sqlite, version 2)
    https://www.wikdict.com/  https://download.wikdict.com/dictionaries/sqlite/2/
    Data from Wiktionary (https://www.wiktionary.org/) via DBnary
    (http://kaiko.getalp.org/about-dbnary/), licensed under CC BY-SA 4.0.
@@ -26,6 +28,17 @@ chosen. Dropped function words, verb forms, names, adult terms and words with tw
 common senses, applied a small hand-reviewed set of fixes (scripts/en-es-overrides.json),
 and grouped the result into six frequency levels. If you share a modified word list,
 it must stay under CC BY-SA 4.0.
+
+Changes made to the German list (src/packs/en-de.json): the same selection as the Spanish
+list, using the German frequency file and WikDict en-de / de-en. A noun is the bare word
+with its capital letter ("Haus", not "das Haus" and not "haus"). An adjective stays
+lowercase ("klein"). A compound is kept only when it is already one unhyphenated word
+("Handschuh"); phrases and hyphenated forms are left out, and compounds are not split.
+Verbs are left out, including separable verbs, because a verb swapped on its own breaks
+the sentence. A noun or adjective that comes from a verb can still be included. A small
+hand-reviewed set of fixes and drops is in scripts/en-de-overrides.json, and the result
+is grouped into the same six frequency levels. If you share a modified word list, it must
+stay under CC BY-SA 4.0.
 
 3. JMdict (Japanese-Multilingual Dictionary) by the Electronic Dictionary Research and
    Development Group (EDRDG), file JMdict_e, https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project

@@ -8,6 +8,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- English to German word list of 4,000 nouns and adjectives, in the same six frequency levels as Spanish. Nouns are shown bare and capitalised ("Haus", not "das Haus").
 - English to Japanese word list of about 1,900 nouns and adjectives from JMdict, with the kana reading on the card.
 - Language picker in the popup. Each language keeps its own level and word marks.
 - A line in the popup linking to the data sources and their licenses.
