@@ -1,13 +1,15 @@
 import { browser } from 'wxt/browser';
-import { LEVELS, PACKS, type PackId } from '@/lib/pack';
+import { isSpanishVariant, LEVELS, PACKS, type Level, type PackId } from '@/lib/pack';
 import { BackupError, parseBackup } from '@/lib/backup';
 import { normalizeHost } from '@/lib/sites';
 import { clearWord, exportBackup, getProgress, getSettings, getSyncEnabled, importBackup, resetProgress, setSettings, setSyncEnabled, updateSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
-import type { Level } from '@/lib/pack';
+import { renderMarkedWords } from './words';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const pack = $<HTMLSelectElement>('pack');
+const variantRow = $<HTMLLabelElement>('variantRow');
+const variant = $<HTMLSelectElement>('variant');
 const level = $<HTMLSelectElement>('level');
 
 pack.replaceChildren(...Object.values(PACKS).map((p) => new Option(p.label, p.id)));
@@ -35,6 +37,8 @@ async function show() {
   const [progress, syncing] = await Promise.all([getProgress(settings.pack), getSyncEnabled()]);
   if (mine !== latest) return;
   pack.value = settings.pack;
+  variantRow.hidden = settings.pack !== 'en-es';
+  variant.value = settings.variant ?? '';
   $<HTMLInputElement>('enabled').checked = settings.enabled;
   $<HTMLInputElement>('sync').checked = syncing;
   level.value = String(settings.level);
@@ -50,11 +54,7 @@ async function show() {
   );
 
   $('words-pack').textContent = PACKS[settings.pack].label;
-  for (const state of ['known', 'learning'] as const) {
-    const words = Object.entries(progress).filter(([, s]) => s === state).map(([w]) => w).sort();
-    $(`${state}-count`).textContent = String(words.length);
-    $(state).replaceChildren(...words.map((w) => chip(w, () => clearWord(settings.pack, w), `Take back the mark on “${w}”`)));
-  }
+  renderMarkedWords(document, progress, $<HTMLInputElement>('word-query').value, (word) => clearWord(settings.pack, word));
 }
 
 $<HTMLInputElement>('sync').onchange = async (event) => {
@@ -75,9 +75,11 @@ $<HTMLInputElement>('sync').onchange = async (event) => {
 };
 
 pack.onchange = () => setSettings({ pack: pack.value as PackId });
+variant.onchange = () => setSettings({ variant: isSpanishVariant(variant.value) ? variant.value : undefined });
 $<HTMLInputElement>('enabled').onchange = (e) => setSettings({ enabled: (e.target as HTMLInputElement).checked });
 level.onchange = () => setSettings({ level: Number(level.value) as Level });
 $<HTMLSelectElement>('density').onchange = (e) => setSettings({ density: (e.target as HTMLSelectElement).value as Density });
+$<HTMLInputElement>('word-query').oninput = () => void show();
 
 $<HTMLFormElement>('add-site').onsubmit = async (event) => {
   event.preventDefault();

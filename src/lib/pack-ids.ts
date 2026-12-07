@@ -8,3 +8,12 @@ export type Level = (typeof LEVELS)[number];
  */
 export const PACK_IDS = ['en-es', 'en-ja'] as const;
 export type PackId = (typeof PACK_IDS)[number];
+
+/** Spain (`es`) or Latin America (`latam`). Absent means the pack's default `target`. */
+export type SpanishVariant = 'es' | 'latam';
+
+const SPANISH_VARIANTS: readonly SpanishVariant[] = ['es', 'latam'];
+
+export function isSpanishVariant(value: unknown): value is SpanishVariant {
+  return SPANISH_VARIANTS.some((variant) => variant === value);
+}

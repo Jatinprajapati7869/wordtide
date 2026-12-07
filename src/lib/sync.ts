@@ -1,6 +1,6 @@
-import { LEVELS, PACK_IDS, type Level, type PackId } from './pack-ids';
+import { isSpanishVariant, LEVELS, PACK_IDS, type Level, type PackId, type SpanishVariant } from './pack-ids';
 import { normalizeHost } from './sites';
-import type { Stored } from './store';
+import type { Stored } from './settings-sync';
 import type { Density } from './swap';
 
 /** Key in `browser.storage.sync`. One object, settings only. Word marks are not stored here. */
@@ -24,6 +24,9 @@ export interface SyncableSettings {
   density: Density;
   pack: PackId;
   levels: Partial<Record<PackId, Level>>;
+  /** Spain or Latin America. Absent keeps the list's own words. */
+  variant?: SpanishVariant;
+  furigana: boolean;
 }
 
 export interface SyncPayload {
@@ -81,7 +84,9 @@ export function toSyncable(stored: Stored): SyncableSettings {
     density: rest.density,
     pack: rest.pack,
     levels: { ...rest.levels },
+    furigana: rest.furigana === true,
   };
+  if (isSpanishVariant(rest.variant)) settings.variant = rest.variant;
   if (level !== undefined && settings.levels['en-es'] === undefined) settings.levels = { ...settings.levels, 'en-es': level };
   return settings;
 }
@@ -116,7 +121,8 @@ function readSettings(value: unknown): SyncableSettings | null {
     if (level !== undefined) levels[id] = level;
   }
 
-  return { enabled: value.enabled, disabledSites, density, pack, levels };
+  const variant = isSpanishVariant(value.variant) ? value.variant : undefined;
+  return { enabled: value.enabled, disabledSites, density, pack, levels, furigana: value.furigana === true, ...(variant ? { variant } : {}) };
 }
 
 /**

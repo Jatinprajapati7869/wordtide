@@ -1,7 +1,10 @@
+import { frameDocument, isElementNode, isShadowRootNode } from './dom';
+
 /**
  * Keeps a page swapped while it changes: text added later, text changed in place, and single-page
  * apps that replace their content when you navigate. Changes are gathered and handled together
  * shortly after, so a page that updates constantly costs one pass, not one per update.
+ * Open shadow roots and same-origin frames are separate trees, so each one is watched on its own.
  */
 export interface LiveOptions {
   /** The subtree to watch. */
@@ -14,6 +17,8 @@ export interface LiveOptions {
   onNavigate: () => void;
   /** Swaps this page can still take. At zero the rest of the changes are not scanned. */
   left: () => number;
+  /** A same-origin frame document was found. Used to give that frame its own card. */
+  onFrame?: (doc: Document) => void;
   /** How long to gather changes before scanning them, in milliseconds. */
   delay?: number;
 }
@@ -26,9 +31,34 @@ export interface Live {
 /** After this many failed scans in a row on one page, wordtide stops touching it. */
 const MAX_FAILURES = 3;
 
-/** A node inside another changed node is covered when that one is scanned. */
+const OBSERVE = { childList: true, subtree: true, characterData: true } as const;
+
+/**
+ * A node inside another changed node is covered when that one is scanned.
+ * Shadow trees and frame documents are not descendants, so their host or frame element counts too.
+ */
 function hasChangedAncestor(node: Node, changed: ReadonlySet<Node>): boolean {
-  for (let parent = node.parentNode; parent; parent = parent.parentNode) if (changed.has(parent)) return true;
+  let current: Node | null = node;
+  const seen = new Set<Node>();
+  while (current && !seen.has(current)) {
+    seen.add(current);
+    const parent: Node | null = current.parentNode;
+    if (parent) {
+      if (changed.has(parent)) return true;
+      if (isShadowRootNode(parent) && changed.has(parent.host)) return true;
+      current = isShadowRootNode(parent) ? parent.host : parent;
+      continue;
+    }
+    let frame: Element | null = null;
+    try {
+      frame = current.ownerDocument?.defaultView?.frameElement ?? null;
+    } catch {
+      frame = null;
+    }
+    if (!frame) return false;
+    if (changed.has(frame)) return true;
+    current = frame;
+  }
   return false;
 }
 
@@ -38,14 +68,24 @@ export function createLive(options: LiveOptions): Live {
   let timer: ReturnType<typeof setTimeout> | undefined;
   let lastHref = options.href();
   let failures = 0;
+  let observed = new Set<Node>();
+  let seenDocs = new WeakSet<Document>();
+  const frameListeners = new Map<HTMLIFrameElement, () => void>();
 
   const observer = new MutationObserver((records) => {
     for (const record of records) {
       if (record.type === 'characterData') pending.add(record.target);
-      else for (const node of record.addedNodes) pending.add(node);
+      else for (const node of record.addedNodes) {
+        pending.add(node);
+        watchEmbedded(node);
+      }
     }
-    if (pending.size > 0 && timer === undefined) timer = setTimeout(flush, delay);
+    schedule();
   });
+
+  function schedule() {
+    if (pending.size > 0 && timer === undefined) timer = setTimeout(flush, delay);
+  }
 
   function flush() {
     timer = undefined;
@@ -77,9 +117,66 @@ export function createLive(options: LiveOptions): Live {
     observer.takeRecords(); // our own edits are not new page content
   }
 
+  function watchEmbedded(node: Node) {
+    if (isElementNode(node)) {
+      if (node.tagName !== 'WORDTIDE-CARD' && node.shadowRoot) watchShadow(node.shadowRoot);
+      if (node.tagName === 'IFRAME') watchFrame(node as HTMLIFrameElement);
+    }
+    const type = node.nodeType;
+    if (type !== Node.ELEMENT_NODE && type !== Node.DOCUMENT_NODE && type !== Node.DOCUMENT_FRAGMENT_NODE) return;
+    for (const el of (node as ParentNode).querySelectorAll('*')) {
+      if (el.tagName === 'WORDTIDE-CARD') continue;
+      if (el.shadowRoot) watchShadow(el.shadowRoot);
+      if (el.tagName === 'IFRAME') watchFrame(el as HTMLIFrameElement);
+    }
+  }
+
+  function watchShadow(shadow: ShadowRoot) {
+    if (observed.has(shadow)) return;
+    observed.add(shadow);
+    observer.observe(shadow, OBSERVE);
+    watchEmbedded(shadow);
+  }
+
+  function watchFrame(frame: HTMLIFrameElement) {
+    if (frameListeners.has(frame)) return;
+    const onLoad = () => noteFrame(frame, true);
+    frameListeners.set(frame, onLoad);
+    // The frame element is scanned for its current document. A later load brings a new one.
+    noteFrame(frame, false);
+    frame.addEventListener('load', onLoad);
+  }
+
+  function noteFrame(frame: HTMLIFrameElement, fromLoad: boolean) {
+    const doc = frameDocument(frame);
+    const target = doc?.documentElement;
+    if (!doc || !target || seenDocs.has(doc)) return;
+    seenDocs.add(doc);
+    options.onFrame?.(doc);
+    observeRoot(target);
+    if (!fromLoad) return;
+    pending.add(target);
+    schedule();
+  }
+
+  function observeRoot(target: Node) {
+    if (observed.has(target)) return;
+    observed.add(target);
+    observer.observe(target, OBSERVE);
+    watchEmbedded(target);
+  }
+
   function start() {
     lastHref = options.href();
-    observer.observe(root, { childList: true, subtree: true, characterData: true });
+    observed = new Set();
+    seenDocs = new WeakSet();
+    clearFrames();
+    observeRoot(root);
+  }
+
+  function clearFrames() {
+    for (const [frame, onLoad] of frameListeners) frame.removeEventListener('load', onLoad);
+    frameListeners.clear();
   }
 
   function stop() {
@@ -87,6 +184,8 @@ export function createLive(options: LiveOptions): Live {
     clearTimeout(timer);
     timer = undefined;
     pending.clear();
+    clearFrames();
+    observed = new Set();
   }
 
   return { start, stop };

@@ -33,10 +33,10 @@ If those three pass, your setup works.
 npm run typecheck
 npm test
 npm run build
-npx web-ext lint -s output/firefox-mv3   # what CI runs against the Firefox build
+npx web-ext lint -s output/firefox-mv3   # what the `ci` job runs against the Firefox build
 ```
 
-Optional, and slower: `npx playwright install chromium` once, then `npm run verify`. It builds, loads the extension in headless Chromium, swaps a sample article, opens the card, marks a word and saves screenshots to `screenshots/`.
+The `verify` job installs Chromium (`npx playwright install --with-deps chromium`), runs `npm run verify`, and uploads the screenshots. A failed check sets the script's exit code, so the job fails. Locally the same check is optional and slower: `npx playwright install chromium` once, then `npm run verify`. It builds, loads the extension in headless Chromium, swaps a sample article, opens the card, marks a word and saves screenshots to `screenshots/`.
 
 ### Where to start
 
@@ -56,7 +56,7 @@ Look for [good first issues](https://github.com/Jatinprajapati7869/wordtide/labe
 
 ## Rebuilding a word list
 
-The lists in `src/packs/` are generated. To change one, change the script or its `*-overrides.json` and rebuild. Review the diff, since it can be large. Run the commands from the repository root. The downloads are large, so keep them outside the repository.
+The lists in `src/packs/` are generated. To change one, change the script, its `*-overrides.json`, or `scripts/en-es-variants.json` (Spain and Latin America) and rebuild. Review the diff, since it can be large. Run the commands from the repository root. The downloads are large, so keep them outside the repository.
 
 ```sh
 mkdir -p ../wordtide-data && cd ../wordtide-data
@@ -71,7 +71,7 @@ npm run build:pack -- ../wordtide-data/en_50k.txt ../wordtide-data/en-es.sqlite3
 npm run build:pack:ja -- ../wordtide-data/JMdict_e   # reads src/packs/en-es.json, so build Spanish first
 ```
 
-The scripts print how many entries they wrote. The `tests` in `test/pack.test.ts` and `test/japanese.test.ts` check the result. To fix one wrong word, add it to the matching overrides file. The script stops with an error if your fix is not a translation in the source data, so the lists never contain words nobody checked.
+The scripts print how many entries they wrote. The `tests` in `test/pack.test.ts` and `test/japanese.test.ts` check the result. To fix one wrong word, add it to the matching overrides file. The script stops with an error if your fix is not a translation in the source data, and it does the same for a word in `scripts/en-es-variants.json`, so the lists never contain words nobody checked.
 
 ## Layout
 

@@ -1,4 +1,4 @@
-import { LEVELS, PACKS, type Level, type PackId } from './pack';
+import { isSpanishVariant, LEVELS, PACKS, type Level, type PackId } from './pack';
 import type { Stored } from './store';
 import type { Density, Progress, WordState } from './swap';
 import { normalizeHost } from './sites';
@@ -72,11 +72,12 @@ export function parseBackup(text: string): Backup {
     }
   }
 
+  const variant = isSpanishVariant(s.variant) ? s.variant : undefined;
   return {
     app: 'wordtide',
     version: 1,
     exportedAt: typeof raw.exportedAt === 'string' ? raw.exportedAt : '',
-    settings: { enabled: s.enabled !== false, disabledSites, density, pack, levels },
+    settings: { enabled: s.enabled !== false, disabledSites, density, pack, levels, furigana: s.furigana === true, ...(variant ? { variant } : {}) },
     progress,
   };
 }

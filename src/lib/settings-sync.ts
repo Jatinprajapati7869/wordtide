@@ -1,5 +1,5 @@
 import { browser } from 'wxt/browser';
-import type { Level, PackId } from './pack-ids';
+import { isSpanishVariant, type Level, type PackId, type SpanishVariant } from './pack-ids';
 import { decideSync, nextTimestamp, readSyncPayload, SYNC_SETTINGS_KEY, toSyncable, withinSyncQuota, type SyncPayload, type SyncableSettings } from './sync';
 import type { Density } from './swap';
 
@@ -11,6 +11,10 @@ export interface Settings {
   level: Level;
   density: Density;
   pack: PackId;
+  /** Spain or Latin America. Missing means the word list's own `target`, which is what older saves did. */
+  variant?: SpanishVariant;
+  /** Show the reading above a swapped word that has one, such as kana over Japanese. */
+  furigana: boolean;
 }
 
 /** What is saved. Each pack keeps its own level. `level` is the single level that version 0.1.0 saved for English to Spanish. */
@@ -19,7 +23,7 @@ export interface Stored extends Omit<Settings, 'level'> {
   level?: Level;
 }
 
-const DEFAULTS: Stored = { enabled: true, disabledSites: [], density: 'medium', pack: 'en-es', levels: {} };
+const DEFAULTS: Stored = { enabled: true, disabledSites: [], density: 'medium', pack: 'en-es', levels: {}, furigana: false };
 
 /** A stored settings object, with anything the caller left out filled from the defaults. */
 export function withDefaults(settings: Omit<Stored, 'level'>): Stored {
@@ -32,8 +36,9 @@ export async function getStored(): Promise<Stored> {
 }
 
 export async function getSettings(): Promise<Settings> {
-  const { level: legacy, levels, ...rest } = await getStored();
-  return { ...rest, level: levels[rest.pack] ?? (rest.pack === 'en-es' ? legacy : undefined) ?? 1 };
+  const { level: legacy, levels, variant: saved, ...rest } = await getStored();
+  const variant = isSpanishVariant(saved) ? saved : undefined;
+  return { ...rest, ...(variant ? { variant } : {}), level: levels[rest.pack] ?? (rest.pack === 'en-es' ? legacy : undefined) ?? 1 };
 }
 
 /**
@@ -100,6 +105,20 @@ async function writeBack(updatedAt: number): Promise<void> {
   }
 }
 
+/** The settings object written locally when another browser's copy wins. */
+function syncedSettings(settings: SyncableSettings): Stored {
+  const stored: Stored = {
+    enabled: settings.enabled,
+    disabledSites: settings.disabledSites,
+    density: settings.density,
+    pack: settings.pack,
+    levels: settings.levels,
+    furigana: settings.furigana,
+  };
+  if (settings.variant) stored.variant = settings.variant;
+  return stored;
+}
+
 /** Applies a sync value, or puts this browser's newer settings back. Does nothing while sync is off. */
 async function reconcile(remote: unknown): Promise<void> {
   if (!(await syncOn())) return;
@@ -108,13 +127,7 @@ async function reconcile(remote: unknown): Promise<void> {
   switch (decision.kind) {
     case 'take-remote':
       await browser.storage.local.set({
-        settings: {
-          enabled: decision.payload.settings.enabled,
-          disabledSites: decision.payload.settings.disabledSites,
-          density: decision.payload.settings.density,
-          pack: decision.payload.settings.pack,
-          levels: decision.payload.settings.levels,
-        } satisfies Stored,
+        settings: syncedSettings(decision.payload.settings),
         [UPDATED_AT]: decision.payload.updatedAt,
       });
       return;
@@ -195,6 +208,8 @@ export async function writeSettings(patch: Partial<Settings>): Promise<Settings>
   const pack = rest.pack ?? stored.pack;
   const next: Stored = { ...stored, ...rest };
   if (level !== undefined) next.levels = { ...stored.levels, [pack]: level };
+  // A cleared or unknown variety is left unset, so the word list keeps its current targets.
+  if (!isSpanishVariant(next.variant)) delete next.variant;
   await browser.storage.local.set({ settings: next });
   if (await syncOn()) await copySettingsToSync(toSyncable(next));
   return getSettings();

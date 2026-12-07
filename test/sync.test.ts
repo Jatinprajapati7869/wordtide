@@ -112,6 +112,7 @@ const spanish: SyncableSettings = {
   density: 'medium',
   pack: 'en-es',
   levels: { 'en-es': 2 },
+  furigana: false,
 };
 
 beforeEach(async () => {
@@ -162,14 +163,20 @@ describe('which copy wins', () => {
       },
     });
     expect(decideSync(0, { updatedAt: 5, settings: { pack: 'en-xx' } })).toEqual({ kind: 'ignore' });
+    expect(decideSync(0, { updatedAt: 5, settings: { ...spanish, variant: 'mx', furigana: 'yes' } })).toEqual({
+      kind: 'take-remote',
+      payload: { updatedAt: 5, settings: spanish },
+    });
     expect(decideSync(0, { hello: 'there' })).toEqual({ kind: 'ignore' });
   });
 
   it('folds the level saved by version 0.1.0 into Spanish, and does not let it replace a per-language level', () => {
-    expect(toSyncable({ enabled: false, disabledSites: [], density: 'low', pack: 'en-es', levels: {}, level: 3 })).toEqual({
-      enabled: false, disabledSites: [], density: 'low', pack: 'en-es', levels: { 'en-es': 3 },
+    expect(toSyncable({ enabled: false, disabledSites: [], density: 'low', pack: 'en-es', levels: {}, furigana: false, level: 3 })).toEqual({
+      enabled: false, disabledSites: [], density: 'low', pack: 'en-es', levels: { 'en-es': 3 }, furigana: false,
     });
-    expect(toSyncable({ enabled: true, disabledSites: [], density: 'medium', pack: 'en-es', levels: { 'en-es': 2 }, level: 4 }).levels).toEqual({ 'en-es': 2 });
+    expect(toSyncable({ enabled: true, disabledSites: [], density: 'medium', pack: 'en-es', levels: { 'en-es': 2 }, furigana: true, variant: 'latam', level: 4 })).toEqual({
+      enabled: true, disabledSites: [], density: 'medium', pack: 'en-es', levels: { 'en-es': 2 }, furigana: true, variant: 'latam',
+    });
   });
 });
 
@@ -237,11 +244,24 @@ describe('sync once it is on', () => {
     expect(result).toEqual({ on: true, synced: true });
     expect(saved()).toEqual({
       updatedAt: 50,
-      settings: { enabled: true, disabledSites: ['example.com'], density: 'low', pack: 'en-es', levels: { 'en-es': 3 } },
+      settings: { enabled: true, disabledSites: ['example.com'], density: 'low', pack: 'en-es', levels: { 'en-es': 3 }, furigana: false },
     });
     expect(saved().settings).not.toHaveProperty('level');
     expect(memory.counts.syncWrites).toBe(1);
     expect(memory.listeners).toHaveLength(1);
+  });
+
+  it('copies the Spanish variety and furigana, and applies a later copy without touching word marks', async () => {
+    await setSettings({ variant: 'es', furigana: true });
+    await markWord('house', 'known');
+    await setSyncEnabled(true, 20);
+    await settle();
+    expect(saved().settings).toMatchObject({ variant: 'es', furigana: true });
+    expect(JSON.stringify(saved())).not.toContain('house');
+    arrive({ updatedAt: 40, settings: { ...spanish, variant: 'latam', furigana: false } });
+    await settle();
+    expect(await getSettings()).toMatchObject({ variant: 'latam', furigana: false, pack: 'en-es' });
+    expect(await getProgress('en-es')).toEqual({ house: 'known' });
   });
 
   it('still copies this browser up when the other browser saved more recently', async () => {

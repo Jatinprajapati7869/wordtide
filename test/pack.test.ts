@@ -1,6 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import { LEVELS, PACKS } from '../src/lib/pack';
 import { createPlanner } from '../src/lib/swap';
+import variantFile from '../scripts/en-es-variants.json';
+
+/** Runs the pack script. Node builtins stay unimported: the project has no Node type package. */
+function python(code: string): string {
+  const node = globalThis as {
+    process?: {
+      getBuiltinModule?: (id: string) => {
+        execFileSync: (file: string, args: readonly string[], options: { encoding: 'utf-8' }) => string;
+      };
+    };
+  };
+  const execFileSync = node.process?.getBuiltinModule?.('child_process')?.execFileSync;
+  if (!execFileSync) throw new Error('The variant build check runs under Node.');
+  return execFileSync('python3', ['-c', code], { encoding: 'utf-8' });
+}
 
 const pack = PACKS['en-es'];
 const swap = (text: string) =>
@@ -43,5 +58,89 @@ describe('en-es word list', () => {
       const size = [...pack.entries.values()].filter((e) => e.level === level).length;
       expect(size).toBeGreaterThanOrEqual(300);
     }
+  });
+
+  it('carries the reviewed Spain and Latin America words, and no others', () => {
+    const reviewed = Object.fromEntries(Object.entries(variantFile).filter(([key]) => !key.startsWith('_')));
+    const attached = Object.fromEntries(
+      [...pack.entries.values()].filter((entry) => entry.variants).map((entry) => [entry.source, entry.variants]),
+    );
+    expect(attached).toEqual(reviewed);
+    for (const entry of pack.entries.values()) {
+      if (entry.variants) continue;
+      for (const variant of ['es', 'latam'] as const) {
+        const [swap] = createPlanner(pack, { level: entry.level, progress: {}, density: 'high', variant })(entry.source);
+        expect(swap?.shown).toBe(entry.target);
+        expect(swap?.entry.source).toBe(entry.source);
+      }
+    }
+  });
+
+  it('keeps the previous Spanish word until a variety is chosen, except toilet', () => {
+    const previous: Record<string, string> = {
+      car: 'coche',
+      computer: 'computadora',
+      potato: 'patata',
+      peach: 'melocotón',
+      angry: 'enojado',
+      competition: 'competición',
+      bean: 'frijol',
+      refrigerator: 'nevera',
+      peanut: 'cacahuete',
+      wallet: 'cartera',
+      stove: 'estufa',
+      shrimp: 'camarón',
+      pea: 'guisante',
+    };
+    for (const [source, target] of Object.entries(previous)) expect(pack.entries.get(source)?.target).toBe(target);
+    // retrete is old-fashioned in both regions; this is a correction of target, not a variant.
+    expect(pack.entries.get('toilet')?.target).toBe('inodoro');
+    expect(pack.entries.get('toilet')?.variants).toBeUndefined();
+  });
+});
+
+describe('Spanish variant build check', () => {
+  const script = `
+import json, sqlite3, sys, tempfile
+sys.path.insert(0, "scripts")
+from build_pack import attach_variants, load_variants
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE translation (written_rep TEXT, trans_list TEXT)")
+db.executemany(
+    "INSERT INTO translation VALUES (?, ?)",
+    [("computer", "ordenador | computadora"), ("house", "casa")],
+)
+db.commit()
+entries = [
+    {"source": "computer", "target": "computadora", "level": 1},
+    {"source": "house", "target": "casa", "level": 1},
+]
+out = attach_variants(db, entries, {"computer": {"es": "ordenador", "latam": "computadora"}})
+assert out[0]["variants"] == {"es": "ordenador", "latam": "computadora"}
+assert "variants" not in out[1]
+reviewed = load_variants("scripts/en-es-variants.json")
+assert reviewed["stove"] == {"es": "cocina", "latam": "estufa"}
+assert all(set(spec) == {"es", "latam"} for spec in reviewed.values())
+
+def fails(call, text):
+    try:
+        call()
+    except SystemExit as error:
+        message = error.code if isinstance(error.code, str) else ""
+        assert text in message, message
+        return
+    raise SystemExit("expected a failure")
+
+fails(lambda: attach_variants(db, entries, {"computer": {"es": "ordenador", "latam": "inventada"}}), "not a WikDict translation")
+fails(lambda: attach_variants(db, entries, {"pea": {"es": "guisante", "latam": "arveja"}}), "not in the pack")
+path = tempfile.mktemp(suffix=".json")
+json.dump({"computer": {"es": "ordenador"}}, open(path, "w", encoding="utf-8"))
+fails(lambda: load_variants(path), "need both es and latam")
+print("ok")
+`;
+
+  it('rejects a regional word WikDict does not list, and one whose English word is not in the pack', () => {
+    expect(python(script)).toBe('ok\n');
   });
 });
