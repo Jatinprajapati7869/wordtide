@@ -8,8 +8,10 @@ on:
 permissions:
   contents: read
 
+# v2: a queued run on the old group never created jobs and could not be
+# cancelled, which kept later pushes to that ref from starting.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-v2-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
