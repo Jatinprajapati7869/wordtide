@@ -1,5 +1,6 @@
 // Loads the built Chrome extension in headless Chromium, opens a sample article,
-// and checks that words are swapped, the card opens, and "I know it" works.
+// and checks that words are swapped, the card opens, "I know it" works, and the
+// settings page can search the word lists.
 // Run after `npm run build`: node scripts/screenshot.mjs [outDir]
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
@@ -9,10 +10,27 @@ import { join, resolve } from 'node:path';
 
 const outDir = resolve(process.argv[2] ?? 'screenshots');
 const extension = resolve('output/chrome-mv3');
-const html = readFileSync('scripts/fixtures/article.html');
+const article = readFileSync('scripts/fixtures/article.html');
+const frameHtml = readFileSync('scripts/fixtures/frame.html');
+const crossHtml = readFileSync('scripts/fixtures/cross.html');
+const embeddedTemplate = readFileSync('scripts/fixtures/embedded.html', 'utf8');
 mkdirSync(outDir, { recursive: true });
 
-const server = createServer((_, res) => res.end(html)).listen(0);
+const crossServer = createServer((_, res) => {
+  res.setHeader('content-type', 'text/html; charset=utf-8');
+  res.end(crossHtml);
+});
+await new Promise((resolve) => crossServer.listen(0, '127.0.0.1', resolve));
+const embeddedHtml = embeddedTemplate.replaceAll('__CROSS_SRC__', `http://127.0.0.1:${crossServer.address().port}/cross.html`);
+
+const server = createServer((req, res) => {
+  const path = new URL(req.url ?? '/', 'http://localhost').pathname;
+  res.setHeader('content-type', 'text/html; charset=utf-8');
+  if (path === '/frame.html') return res.end(frameHtml);
+  if (path === '/embedded.html') return res.end(embeddedHtml);
+  res.end(article);
+});
+await new Promise((resolve) => server.listen(0, resolve));
 const url = `http://localhost:${server.address().port}/`;
 const context = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), 'wordtide-')), {
   channel: 'chromium',
@@ -56,7 +74,7 @@ const ext = await context.newPage();
 await ext.goto('chrome://extensions');
 const id = await ext.evaluate(async () => (await chrome.management.getAll()).find((e) => e.name === 'wordtide')?.id);
 await ext.goto(`chrome-extension://${id}/popup.html`);
-await ext.setViewportSize({ width: 300, height: 330 });
+await ext.setViewportSize({ width: 300, height: 400 });
 await ext.waitForFunction(() => document.getElementById('known')?.textContent === '1');
 await ext.selectOption('#level', '3');
 await ext.screenshot({ path: join(outDir, 'popup.png') });
@@ -70,29 +88,82 @@ await page.waitForFunction(() => document.querySelector('.wordtide-word')?.lang 
 const ja = await page.$$eval('.wordtide-word', (els) => els.map((el) => `${el.dataset.original}→${el.textContent}(${el.dataset.reading ?? ''})`));
 console.log(`japanese swapped ${ja.length}: ${ja.join(', ')}`);
 if (ja.length < 3) fail('expected at least 3 Japanese swaps at level 1');
+await ext.locator('#furigana-row').waitFor({ state: 'visible', timeout: 5000 }).catch(() => fail('furigana switch hidden for Japanese'));
+await ext.locator('#variantRow').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('Spanish variety still shown for Japanese'));
+if (await page.locator('.wordtide-word ruby').count()) fail('ruby shown while furigana is off');
+await ext.setViewportSize({ width: 300, height: 400 });
 await ext.screenshot({ path: join(outDir, 'popup-japanese.png') });
 await page.screenshot({ path: join(outDir, 'article-japanese.png') });
 const withReading = page.locator('.wordtide-word[data-reading]').first();
 await withReading.click();
 await page.waitForTimeout(200);
 if (!(await page.locator('wordtide-card .reading').isVisible())) fail('card did not show a reading');
+const cardTargetOff = await page.locator('wordtide-card .target').textContent();
+const cardReadingOff = await page.locator('wordtide-card .reading').textContent();
+if (cardTargetOff !== await withReading.getAttribute('data-target') || cardReadingOff !== await withReading.getAttribute('data-reading')) {
+  fail(`card showed "${cardTargetOff}" / "${cardReadingOff}" before furigana`);
+}
 await page.screenshot({ path: join(outDir, 'word-card-japanese.png') });
-// German: nouns keep their capital and there is no kana reading to show.
+// Furigana: the open page grows ruby text when the popup switch goes on, and loses it when it goes off.
+await ext.check('#furigana');
+await page.waitForFunction(() => document.querySelector('.wordtide-word ruby rt'), null, { timeout: 5000 }).catch(() => fail('turning furigana on did not re-render'));
+const furiganaOk = await page.$$eval('.wordtide-word', (els) => els.every((el) => {
+  const rt = el.querySelector('rt');
+  if (!el.dataset.reading) return !rt && el.textContent === el.dataset.target;
+  const base = [...(el.querySelector('ruby')?.childNodes ?? [])].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join('');
+  return rt?.textContent === el.dataset.reading && base === el.dataset.target;
+}));
+if (!furiganaOk) fail('furigana text did not match the word and its reading');
+await page.locator('h1').click(); // close the card left open by the check above, so the article shot shows the readings
+await page.screenshot({ path: join(outDir, 'article-furigana.png') });
+const rubyWord = page.locator('.wordtide-word[data-reading]').first();
+const expectTarget = await rubyWord.getAttribute('data-target');
+const expectReading = await rubyWord.getAttribute('data-reading');
+await rubyWord.click();
+await page.waitForTimeout(200);
+const cardTarget = await page.locator('wordtide-card .target').textContent();
+const cardReading = await page.locator('wordtide-card .reading').textContent();
+if (cardTarget !== expectTarget || cardReading !== expectReading) fail(`card showed "${cardTarget}" / "${cardReading}", wanted "${expectTarget}" / "${expectReading}"`);
+await page.screenshot({ path: join(outDir, 'word-card-furigana.png') });
+await ext.screenshot({ path: join(outDir, 'popup-furigana.png') });
+await ext.uncheck('#furigana');
+await page.waitForFunction(() => !document.querySelector('.wordtide-word ruby'), null, { timeout: 5000 }).catch(() => fail('turning furigana off left the readings on the page'));
+
+// German: nouns keep their capital. There is no kana reading and no Spanish variety.
 await ext.selectOption('#pack', 'en-de');
 await page.waitForFunction(() => document.querySelector('.wordtide-word')?.lang === 'de', null, { timeout: 5000 }).catch(() => fail('page did not switch to German'));
 const de = await page.$$eval('.wordtide-word', (els) => els.map((el) => `${el.dataset.original}→${el.textContent}`));
 console.log(`german swapped ${de.length}: ${de.join(', ')}`);
-if (de.length < 3) fail('expected at least 3 German swaps at level 1');
+if (de.length < 3) fail('expected at least 3 German swaps');
+const bareNoun = de.some((line) => /→[A-ZÄÖÜ][a-zäöüß]+$/.test(line));
+if (!bareNoun) fail('expected a capitalised German noun');
+await ext.locator('#furigana-row').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('furigana switch still shown for German'));
+await ext.locator('#variantRow').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('Spanish variety still shown for German'));
+await page.getByText('Sample article for testing wordtide').click();
+await page.locator('wordtide-card .card').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('a card from the previous language stayed open'));
+await ext.setViewportSize({ width: 300, height: 400 });
 await ext.screenshot({ path: join(outDir, 'popup-german.png') });
 await page.screenshot({ path: join(outDir, 'article-german.png') });
 await ext.selectOption('#pack', 'en-es');
 await page.waitForFunction(() => document.querySelector('.wordtide-word')?.lang === 'es', null, { timeout: 5000 }).catch(() => fail('page did not switch back to Spanish'));
+await ext.locator('#furigana-row').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('furigana switch still shown for Spanish'));
+await ext.locator('#variantRow').waitFor({ state: 'visible', timeout: 5000 }).catch(() => fail('Spanish variety hidden for Spanish'));
+const everyLang = (lang) => [...document.querySelectorAll('.wordtide-word')].length > 0 && [...document.querySelectorAll('.wordtide-word')].every((el) => el.lang === lang);
+await ext.selectOption('#variant', 'es');
+await page.waitForFunction(everyLang, 'es-ES', { timeout: 5000 }).catch(() => fail('Spain did not tag every swapped word es-ES'));
+await ext.selectOption('#variant', 'latam');
+await page.waitForFunction(everyLang, 'es-419', { timeout: 5000 }).catch(() => fail('Latin America did not tag every swapped word es-419'));
+await ext.selectOption('#variant', '');
+await page.waitForFunction(everyLang, 'es', { timeout: 5000 }).catch(() => fail('clearing the variety did not restore lang es'));
 
 // Options page: sites, words, export and import.
 const options = await context.newPage();
-await options.setViewportSize({ width: 900, height: 1250 });
+await options.setViewportSize({ width: 900, height: 1680 });
 await options.goto(`chrome-extension://${id}/options.html`);
 await options.waitForSelector('#known button');
+await options.locator('#variantRow').waitFor({ state: 'visible', timeout: 5000 }).catch(() => fail('Spanish variety hidden on the settings page'));
+if (await options.locator('#sync').isChecked()) fail('sync starts on');
+else console.log('sync starts off');
 await options.screenshot({ path: join(outDir, 'options.png') });
 await options.emulateMedia({ colorScheme: 'dark' });
 await options.screenshot({ path: join(outDir, 'options-dark.png') });
@@ -165,6 +236,45 @@ await options.setInputFiles('#import-file', good);
 await options.waitForFunction(() => document.getElementById('learning').textContent.includes('dog'), null, { timeout: 5000 }).catch(() => fail('import did not show the imported words'));
 await options.screenshot({ path: join(outDir, 'options-imported.png') });
 console.log('import replaced the word marks');
+
+// One search filters both lists. A miss shows the empty message; a hit leaves the take-back button.
+const query = options.locator('#word-query');
+const labelled = await query.evaluate((input) => input.labels?.[0]?.textContent === 'Search your words');
+if (!labelled) fail('the word search box has no label');
+await query.focus();
+await options.keyboard.type('zzz');
+const listsEmpty = () => {
+  const empty = (id) => {
+    const list = document.getElementById(id);
+    return list.children.length === 0 && getComputedStyle(list, '::after').content.includes('None yet');
+  };
+  return empty('known') && empty('learning')
+    && document.getElementById('known-count').textContent === '0'
+    && document.getElementById('learning-count').textContent === '0';
+};
+await options.waitForFunction(listsEmpty, null, { timeout: 5000 }).catch(() => fail('a search with no match did not show the empty message'));
+for (let i = 0; i < 3; i++) await options.keyboard.press('Backspace');
+await options.keyboard.type('do');
+await options.waitForFunction(() => {
+  const learning = [...document.querySelectorAll('#learning button')].map((b) => b.textContent);
+  return learning.join() === 'dog'
+    && document.querySelectorAll('#known button').length === 0
+    && document.getElementById('known-count').textContent === '0'
+    && document.getElementById('learning-count').textContent === '1';
+}, null, { timeout: 5000 }).catch(() => fail('search did not narrow both word lists'));
+await options.screenshot({ path: join(outDir, 'options-search.png') });
+await options.emulateMedia({ colorScheme: 'dark' });
+await options.screenshot({ path: join(outDir, 'options-search-dark.png') });
+await options.emulateMedia({ colorScheme: 'light' });
+await options.locator('#learning button', { hasText: 'dog' }).click();
+await options.waitForFunction(() => document.querySelectorAll('#learning button').length === 0, null, { timeout: 5000 }).catch(() => fail('take-back did not work while the list was filtered'));
+await query.fill('');
+await options.waitForFunction(() => {
+  const known = [...document.querySelectorAll('#known button')].map((b) => b.textContent);
+  return known.includes('house') && document.querySelectorAll('#learning button').length === 0;
+}, null, { timeout: 5000 }).catch(() => fail('clearing the search did not bring the remaining words back'));
+console.log('word search filters both lists');
+
 await options.click('#reset');
 await options.waitForFunction(() => document.getElementById('known-count').textContent === '0', null, { timeout: 5000 }).catch(() => fail('reset did not clear the words'));
 console.log('reset cleared the words');
@@ -208,11 +318,93 @@ else {
   await Promise.all([welcome.waitForEvent('close', { timeout: 3000 }), welcome.click('#done')]).catch(() => fail('"Start reading" did not close the welcome tab'));
 }
 
+// A same-origin frame and an open shadow root get swaps. A closed shadow root and a cross-origin frame do not.
+await ext.selectOption('#pack', 'en-es');
+await ext.selectOption('#level', '1');
+await ext.selectOption('#density', 'high');
+await ext.waitForFunction(async () => {
+  const settings = (await chrome.storage.local.get('settings')).settings;
+  return settings.pack === 'en-es' && settings.levels['en-es'] === 1 && settings.density === 'high';
+});
+const embeddedErrors = [];
+const onPageError = (err) => embeddedErrors.push(String(err));
+page.on('pageerror', onPageError);
+await page.goto(`${url}embedded.html`);
+await page.waitForFunction(() => {
+  const word = document.getElementById('open-host')?.shadowRoot?.querySelector('.wordtide-word');
+  return word?.lang === 'es';
+}, null, { timeout: 10_000 }).catch(() => fail('open shadow root was not swapped'));
+const shadowFields = await page.evaluate(() => {
+  const root = document.getElementById('open-host').shadowRoot;
+  return {
+    swaps: root.querySelectorAll('.wordtide-word').length,
+    code: root.querySelector('code').textContent,
+    input: root.querySelector('input').value,
+    edit: root.querySelector('#shadow-edit').textContent,
+  };
+});
+if (shadowFields.swaps < 1) fail('open shadow root has no swaps');
+if (shadowFields.code !== 'const house = 1') fail(`swapped code inside a shadow root: ${shadowFields.code}`);
+if (shadowFields.input !== 'house and garden') fail('changed an input inside a shadow root');
+if (shadowFields.edit !== 'house') fail('changed editable text inside a shadow root');
+else console.log(`open shadow swaps: ${shadowFields.swaps}`);
+await page.locator('#open-host').locator('.wordtide-word').first().click();
+await page.waitForTimeout(200);
+if (!(await page.locator('wordtide-card .card').isVisible())) fail('card did not open for a shadow word');
+else console.log('card opened for a shadow word');
+
+const sameFrame = page.frame({ name: 'same' });
+if (!sameFrame) fail('same-origin frame did not load');
+else {
+  await sameFrame.waitForSelector('.wordtide-word', { timeout: 10_000 }).catch(() => fail('same-origin frame was not swapped'));
+  const frameFields = await sameFrame.evaluate(() => ({
+    code: document.querySelector('code')?.textContent ?? '',
+    input: document.querySelector('input')?.value ?? '',
+    edit: document.querySelector('[contenteditable]')?.textContent ?? '',
+    swaps: document.querySelectorAll('.wordtide-word').length,
+  }));
+  if (frameFields.swaps < 1) fail('same-origin frame has no swaps');
+  if (frameFields.code !== 'const house = new Room()') fail(`swapped code inside a frame: ${frameFields.code}`);
+  if (frameFields.input !== 'house and garden') fail('changed an input inside a frame');
+  if (frameFields.edit !== 'house') fail('changed editable text inside a frame');
+  else console.log(`same-origin frame swaps: ${frameFields.swaps}`);
+  await sameFrame.locator('.wordtide-word').first().click();
+  await sameFrame.waitForTimeout(200);
+  if (!(await sameFrame.locator('wordtide-card .card').isVisible())) fail('card did not open in the frame');
+  else console.log('card opened in the same-origin frame');
+}
+
+const closed = await page.evaluate(() => ({
+  text: window.__closedRoot.querySelector('#closed-text').textContent,
+  swaps: window.__closedRoot.querySelectorAll('.wordtide-word').length,
+}));
+if (closed.swaps !== 0 || closed.text !== 'The dog slept in the house.') fail(`closed shadow root was changed: ${JSON.stringify(closed)}`);
+else console.log('closed shadow root left alone');
+
+const crossFrame = page.frame({ name: 'cross' });
+if (!crossFrame) fail('cross-origin frame did not load');
+else {
+  await crossFrame.waitForSelector('#cross-text', { timeout: 10_000 }).catch(() => fail('cross-origin frame has no text'));
+  const crossText = await crossFrame.locator('#cross-text').innerText();
+  const crossSwaps = await crossFrame.$$eval('.wordtide-word', (els) => els.length);
+  if (crossSwaps !== 0 || crossText !== 'The house across the road.') fail(`cross-origin frame was changed: ${crossSwaps} swaps, text "${crossText}"`);
+  else console.log('cross-origin frame left alone');
+}
+page.off('pageerror', onPageError);
+if (embeddedErrors.length) fail(`errors on the embedded page: ${embeddedErrors.join(' | ')}`);
+await page.screenshot({ path: join(outDir, 'embedded-swapped.png') });
+
 await ext.uncheck('#enabled');
 await page.waitForTimeout(500);
-if (await page.$('.wordtide-word')) fail('words still swapped after turning off');
+const leftOn = await page.evaluate(() => {
+  const shadow = document.getElementById('open-host')?.shadowRoot?.querySelectorAll('.wordtide-word').length ?? 0;
+  return shadow + document.querySelectorAll('.wordtide-word').length;
+});
+const frameLeft = sameFrame ? await sameFrame.$$eval('.wordtide-word', (els) => els.length) : 0;
+if (leftOn || frameLeft) fail('words still swapped after turning off');
 else console.log('turning off restores the page');
 
 await context.close();
 server.close();
+crossServer.close();
 console.log(process.exitCode ? 'FAILED' : `ok, screenshots in ${outDir}`);

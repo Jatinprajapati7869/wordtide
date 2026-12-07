@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SWAP_CLASS, applySwaps, readableTextNodes } from '../src/lib/dom';
+import { SWAP_CLASS, applySwaps, readableTextNodes, swapReadable } from '../src/lib/dom';
 import { createLive, type Live } from '../src/lib/live';
 import { PACKS } from '../src/lib/pack';
 import { DENSITY, createPlanner } from '../src/lib/swap';
@@ -11,13 +11,9 @@ function wire(options: { cap?: number; href?: () => string; scan?: (node: Node) 
   const scan =
     options.scan ??
     ((root: Node) => {
-      let count = 0;
-      for (const node of readableTextNodes(root)) {
-        const swaps = state.plan(node.data);
-        applySwaps(node, swaps);
-        count += swaps.length;
-      }
-      state.swapped += count;
+      const budget = { swapped: state.swapped, cap };
+      const count = swapReadable(root, state.plan, budget);
+      state.swapped = budget.swapped;
       return count;
     });
   const live = createLive({
@@ -246,5 +242,55 @@ describe('errors', () => {
     await later();
     expect(spy).not.toHaveBeenCalled();
     spy.mockRestore();
+  });
+});
+
+describe('shadow roots and frames that change', () => {
+  it('swaps text added inside an open shadow root, and text changed there later', async () => {
+    ({ live } = wire());
+    live.start();
+    const host = document.createElement('div');
+    const shadow = host.attachShadow({ mode: 'open' });
+    shadow.innerHTML = '<p id="t">Loading</p>';
+    document.body.append(host);
+    await later();
+    expect(shown()).toEqual([]);
+
+    shadow.getElementById('t')!.textContent = 'The house was quiet';
+    await later();
+    expect(shadow.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('casa');
+  });
+
+  it('swaps a same-origin frame added after the page loaded', async () => {
+    ({ live } = wire());
+    live.start();
+    const frame = document.createElement('iframe');
+    document.body.append(frame);
+    frame.contentDocument!.body.innerHTML = '<p>The house was quiet</p>';
+    await later();
+    expect(frame.contentDocument!.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('casa');
+  });
+
+  it('does not throw for a closed shadow root or a cross-origin frame', async () => {
+    ({ live } = wire());
+    live.start();
+    const host = document.createElement('div');
+    const closed = host.attachShadow({ mode: 'closed' });
+    closed.innerHTML = '<p>The house</p>';
+    document.body.append(host);
+    const frame = document.createElement('iframe');
+    document.body.append(frame);
+    const inner = frame.contentDocument!;
+    inner.body.innerHTML = '<p>The father</p>';
+    Object.defineProperty(frame, 'contentDocument', {
+      configurable: true,
+      get() {
+        throw new DOMException('Blocked', 'SecurityError');
+      },
+    });
+    await later();
+    expect(closed.textContent).toBe('The house');
+    expect(closed.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(inner.body.textContent).toBe('The father');
   });
 });

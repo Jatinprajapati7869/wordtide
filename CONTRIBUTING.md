@@ -33,10 +33,10 @@ If those three pass, your setup works.
 npm run typecheck
 npm test
 npm run build
-npx web-ext lint -s output/firefox-mv3   # what CI runs against the Firefox build
+npx web-ext lint -s output/firefox-mv3   # what the `ci` job runs against the Firefox build
 ```
 
-Optional, and slower: `npx playwright install chromium` once, then `npm run verify`. It builds, loads the extension in headless Chromium, swaps a sample article, opens the card, marks a word and saves screenshots to `screenshots/`.
+The `verify` job installs Chromium (`npx playwright install --with-deps chromium`), runs `npm run verify`, and uploads the screenshots. A failed check sets the script's exit code, so the job fails. Locally the same check is optional and slower: `npx playwright install chromium` once, then `npm run verify`. It builds, loads the extension in headless Chromium, swaps a sample article, opens the card, marks a word and saves screenshots to `screenshots/`.
 
 ### Where to start
 
@@ -56,7 +56,7 @@ Look for [good first issues](https://github.com/Jatinprajapati7869/wordtide/labe
 
 ## Rebuilding a word list
 
-The lists in `src/packs/` are generated. To change one, change the script or its `*-overrides.json` and rebuild. Review the diff, since it can be large. Run the commands from the repository root. The downloads are large, so keep them outside the repository.
+The lists in `src/packs/` are generated. To change one, change the script, its `*-overrides.json`, or `scripts/en-es-variants.json` (Spain and Latin America) and rebuild. Review the diff, since it can be large. Run the commands from the repository root. The downloads are large, so keep them outside the repository.
 
 ```sh
 mkdir -p ../wordtide-data && cd ../wordtide-data
@@ -75,7 +75,7 @@ npm run build:pack:ja -- ../wordtide-data/JMdict_e   # reads src/packs/en-es.jso
 npm run build:pack:de -- ../wordtide-data/en_50k.txt ../wordtide-data/en-de.sqlite3 ../wordtide-data/de-en.sqlite3 ../wordtide-data/de_50k.txt
 ```
 
-The scripts print how many entries they wrote. The tests in `test/pack.test.ts`, `test/japanese.test.ts` and `test/german.test.ts` check the result. To fix one wrong word, add it to the matching overrides file. The script stops with an error if your fix is not a translation in the source data, so the lists never contain words nobody checked.
+The scripts print how many entries they wrote. The tests in `test/pack.test.ts`, `test/japanese.test.ts` and `test/german.test.ts` check the result. To fix one wrong word, add it to the matching overrides file. The script stops with an error if your fix is not a translation in the source data, and it does the same for a word in `scripts/en-es-variants.json`, so the lists never contain words nobody checked.
 
 ## Layout
 
@@ -93,8 +93,8 @@ The scripts print how many entries they wrote. The tests in `test/pack.test.ts`,
 A pack is a word list plus a pattern that matches one word in the source language.
 
 1. Find openly licensed sources for word frequency and translations. Record them in `NOTICE` with their licenses. Do not invent data.
-2. Write a script in `scripts/` that generates `src/packs/<source>-<target>.json` as an array of `{ "source", "target", "level" }`. Levels are 1 to 6. Add `reading` when the target needs one, such as kana. `scripts/build_pack.py` (Spanish) and `scripts/build_pack_ja.py` (Japanese) are the two examples. Keep hand-made fixes in an `*-overrides.json` next to the script, and make the script fail if a fix is not in the source data.
-3. Register the pack in `src/lib/pack.ts` with `pack(id, label, targetLang, wordPattern, entries)`. The pattern must use the `g` flag. It then shows up in the popup's language picker.
+2. Write a script in `scripts/` that generates `src/packs/<source>-<target>.json` as an array of `{ "source", "target", "level" }`. Levels are 1 to 6. Add `reading` when the target needs one, such as kana. `scripts/build_pack.py` (Spanish), `scripts/build_pack_ja.py` (Japanese) and `scripts/build_pack_de.py` (German) are the examples. Keep hand-made fixes in an `*-overrides.json` next to the script, and make the script fail if a fix is not in the source data.
+3. Register the pack in `src/lib/pack.ts` with `pack(id, label, targetLang, wordPattern, entries)`, and add its id to `PACK_IDS` in `src/lib/pack-ids.ts` (sync recognises a language from that list). The pattern must use the `g` flag. It then shows up in the popup's language picker.
 4. Add tests next to the existing ones in `test/`. Cover behavior a user would see, such as which words swap and how levels move.
 5. Update the README's data and license section.
 

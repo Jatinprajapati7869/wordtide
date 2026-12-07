@@ -26,7 +26,9 @@ the Spanish frequency list), and fits at least half of the English word's senses
 WikDict. Where several Spanish words fit about equally, the most frequent one was
 chosen. Dropped function words, verb forms, names, adult terms and words with two
 common senses, applied a small hand-reviewed set of fixes (scripts/en-es-overrides.json),
-and grouped the result into six frequency levels. If you share a modified word list,
+and grouped the result into six frequency levels. Spain and Latin America alternatives
+for words that differ (scripts/en-es-variants.json) are taken from translations WikDict
+already lists; the build stops if one is not. If you share a modified word list,
 it must stay under CC BY-SA 4.0.
 
 Changes made to the German list (src/packs/en-de.json): the same selection as the Spanish

@@ -1,44 +1,47 @@
 # Architecture
 
-wordtide swaps a few words on the page you are reading into the language you are learning. Everything runs in the browser from word lists bundled with the extension. There is no server and no network call.
+wordtide swaps a few words on the page you are reading into the language you are learning. Everything runs in the browser from word lists bundled with the extension. There is no wordtide server and the extension makes no network call of its own. Settings can be copied through the browser's own sync when that is turned on.
 
 ## How a page gets swapped
 
 ```text
-page text ──► readableTextNodes (dom.ts)
+page text ──► readableTextNodes (dom.ts)   // also open shadow roots and same-origin frames
                     │ one text node at a time
                     ▼
               plan(text) (swap.ts)  ◄── pack (pack.ts), level + density + word marks (store.ts)
                     │ list of Swap { start, end, shown, entry, ... }
                     ▼
-              applySwaps (dom.ts)  ──►  <span class="wordtide-word" data-source data-original data-reading>
+              applySwaps (dom.ts)  ──►  <span class="wordtide-word" data-source data-original data-target data-reading>
                     │
                     ▼  click
               card (card.ts) ──► "I know it" / "Still learning" ──► markWord (store.ts) ──► level may go up
 ```
 
-The content script (`src/entrypoints/content/index.ts`) wires these together. It re-renders whenever the saved settings change, and uses a `MutationObserver` to swap text that the page adds later.
+The content script (`src/entrypoints/content/index.ts`) wires these together. It re-renders whenever the saved settings change, and uses a `MutationObserver` to swap text that the page adds later. The script is injected into every frame so each one gets the highlight stylesheet. Only the top frame swaps: it walks same-origin frames and open shadow roots with one planner, so the spacing and the page cap stay one page's worth. A cross-origin frame returns without editing its text. Each frame document has its own card, because a click inside a frame does not reach the parent.
 
 ## Module map
 
 | File | Job | Touches the DOM? |
 | --- | --- | --- |
-| `src/lib/pack.ts` | The `Entry` and `LanguagePack` types, the six frequency levels, and the bundled packs (`PACKS`). Add a language here. | No |
-| `src/lib/swap.ts` | Decides which words to swap. `createPlanner` returns a function that turns a text into `Swap`s, keeping the spacing (`DENSITY`) and the per-page cap across calls. `isEligible` says whether an entry shows at your level. `nextLevel` moves you up when you know most of the words you marked. Also keeps the page's capitalisation and skips capitalised mid-sentence words, which are usually names. | No |
-| `src/lib/dom.ts` | `readableTextNodes` finds prose and skips code, form fields, editors, scripts and anything marked `translate="no"` or `aria-hidden`. `applySwaps` replaces ranges of a text node with `<span class="wordtide-word">`. `restore` puts the page's own words back. | Yes |
-| `src/lib/store.ts` | Reads and writes settings and word marks in `browser.storage.local`. Each pack has its own level (`levels`) and its own marks (`progress:<pack id>`). A level saved by 0.1.0 still applies to Spanish. | No (storage only) |
-| `src/lib/live.ts` | `createLive` keeps a page swapped while it changes. It gathers added nodes and text changes for 100 ms and scans each once, skips work when the page has used its swaps, starts a new budget when the address changes (single-page apps), ignores its own edits, and stops after repeated errors so a bug never breaks the page. | No (watches it) |
-| `src/entrypoints/content/index.ts` | The content script. Plans and applies swaps, restores the page, watches for new content, opens the card on click. | Yes |
+| `src/lib/pack-ids.ts` | The language ids, the six levels, and the Spanish variety check, without the word lists. Sync uses it so the background page does not load the lists. A new language is added here and in `pack.ts`. | No |
+| `src/lib/pack.ts` | The `Entry` and `LanguagePack` types and the bundled packs (`PACKS`). Add a language here and in `pack-ids.ts`. | No |
+| `src/lib/swap.ts` | Decides which words to swap. `createPlanner` returns a function that turns a text into `Swap`s, keeping the spacing (`DENSITY`) and the per-page cap across calls. `isEligible` says whether an entry shows at your level. `nextLevel` moves you up when you know most of the words you marked. Also keeps the page's capitalisation and skips capitalised mid-sentence words, which are usually names. For Spanish, a variety picks `entry.variants` and sets the language tag to `es-ES` or `es-419`. | No |
+| `src/lib/dom.ts` | `readableTextNodes` finds prose and skips code, form fields, editors, scripts and anything marked `translate="no"` or `aria-hidden`. It also walks open shadow roots and same-origin frames. Closed shadow roots and cross-origin frames are skipped. `applySwaps` replaces ranges of a text node with `<span class="wordtide-word">`, and with furigana on wraps a word that has a reading in `<ruby>`. `restore` puts the page's own words back, including inside those trees. | Yes |
+| `src/lib/sync.ts` | The sync rules: what is copied (settings, including the Spanish variety and furigana, not word marks), the byte limits, and which copy wins. The later stamp wins. A tie keeps the local copy. | No |
+| `src/lib/settings-sync.ts` | Saves settings in `storage.local` and, when sync is on, copies them to `storage.sync`. The background page imports this and not the word lists. | No (storage only) |
+| `src/lib/store.ts` | Word marks in `storage.local`, plus the settings functions above. Each pack has its own level (`levels`) and its own marks (`progress:<pack id>`). A level saved by 0.1.0 still applies to Spanish. `variant` is the Spanish variety; a save without it keeps the list's own words. | No (storage only) |
+| `src/lib/live.ts` | `createLive` keeps a page swapped while it changes. It gathers added nodes and text changes for 100 ms and scans each once, skips work when the page has used its swaps, starts a new budget when the address changes (single-page apps), ignores its own edits, and stops after repeated errors so a bug never breaks the page. It also watches open shadow roots and same-origin frame documents, which a single observer cannot see. | No (watches it) |
+| `src/entrypoints/content/index.ts` | The content script. Runs in every frame. The top frame plans and applies swaps for the page and its same-origin frames, restores the page, watches for new content, and gives each frame document a card. Other frames do nothing. | Yes |
 | `src/entrypoints/content/card.ts` | The small card under a clicked word, in a shadow root so page styles do not leak in. Shows the target, its `reading` (kana for Japanese) and the original. | Yes |
 | `src/entrypoints/content/style.css` | How swapped words look on the page. | Yes |
 | `src/lib/sites.ts` | `normalizeHost` turns what a person types into a host name. `isSiteDisabled` matches a site and its subdomains. | No |
 | `src/lib/backup.ts` | The backup file: `createBackup`, and `parseBackup`, which refuses files that are not wordtide backups and drops what it does not recognise inside real ones. | No |
-| `src/entrypoints/background.ts` | Opens the welcome page on a fresh install. Nothing else runs in the background. | No |
-| `src/entrypoints/options/` | The settings page: language, level, density, sites where wordtide is off, your marked words (click one to take the mark back), export, import and reset. | Yes |
+| `src/entrypoints/background.ts` | Opens the welcome page on a fresh install, and applies settings that arrive through browser sync. | No |
+| `src/entrypoints/options/` | The settings page: language, Spanish variety, level, density, sites where wordtide is off, your marked words (search them, click one to take the mark back), export, import, reset, and the sync switch. `words.ts` filters the two lists. | Yes |
 | `src/entrypoints/welcome/` | The page shown once after install, with a live demo built from the real planner and DOM code. `demo.ts` holds the demo text, which `test/welcome.test.ts` checks swaps at the starting levels of every pack. | Yes |
-| `src/entrypoints/popup/` | The toolbar popup: language, on/off, off on this site, level, words per page, known and learning counts. | Yes |
-| `src/packs/*.json` | Generated word lists: `{ source, target, level, reading? }`. English to Spanish, Japanese and German. Do not edit by hand. | No |
-| `scripts/` | Python scripts that build the word lists, their reviewed `*-overrides.json` files, and the Playwright check (`screenshot.mjs`). | No |
+| `src/entrypoints/popup/` | The toolbar popup: language, Spanish variety, on/off, off on this site, level, words per page, known and learning counts, and furigana when the pack has readings. | Yes |
+| `src/packs/*.json` | Generated word lists: `{ source, target, level, reading?, variants? }`. English to Spanish, Japanese and German. Do not edit by hand. | No |
+| `scripts/` | Python scripts that build the word lists, their reviewed `*-overrides.json` and `en-es-variants.json` files, and the Playwright check (`screenshot.mjs`). | No |
 | `wxt.config.ts` | Manifest for Chrome and Firefox (MV3). Permissions are only `storage` and `activeTab`. | No |
 
 ## Ideas worth keeping in mind
@@ -47,7 +50,7 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 - **A pack is data.** `LanguagePack.wordPattern` matches one word of the source language, `entries` maps the lowercase source word to its `Entry`. Entries are one word to one word, so a word whose meaning depends on the sentence is left out of the list rather than guessed.
 - **Levels are frequency bands.** Level 1 is the most common words. A word shows when it is at your level or you marked it as learning, and never once you marked it known.
 - **Every swap can be undone.** The span keeps the page's text in `data-original`, which is what `restore` and the hover title use.
-- **Word marks never leave the browser.** `storage.local` only.
+- **Word marks never leave the browser.** `storage.local` only. Settings leave only when sync is on, and then only through the browser's own account.
 
 ## Word lists
 
@@ -66,11 +69,13 @@ German nouns are stored bare and capitalised (`Haus`, not `das Haus`). Adjective
 | Test | Covers |
 | --- | --- |
 | `test/swap.test.ts` | The planner and `nextLevel`, with small fake packs |
-| `test/dom.test.ts` | Applying and restoring swaps in jsdom, and which nodes are skipped |
+| `test/dom.test.ts` | Applying and restoring swaps in jsdom, which nodes are skipped, and shadow roots and frames |
 | `test/store.test.ts` | Settings, per-language levels, the 0.1.0 migration, word marks (with `browser.storage` mocked) |
+| `test/sync.test.ts` | Which synced copy wins, the 8 KB and 100 KB limits, and that sync stays empty until it is turned on |
 | `test/sites.test.ts`, `test/backup.test.ts`, `test/store-data.test.ts` | Host names and subdomains, reading and refusing backup files, un-marking words, export then import |
 | `test/welcome.test.ts` | The welcome demo has swaps at the starting levels of every pack |
+| `test/options-words.test.ts` | Search on the settings page filters Known and Still learning, updates the counts, and still takes a mark back |
 | `test/pack.test.ts`, `test/japanese.test.ts`, `test/german.test.ts` | Properties of the bundled word lists |
-| `test/live.test.ts` | Text set in place, bare text nodes, bursts, the page budget, navigation, errors |
+| `test/live.test.ts` | Text set in place, bare text nodes, bursts, the page budget, navigation, errors, shadow roots and frames |
 | `scripts/bench.mjs` | `npm run bench` (builds first): a 750,000-word page, a feed that keeps adding posts, a single-page app that navigates, text rewritten in place. Fails on a main-thread block over 250 ms and on the two dynamic-page bugs |
 | `scripts/screenshot.mjs` | Loads the built extension in headless Chromium and checks a sample article. Run with `npm run verify` |
