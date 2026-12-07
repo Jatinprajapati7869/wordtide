@@ -52,6 +52,7 @@ describe('en-ja word list', () => {
     expect(pack.entries.get('execution')).toMatchObject({ target: '実行', reading: 'じっこう' });
     expect(pack.entries.get('password')!.target).toBe('パスワード');
     expect(pack.entries.get('injury')!.target).toBe('けが');
+    expect(pack.entries.get('loudspeaker')!.target).toBe('スピーカー');
   });
 
   it('drops level 4 to 6 matches that are the wrong sense or adult', () => {
