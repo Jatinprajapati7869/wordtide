@@ -18,6 +18,7 @@ export default defineContentScript({
     let pageCap = 0;
     let swapped = 0;
     let pack: PackId = 'en-es'; // the language the page is swapped for now
+    let furigana = false;
     let shown: Progress = {}; // the marks the page is swapped from
     let latest = 0; // the newest render, so a slower older one does not paint over it
 
@@ -27,7 +28,7 @@ export default defineContentScript({
       for (const node of readableTextNodes(root)) {
         if (swapped + count >= pageCap) break; // no swaps left: reading the rest of a long page would only cost time
         const swaps = plan(node.data);
-        applySwaps(node, swaps);
+        applySwaps(node, swaps, { furigana });
         count += swaps.length;
       }
       swapped += count;
@@ -57,6 +58,7 @@ export default defineContentScript({
       const progress = await getProgress(settings.pack);
       if (mine !== latest) return;
       shown = progress;
+      furigana = settings.furigana;
       // A new view of a single-page app is planned from the marks as they are now, not as they were when the page loaded.
       makePlan = () => createPlanner(PACKS[settings.pack], { ...settings, progress: shown });
       plan = makePlan();

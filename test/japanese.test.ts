@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { applySwaps, readableTextNodes, SWAP_CLASS } from '../src/lib/dom';
-import { LEVELS, PACKS } from '../src/lib/pack';
+import { hasReadings, LEVELS, PACKS } from '../src/lib/pack';
 import { createPlanner } from '../src/lib/swap';
 
 const pack = PACKS['en-ja'];
@@ -32,6 +32,11 @@ describe('en-ja word list', () => {
     ['world', '世界', 'せかい'],
   ])('uses the everyday word for "%s"', (word, target, reading) => {
     expect(pack.entries.get(word)).toMatchObject({ target, reading });
+  });
+
+  it('is the bundled pack that has readings, which is what shows the furigana switch', () => {
+    expect(hasReadings(pack)).toBe(true);
+    expect(hasReadings(PACKS['en-es'])).toBe(false);
   });
 
   it('leaves out words that need a different word in context and adult words', () => {

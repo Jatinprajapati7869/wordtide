@@ -18,14 +18,14 @@ Swap a few words on the pages you already read into the language you're learning
 
 You read an English page as usual. wordtide swaps a handful of words for the language you
 picked, right inside the sentence: "My **padre** told a story about his first job." In
-Japanese it is "My **父親** told a story...", and the card shows the reading (ちちおや).
+Japanese it is "My **父親** told a story...", and the card shows the reading (ちちおや). Turn on Furigana in the popup to show that reading above the word.
 
 - Hover a swapped word to see the English.
 - Click it to see the word, its kana reading for Japanese, and the English. Mark it **I know it** (it stops swapping, on every site) or **Still learning** (it keeps showing, in amber).
 - Everything runs in your browser. No API key, no sign-in, no network calls. Your marks stay in `chrome.storage.local`.
 
 The popup has a language picker, an on/off switch, a per-site switch, your level (kept separately for each language), how many words to swap
-per page, and how many words you know and are learning.
+per page, how many words you know and are learning, and, for Japanese, a switch for furigana.
 
 ## How the levels work
 
@@ -96,6 +96,10 @@ curl -LO https://www.edrdg.org/pub/Nihongo/JMdict_e.gz && gunzip JMdict_e.gz
 npm run build:pack:ja -- JMdict_e
 ```
 
+## Store listing
+
+Text for the Chrome Web Store and Firefox Add-ons, including each permission and the privacy statement, is in [docs/store-listing.md](docs/store-listing.md).
+
 ## Roadmap
 
 1. Better grammar fit: plurals, word forms, and articles that match the Spanish noun's gender.
@@ -110,6 +114,6 @@ Bug reports, bad-swap reports and language packs are welcome. See [CONTRIBUTING.
 ## Known rough edges
 
 - One meaning per word. Words with several common meanings ("staff", "feel", "nut") are left out, but a few that remain can still be off for the sentence.
-- Japanese is nouns and adjectives only, and some picks are the formal word rather than the everyday one. Furigana is on the card, not over the word on the page.
+- Japanese is nouns and adjectives only, and some picks are the formal word rather than the everyday one. The card always shows the kana reading. Furigana above the word stays off until you turn it on in the popup.
 - Only exact word forms swap: "house" does, "houses" doesn't.
 - The frequency list comes from film subtitles, so it leans conversational.

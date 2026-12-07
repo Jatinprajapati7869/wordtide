@@ -11,7 +11,7 @@ page text ──► readableTextNodes (dom.ts)
               plan(text) (swap.ts)  ◄── pack (pack.ts), level + density + word marks (store.ts)
                     │ list of Swap { start, end, shown, entry, ... }
                     ▼
-              applySwaps (dom.ts)  ──►  <span class="wordtide-word" data-source data-original data-reading>
+              applySwaps (dom.ts)  ──►  <span class="wordtide-word" data-source data-original data-target data-reading>
                     │
                     ▼  click
               card (card.ts) ──► "I know it" / "Still learning" ──► markWord (store.ts) ──► level may go up
@@ -25,7 +25,7 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | --- | --- | --- |
 | `src/lib/pack.ts` | The `Entry` and `LanguagePack` types, the six frequency levels, and the bundled packs (`PACKS`). Add a language here. | No |
 | `src/lib/swap.ts` | Decides which words to swap. `createPlanner` returns a function that turns a text into `Swap`s, keeping the spacing (`DENSITY`) and the per-page cap across calls. `isEligible` says whether an entry shows at your level. `nextLevel` moves you up when you know most of the words you marked. Also keeps the page's capitalisation and skips capitalised mid-sentence words, which are usually names. | No |
-| `src/lib/dom.ts` | `readableTextNodes` finds prose and skips code, form fields, editors, scripts and anything marked `translate="no"` or `aria-hidden`. `applySwaps` replaces ranges of a text node with `<span class="wordtide-word">`. `restore` puts the page's own words back. | Yes |
+| `src/lib/dom.ts` | `readableTextNodes` finds prose and skips code, form fields, editors, scripts and anything marked `translate="no"` or `aria-hidden`. `applySwaps` replaces ranges of a text node with `<span class="wordtide-word">`, and with furigana on wraps a word that has a reading in `<ruby>`. `restore` puts the page's own words back. | Yes |
 | `src/lib/store.ts` | Reads and writes settings and word marks in `browser.storage.local`. Each pack has its own level (`levels`) and its own marks (`progress:<pack id>`). A level saved by 0.1.0 still applies to Spanish. | No (storage only) |
 | `src/lib/live.ts` | `createLive` keeps a page swapped while it changes. It gathers added nodes and text changes for 100 ms and scans each once, skips work when the page has used its swaps, starts a new budget when the address changes (single-page apps), ignores its own edits, and stops after repeated errors so a bug never breaks the page. | No (watches it) |
 | `src/entrypoints/content/index.ts` | The content script. Plans and applies swaps, restores the page, watches for new content, opens the card on click. | Yes |
@@ -34,9 +34,9 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | `src/lib/sites.ts` | `normalizeHost` turns what a person types into a host name. `isSiteDisabled` matches a site and its subdomains. | No |
 | `src/lib/backup.ts` | The backup file: `createBackup`, and `parseBackup`, which refuses files that are not wordtide backups and drops what it does not recognise inside real ones. | No |
 | `src/entrypoints/background.ts` | Opens the welcome page on a fresh install. Nothing else runs in the background. | No |
-| `src/entrypoints/options/` | The settings page: language, level, density, sites where wordtide is off, your marked words (click one to take the mark back), export, import and reset. | Yes |
+| `src/entrypoints/options/` | The settings page: language, level, density, sites where wordtide is off, your marked words (search them, click one to take the mark back), export, import and reset. `words.ts` filters the two lists. | Yes |
 | `src/entrypoints/welcome/` | The page shown once after install, with a live demo built from the real planner and DOM code. `demo.ts` holds the demo text, which `test/welcome.test.ts` checks swaps at the starting levels of every pack. | Yes |
-| `src/entrypoints/popup/` | The toolbar popup: language, on/off, off on this site, level, words per page, known and learning counts. | Yes |
+| `src/entrypoints/popup/` | The toolbar popup: language, on/off, off on this site, level, words per page, known and learning counts, and furigana when the pack has readings. | Yes |
 | `src/packs/*.json` | Generated word lists: `{ source, target, level, reading? }`. Do not edit by hand. | No |
 | `scripts/` | Python scripts that build the word lists, their reviewed `*-overrides.json` files, and the Playwright check (`screenshot.mjs`). | No |
 | `wxt.config.ts` | Manifest for Chrome and Firefox (MV3). Permissions are only `storage` and `activeTab`. | No |
@@ -58,6 +58,7 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | `test/store.test.ts` | Settings, per-language levels, the 0.1.0 migration, word marks (with `browser.storage` mocked) |
 | `test/sites.test.ts`, `test/backup.test.ts`, `test/store-data.test.ts` | Host names and subdomains, reading and refusing backup files, un-marking words, export then import |
 | `test/welcome.test.ts` | The welcome demo has swaps at the starting levels of every pack |
+| `test/options-words.test.ts` | Search on the settings page filters Known and Still learning, updates the counts, and still takes a mark back |
 | `test/pack.test.ts`, `test/japanese.test.ts` | Properties of the bundled word lists |
 | `test/live.test.ts` | Text set in place, bare text nodes, bursts, the page budget, navigation, errors |
 | `scripts/bench.mjs` | `npm run bench` (builds first): a 750,000-word page, a feed that keeps adding posts, a single-page app that navigates, text rewritten in place. Fails on a main-thread block over 250 ms and on the two dynamic-page bugs |
