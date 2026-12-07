@@ -1,6 +1,6 @@
 import type { Swap } from './swap';
 
-/** Class on every swapped word. Its `data-source` is the pack key, `data-original` the page text, `data-reading` how to read it. */
+/** Class on every swapped word. Its `data-source` is the pack key, `data-original` the page text, `data-target` the word shown, `data-reading` how to read it. */
 export const SWAP_CLASS = 'wordtide-word';
 
 const SKIP_TAGS = new Set([
@@ -151,13 +151,19 @@ export function readableTextNodes(root: Node): Text[] {
 /**
  * Swaps readable text under `root`. `budget` carries the page cap across calls,
  * including later edits and text inside frames, so several frames still share one page.
+ * `options.furigana` draws a reading above a word that has one.
  */
-export function swapReadable(root: Node, plan: (text: string) => Swap[], budget: { swapped: number; cap: number }): number {
+export function swapReadable(
+  root: Node,
+  plan: (text: string) => Swap[],
+  budget: { swapped: number; cap: number },
+  options?: { furigana?: boolean },
+): number {
   let count = 0;
   for (const node of readableTextNodes(root)) {
     if (budget.swapped + count >= budget.cap) break;
     const swaps = plan(node.data);
-    applySwaps(node, swaps);
+    applySwaps(node, swaps, options);
     count += swaps.length;
   }
   budget.swapped += count;
@@ -239,9 +245,10 @@ export function swapElements(root: ParentNode, source?: string): HTMLElement[] {
   return found;
 }
 
-/** Replaces each swap's range in `node` with a swapped-word element. Swaps must be in order. */
-export function applySwaps(node: Text, swaps: Swap[]): void {
+/** Replaces each swap's range in `node` with a swapped-word element. Swaps must be in order. With `furigana`, a word that has a reading is shown as ruby text. */
+export function applySwaps(node: Text, swaps: Swap[], options?: { furigana?: boolean }): void {
   if (swaps.length === 0) return;
+  const furigana = options?.furigana === true;
   const doc = node.ownerDocument;
   const text = node.data;
   const parts = doc.createDocumentFragment();
@@ -250,12 +257,21 @@ export function applySwaps(node: Text, swaps: Swap[]): void {
     parts.append(text.slice(cursor, swap.start));
     const el = doc.createElement('span');
     el.className = SWAP_CLASS;
-    el.textContent = swap.shown;
     el.dataset.source = swap.entry.source;
     el.dataset.original = swap.original;
+    el.dataset.target = swap.shown;
     el.title = swap.original;
     el.lang = swap.lang;
-    if (swap.entry.reading) el.dataset.reading = swap.entry.reading;
+    const reading = swap.entry.reading;
+    if (reading) el.dataset.reading = reading;
+    if (furigana && reading) {
+      const ruby = doc.createElement('ruby');
+      ruby.append(swap.shown);
+      const rt = doc.createElement('rt');
+      rt.textContent = reading;
+      ruby.append(rt);
+      el.append(ruby);
+    } else el.textContent = swap.shown;
     el.tabIndex = 0;
     if (swap.learning) el.dataset.state = 'learning';
     parts.append(el);

@@ -18,7 +18,7 @@ beforeEach(() => data.clear());
 
 describe('settings', () => {
   it('starts at level 1 of English to Spanish', async () => {
-    expect(await getSettings()).toMatchObject({ enabled: true, pack: 'en-es', level: 1, density: 'medium' });
+    expect(await getSettings()).toMatchObject({ enabled: true, pack: 'en-es', level: 1, density: 'medium', furigana: false });
   });
 
   it('keeps a separate level for each language', async () => {
@@ -30,11 +30,32 @@ describe('settings', () => {
     expect((await getSettings()).level).toBe(4);
   });
 
+  it('leaves the Spanish variety unset for an older save, and can clear it again', async () => {
+    data.set('settings', { enabled: true, disabledSites: [], level: 2, density: 'medium', pack: 'en-es' });
+    expect((await getSettings()).variant).toBeUndefined();
+    data.set('settings', { enabled: true, disabledSites: [], density: 'medium', pack: 'en-es', levels: { 'en-es': 2 }, variant: 'mx' });
+    expect((await getSettings()).variant).toBeUndefined();
+    await setSettings({ variant: 'latam' });
+    expect((await getSettings()).variant).toBe('latam');
+    await setSettings({ variant: undefined });
+    expect((await getSettings()).variant).toBeUndefined();
+    expect((await getSettings()).level).toBe(2);
+  });
+
   it('keeps the level saved by version 0.1.0 for Spanish only', async () => {
     data.set('settings', { enabled: false, disabledSites: ['a.com'], level: 3, density: 'low', pack: 'en-es' });
-    expect(await getSettings()).toMatchObject({ enabled: false, level: 3, density: 'low' });
+    expect(await getSettings()).toMatchObject({ enabled: false, level: 3, density: 'low', furigana: false });
     await setSettings({ pack: 'en-ja' });
     expect((await getSettings()).level).toBe(1);
+  });
+});
+
+describe('furigana', () => {
+  it('stays off until it is turned on, and stays on when the language changes', async () => {
+    expect((await getSettings()).furigana).toBe(false);
+    await setSettings({ furigana: true });
+    await setSettings({ pack: 'en-ja' });
+    expect(await getSettings()).toMatchObject({ pack: 'en-ja', furigana: true });
   });
 });
 

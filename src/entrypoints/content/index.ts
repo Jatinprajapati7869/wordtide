@@ -24,6 +24,7 @@ export default defineContentScript({
     let makePlan: (() => (text: string) => Swap[]) | null = null;
     const budget = { swapped: 0, cap: 0 };
     let pack: PackId = 'en-es'; // the language the page is swapped for now
+    let furigana = false;
     let shown: Progress = {}; // the marks the page is swapped from
     let latest = 0; // the newest render, so a slower older one does not paint over it
     const bound = new Set<Document>();
@@ -34,7 +35,7 @@ export default defineContentScript({
       visitEmbedded(root, (node) => {
         if (isShadowRootNode(node)) styleShadowRoot(node);
       });
-      return swapReadable(root, plan, budget);
+      return swapReadable(root, plan, budget, { furigana });
     }
 
     function bindDocument(doc: Document) {
@@ -77,6 +78,7 @@ export default defineContentScript({
       const progress = await getProgress(settings.pack);
       if (mine !== latest) return;
       shown = progress;
+      furigana = settings.furigana;
       // A new view of a single-page app is planned from the marks as they are now, not as they were when the page loaded.
       makePlan = () => createPlanner(PACKS[settings.pack], { ...settings, progress: shown });
       plan = makePlan();

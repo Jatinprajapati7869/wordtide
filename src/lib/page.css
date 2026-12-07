@@ -16,6 +16,7 @@ h2 { font-size: 17px; margin: 0 0 12px; }
 .lead { color: var(--muted); margin: 0 0 24px; }
 section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 0 0 16px; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; }
+.row[hidden] { display: none; }
 .row + .row { border-top: 1px solid var(--line); }
 .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
 select, input[type='text'] { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }

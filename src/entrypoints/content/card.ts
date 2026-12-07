@@ -47,7 +47,7 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
   function show(word: HTMLElement) {
     if (!host.isConnected) doc.documentElement.append(host);
     current = word;
-    target.textContent = word.textContent;
+    target.textContent = word.dataset.target ?? '';
     target.lang = word.lang;
     reading.textContent = word.dataset.reading ?? '';
     reading.hidden = !word.dataset.reading;
