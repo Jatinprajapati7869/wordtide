@@ -33,10 +33,10 @@ If those three pass, your setup works.
 npm run typecheck
 npm test
 npm run build
-npx web-ext lint -s output/firefox-mv3   # what CI runs against the Firefox build
+npx web-ext lint -s output/firefox-mv3   # what the `ci` job runs against the Firefox build
 ```
 
-Optional, and slower: `npx playwright install chromium` once, then `npm run verify`. It builds, loads the extension in headless Chromium, swaps a sample article, opens the card, marks a word and saves screenshots to `screenshots/`.
+The `verify` job installs Chromium (`npx playwright install --with-deps chromium`), runs `npm run verify`, and uploads the screenshots. A failed check sets the script's exit code, so the job fails. Locally the same check is optional and slower: `npx playwright install chromium` once, then `npm run verify`. It builds, loads the extension in headless Chromium, swaps a sample article, opens the card, marks a word and saves screenshots to `screenshots/`.
 
 ### Where to start
 

@@ -1,0 +1,96 @@
+# Store listing and privacy
+
+Copy for the Chrome Web Store and Firefox Add-ons. It describes this version only: English to Spanish and English to Japanese, with settings and word marks kept in the browser.
+
+Check it against `wxt.config.ts` and `src/lib/store.ts`. File names below are for claims that are easy to miss.
+
+The name on both stores is **wordtide** (8 characters). Chrome's manifest name limit is 75. Firefox's listing name limit is 50.
+
+## Short description
+
+Use this for the Chrome Web Store summary (132 characters, plain text) and the Firefox Add-ons summary (250 characters).
+
+```text
+Swap a few English words on pages you read into Spanish or Japanese. No account, and your data stays on your device.
+```
+
+116 characters. The extensions page shows a shorter line from `wxt.config.ts`: "Swap a few words on the pages you read into the language you're learning."
+
+## Long description
+
+Use this for the Chrome Web Store detailed description (the dashboard accepts 16,000 characters, as plain text) and the Firefox description (the public docs treat it as unlimited; the addons-server field is 15,000). Copy the text inside the block.
+
+```text
+You read an English page as usual. wordtide swaps a few words into Spanish or Japanese. The words it does not swap stay in English. Hover a swapped word to see the English. Click it to see the word and the English, and, for Japanese, the kana reading. Mark it "I know it" and that word stops swapping on every site. Mark it "Still learning" and it keeps showing.
+
+From the toolbar icon you pick the language, turn wordtide on or off, turn it off on this site, set your level, and choose how many words to swap. Each language keeps its own level and its own marks. The settings page lists the sites you turned off and the words you marked. You can export or import that as a file, or forget the words in one language.
+
+Your level moves up when at least 10 of the words you marked at that level are known, and they are 80% or more of your marks there. It does not move you down on its own. You can change the level yourself.
+
+Words at your level can swap, and so can words you marked as still learning. "A few", "Some", and "Lots" leave about 40, 20, and 10 words between swaps, and stop at 15, 30, and 60 swaps on a page. Code, form fields, editors, and buttons are skipped.
+
+English to Spanish and English to Japanese only. One meaning per word, so a swap can be off for the sentence. Only the exact word swaps: "house" does, "houses" does not. Japanese is nouns and adjectives. The six levels are frequency bands. They are not CEFR or JLPT levels. Words that are not in the list stay as they are.
+
+No account and no analytics. wordtide makes no network requests. Settings and word marks stay on your device. The word lists ship inside the extension. The code is MIT. The lists are CC BY-SA 4.0, from FrequencyWords, WikDict, and JMdict. Attribution: https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE
+```
+
+1,814 characters, under both limits.
+
+## Permissions
+
+`wxt.config.ts` declares `storage` and `activeTab` only. There is no separate host-permission list there. The content script match is what browsers treat as access to every site.
+
+- **storage.** Saves your level and word marks, plus the rest of your settings: language, how many words to swap, on or off, and sites you turned off. See `src/lib/store.ts`.
+- **activeTab.** The popup reads the current site's host name for "Off on this site". See `src/entrypoints/popup/main.ts`, which takes the host name from the active tab's URL. The host name is saved only when you turn that site off.
+- **Pages, from the content script.** The content script swaps words in the text you are reading. `src/entrypoints/content/index.ts` sets `matches: ['<all_urls>']`. Chrome shows that as "Read and change all your data on all websites". Firefox shows it as "Access your data for all websites", and may ask you to allow the extension on sites before it runs. The script reads the page text in that tab, swaps words from the bundled list, and does not send the page anywhere. It does not run on the browser's own pages. You can turn it off for a site.
+
+## Privacy
+
+wordtide has no server, no account, and no analytics. It makes no network requests. Nothing in `src/` calls `fetch`, `XMLHttpRequest`, `WebSocket`, or `sendBeacon`. The popup and the settings page link to this project on GitHub. Those pages open only when you click the link, and the click does not send your settings or word marks.
+
+What is stored is in `browser.storage.local` only (`src/lib/store.ts`):
+
+- `settings`: on or off, the sites you turned off (host names), how many words to swap (`low`, `medium`, or `high`), the language (`en-es` or `en-ja`), and the level for each language. A level saved by version 0.1.0 is still read for Spanish.
+- `progress:en-es` and `progress:en-ja`: the English word, and `known` or `learning`.
+
+The text of a page, its address, and the sentence a word appeared in are not stored. The content script uses the text in the tab and does not write it (`src/entrypoints/content/index.ts`). A host name is stored only when you turn wordtide off for that site.
+
+Export writes a JSON file you choose to save. Import reads a file you choose. The file is not uploaded (`src/lib/backup.ts`).
+
+Marks on the welcome-page demo stay on that page and are not written to storage. The language and level you pick there are saved, because those are your settings (`src/entrypoints/welcome/main.ts`).
+
+The background script opens the welcome page on a fresh install and does nothing else (`src/entrypoints/background.ts`).
+
+The Firefox manifest declares `data_collection_permissions: { required: ['none'] }` in `wxt.config.ts`.
+
+## Word list licenses
+
+The code is MIT ([LICENSE](../LICENSE)). The word lists in `src/packs/en-es.json` and `src/packs/en-ja.json` are not. They are CC BY-SA 4.0. Sources, owners, and what was changed are in [NOTICE](../NOTICE).
+
+- English to Spanish is built by `scripts/build_pack.py` from FrequencyWords (Hermit Dave, OpenSubtitles 2018) and WikDict (Wiktionary via DBnary).
+- English to Japanese is built by `scripts/build_pack_ja.py` from JMdict, copyright the Electronic Dictionary Research and Development Group.
+
+The popup links to `NOTICE`. A modified word list has to stay under CC BY-SA 4.0.
+
+## Screenshots
+
+`npm run verify` builds the extension, loads it in headless Chromium, and writes these files under `screenshots/`. The script is `scripts/screenshot.mjs`.
+
+Chrome needs 1280×800 or 640×400 pixels, PNG or JPEG, square corners, no padding, and at most 5 screenshots. The files below are smaller (the article and cards are 900×900, the popup is 300×330, settings is 900×1250, welcome is 900×1000). Resize or recapture them before upload. Firefox's Developer Hub has its own size check; confirm it there before upload.
+
+Upload these five, after they fit the store:
+
+- [ ] `screenshots/article-swapped.png` — Spanish words swapped into the sample article.
+- [ ] `screenshots/word-card.png` — the card, with the English and "I know it" / "Still learning".
+- [ ] `screenshots/popup.png` — language, on/off, off on this site, level, words per page, and counts.
+- [ ] `screenshots/word-card-japanese.png` — the same card with the kana reading.
+- [ ] `screenshots/options.png` — sites you turned off, marked words, export, and import.
+
+The script also writes these. They are for checking the build, not for the five store slots:
+
+- [ ] `screenshots/article-japanese.png` — the sample article in Japanese. Use it instead of the Japanese card if that card is hard to read at store size.
+- [ ] `screenshots/popup-japanese.png` — the popup after switching to Japanese.
+- [ ] `screenshots/options-dark.png` — settings in the dark color scheme.
+- [ ] `screenshots/options-imported.png` — settings after a backup was imported.
+- [ ] `screenshots/welcome.png` — the welcome page and its demo.
+- [ ] `screenshots/welcome-japanese.png` — the welcome demo in Japanese, with the card open.
