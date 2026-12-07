@@ -96,6 +96,10 @@ curl -LO https://www.edrdg.org/pub/Nihongo/JMdict_e.gz && gunzip JMdict_e.gz
 npm run build:pack:ja -- JMdict_e
 ```
 
+## Store listing
+
+Text for the Chrome Web Store and Firefox Add-ons, including each permission and the privacy statement, is in [docs/store-listing.md](docs/store-listing.md).
+
 ## Roadmap
 
 1. Better grammar fit: plurals, word forms, and articles that match the Spanish noun's gender.
@@ -110,6 +114,6 @@ Bug reports, bad-swap reports and language packs are welcome. See [CONTRIBUTING.
 ## Known rough edges
 
 - One meaning per word. Words with several common meanings ("staff", "feel", "nut") are left out, but a few that remain can still be off for the sentence.
-- Japanese is nouns and adjectives only, and some picks are the formal word rather than the everyday one. Furigana is on the card, not over the word on the page.
+- Japanese is nouns and adjectives only, and some picks are the formal word rather than the everyday one. The card always shows the kana reading. Furigana above the word stays off until you turn it on in the popup.
 - Only exact word forms swap: "house" does, "houses" doesn't.
 - The frequency list comes from film subtitles, so it leans conversational.

@@ -9,6 +9,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - Furigana above Japanese words, turned on from the popup. The page updates without a reload.
+- Search on the settings page. It filters Known and Still learning as you type, and the counts match what is on screen.
 - English to Japanese word list of about 1,900 nouns and adjectives from JMdict, with the kana reading on the card.
 - Language picker in the popup. Each language keeps its own level and word marks.
 - A line in the popup linking to the data sources and their licenses.
