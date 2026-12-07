@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BackupError, createBackup, parseBackup } from '../src/lib/backup';
 
-const settings = { enabled: false, disabledSites: ['example.com'], density: 'high' as const, pack: 'en-ja' as const, levels: { 'en-es': 4 as const, 'en-ja': 2 as const } };
+const settings = { enabled: false, disabledSites: ['example.com'], density: 'high' as const, pack: 'en-ja' as const, levels: { 'en-es': 4 as const, 'en-ja': 2 as const }, furigana: true };
 const progress = { 'en-es': { house: 'known' as const, dog: 'learning' as const }, 'en-ja': { book: 'known' as const } };
 
 describe('backup file', () => {
@@ -26,6 +26,7 @@ describe('backup file', () => {
     const withVariety = { ...settings, pack: 'en-es' as const, variant: 'latam' as const };
     const backup = createBackup(withVariety, progress, new Date('2026-11-30T10:00:00Z'));
     expect(parseBackup(JSON.stringify(backup)).settings.variant).toBe('latam');
+    expect(parseBackup(JSON.stringify(backup)).settings.furigana).toBe(true);
     const unknown = { app: 'wordtide', version: 1, settings: { ...settings, variant: 'mx' } };
     expect(parseBackup(JSON.stringify(unknown)).settings.variant).toBeUndefined();
   });
@@ -34,11 +35,11 @@ describe('backup file', () => {
     const messy = {
       app: 'wordtide',
       version: 1,
-      settings: { enabled: 'yes', disabledSites: ['https://Example.com/x', 'bad site', 7, 'example.com'], density: 'extreme', pack: 'en-es', levels: { 'en-es': 9, 'en-ja': 3, 'en-xx': 1 } },
+      settings: { enabled: 'yes', disabledSites: ['https://Example.com/x', 'bad site', 7, 'example.com'], density: 'extreme', pack: 'en-es', levels: { 'en-es': 9, 'en-ja': 3, 'en-xx': 1 }, furigana: 'yes' },
       progress: { 'en-es': { house: 'known', car: 'maybe', '<script>': 'known', notinthelist: 'known', dog: 'learning' }, 'en-xx': { a: 'known' } },
     };
     const parsed = parseBackup(JSON.stringify(messy));
-    expect(parsed.settings).toEqual({ enabled: true, disabledSites: ['example.com'], density: 'medium', pack: 'en-es', levels: { 'en-ja': 3 } });
+    expect(parsed.settings).toEqual({ enabled: true, disabledSites: ['example.com'], density: 'medium', pack: 'en-es', levels: { 'en-ja': 3 }, furigana: false });
     expect(parsed.progress).toEqual({ 'en-es': { house: 'known', dog: 'learning' } });
   });
 });

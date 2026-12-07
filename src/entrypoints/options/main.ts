@@ -4,6 +4,7 @@ import { BackupError, parseBackup } from '@/lib/backup';
 import { normalizeHost } from '@/lib/sites';
 import { clearWord, exportBackup, getProgress, getSettings, importBackup, resetProgress, setSettings, updateSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
+import { renderMarkedWords } from './words';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const pack = $<HTMLSelectElement>('pack');
@@ -52,11 +53,7 @@ async function show() {
   );
 
   $('words-pack').textContent = PACKS[settings.pack].label;
-  for (const state of ['known', 'learning'] as const) {
-    const words = Object.entries(progress).filter(([, s]) => s === state).map(([w]) => w).sort();
-    $(`${state}-count`).textContent = String(words.length);
-    $(state).replaceChildren(...words.map((w) => chip(w, () => clearWord(settings.pack, w), `Take back the mark on “${w}”`)));
-  }
+  renderMarkedWords(document, progress, $<HTMLInputElement>('word-query').value, (word) => clearWord(settings.pack, word));
 }
 
 pack.onchange = () => setSettings({ pack: pack.value as PackId });
@@ -64,6 +61,7 @@ variant.onchange = () => setSettings({ variant: isSpanishVariant(variant.value) 
 $<HTMLInputElement>('enabled').onchange = (e) => setSettings({ enabled: (e.target as HTMLInputElement).checked });
 level.onchange = () => setSettings({ level: Number(level.value) as Level });
 $<HTMLSelectElement>('density').onchange = (e) => setSettings({ density: (e.target as HTMLSelectElement).value as Density });
+$<HTMLInputElement>('word-query').oninput = () => void show();
 
 $<HTMLFormElement>('add-site').onsubmit = async (event) => {
   event.preventDefault();

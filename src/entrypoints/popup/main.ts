@@ -1,5 +1,5 @@
 import { browser } from 'wxt/browser';
-import { isSpanishVariant, PACKS, type Level, type PackId } from '@/lib/pack';
+import { hasReadings, isSpanishVariant, PACKS, type Level, type PackId } from '@/lib/pack';
 import { canonicalHost, isSiteDisabled, sitesWithout } from '@/lib/sites';
 import { getProgress, getSettings, setSettings, updateSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
@@ -12,6 +12,8 @@ const enabled = $<HTMLInputElement>('enabled');
 const siteOff = $<HTMLInputElement>('siteOff');
 const level = $<HTMLSelectElement>('level');
 const density = $<HTMLSelectElement>('density');
+const furigana = $<HTMLInputElement>('furigana');
+const furiganaRow = $<HTMLLabelElement>('furigana-row');
 
 const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
 const host = tab?.url?.startsWith('http') ? new URL(tab.url).hostname : null;
@@ -28,6 +30,8 @@ async function show() {
   siteOff.checked = host !== null && isSiteDisabled(settings.disabledSites, host);
   level.value = String(settings.level);
   density.value = settings.density;
+  furigana.checked = settings.furigana;
+  furiganaRow.hidden = !hasReadings(PACKS[settings.pack]);
   $('known').textContent = String(progress.filter((s) => s === 'known').length);
   $('learning').textContent = String(progress.filter((s) => s === 'learning').length);
 }
@@ -43,6 +47,7 @@ variant.onchange = () => setSettings({ variant: isSpanishVariant(variant.value) 
 enabled.onchange = () => setSettings({ enabled: enabled.checked });
 level.onchange = () => setSettings({ level: Number(level.value) as Level });
 density.onchange = () => setSettings({ density: density.value as Density });
+furigana.onchange = () => setSettings({ furigana: furigana.checked });
 siteOff.onchange = async () => {
   if (!host) return;
   // Turning it back on also removes a parent domain that keeps it off here, such as example.com for www.example.com.

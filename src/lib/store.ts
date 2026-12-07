@@ -13,6 +13,8 @@ export interface Settings {
   pack: PackId;
   /** Spain or Latin America. Missing means the word list's own `target`, which is what older saves did. */
   variant?: SpanishVariant;
+  /** Show the reading above a swapped word that has one, such as kana over Japanese. */
+  furigana: boolean;
 }
 
 /** What is saved. Each pack keeps its own level. `level` is the single level that version 0.1.0 saved for English to Spanish. */
@@ -21,7 +23,7 @@ export interface Stored extends Omit<Settings, 'level'> {
   level?: Level;
 }
 
-const DEFAULTS: Stored = { enabled: true, disabledSites: [], density: 'medium', pack: 'en-es', levels: {} };
+const DEFAULTS: Stored = { enabled: true, disabledSites: [], density: 'medium', pack: 'en-es', levels: {}, furigana: false };
 const progressKey = (pack: PackId) => `progress:${pack}`;
 
 async function getStored(): Promise<Stored> {

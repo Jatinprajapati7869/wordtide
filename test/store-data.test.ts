@@ -48,7 +48,7 @@ describe('taking marks back', () => {
 
 describe('moving your data to another browser', () => {
   it('exports and imports settings, levels and marks in every language', async () => {
-    await setSettings({ level: 4, density: 'low', disabledSites: ['example.com'] });
+    await setSettings({ level: 4, density: 'low', disabledSites: ['example.com'], furigana: true });
     await markWord('house', 'known');
     await setSettings({ pack: 'en-ja', level: 2 });
     await markWord('book', 'learning');
@@ -57,7 +57,7 @@ describe('moving your data to another browser', () => {
     data.clear();
     await importBackup(parseBackup(text));
 
-    expect(await getSettings()).toMatchObject({ pack: 'en-ja', level: 2, density: 'low', disabledSites: ['example.com'] });
+    expect(await getSettings()).toMatchObject({ pack: 'en-ja', level: 2, density: 'low', disabledSites: ['example.com'], furigana: true });
     expect(await getProgress('en-ja')).toEqual({ book: 'learning' });
     expect(await getProgress('en-es')).toEqual({ house: 'known' });
     await setSettings({ pack: 'en-es' });

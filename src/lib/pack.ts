@@ -42,6 +42,12 @@ function pack(id: string, label: string, targetLang: string, wordPattern: RegExp
   return { id, label, targetLang, wordPattern, entries: new Map(entries.map((e) => [e.source, e])) };
 }
 
+/** True when at least one word carries a reading, such as kana for Japanese. */
+export function hasReadings(language: LanguagePack): boolean {
+  for (const entry of language.entries.values()) if (entry.reading) return true;
+  return false;
+}
+
 export const PACKS = {
   'en-es': pack('en-es', 'English → Spanish', 'es', ENGLISH_WORD, enEs as Entry[]),
   'en-ja': pack('en-ja', 'English → Japanese', 'ja', ENGLISH_WORD, enJa as Entry[]),
