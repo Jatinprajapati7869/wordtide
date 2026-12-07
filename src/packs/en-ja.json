@@ -823,7 +823,7 @@
 {
 "source": "truck",
 "target": "トラック",
-"level": 1
+"level": 2
 },
 {
 "source": "beer",
@@ -1635,13 +1635,13 @@
 "source": "toilet",
 "target": "お手洗い",
 "reading": "おてあらい",
-"level": 2
+"level": 3
 },
 {
 "source": "event",
 "target": "行事",
 "reading": "ぎょうじ",
-"level": 2
+"level": 3
 },
 {
 "source": "fortune",
@@ -2980,31 +2980,31 @@
 "source": "peaceful",
 "target": "安らか",
 "reading": "やすらか",
-"level": 3
+"level": 4
 },
 {
 "source": "elephant",
 "target": "象",
 "reading": "ぞう",
-"level": 3
+"level": 4
 },
 {
 "source": "opera",
 "target": "歌劇",
 "reading": "かげき",
-"level": 3
+"level": 4
 },
 {
 "source": "objection",
 "target": "異議",
 "reading": "いぎ",
-"level": 3
+"level": 4
 },
 {
 "source": "resistance",
 "target": "抵抗",
 "reading": "ていこう",
-"level": 3
+"level": 4
 },
 {
 "source": "eternal",
@@ -3166,8 +3166,8 @@
 },
 {
 "source": "structure",
-"target": "建造物",
-"reading": "けんぞうぶつ",
+"target": "構造",
+"reading": "こうぞう",
 "level": 4
 },
 {
@@ -3190,8 +3190,7 @@
 },
 {
 "source": "injury",
-"target": "傷害",
-"reading": "しょうがい",
+"target": "けが",
 "level": 4
 },
 {
@@ -3407,8 +3406,8 @@
 },
 {
 "source": "tool",
-"target": "具",
-"reading": "ぐ",
+"target": "道具",
+"reading": "どうぐ",
 "level": 4
 },
 {
@@ -3731,8 +3730,7 @@
 },
 {
 "source": "medal",
-"target": "賞牌",
-"reading": "しょうはい",
+"target": "メダル",
 "level": 4
 },
 {
@@ -3849,8 +3847,7 @@
 },
 {
 "source": "cruise",
-"target": "航行",
-"reading": "こうこう",
+"target": "クルーズ",
 "level": 4
 },
 {
@@ -3867,12 +3864,6 @@
 "source": "cargo",
 "target": "貨物",
 "reading": "かもつ",
-"level": 4
-},
-{
-"source": "kindness",
-"target": "好意",
-"reading": "こうい",
 "level": 4
 },
 {
@@ -3991,8 +3982,8 @@
 },
 {
 "source": "execution",
-"target": "処刑",
-"reading": "しょけい",
+"target": "実行",
+"reading": "じっこう",
 "level": 4
 },
 {
@@ -4020,8 +4011,8 @@
 },
 {
 "source": "strict",
-"target": "厳密",
-"reading": "げんみつ",
+"target": "厳格",
+"reading": "げんかく",
 "level": 4
 },
 {
@@ -4246,13 +4237,7 @@
 },
 {
 "source": "password",
-"target": "合言葉",
-"reading": "あいことば",
-"level": 4
-},
-{
-"source": "almighty",
-"target": "オールマイティ",
+"target": "パスワード",
 "level": 4
 },
 {
@@ -4309,8 +4294,7 @@
 },
 {
 "source": "label",
-"target": "荷札",
-"reading": "にふだ",
+"target": "ラベル",
 "level": 4
 },
 {
@@ -4479,8 +4463,7 @@
 },
 {
 "source": "receipt",
-"target": "受領",
-"reading": "じゅりょう",
+"target": "レシート",
 "level": 4
 },
 {
@@ -4511,12 +4494,6 @@
 "source": "mutual",
 "target": "相互",
 "reading": "そうご",
-"level": 4
-},
-{
-"source": "offensive",
-"target": "攻勢",
-"reading": "こうせい",
 "level": 4
 },
 {
@@ -4551,8 +4528,8 @@
 },
 {
 "source": "portrait",
-"target": "似顔",
-"reading": "にがお",
+"target": "似顔絵",
+"reading": "にがおえ",
 "level": 4
 },
 {
@@ -4647,8 +4624,7 @@
 },
 {
 "source": "fiction",
-"target": "虚構",
-"reading": "きょこう",
+"target": "フィクション",
 "level": 4
 },
 {
@@ -4859,36 +4835,36 @@
 "source": "fabric",
 "target": "布地",
 "reading": "ぬのじ",
-"level": 4
+"level": 5
 },
 {
 "source": "accountant",
 "target": "会計士",
 "reading": "かいけいし",
-"level": 4
+"level": 5
 },
 {
 "source": "unnecessary",
 "target": "不要",
 "reading": "ふよう",
-"level": 4
+"level": 5
 },
 {
 "source": "stadium",
 "target": "競技場",
 "reading": "きょうぎじょう",
-"level": 4
+"level": 5
 },
 {
 "source": "rum",
 "target": "ラム",
-"level": 4
+"level": 5
 },
 {
 "source": "maintenance",
 "target": "保守",
 "reading": "ほしゅ",
-"level": 4
+"level": 5
 },
 {
 "source": "variety",
@@ -4939,8 +4915,8 @@
 },
 {
 "source": "frequency",
-"target": "周波数",
-"reading": "しゅうはすう",
+"target": "頻度",
+"reading": "ひんど",
 "level": 5
 },
 {
@@ -5079,12 +5055,6 @@
 "source": "detention",
 "target": "拘置",
 "reading": "こうち",
-"level": 5
-},
-{
-"source": "breakdown",
-"target": "決裂",
-"reading": "けつれつ",
 "level": 5
 },
 {
@@ -5344,12 +5314,6 @@
 "level": 5
 },
 {
-"source": "attraction",
-"target": "誘致",
-"reading": "ゆうち",
-"level": 5
-},
-{
 "source": "peach",
 "target": "桃",
 "reading": "もも",
@@ -5359,12 +5323,6 @@
 "source": "democratic",
 "target": "民主的",
 "reading": "みんしゅてき",
-"level": 5
-},
-{
-"source": "fury",
-"target": "猛威",
-"reading": "もうい",
 "level": 5
 },
 {
@@ -5397,13 +5355,7 @@
 },
 {
 "source": "ferry",
-"target": "渡し",
-"reading": "わたし",
-"level": 5
-},
-{
-"source": "urban",
-"target": "アーバン",
+"target": "フェリー",
 "level": 5
 },
 {
@@ -5444,11 +5396,6 @@
 {
 "source": "bunker",
 "target": "バンカー",
-"level": 5
-},
-{
-"source": "camel",
-"target": "キャメル",
 "level": 5
 },
 {
@@ -6039,11 +5986,6 @@
 "level": 5
 },
 {
-"source": "monthly",
-"target": "マンスリー",
-"level": 5
-},
-{
 "source": "slot",
 "target": "スロット",
 "level": 5
@@ -6426,12 +6368,6 @@
 "level": 5
 },
 {
-"source": "automobile",
-"target": "四輪車",
-"reading": "よんりんしゃ",
-"level": 5
-},
-{
 "source": "successor",
 "target": "後任",
 "reading": "こうにん",
@@ -6681,8 +6617,7 @@
 },
 {
 "source": "dilemma",
-"target": "窮地",
-"reading": "きゅうち",
+"target": "ジレンマ",
 "level": 5
 },
 {
@@ -6698,8 +6633,8 @@
 },
 {
 "source": "commerce",
-"target": "通商",
-"reading": "つうしょう",
+"target": "商業",
+"reading": "しょうぎょう",
 "level": 5
 },
 {
@@ -6740,12 +6675,6 @@
 "source": "acceptance",
 "target": "受諾",
 "reading": "じゅだく",
-"level": 5
-},
-{
-"source": "instruction",
-"target": "訓示",
-"reading": "くんじ",
 "level": 5
 },
 {
@@ -6790,8 +6719,8 @@
 },
 {
 "source": "communism",
-"target": "共産",
-"reading": "きょうさん",
+"target": "共産主義",
+"reading": "きょうさんしゅぎ",
 "level": 5
 },
 {
@@ -6857,8 +6786,8 @@
 },
 {
 "source": "conquest",
-"target": "制覇",
-"reading": "せいは",
+"target": "征服",
+"reading": "せいふく",
 "level": 5
 },
 {
@@ -6868,8 +6797,7 @@
 },
 {
 "source": "minority",
-"target": "未成年",
-"reading": "みせいねん",
+"target": "マイノリティー",
 "level": 5
 },
 {
@@ -6908,8 +6836,7 @@
 },
 {
 "source": "hostel",
-"target": "寮",
-"reading": "りょう",
+"target": "ホステル",
 "level": 5
 },
 {
@@ -7028,8 +6955,8 @@
 },
 {
 "source": "distinction",
-"target": "差別",
-"reading": "さべつ",
+"target": "区別",
+"reading": "くべつ",
 "level": 5
 },
 {
@@ -7068,8 +6995,8 @@
 },
 {
 "source": "rotation",
-"target": "回り",
-"reading": "まわり",
+"target": "回転",
+"reading": "かいてん",
 "level": 5
 },
 {
@@ -7143,11 +7070,6 @@
 {
 "source": "harp",
 "target": "ハープ",
-"level": 5
-},
-{
-"source": "margin",
-"target": "マージン",
 "level": 5
 },
 {
@@ -7276,7 +7198,7 @@
 {
 "source": "gram",
 "target": "グラム",
-"level": 5
+"level": 6
 },
 {
 "source": "organism",
@@ -7308,8 +7230,8 @@
 },
 {
 "source": "sect",
-"target": "宗",
-"reading": "しゅう",
+"target": "宗派",
+"reading": "しゅうは",
 "level": 6
 },
 {
@@ -7376,8 +7298,8 @@
 },
 {
 "source": "correspondence",
-"target": "対応",
-"reading": "たいおう",
+"target": "文通",
+"reading": "ぶんつう",
 "level": 6
 },
 {
@@ -7558,12 +7480,6 @@
 {
 "source": "simulation",
 "target": "シミュレーション",
-"level": 6
-},
-{
-"source": "erection",
-"target": "勃起",
-"reading": "ぼっき",
 "level": 6
 },
 {
@@ -7778,8 +7694,8 @@
 },
 {
 "source": "projection",
-"target": "突出",
-"reading": "とっしゅつ",
+"target": "投影",
+"reading": "とうえい",
 "level": 6
 },
 {
@@ -7831,8 +7747,8 @@
 },
 {
 "source": "restoration",
-"target": "還元",
-"reading": "かんげん",
+"target": "修復",
+"reading": "しゅうふく",
 "level": 6
 },
 {
@@ -7891,14 +7807,13 @@
 },
 {
 "source": "rehabilitation",
-"target": "復権",
-"reading": "ふっけん",
+"target": "リハビリテーション",
 "level": 6
 },
 {
 "source": "imitation",
-"target": "模擬",
-"reading": "もぎ",
+"target": "模倣",
+"reading": "もほう",
 "level": 6
 },
 {
@@ -7938,8 +7853,8 @@
 },
 {
 "source": "interruption",
-"target": "中止",
-"reading": "ちゅうし",
+"target": "中断",
+"reading": "ちゅうだん",
 "level": 6
 },
 {
@@ -7957,12 +7872,6 @@
 "source": "legislation",
 "target": "法制",
 "reading": "ほうせい",
-"level": 6
-},
-{
-"source": "discomfort",
-"target": "不自由",
-"reading": "ふじゆう",
 "level": 6
 },
 {
@@ -8079,11 +7988,6 @@
 "source": "tortoise",
 "target": "亀",
 "reading": "かめ",
-"level": 6
-},
-{
-"source": "magnitude",
-"target": "マグニチュード",
 "level": 6
 },
 {
@@ -8266,8 +8170,8 @@
 },
 {
 "source": "elegance",
-"target": "伊達",
-"reading": "だて",
+"target": "品",
+"reading": "ひん",
 "level": 6
 },
 {
@@ -8284,12 +8188,6 @@
 {
 "source": "pavilion",
 "target": "パビリオン",
-"level": 6
-},
-{
-"source": "pretext",
-"target": "曰く",
-"reading": "いわく",
 "level": 6
 },
 {
@@ -8481,8 +8379,8 @@
 },
 {
 "source": "nucleus",
-"target": "中堅",
-"reading": "ちゅうけん",
+"target": "原子核",
+"reading": "げんしかく",
 "level": 6
 },
 {
@@ -8545,8 +8443,8 @@
 },
 {
 "source": "envoy",
-"target": "公使",
-"reading": "こうし",
+"target": "使節",
+"reading": "しせつ",
 "level": 6
 },
 {
@@ -8604,12 +8502,6 @@
 "source": "complexity",
 "target": "複雑さ",
 "reading": "ふくざつさ",
-"level": 6
-},
-{
-"source": "fidelity",
-"target": "操",
-"reading": "みさお",
 "level": 6
 },
 {
@@ -8835,12 +8727,6 @@
 "level": 6
 },
 {
-"source": "realization",
-"target": "換金",
-"reading": "かんきん",
-"level": 6
-},
-{
 "source": "tolerant",
 "target": "寛大",
 "reading": "かんだい",
@@ -9023,7 +8909,7 @@
 },
 {
 "source": "loudspeaker",
-"target": "ラウドスピーカー",
+"target": "スピーカー",
 "level": 6
 },
 {
@@ -9121,12 +9007,6 @@
 "source": "excursion",
 "target": "修学旅行",
 "reading": "しゅうがくりょこう",
-"level": 6
-},
-{
-"source": "feces",
-"target": "大便",
-"reading": "だいべん",
 "level": 6
 },
 {
@@ -9452,8 +9332,8 @@
 },
 {
 "source": "physiology",
-"target": "生理",
-"reading": "せいり",
+"target": "生理学",
+"reading": "せいりがく",
 "level": 6
 },
 {
@@ -9642,12 +9522,6 @@
 "source": "equilibrium",
 "target": "兼ね合い",
 "reading": "かねあい",
-"level": 6
-},
-{
-"source": "yearly",
-"target": "年商",
-"reading": "ねんしょう",
 "level": 6
 },
 {
@@ -10122,8 +9996,7 @@
 },
 {
 "source": "percussion",
-"target": "打診",
-"reading": "だしん",
+"target": "パーカッション",
 "level": 6
 },
 {

@@ -17,11 +17,12 @@
     "build:pack": "python3 scripts/build_pack.py",
     "build:pack:fr": "python3 scripts/build_pack_fr.py",
     "build:icons": "node scripts/render_icons.mjs",
-    "build:pack:ja": "python3 scripts/build_pack_ja.py"
+    "build:pack:ja": "python3 scripts/build_pack_ja.py",
+    "build:pack:de": "python3 scripts/build_pack_de.py"
   },
   "devDependencies": {
     "jsdom": "^31.0.1",
-    "playwright": "^1.65.1",
+    "playwright": "^1.65.2",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2",
     "wxt": "^0.21.5"

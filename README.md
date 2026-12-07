@@ -12,24 +12,25 @@ Swap a few words on the pages you already read into the language you're learning
 > **Demo GIF goes here.** Record one with `npm run dev`, a real article, and a click on a swapped word.
 
 > **Test version.** This is a one-week experiment to find out whether people keep it switched on.
-> It ships English → Spanish, English → French and English → Japanese, the word lists have rough edges, and nothing is on a store yet.
+> It ships English → Spanish, English → French, English → Japanese and English → German, the word lists have rough edges, and nothing is on a store yet.
 
 ## What it does
 
 You read an English page as usual. wordtide swaps a handful of words for the language you
 picked, right inside the sentence: "My **padre** told a story about his first job." In
-Japanese it is "My **父親** told a story...", and the card shows the reading (ちちおや).
+Japanese it is "My **父親** told a story...", and the card shows the reading (ちちおや). Turn on Furigana in the popup to show that reading above the word.
 
 - Hover a swapped word to see the English.
 - Click it to see the word, its kana reading for Japanese, and the English. Mark it **I know it** (it stops swapping, on every site) or **Still learning** (it keeps showing, in amber).
-- Everything runs in your browser. No API key, no sign-in, no network calls. Your marks stay in `chrome.storage.local`.
+- Everything runs in your browser. No API key and no wordtide account. The extension makes no network calls of its own. Word marks stay in this browser (`storage.local`). Settings do too, unless you turn on sync, which copies them through your browser's own account.
 
 The popup has a language picker, an on/off switch, a per-site switch, your level (kept separately for each language), how many words to swap
-per page, and how many words you know and are learning.
+per page, how many words you know and are learning, and, for Japanese, a switch for furigana. For Spanish it also lets you choose Spain or Latin America. A few everyday words
+then change (computer is ordenador or computadora). Your word marks stay on the English word.
 
 ## How the levels work
 
-The Spanish list has about 3,800 words, grouped into six levels by how common they are in English. The French list has 4,000 nouns and adjectives in those same six levels. The Japanese list has about 1,900 of the same words as the Spanish list, grouped the same way, in the same proportions. The examples are for Spanish:
+The Spanish list has about 3,800 words, grouped into six levels by how common they are in English. The French and German lists each have 4,000 nouns and adjectives in those same bands. The Japanese list has about 1,900 of the Spanish list's words, grouped the same way, in the same proportions. The examples are for Spanish:
 
 | Level | Words | Examples |
 | --- | --- | --- |
@@ -81,8 +82,8 @@ The code is MIT (see `LICENSE`). The word lists in `src/packs/` are CC BY-SA 4.0
 is built by `scripts/build_pack.py` from [FrequencyWords](https://github.com/hermitdave/FrequencyWords)
 (OpenSubtitles frequencies, English and Spanish) and [WikDict](https://www.wikdict.com/) (Wiktionary translations).
 The French list is built by `scripts/build_pack_fr.py` from the same projects (English and French
-frequencies, and WikDict en-fr / fr-en).
-The Japanese list is built by `scripts/build_pack_ja.py` from [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project)
+frequencies, and WikDict en-fr / fr-en). The German list is built by `scripts/build_pack_de.py` from the same FrequencyWords project (English and German)
+and WikDict (English to German). The Japanese list is built by `scripts/build_pack_ja.py` from [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project)
 (© the Electronic Dictionary Research and Development Group, CC BY-SA 4.0).
 See `NOTICE` for attribution and what was changed. To rebuild them:
 
@@ -101,7 +102,17 @@ npm run build:pack:fr -- en_50k.txt en-fr.sqlite3 fr-en.sqlite3 fr_50k.txt
 # Japanese reads the Spanish list for its English words, so build that first
 curl -LO https://www.edrdg.org/pub/Nihongo/JMdict_e.gz && gunzip JMdict_e.gz
 npm run build:pack:ja -- JMdict_e
+
+# German
+curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/de/de_50k.txt
+curl -LO https://download.wikdict.com/dictionaries/sqlite/2/en-de.sqlite3
+curl -LO https://download.wikdict.com/dictionaries/sqlite/2/de-en.sqlite3
+npm run build:pack:de -- en_50k.txt en-de.sqlite3 de-en.sqlite3 de_50k.txt
 ```
+
+## Store listing
+
+Text for the Chrome Web Store and Firefox Add-ons, including each permission and the privacy statement, is in [docs/store-listing.md](docs/store-listing.md).
 
 ## Roadmap
 
@@ -117,7 +128,9 @@ Bug reports, bad-swap reports and language packs are welcome. See [CONTRIBUTING.
 ## Known rough edges
 
 - One meaning per word. Words with several common meanings ("staff", "feel", "nut") are left out, but a few that remain can still be off for the sentence.
+- Latin America is one choice. Words that split further inside it (cake, apartment, banana, and others) stay as the list has them. A few of the Latin America words are the widespread one, not every country's.
 - French, like Spanish, shows the dictionary word only. Articles and gender agreement are left for later.
-- Japanese is nouns and adjectives only, and some picks are the formal word rather than the everyday one. Furigana is on the card, not over the word on the page.
+- Japanese is nouns and adjectives only, and some picks are the formal word rather than the everyday one. The card always shows the kana reading. Furigana above the word stays off until you turn it on in the popup.
+- German nouns are shown without their article, so the gender is not on the page ("Haus", not "das Haus"). Compounds stay one word ("Handschuh"). Verbs, including separable verbs, are left out.
 - Only exact word forms swap: "house" does, "houses" doesn't.
 - The frequency list comes from film subtitles, so it leans conversational.

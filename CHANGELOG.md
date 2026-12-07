@@ -9,6 +9,12 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - English to French word list of 4,000 nouns and adjectives from FrequencyWords and WikDict. The swap is the bare word, without an article or gender agreement.
+- English to German word list of 4,000 nouns and adjectives, in the same six frequency levels as Spanish. Nouns are shown bare and capitalised ("Haus", not "das Haus").
+- Optional sync of language, level, words per page, the on/off switch, turned-off sites, the Spanish variety and furigana across browsers, through the browser's own account. Off unless you turn it on. Word marks stay on this browser.
+- Swaps inside open shadow roots and same-origin frames, sharing one page of spacing and one cap. Closed shadow roots and cross-origin frames are left alone.
+- A Spanish variety in the popup and on the settings page: Spain or Latin America. Words that differ (such as computer, car and potato) follow the one you pick, and the page is tagged `es-ES` or `es-419`. Until you pick, the word list stays as it was. Word marks stay on the English word.
+- Furigana above Japanese words, turned on from the popup. The page updates without a reload.
+- Search on the settings page. It filters Known and Still learning as you type, and the counts match what is on screen.
 - English to Japanese word list of about 1,900 nouns and adjectives from JMdict, with the kana reading on the card.
 - Language picker in the popup. Each language keeps its own level and word marks.
 - A line in the popup linking to the data sources and their licenses.
@@ -18,11 +24,13 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The Spanish word for toilet is now inodoro. retrete is old-fashioned in Spain and in Latin America.
 - Turning off a site now also turns it off on its subdomains.
 - Single-page apps keep getting swaps as you move between views. Before, a page's swaps were used up after a few views and never came back.
 - Text a page changes in place, such as a headline or a counter, is now swapped. Changes are gathered and handled together, so a page that updates constantly costs one pass.
 - An error while swapping can no longer reach the page. After repeated errors wordtide stops on that page.
 - The English to Spanish word list now leaves out words whose meaning depends on the sentence ("staff", "feel", "nut"), picks the most common Spanish word, and drops names and adult terms.
+- The English to Japanese list, levels 4 to 6, replaces clearly wrong or unnatural matches (for example "tool" is 道具, "distinction" is 区別, "physiology" is 生理学) and drops words whose only match was a different sense or an adult term.
 
 ## [0.1.0] - 2026-11-28
 

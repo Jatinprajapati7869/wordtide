@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Embedded readers</title>
+<style>body { font: 19px/1.6 Georgia, serif; max-width: 680px; margin: 40px auto; } iframe { width: 100%; height: 180px; border: 1px solid #ccc; }</style>
+</head>
+<body>
+  <h1>Embedded readers</h1>
+  <div id="open-host"></div>
+  <p>Outside, the river was quiet.</p>
+  <div id="closed-host"></div>
+  <iframe id="same" name="same" title="Same origin" src="/frame.html"></iframe>
+  <iframe id="cross" name="cross" title="Cross origin" src="__CROSS_SRC__"></iframe>
+  <script>
+    const open = document.getElementById('open-host').attachShadow({ mode: 'open' });
+    open.innerHTML = '<p>My father read a book beside the river.</p><code>const house = 1</code><input id="shadow-input" value="house and garden"><div id="shadow-edit" contenteditable="true">house</div>';
+    const closed = document.getElementById('closed-host').attachShadow({ mode: 'closed' });
+    closed.innerHTML = '<p id="closed-text">The dog slept in the house.</p>';
+    window.__closedRoot = closed;
+  </script>
+</body>
+</html>
