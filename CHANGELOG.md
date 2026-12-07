@@ -8,6 +8,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Regular Spanish noun plurals. "houses" becomes "casas", and marking it marks "house". Irregulars, verbs, and the other languages stay as they are.
 - English to French word list of 4,000 nouns and adjectives from FrequencyWords and WikDict. The swap is the bare word, without an article or gender agreement.
 - English to German word list of 4,000 nouns and adjectives, in the same six frequency levels as Spanish. Nouns are shown bare and capitalised ("Haus", not "das Haus").
 - Optional sync of language, level, words per page, the on/off switch, turned-off sites, the Spanish variety and furigana across browsers, through the browser's own account. Off unless you turn it on. Word marks stay on this browser.

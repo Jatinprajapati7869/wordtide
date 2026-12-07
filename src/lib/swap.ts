@@ -72,7 +72,8 @@ export function createPlanner(
       const entry = resolved?.entry;
       if (!entry || !isEligible(entry, options.level, options.progress)) continue;
       const form = regionalForm(pack, entry, options.variant);
-      const shown = matchCase(word, form.target, isSentenceStart(text, start));
+      const target = resolved.plural ? pluralizeSpanish(form.target) : form.target;
+      const shown = matchCase(word, target, isSentenceStart(text, start));
       if (shown === null) continue;
       const learning = options.progress[entry.source] === 'learning';
       swaps.push({ start, end: start + word.length, original: word, shown, entry, learning, lang: form.lang });

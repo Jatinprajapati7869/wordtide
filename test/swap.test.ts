@@ -125,6 +125,18 @@ describe('createPlanner', () => {
     expect(plan('latam')('the computer').map((s) => [s.shown, s.lang, s.entry.source])).toEqual([['computadora', 'es-419', 'computer']]);
     expect(plan('es')('the house').map((s) => [s.shown, s.lang])).toEqual([['casa', 'es-ES']]);
     expect(plan('latam')('the house').map((s) => s.shown)).toEqual(['casa']);
+    const noun = { ...regional, partOfSpeech: 'noun' as const };
+    const pluralPack: LanguagePack = { ...pack, entries: new Map([[noun.source, noun]]) };
+    const plural = (variant?: SpanishVariant) =>
+      createPlanner(pluralPack, { level: 1, progress: {}, density: 'high', variant })('computers').map((s) => [s.shown, s.lang, s.entry.source]);
+    expect(plural('es')).toEqual([['ordenadores', 'es-ES', 'computer']]);
+    expect(plural('latam')).toEqual([['computadoras', 'es-419', 'computer']]);
+  });
+
+  it('does not apply Spanish plural rules to the other languages', () => {
+    expect(createPlanner(PACKS['en-fr'], { level: 1, progress: {}, density: 'high' })('houses')).toEqual([]);
+    expect(createPlanner(PACKS['en-de'], { level: 1, progress: {}, density: 'high' })('houses')).toEqual([]);
+    expect(createPlanner(PACKS['en-ja'], { level: 1, progress: {}, density: 'high' })('houses')).toEqual([]);
   });
 
   it('keeps a mark on the English word when the variety changes', () => {

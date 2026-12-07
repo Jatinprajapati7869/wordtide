@@ -29,12 +29,12 @@ Your level moves up when at least 10 of the words you marked at that level are k
 
 Words at your level can swap, and so can words you marked as still learning. "A few", "Some", and "Lots" leave about 40, 20, and 10 words between swaps, and stop at 15, 30, and 60 swaps on a page. Code, form fields, editors, and buttons are skipped.
 
-English to Spanish, English to French, English to Japanese, and English to German. One meaning per word, so a swap can be off for the sentence. Only the exact word swaps: "house" does, "houses" does not. French, Japanese, and German are nouns and adjectives. French and German nouns are shown without an article, so gender is not on the page. German compounds stay one word, and German verbs, including separable verbs, are left out. The six levels are frequency bands. They are not CEFR or JLPT levels. Words that are not in the list stay as they are.
+English to Spanish, English to French, English to Japanese, and English to German. One meaning per word, so a swap can be off for the sentence. A regular Spanish noun plural swaps too: "house" becomes "casa" and "houses" becomes "casas". Irregular plurals, verbs, and the other languages stay exact. French, Japanese, and German are nouns and adjectives. French and German nouns are shown without an article, so gender is not on the page. German compounds stay one word, and German verbs, including separable verbs, are left out. The six levels are frequency bands. They are not CEFR or JLPT levels. Words that are not in the list stay as they are.
 
 No wordtide account and no analytics. The extension makes no network requests of its own. Settings and word marks stay on your device. You can turn on sync so language, level, words per page, the on/off switch, turned-off sites, the Spanish variety and furigana follow you through your own browser account. Sync is off until you turn it on, and word marks are not copied. The word lists ship inside the extension. The code is MIT. The lists are CC BY-SA 4.0, from FrequencyWords, WikDict, and JMdict. Attribution: https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE
 ```
 
-2,639 characters, under both limits.
+2,735 characters, under both limits.
 
 ## Permissions
 

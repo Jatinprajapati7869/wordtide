@@ -132,5 +132,5 @@ Bug reports, bad-swap reports and language packs are welcome. See [CONTRIBUTING.
 - French, like Spanish, shows the dictionary word only. Articles and gender agreement are left for later.
 - Japanese is nouns and adjectives only, and some picks are the formal word rather than the everyday one. The card always shows the kana reading. Furigana above the word stays off until you turn it on in the popup.
 - German nouns are shown without their article, so the gender is not on the page ("Haus", not "das Haus"). Compounds stay one word ("Handschuh"). Verbs, including separable verbs, are left out.
-- Only exact word forms swap: "house" does, "houses" doesn't.
+- Regular Spanish noun plurals swap ("houses" becomes "casas"). Irregular plurals, verbs, and the other languages stay exact: "children" does not swap.
 - The frequency list comes from film subtitles, so it leans conversational.
