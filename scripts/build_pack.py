@@ -6,6 +6,7 @@ Sources (all CC BY-SA 4.0, see NOTICE):
 
 Usage: python3 scripts/build_pack.py <en_50k.txt> <en-es.sqlite3> <es-en.sqlite3> <es_50k.txt>
 Download the sqlite files from https://download.wikdict.com/dictionaries/sqlite/2/
+Regional words come from scripts/en-es-variants.json and must already be WikDict translations.
 """
 import json, os, re, sqlite3, sys
 from collections import defaultdict
@@ -17,6 +18,8 @@ MIN_COVERAGE = 0.5  # share of the word's senses the chosen Spanish word must fi
 MAX_ES_RANK = 50000  # the Spanish word must be common, or learners will not meet it again
 SYNONYM_SHARE = 0.6  # a Spanish word within this share of the best vote can win on frequency
 OVERRIDES = os.path.join(os.path.dirname(__file__), "en-es-overrides.json")
+VARIANTS = os.path.join(os.path.dirname(__file__), "en-es-variants.json")
+VARIANT_KEYS = ("es", "latam")
 # Senses WikDict marks as slang, vulgar and so on never decide a word's meaning.
 MINOR_SENSE = re.compile(
     r"^\(?(slang|vulgar|obsolete|archaic|dated|rare|derogatory|offensive|euphemistic|colloquial|informal|pejorative|figurative)\b",
@@ -89,6 +92,15 @@ def best_translation(db, back, spanish_rank, word):
     return (target, pos.lower()) if covered >= MIN_COVERAGE * total else None
 
 
+def listed_translations(db, word):
+    """Every Spanish word WikDict lists for an English word, before any frequency filter."""
+    return {
+        t.strip()
+        for (trans,) in db.execute("SELECT trans_list FROM translation WHERE written_rep = ?", (word,))
+        for t in trans.split(" | ")
+    }
+
+
 def apply_overrides(db, word, target, overrides):
     """Hand-reviewed fixes. A fix must be a translation WikDict already lists for the word."""
     if word in overrides["drop"]:
@@ -96,14 +108,46 @@ def apply_overrides(db, word, target, overrides):
     fix = overrides["fix"].get(word)
     if fix is None:
         return target
-    listed = {
-        t.strip()
-        for (trans,) in db.execute("SELECT trans_list FROM translation WHERE written_rep = ?", (word,))
-        for t in trans.split(" | ")
-    }
-    if fix not in listed:
+    if fix not in listed_translations(db, word):
         sys.exit(f"override {word} -> {fix}: not a WikDict translation")
     return fix
+
+
+def load_variants(path):
+    """Spain (`es`) and Latin America (`latam`) for words that differ. Keys starting with _ are notes."""
+    raw = json.load(open(path, encoding="utf-8"))
+    variants = {}
+    for word, spec in raw.items():
+        if word.startswith("_"):
+            continue
+        if not isinstance(spec, dict) or set(spec) != set(VARIANT_KEYS):
+            sys.exit(f"variant {word}: need both es and latam")
+        chosen = {}
+        for region in VARIANT_KEYS:
+            text = spec[region]
+            if not isinstance(text, str) or not TARGET.match(text):
+                sys.exit(f"variant {word} {region} -> {text!r}: not a single Spanish word")
+            chosen[region] = text
+        variants[word] = chosen
+    return variants
+
+
+def attach_variants(db, entries, variants):
+    """Add reviewed regional words. Fails when one is not in the pack, or not a WikDict translation."""
+    by_source = {entry["source"] for entry in entries}
+    missing = sorted(set(variants) - by_source)
+    if missing:
+        sys.exit("variants not in the pack: " + ", ".join(missing))
+    for word, spec in variants.items():
+        listed = listed_translations(db, word)
+        for region, text in spec.items():
+            if text not in listed:
+                sys.exit(f"variant {word} {region} -> {text}: not a WikDict translation")
+    out = []
+    for entry in entries:
+        spec = variants.get(entry["source"])
+        out.append({**entry, "variants": spec} if spec else entry)
+    return out
 
 
 def open_indexed(path):
@@ -114,7 +158,7 @@ def open_indexed(path):
     return db
 
 
-def main(freq_path, db_path, back_path, spanish_path):
+def main(freq_path, db_path, back_path, spanish_path, out_path="src/packs/en-es.json"):
     db, back = open_indexed(db_path), open_indexed(back_path)
     overrides = json.load(open(OVERRIDES, encoding="utf-8"))
     spanish_rank = {}
@@ -142,8 +186,9 @@ def main(freq_path, db_path, back_path, spanish_path):
             entry["partOfSpeech"] = part_of_speech
             out.append(entry)
         i += size
-    json.dump(out, open("src/packs/en-es.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-    print(f"wrote {len(out)} entries")
+    out = attach_variants(db, out, load_variants(VARIANTS))
+    json.dump(out, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    print(f"wrote {len(out)} entries, {sum('variants' in entry for entry in out)} with a regional variant")
 
 
 if __name__ == "__main__":

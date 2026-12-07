@@ -1,0 +1,35 @@
+import type { Progress, WordState } from '@/lib/swap';
+
+/** Alphabetical words in one list. An empty search shows the whole list; otherwise only words that contain what was typed. */
+export function matchingWords(progress: Progress, state: WordState, query: string): string[] {
+  const q = query.trim().toLowerCase();
+  return Object.entries(progress)
+    .filter(([, wordState]) => wordState === state)
+    .map(([word]) => word)
+    .filter((word) => word.toLowerCase().includes(q))
+    .sort();
+}
+
+function wordChip(word: string, onTakeBack: (word: string) => void): HTMLLIElement {
+  const li = document.createElement('li');
+  const button = Object.assign(document.createElement('button'), {
+    type: 'button',
+    textContent: word,
+    title: `Take back the mark on “${word}”`,
+  });
+  button.onclick = () => onTakeBack(word);
+  li.append(button);
+  return li;
+}
+
+/** Repaint Known and Still learning so each count and list is only the words the search is showing. */
+export function renderMarkedWords(root: ParentNode, progress: Progress, query: string, onTakeBack: (word: string) => void): void {
+  for (const state of ['known', 'learning'] as const) {
+    const words = matchingWords(progress, state, query);
+    const count = root.querySelector(`#${state}-count`);
+    const list = root.querySelector(`#${state}`);
+    if (!(count instanceof HTMLElement) || !(list instanceof HTMLElement)) throw new Error(`the ${state} list is missing from the settings page`);
+    count.textContent = String(words.length);
+    list.replaceChildren(...words.map((word) => wordChip(word, onTakeBack)));
+  }
+}

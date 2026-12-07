@@ -1,9 +1,10 @@
+import enDe from '../packs/en-de.json';
 import enEs from '../packs/en-es.json';
+import enFr from '../packs/en-fr.json';
 import enJa from '../packs/en-ja.json';
+import { type Level, type PackId, type SpanishVariant } from './pack-ids';
 
-/** Levels are frequency bands: 1 holds the most common words, 6 the rarest. */
-export const LEVELS = [1, 2, 3, 4, 5, 6] as const;
-export type Level = (typeof LEVELS)[number];
+export { isSpanishVariant, LEVELS, type Level, type PackId, type SpanishVariant } from './pack-ids';
 
 export interface Entry {
   /** Lowercase word as it appears on pages in the pack's source language. */
@@ -15,6 +16,8 @@ export interface Entry {
   partOfSpeech?: 'noun' | 'verb' | 'adjective' | 'other';
   /** How to read `target` aloud, for scripts that need it (kana for Japanese). Absent when the target is already how it sounds. */
   reading?: string;
+  /** Regional Spanish words. `target` stays the default when the reader has not chosen a variety. */
+  variants?: Record<SpanishVariant, string>;
 }
 
 export interface LanguagePack {
@@ -33,9 +36,15 @@ function pack(id: string, label: string, targetLang: string, wordPattern: RegExp
   return { id, label, targetLang, wordPattern, entries: new Map(entries.map((e) => [e.source, e])) };
 }
 
+/** True when at least one word carries a reading, such as kana for Japanese. */
+export function hasReadings(language: LanguagePack): boolean {
+  for (const entry of language.entries.values()) if (entry.reading) return true;
+  return false;
+}
+
 export const PACKS = {
   'en-es': pack('en-es', 'English → Spanish', 'es', ENGLISH_WORD, enEs as Entry[]),
+  'en-fr': pack('en-fr', 'English → French', 'fr', ENGLISH_WORD, enFr as Entry[]),
   'en-ja': pack('en-ja', 'English → Japanese', 'ja', ENGLISH_WORD, enJa as Entry[]),
-} satisfies Record<string, LanguagePack>;
-
-export type PackId = keyof typeof PACKS;
+  'en-de': pack('en-de', 'English → German', 'de', ENGLISH_WORD, enDe as Entry[]),
+} satisfies Record<PackId, LanguagePack>;

@@ -85,7 +85,10 @@
 "source": "car",
 "target": "coche",
 "level": 1,
-"partOfSpeech": "noun"
+"variants": {
+"es": "coche",
+"latam": "carro"
+}
 },
 {
 "source": "woman",
@@ -783,7 +786,11 @@
 {
 "source": "angry",
 "target": "enojado",
-"level": 1
+"level": 1,
+"variants": {
+"es": "enfadado",
+"latam": "enojado"
+}
 },
 {
 "source": "soul",
@@ -1031,7 +1038,11 @@
 {
 "source": "computer",
 "target": "computadora",
-"level": 1
+"level": 1,
+"variants": {
+"es": "ordenador",
+"latam": "computadora"
+}
 },
 {
 "source": "river",
@@ -1873,7 +1884,11 @@
 {
 "source": "competition",
 "target": "competición",
-"level": 2
+"level": 2,
+"variants": {
+"es": "competición",
+"latam": "competencia"
+}
 },
 {
 "source": "plant",
@@ -1892,7 +1907,7 @@
 },
 {
 "source": "toilet",
-"target": "retrete",
+"target": "inodoro",
 "level": 2
 },
 {
@@ -2813,7 +2828,11 @@
 {
 "source": "wallet",
 "target": "cartera",
-"level": 2
+"level": 2,
+"variants": {
+"es": "cartera",
+"latam": "billetera"
+}
 },
 {
 "source": "reaction",
@@ -4068,7 +4087,11 @@
 {
 "source": "potato",
 "target": "patata",
-"level": 3
+"level": 3,
+"variants": {
+"es": "patata",
+"latam": "papa"
+}
 },
 {
 "source": "ranch",
@@ -5188,7 +5211,11 @@
 {
 "source": "shrimp",
 "target": "camarón",
-"level": 3
+"level": 3,
+"variants": {
+"es": "gamba",
+"latam": "camarón"
+}
 },
 {
 "source": "championship",
@@ -5223,7 +5250,11 @@
 {
 "source": "peanut",
 "target": "cacahuete",
-"level": 3
+"level": 3,
+"variants": {
+"es": "cacahuete",
+"latam": "maní"
+}
 },
 {
 "source": "autumn",
@@ -5313,7 +5344,11 @@
 {
 "source": "bean",
 "target": "frijol",
-"level": 3
+"level": 3,
+"variants": {
+"es": "judía",
+"latam": "frijol"
+}
 },
 {
 "source": "ankle",
@@ -5923,7 +5958,11 @@
 {
 "source": "stove",
 "target": "estufa",
-"level": 4
+"level": 4,
+"variants": {
+"es": "cocina",
+"latam": "estufa"
+}
 },
 {
 "source": "orphanage",
@@ -6453,7 +6492,11 @@
 {
 "source": "peach",
 "target": "melocotón",
-"level": 4
+"level": 4,
+"variants": {
+"es": "melocotón",
+"latam": "durazno"
+}
 },
 {
 "source": "condom",
@@ -6573,7 +6616,11 @@
 {
 "source": "refrigerator",
 "target": "nevera",
-"level": 4
+"level": 4,
+"variants": {
+"es": "frigorífico",
+"latam": "refrigerador"
+}
 },
 {
 "source": "backpack",
@@ -8858,7 +8905,11 @@
 {
 "source": "pea",
 "target": "guisante",
-"level": 4
+"level": 4,
+"variants": {
+"es": "guisante",
+"latam": "arveja"
+}
 },
 {
 "source": "hare",

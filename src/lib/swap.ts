@@ -1,4 +1,4 @@
-import type { Entry, LanguagePack, Level } from './pack';
+import type { Entry, LanguagePack, Level, SpanishVariant } from './pack';
 
 export type WordState = 'learning' | 'known';
 /** Per-pack word marks, keyed by `Entry.source`. */
@@ -33,13 +33,29 @@ export function isEligible(entry: Entry, level: Level, progress: Progress): bool
   return state === 'learning' || entry.level === level;
 }
 
+/** The word to show, and the BCP 47 tag for it. A variety only applies to Spanish; other packs ignore it. */
+export function regionalForm(pack: LanguagePack, entry: Entry, variant: SpanishVariant | undefined): { target: string; lang: string } {
+  const chosen = pack.id === 'en-es' ? variant : undefined;
+  if (chosen === undefined) return { target: entry.target, lang: pack.targetLang };
+  switch (chosen) {
+    case 'es':
+      return { target: entry.variants?.es ?? entry.target, lang: 'es-ES' };
+    case 'latam':
+      return { target: entry.variants?.latam ?? entry.target, lang: 'es-419' };
+    default: {
+      const exhaustive: never = chosen;
+      return exhaustive;
+    }
+  }
+}
+
 /**
  * Returns a function that finds the swaps in each text it is given, in page order.
  * It keeps the spacing and the page cap across calls, so call it once per page.
  */
 export function createPlanner(
   pack: LanguagePack,
-  options: { level: Level; progress: Progress; density: Density },
+  options: { level: Level; progress: Progress; density: Density; variant?: SpanishVariant },
 ): (text: string) => Swap[] {
   const { gap, max } = DENSITY[options.density];
   let sinceLast = gap;
@@ -55,11 +71,11 @@ export function createPlanner(
       const resolved = resolveEntry(pack, word);
       const entry = resolved?.entry;
       if (!entry || !isEligible(entry, options.level, options.progress)) continue;
-      const target = resolved.plural ? pluralizeSpanish(entry.target) : entry.target;
-      const shown = matchCase(word, target, isSentenceStart(text, start));
+      const form = regionalForm(pack, entry, options.variant);
+      const shown = matchCase(word, form.target, isSentenceStart(text, start));
       if (shown === null) continue;
       const learning = options.progress[entry.source] === 'learning';
-      swaps.push({ start, end: start + word.length, original: word, shown, entry, learning, lang: pack.targetLang });
+      swaps.push({ start, end: start + word.length, original: word, shown, entry, learning, lang: form.lang });
       sinceLast = 0;
       used++;
     }

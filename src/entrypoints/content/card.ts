@@ -13,13 +13,14 @@ const CSS = `
   button.known { background: #0f766e; border-color: #0f766e; color: #fff; }
 `;
 
-/** The small card under a clicked word: what it means, and buttons to mark it. */
-export function createCard(onMark: (el: HTMLElement, state: WordState) => Promise<void>) {
-  const host = document.createElement('wordtide-card');
+/** The small card under a clicked word: what it means, and buttons to mark it. One card per document, so a frame can position it. */
+export function createCard(onMark: (el: HTMLElement, state: WordState) => Promise<void>, doc: Document = document) {
+  const win = doc.defaultView ?? window;
+  const host = doc.createElement('wordtide-card');
   const root = host.attachShadow({ mode: 'open' });
   const el = (tag: string, className: string, text = '') =>
-    Object.assign(document.createElement(tag), { className, textContent: text });
-  const style = document.createElement('style');
+    Object.assign(doc.createElement(tag), { className, textContent: text });
+  const style = doc.createElement('style');
   style.textContent = CSS;
   const card = el('div', 'card');
   const target = el('div', 'target');
@@ -37,24 +38,24 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
   for (const state of ['known', 'learning'] as const) {
     buttons[state].addEventListener('click', async () => {
       if (!current) return;
-      const el = current;
+      const word = current;
       hide();
-      await onMark(el, state);
+      await onMark(word, state);
     });
   }
 
-  function show(el: HTMLElement) {
-    if (!host.isConnected) document.documentElement.append(host);
-    current = el;
-    target.textContent = el.textContent;
-    target.lang = el.lang;
-    reading.textContent = el.dataset.reading ?? '';
-    reading.hidden = !el.dataset.reading;
-    reading.lang = el.lang;
-    original.textContent = `= ${el.dataset.original}`;
-    const box = el.getBoundingClientRect();
-    card.style.left = `${box.left + window.scrollX}px`;
-    card.style.top = `${box.bottom + window.scrollY + 6}px`;
+  function show(word: HTMLElement) {
+    if (!host.isConnected) doc.documentElement.append(host);
+    current = word;
+    target.textContent = word.dataset.target ?? '';
+    target.lang = word.lang;
+    reading.textContent = word.dataset.reading ?? '';
+    reading.hidden = !word.dataset.reading;
+    reading.lang = word.lang;
+    original.textContent = `= ${word.dataset.original}`;
+    const box = word.getBoundingClientRect();
+    card.style.left = `${box.left + win.scrollX}px`;
+    card.style.top = `${box.bottom + win.scrollY + 6}px`;
     card.hidden = false;
   }
 
@@ -63,5 +64,14 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
     current = null;
   }
 
-  return { show, hide, contains: (node: EventTarget | null) => node === host };
+  return {
+    show,
+    hide,
+    // A node from another frame fails `instanceof Node`, so check the shape instead.
+    contains: (node: EventTarget | null) => {
+      if (typeof node !== 'object' || node === null || !('nodeType' in node)) return false;
+      const target = node as Node;
+      return target === host || host.contains(target) || root.contains(target);
+    },
+  };
 }

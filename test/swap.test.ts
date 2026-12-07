@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PACKS, type Entry, type LanguagePack } from '../src/lib/pack';
+import { PACKS, type Entry, type LanguagePack, type SpanishVariant } from '../src/lib/pack';
 import { createPlanner, nextLevel, type Progress } from '../src/lib/swap';
 
 const entries: Entry[] = [
@@ -20,7 +20,7 @@ const entries: Entry[] = [
 const pack: LanguagePack = { ...PACKS['en-es'], entries: new Map(entries.map((e) => [e.source, e])) };
 
 const pad = ' and'.repeat(10);
-const swapped = (text: string, opts: { level?: 1 | 2 | 3; progress?: Progress; density?: 'low' | 'medium' | 'high' } = {}) =>
+const swapped = (text: string, opts: { level?: 1 | 2 | 3; progress?: Progress; density?: 'low' | 'medium' | 'high'; variant?: SpanishVariant } = {}) =>
   createPlanner(pack, { level: 1, progress: {}, density: 'high', ...opts })(text).map((s) => s.shown);
 
 describe('createPlanner', () => {
@@ -109,6 +109,50 @@ describe('createPlanner', () => {
 
   it('leaves verbs, adjectives, and irregular plurals alone', () => {
     expect(swapped('runs makes quicks children mice')).toEqual([]);
+  });
+
+  it('uses the Spain or Latin America word when a variety is chosen, and the listed word when it is not', () => {
+    const regional: Entry = {
+      source: 'computer',
+      target: 'computadora',
+      level: 1,
+      variants: { es: 'ordenador', latam: 'computadora' },
+    };
+    const regionalPack: LanguagePack = { ...pack, entries: new Map([['computer', regional], ['house', entries[0]!]]) };
+    const plan = (variant?: SpanishVariant) => createPlanner(regionalPack, { level: 1, progress: {}, density: 'high', variant });
+    expect(plan()('the computer').map((s) => [s.shown, s.lang, s.entry.source])).toEqual([['computadora', 'es', 'computer']]);
+    expect(plan('es')('the computer').map((s) => [s.shown, s.lang, s.entry.source])).toEqual([['ordenador', 'es-ES', 'computer']]);
+    expect(plan('latam')('the computer').map((s) => [s.shown, s.lang, s.entry.source])).toEqual([['computadora', 'es-419', 'computer']]);
+    expect(plan('es')('the house').map((s) => [s.shown, s.lang])).toEqual([['casa', 'es-ES']]);
+    expect(plan('latam')('the house').map((s) => s.shown)).toEqual(['casa']);
+  });
+
+  it('keeps a mark on the English word when the variety changes', () => {
+    const regional: Entry = { source: 'computer', target: 'computadora', level: 1, variants: { es: 'ordenador', latam: 'computadora' } };
+    const regionalPack: LanguagePack = { ...pack, entries: new Map([[regional.source, regional]]) };
+    for (const variant of ['es', 'latam'] as const) {
+      const known = createPlanner(regionalPack, { level: 1, progress: { computer: 'known' }, density: 'high', variant })('computer');
+      expect(known).toEqual([]);
+      const learning = createPlanner(regionalPack, { level: 1, progress: { computer: 'learning' }, density: 'high', variant })('computer');
+      expect(learning.map((s) => s.entry.source)).toEqual(['computer']);
+    }
+  });
+
+  it('ignores a Spanish variety on another language', () => {
+    const entry: Entry = { source: 'computer', target: 'コンピューター', level: 1, variants: { es: 'ordenador', latam: 'computadora' } };
+    const japanese: LanguagePack = { ...PACKS['en-ja'], entries: new Map([[entry.source, entry]]) };
+    const [swap] = createPlanner(japanese, { level: 1, progress: {}, density: 'high', variant: 'es' })('computer');
+    expect(swap?.shown).toBe('コンピューター');
+    expect(swap?.lang).toBe('ja');
+    expect(swap?.entry.source).toBe('computer');
+  });
+
+  it('swaps the bundled computer to the reviewed regional word', () => {
+    const plan = (variant?: SpanishVariant) =>
+      createPlanner(PACKS['en-es'], { level: 1, progress: { computer: 'learning' }, density: 'high', variant })('computer');
+    expect(plan().map((s) => [s.shown, s.lang, s.entry.source])).toEqual([['computadora', 'es', 'computer']]);
+    expect(plan('es').map((s) => [s.shown, s.lang])).toEqual([['ordenador', 'es-ES']]);
+    expect(plan('latam').map((s) => [s.shown, s.lang])).toEqual([['computadora', 'es-419']]);
   });
 });
 
