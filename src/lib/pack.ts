@@ -12,8 +12,8 @@ export interface Entry {
   /** Word shown in its place, in the language being learned. */
   target: string;
   level: Level;
-  /** Part of speech when a feature needs a safe grammatical distinction. */
-  partOfSpeech?: 'noun' | 'verb' | 'adjective' | 'other';
+  /** Part of speech of the source (English) word, when a feature needs a safe grammatical distinction. */
+  partOfSpeech: 'noun' | 'verb' | 'adjective' | 'other';
   /** How to read `target` aloud, for scripts that need it (kana for Japanese). Absent when the target is already how it sounds. */
   reading?: string;
   /** Regional Spanish words. `target` stays the default when the reader has not chosen a variety. */

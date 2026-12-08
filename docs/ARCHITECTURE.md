@@ -27,8 +27,9 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | `src/lib/pack.ts` | The `Entry` and `LanguagePack` types and the bundled packs (`PACKS`). Add a language here and in `pack-ids.ts`. | No |
 | `src/lib/swap.ts` | Decides which words to swap. `createPlanner` returns a function that turns a text into `Swap`s, keeping the spacing (`DENSITY`) and the per-page cap across calls. `isEligible` says whether an entry shows at your level. `nextLevel` moves you up when you know most of the words you marked. Also keeps the page's capitalisation and skips capitalised mid-sentence words, which are usually names. For Spanish, a variety picks `entry.variants` and sets the language tag to `es-ES` or `es-419`. A regular noun plural uses the singular entry, so marking "houses" marks "house". | No |
 | `src/lib/dom.ts` | `readableTextNodes` finds prose and skips code, form fields, editors, scripts and anything marked `translate="no"` or `aria-hidden`. It also walks open shadow roots and same-origin frames. Closed shadow roots and cross-origin frames are skipped. `applySwaps` replaces ranges of a text node with `<span class="wordtide-word">`, and with furigana on wraps a word that has a reading in `<ruby>`. `restore` puts the page's own words back, including inside those trees. | Yes |
-| `src/lib/sync.ts` | The sync rules: what is copied (settings, including the Spanish variety and furigana, not word marks), the byte limits, and which copy wins. The later stamp wins. A tie keeps the local copy. | No |
+| `src/lib/sync.ts` | The sync rules: settings (the later stamp wins; a tie keeps the local copy) and word marks (merge by word, later stamp, "still learning" on a tie). Byte limits, compact chunks under 8 KB. | No |
 | `src/lib/settings-sync.ts` | Saves settings in `storage.local` and, when sync is on, copies them to `storage.sync`. The background page imports this and not the word lists. | No (storage only) |
+| `src/lib/progress-sync.ts` | Word marks in `storage.sync` when that switch is on: compact chunks, merge, and a local-only fallback when they do not fit. Also imported by the background page, without the word lists. | No (storage only) |
 | `src/lib/store.ts` | Word marks in `storage.local`, plus the settings functions above. Each pack has its own level (`levels`) and its own marks (`progress:<pack id>`). A level saved by 0.1.0 still applies to Spanish. `variant` is the Spanish variety; a save without it keeps the list's own words. | No (storage only) |
 | `src/lib/live.ts` | `createLive` keeps a page swapped while it changes. It gathers added nodes and text changes for 100 ms and scans each once, skips work when the page has used its swaps, starts a new budget when the address changes (single-page apps), ignores its own edits, and stops after repeated errors so a bug never breaks the page. It also watches open shadow roots and same-origin frame documents, which a single observer cannot see. | No (watches it) |
 | `src/lib/speech.ts` | Picks a `speechSynthesis` voice for a swapped word. Returns null when none match. Japanese speaks the kana reading when the entry has one. | No |
@@ -37,11 +38,11 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | `src/entrypoints/content/style.css` | How swapped words look on the page. | Yes |
 | `src/lib/sites.ts` | `normalizeHost` turns what a person types into a host name. `isSiteDisabled` matches a site and its subdomains. | No |
 | `src/lib/backup.ts` | The backup file: `createBackup`, and `parseBackup`, which refuses files that are not wordtide backups and drops what it does not recognise inside real ones. | No |
-| `src/entrypoints/background.ts` | Opens the welcome page on a fresh install, and applies settings that arrive through browser sync. | No |
-| `src/entrypoints/options/` | The settings page: language, Spanish variety, level, density, sites where wordtide is off, your marked words (search them, click one to take the mark back), export, import, reset, and the sync switch. `words.ts` filters the two lists. | Yes |
+| `src/entrypoints/background.ts` | Opens the welcome page on a fresh install, and applies settings and word marks that arrive through browser sync. | No |
+| `src/entrypoints/options/` | The settings page: language, Spanish variety, level, density, sites where wordtide is off, your marked words (search them, click one to take the mark back), export, import, reset, and the sync switches. `words.ts` filters the two lists. | Yes |
 | `src/entrypoints/welcome/` | The page shown once after install, with a live demo built from the real planner and DOM code. `demo.ts` holds the demo text, which `test/welcome.test.ts` checks swaps at the starting levels of every pack. | Yes |
 | `src/entrypoints/popup/` | The toolbar popup: language, Spanish variety, on/off, off on this site, level, words per page, known and learning counts, and furigana when the pack has readings. | Yes |
-| `src/packs/*.json` | Generated word lists: `{ source, target, level, reading?, variants? }`. English to Spanish, French, Japanese and German. Do not edit by hand. | No |
+| `src/packs/*.json` | Generated word lists: `{ source, target, level, partOfSpeech, reading?, variants? }`. English to Spanish, French, Japanese and German. Do not edit by hand. | No |
 | `scripts/` | Python scripts that build the word lists, their reviewed `*-overrides.json` and `en-es-variants.json` files, and the Playwright check (`screenshot.mjs`). | No |
 | `wxt.config.ts` | Manifest for Chrome and Firefox (MV3). Permissions are only `storage` and `activeTab`. | No |
 
@@ -51,11 +52,11 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 - **A pack is data.** `LanguagePack.wordPattern` matches one word of the source language, `entries` maps the lowercase source word to its `Entry`. Entries are one word to one word, so a word whose meaning depends on the sentence is left out of the list rather than guessed.
 - **Levels are frequency bands.** Level 1 is the most common words. A word shows when it is at your level or you marked it as learning, and never once you marked it known.
 - **Every swap can be undone.** The span keeps the page's text in `data-original`, which is what `restore` and the hover title use.
-- **Word marks never leave the browser.** `storage.local` only. Settings leave only when sync is on, and then only through the browser's own account.
+- **Nothing leaves through a wordtide server.** Settings leave `storage.local` only when sync is on, through the browser's own account. Word marks do the same, only after a second switch. If they do not fit, they stay in `storage.local`.
 
 ## Word lists
 
-The files in `src/packs/` are generated. Their sources and the CC BY-SA 4.0 terms are in `NOTICE`, next to each other.
+The files in `src/packs/` are generated. Their sources and the CC BY-SA 4.0 terms are in `NOTICE`, next to each other. Every entry has `partOfSpeech` for the English source word, `noun` or `adjective`.
 
 | Pack | Script | Sources |
 | --- | --- | --- |
@@ -75,7 +76,7 @@ German nouns are stored bare and capitalised (`Haus`, not `das Haus`). Adjective
 | `test/swap.test.ts` | The planner and `nextLevel`, with small fake packs |
 | `test/dom.test.ts` | Applying and restoring swaps in jsdom, which nodes are skipped, and shadow roots and frames |
 | `test/store.test.ts` | Settings, per-language levels, the 0.1.0 migration, word marks (with `browser.storage` mocked) |
-| `test/sync.test.ts` | Which synced copy wins, the 8 KB and 100 KB limits, and that sync stays empty until it is turned on |
+| `test/sync.test.ts` | Which synced copy wins, the 8 KB and 100 KB limits, mark merge and chunking, and that sync stays empty until it is turned on |
 | `test/sites.test.ts`, `test/backup.test.ts`, `test/store-data.test.ts` | Host names and subdomains, reading and refusing backup files, un-marking words, export then import |
 | `test/speech.test.ts` | Voice picking for each pack language, Spanish varieties, Japanese readings, and no matching voice |
 | `test/card.test.ts` | The word card: target, reading, marks, frames, and the pronounce button |
