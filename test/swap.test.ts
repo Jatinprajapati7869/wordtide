@@ -116,6 +116,7 @@ describe('createPlanner', () => {
       source: 'computer',
       target: 'computadora',
       level: 1,
+      partOfSpeech: 'noun',
       variants: { es: 'ordenador', latam: 'computadora' },
     };
     const regionalPack: LanguagePack = { ...pack, entries: new Map([['computer', regional], ['house', entries[0]!]]) };
@@ -140,7 +141,7 @@ describe('createPlanner', () => {
   });
 
   it('keeps a mark on the English word when the variety changes', () => {
-    const regional: Entry = { source: 'computer', target: 'computadora', level: 1, variants: { es: 'ordenador', latam: 'computadora' } };
+    const regional: Entry = { source: 'computer', target: 'computadora', level: 1, partOfSpeech: 'noun', variants: { es: 'ordenador', latam: 'computadora' } };
     const regionalPack: LanguagePack = { ...pack, entries: new Map([[regional.source, regional]]) };
     for (const variant of ['es', 'latam'] as const) {
       const known = createPlanner(regionalPack, { level: 1, progress: { computer: 'known' }, density: 'high', variant })('computer');
@@ -151,7 +152,7 @@ describe('createPlanner', () => {
   });
 
   it('ignores a Spanish variety on another language', () => {
-    const entry: Entry = { source: 'computer', target: 'コンピューター', level: 1, variants: { es: 'ordenador', latam: 'computadora' } };
+    const entry: Entry = { source: 'computer', target: 'コンピューター', level: 1, partOfSpeech: 'noun', variants: { es: 'ordenador', latam: 'computadora' } };
     const japanese: LanguagePack = { ...PACKS['en-ja'], entries: new Map([[entry.source, entry]]) };
     const [swap] = createPlanner(japanese, { level: 1, progress: {}, density: 'high', variant: 'es' })('computer');
     expect(swap?.shown).toBe('コンピューター');

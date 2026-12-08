@@ -34,6 +34,15 @@ describe('en-ja word list', () => {
     expect(pack.entries.get(word)).toMatchObject({ target, reading });
   });
 
+  it('tags house as a noun and big as an adjective, matching Spanish', () => {
+    expect(pack.entries.get('house')?.partOfSpeech).toBe('noun');
+    expect(pack.entries.get('big')?.partOfSpeech).toBe('adjective');
+    const spanish = PACKS['en-es'];
+    for (const entry of pack.entries.values()) {
+      expect(entry.partOfSpeech, entry.source).toBe(spanish.entries.get(entry.source)?.partOfSpeech);
+    }
+  });
+
   it('is the bundled pack that has readings, which is what shows the furigana switch', () => {
     expect(hasReadings(pack)).toBe(true);
     expect(hasReadings(PACKS['en-es'])).toBe(false);

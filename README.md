@@ -24,7 +24,7 @@ Japanese it is "My **父親** told a story...", and the card shows the reading (
 
 - Hover a swapped word to see the English.
 - Click it to see the word, its kana reading for Japanese, and the English. Mark it **I know it** (it stops swapping, on every site) or **Still learning** (it keeps showing, in amber).
-- Everything runs in your browser. No API key and no wordtide account. The extension makes no network calls of its own. Word marks stay in this browser (`storage.local`). Settings do too, unless you turn on sync, which copies them through your browser's own account.
+- Everything runs in your browser. No API key and no wordtide account. The extension makes no network calls of its own. Settings and word marks stay in this browser (`storage.local`) unless you turn on sync, which copies them through your browser's own account. Word marks have their own switch, off until you turn it on.
 
 The popup has a language picker, an on/off switch, a per-site switch, your level (kept separately for each language), how many words to swap
 per page, how many words you know and are learning, and, for Japanese, a switch for furigana. For Spanish it also lets you choose Spain or Latin America. A few everyday words
