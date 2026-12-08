@@ -73,6 +73,7 @@ Other commands:
 npm test             # unit tests (vitest)
 npm run typecheck
 npm run verify       # build, load it in headless Chromium, check a sample article, save screenshots/
+npm run verify:firefox  # the same check in Firefox
 npm run dev          # live-reloading dev browser
 ```
 

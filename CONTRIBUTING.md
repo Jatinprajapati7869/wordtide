@@ -36,7 +36,7 @@ npm run build
 npx web-ext lint -s output/firefox-mv3   # what the `ci` job runs against the Firefox build
 ```
 
-The `verify` job installs Chromium (`npx playwright install --with-deps chromium`), runs `npm run verify`, and uploads the screenshots. A failed check sets the script's exit code, so the job fails. Locally the same check is optional and slower: `npx playwright install chromium` once, then `npm run verify`. It builds, loads the extension in headless Chromium, swaps a sample article, opens the card, marks a word and saves screenshots to `screenshots/`.
+The `verify` job installs Chromium (`npx playwright install --with-deps chromium`), runs `npm run verify`, and uploads the screenshots. The `verify-firefox` job downloads Firefox and geckodriver, then runs `npm run verify:firefox`. A failed check sets the script's exit code, so the job fails. Locally the Chromium check is optional and slower: `npx playwright install chromium` once, then `npm run verify`. It builds, loads the extension in headless Chromium, swaps a sample article, opens the card, marks a word and saves screenshots to `screenshots/`. The Firefox check needs a real Firefox binary and [geckodriver](https://github.com/mozilla/geckodriver/releases) (Playwright cannot open `moz-extension://` pages). Set `FIREFOX_PATH` and `GECKODRIVER` if they are not on your PATH, then `npm run verify:firefox`.
 
 ### Where to start
 
@@ -51,6 +51,7 @@ Look for [good first issues](https://github.com/Jatinprajapati7869/wordtide/labe
 | `npm run typecheck` | Strict TypeScript check |
 | `npm run build` | Builds `output/chrome-mv3`, `output/firefox-mv3` and both zips |
 | `npm run verify` | Builds, loads the extension in headless Chromium and checks a sample article. Saves screenshots to `screenshots/` |
+| `npm run verify:firefox` | The same kind of check in real Firefox, via geckodriver |
 | `npm run build:pack` / `npm run build:pack:fr` / `npm run build:pack:ja` / `npm run build:pack:de` | Rebuild the Spanish, French, Japanese or German word list |
 | `npm run build:icons` | Renders `assets/icon.svg` to `public/icons/` |
 

@@ -1,9 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  SYNC_QUOTA_BYTES,
   SYNC_QUOTA_BYTES_PER_ITEM,
   SYNC_SETTINGS_KEY,
   decideSync,
   nextTimestamp,
+  readSyncLimits,
   syncItemBytes,
   toSyncable,
   withinSyncQuota,
@@ -16,9 +18,13 @@ const memory = vi.hoisted(() => {
   const sync = new Map<string, unknown>();
   const listeners: Array<(changes: Record<string, { newValue?: unknown }>, area: string) => void> = [];
   const counts = { syncWrites: 0, syncReads: 0 };
+  const quotas: { QUOTA_BYTES?: number; QUOTA_BYTES_PER_ITEM?: number } = {
+    QUOTA_BYTES: 102400,
+    QUOTA_BYTES_PER_ITEM: 8192,
+  };
   const clone = <T>(value: T): T => structuredClone(value);
   const read = (area: Map<string, unknown>, key: string) => (area.has(key) ? { [key]: clone(area.get(key)) } : {});
-  return { local, sync, listeners, counts, clone, read };
+  return { local, sync, listeners, counts, quotas, clone, read };
 });
 
 vi.mock('wxt/browser', () => ({
@@ -39,8 +45,12 @@ vi.mock('wxt/browser', () => ({
         },
       },
       sync: {
-        QUOTA_BYTES: 102400,
-        QUOTA_BYTES_PER_ITEM: 8192,
+        get QUOTA_BYTES() {
+          return memory.quotas.QUOTA_BYTES;
+        },
+        get QUOTA_BYTES_PER_ITEM() {
+          return memory.quotas.QUOTA_BYTES_PER_ITEM;
+        },
         get: async (key: string) => {
           memory.counts.syncReads += 1;
           return memory.read(memory.sync, key);
@@ -121,6 +131,8 @@ beforeEach(async () => {
   memory.sync.clear();
   memory.counts.syncReads = 0;
   memory.counts.syncWrites = 0;
+  memory.quotas.QUOTA_BYTES = 102400;
+  memory.quotas.QUOTA_BYTES_PER_ITEM = 8192;
 });
 
 describe('which copy wins', () => {
@@ -205,6 +217,22 @@ describe('the sync limits', () => {
     expect(withinSyncQuota(SYNC_SETTINGS_KEY, ordinary)).toBe(true);
     expect(syncItemBytes(SYNC_SETTINGS_KEY, ordinary)).toBeLessThan(500);
     expect(withinSyncQuota(SYNC_SETTINGS_KEY, { updatedAt: 1, settings: { ...spanish, disabledSites: manySites(450) } })).toBe(false);
+  });
+
+  it('uses the documented limits when the browser leaves the quota constants undefined', () => {
+    expect(readSyncLimits({})).toEqual({ perItem: SYNC_QUOTA_BYTES_PER_ITEM, total: SYNC_QUOTA_BYTES });
+    expect(readSyncLimits({ QUOTA_BYTES: undefined, QUOTA_BYTES_PER_ITEM: undefined })).toEqual({
+      perItem: SYNC_QUOTA_BYTES_PER_ITEM,
+      total: SYNC_QUOTA_BYTES,
+    });
+    expect(readSyncLimits({ QUOTA_BYTES: Number.NaN, QUOTA_BYTES_PER_ITEM: 0 })).toEqual({
+      perItem: SYNC_QUOTA_BYTES_PER_ITEM,
+      total: SYNC_QUOTA_BYTES,
+    });
+  });
+
+  it('keeps a browser-reported quota when it is a positive number', () => {
+    expect(readSyncLimits({ QUOTA_BYTES: 50_000, QUOTA_BYTES_PER_ITEM: 4096 })).toEqual({ perItem: 4096, total: 50_000 });
   });
 });
 
@@ -382,6 +410,15 @@ describe('sync once it is on', () => {
     expect(memory.counts.syncWrites).toBe(writes);
     expect(saved()).toEqual(remote);
     expect(await getSettings()).toMatchObject({ density: 'high', level: 6 });
+  });
+
+  it('still turns on when the browser leaves the quota constants undefined', async () => {
+    memory.quotas.QUOTA_BYTES = undefined;
+    memory.quotas.QUOTA_BYTES_PER_ITEM = undefined;
+    const result = await setSyncEnabled(true, 50);
+    await settle();
+    expect(result).toEqual({ on: true, synced: true });
+    expect(saved().settings).toMatchObject({ pack: 'en-es', density: 'medium' });
   });
 
   it('refuses to turn on when the settings do not fit, and skips a later change until they fit again', async () => {

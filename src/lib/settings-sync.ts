@@ -1,6 +1,6 @@
 import { browser } from 'wxt/browser';
 import { isSpanishVariant, type Level, type PackId, type SpanishVariant } from './pack-ids';
-import { decideSync, nextTimestamp, readSyncPayload, SYNC_SETTINGS_KEY, toSyncable, withinSyncQuota, type SyncPayload, type SyncableSettings } from './sync';
+import { decideSync, nextTimestamp, readSyncLimits, readSyncPayload, SYNC_SETTINGS_KEY, toSyncable, withinSyncQuota, type SyncPayload, type SyncableSettings } from './sync';
 import type { Density } from './swap';
 
 /** What the rest of the extension sees. `level` is the level in the current `pack`. */
@@ -62,7 +62,7 @@ const SYNC_FLAG = 'syncEnabled';
 const UPDATED_AT = 'settingsUpdatedAt';
 
 function syncLimits(): { perItem: number; total: number } {
-  return { perItem: browser.storage.sync.QUOTA_BYTES_PER_ITEM, total: browser.storage.sync.QUOTA_BYTES };
+  return readSyncLimits(browser.storage.sync);
 }
 
 async function syncOn(): Promise<boolean> {
