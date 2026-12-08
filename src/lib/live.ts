@@ -115,8 +115,8 @@ export function createLive(options: LiveOptions): Live {
     if (href !== lastHref) {
       lastHref = href;
       options.onNavigate();
-      // Mutations during the spent-cap window were dropped. The new view is already in the tree.
-      if (pending.size === 0) pending.add(root);
+      // Mutations during the spent-cap window were dropped. Scan the tree, not only a later sibling.
+      pending.add(root);
     }
     if (options.left() <= 0) {
       pending.clear();

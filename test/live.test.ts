@@ -231,6 +231,44 @@ describe('page budget', () => {
     expect(scan).toHaveBeenCalled();
   });
 
+  it('swaps a shadow added during the pause when the address then changes', async () => {
+    let href = 'https://example.com/a';
+    const { live: l } = wire({ cap: 1, href: () => href });
+    live = l;
+    live.start();
+    document.body.innerHTML = '<p>The house</p>';
+    await later();
+    expect(shown()).toEqual(['casa']);
+    const host = document.createElement('div');
+    const shadow = host.attachShadow({ mode: 'open' });
+    shadow.innerHTML = '<p>The father was quiet</p>';
+    document.body.append(host);
+    await Promise.resolve();
+    href = 'https://example.com/b';
+    document.body.append(document.createElement('hr'));
+    await later();
+    expect(shadow.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('padre');
+  });
+
+  it('swaps a frame added during the pause when the address then changes', async () => {
+    let href = 'https://example.com/a';
+    const { live: l } = wire({ cap: 1, href: () => href });
+    live = l;
+    live.start();
+    document.body.innerHTML = '<p>The house</p>';
+    await later();
+    expect(shown()).toEqual(['casa']);
+    const frame = document.createElement('iframe');
+    document.body.append(frame);
+    frame.contentDocument!.body.innerHTML = '<p>The father was quiet</p>';
+    await later();
+    expect(frame.contentDocument!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    href = 'https://example.com/b';
+    document.body.append(document.createElement('hr'));
+    await later();
+    expect(frame.contentDocument!.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('padre');
+  });
+
   it('gives a single-page app a new budget when its address changes', async () => {
     let href = 'https://example.com/a';
     const { state, live: l } = wire({ cap: 1, href: () => href });
