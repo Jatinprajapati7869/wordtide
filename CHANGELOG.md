@@ -9,6 +9,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - Keyboard access for swapped words. Tab to one, Enter or Space opens the card, Escape closes it and puts focus back on the word. The card is named for screen readers, and a focused word shows a ring.
+- A keyboard shortcut (Alt+Shift+W) to turn wordtide on or off. Change it at chrome://extensions/shortcuts, or in Firefox under Manage Extension Shortcuts.
 - A demo GIF in the README of swapped words, the word card, and the popup.
 - Dark color scheme for the word card, the toolbar popup, and the swapped-word highlight, following the OS setting. Light mode is unchanged.
 - Regular Spanish noun plurals. "houses" becomes "casas", and marking it marks "house". Irregulars, verbs, and the other languages stay as they are.

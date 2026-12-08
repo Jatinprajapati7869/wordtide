@@ -30,6 +30,10 @@ The popup has a language picker, an on/off switch, a per-site switch, your level
 per page, how many words you know and are learning, and, for Japanese, a switch for furigana. For Spanish it also lets you choose Spain or Latin America. A few everyday words
 then change (computer is ordenador or computadora). Your word marks stay on the English word.
 
+Press **Alt+Shift+W** to turn wordtide off or on. The popup's On checkbox follows. Change the shortcut at
+`chrome://extensions/shortcuts` (Chrome or Edge), or in Firefox at `about:addons` → the gear next to wordtide →
+Manage Extension Shortcuts.
+
 ## How the levels work
 
 The Spanish list has about 3,800 words, grouped into six levels by how common they are in English. The French and German lists each have 4,000 nouns and adjectives in those same bands. The Japanese list has about 1,900 of the Spanish list's words, grouped the same way, in the same proportions. The examples are for Spanish:

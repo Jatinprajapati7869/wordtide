@@ -12,7 +12,7 @@ vi.mock('wxt/browser', () => ({
   },
 }));
 
-const { getSettings, setSettings, markWord, getProgress } = await import('../src/lib/store');
+const { getSettings, setSettings, markWord, getProgress, toggleEnabled } = await import('../src/lib/store');
 
 beforeEach(() => data.clear());
 
@@ -47,6 +47,16 @@ describe('settings', () => {
     expect(await getSettings()).toMatchObject({ enabled: false, level: 3, density: 'low', furigana: false });
     await setSettings({ pack: 'en-ja' });
     expect((await getSettings()).level).toBe(1);
+  });
+
+  it('turns swaps off and on, and leaves the rest of the settings', async () => {
+    await setSettings({ level: 3, density: 'high' });
+    expect(await toggleEnabled()).toMatchObject({ enabled: false, level: 3, density: 'high', pack: 'en-es' });
+    expect(await getSettings()).toMatchObject({ enabled: false, level: 3, density: 'high' });
+    expect((await toggleEnabled()).enabled).toBe(true);
+    expect((await getSettings()).enabled).toBe(true);
+    await Promise.all([toggleEnabled(), toggleEnabled()]);
+    expect((await getSettings()).enabled).toBe(true);
   });
 });
 
