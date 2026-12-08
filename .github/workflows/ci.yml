@@ -61,3 +61,36 @@ jobs:
           name: screenshots
           path: screenshots/
           if-no-files-found: ignore
+
+  verify-firefox:
+    name: verify-firefox
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Firefox system libraries
+        run: npx playwright install-deps firefox
+      - name: Install Firefox and geckodriver
+        run: |
+          curl -fsL "https://download.mozilla.org/?product=firefox-latest-ssl&os=linux64&lang=en-US" -o /tmp/firefox.tar.xz
+          mkdir -p "$HOME/opt"
+          tar -xJf /tmp/firefox.tar.xz -C "$HOME/opt"
+          curl -fsL "https://github.com/mozilla/geckodriver/releases/download/v0.37.1/geckodriver-v0.37.1-linux64.tar.gz" | tar -xz -C "$HOME/opt"
+          echo "FIREFOX_PATH=$HOME/opt/firefox/firefox" >> "$GITHUB_ENV"
+          echo "GECKODRIVER=$HOME/opt/geckodriver" >> "$GITHUB_ENV"
+      - name: Run the Firefox browser check
+        run: npm run verify:firefox
+        env:
+          MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: '1'
+      - name: Upload screenshots
+        if: success() || failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots-firefox
+          path: screenshots/
+          if-no-files-found: ignore

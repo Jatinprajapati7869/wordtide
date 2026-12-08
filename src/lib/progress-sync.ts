@@ -11,6 +11,7 @@ import {
   progressLocalKey,
   progressMetaKey,
   readRemotePack,
+  readSyncLimits,
   visibleProgress,
   type MarkRecord,
   type MarkState,
@@ -32,7 +33,7 @@ interface StoredMeta {
 const EMPTY_META: StoredMeta = { resetAt: 0, words: {} };
 
 function syncLimits(): { perItem: number; total: number } {
-  return { perItem: browser.storage.sync.QUOTA_BYTES_PER_ITEM, total: browser.storage.sync.QUOTA_BYTES };
+  return readSyncLimits(browser.storage.sync);
 }
 
 async function getSyncArea(): Promise<Record<string, unknown>> {

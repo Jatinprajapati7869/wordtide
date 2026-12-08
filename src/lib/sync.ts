@@ -58,6 +58,25 @@ export function syncItemBytes(key: string, value: unknown): number {
   return textEncoder.encode(key).length + valueBytes;
 }
 
+/** A positive finite quota, or null when the browser did not expose one. */
+function positiveQuota(value: unknown): number | null {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : null;
+}
+
+/**
+ * The limits `storage.sync` actually has. Firefox currently leaves `QUOTA_BYTES` and
+ * `QUOTA_BYTES_PER_ITEM` undefined (bug 2088316), so fall back to the documented 8 KB / 100 KB.
+ */
+export function readSyncLimits(sync: { QUOTA_BYTES?: unknown; QUOTA_BYTES_PER_ITEM?: unknown }): {
+  perItem: number;
+  total: number;
+} {
+  return {
+    perItem: positiveQuota(sync.QUOTA_BYTES_PER_ITEM) ?? SYNC_QUOTA_BYTES_PER_ITEM,
+    total: positiveQuota(sync.QUOTA_BYTES) ?? SYNC_QUOTA_BYTES,
+  };
+}
+
 /** True when this one item fits the per-item limit and, on its own, the total. */
 export function withinSyncQuota(
   key: string,

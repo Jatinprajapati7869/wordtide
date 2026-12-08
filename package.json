@@ -13,6 +13,7 @@
     "test": "vitest run",
     "postinstall": "wxt prepare",
     "verify": "npm run build && node scripts/screenshot.mjs",
+    "verify:firefox": "npm run build && node scripts/screenshot.mjs --firefox",
     "record-demo": "npm run build && node scripts/record-demo.mjs",
     "bench": "npm run build && node scripts/bench.mjs",
     "build:pack": "python3 scripts/build_pack.py",

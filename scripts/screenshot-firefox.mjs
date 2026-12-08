@@ -1,0 +1,223 @@
+// Firefox half of the browser check. Playwright cannot open moz-extension pages,
+// so this drives a real Firefox through geckodriver.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { startFirefoxSession } from './firefox-webdriver.mjs';
+
+const GECKO_UUID = 'd1e7a6c0-4b2f-4e0a-9f11-7c8b3d2a1e09';
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+export async function runFirefoxCheck({ outDir, extension, url }) {
+  mkdirSync(outDir, { recursive: true });
+  const manifest = JSON.parse(readFileSync(join(extension, 'manifest.json'), 'utf8'));
+  const geckoId = manifest.browser_specific_settings?.gecko?.id;
+  if (!geckoId) throw new Error('Firefox build is missing browser_specific_settings.gecko.id');
+
+  const { session, firefox, close } = await startFirefoxSession({ extension, geckoId, uuid: GECKO_UUID });
+  const fail = (msg) => { console.error(`FAIL ${msg}`); process.exitCode = 1; };
+  const shot = async (name) => writeFileSync(join(outDir, name), await session.screenshot());
+  const articlePage = (href) => {
+    try {
+      const parsed = new URL(href);
+      return parsed.origin === new URL(url).origin && (parsed.pathname === '/' || parsed.pathname === '');
+    } catch {
+      return false;
+    }
+  };
+
+  try {
+    console.log(`firefox ${firefox}`);
+    console.log(await session.eval('return navigator.userAgent'));
+    await session.goto(url);
+    const swapsScript = `
+      const words = [...document.querySelectorAll('.wordtide-word')].map((el) => el.dataset.original + '→' + el.textContent);
+      return words.length >= 3 ? words : null;
+    `;
+    let words;
+    try {
+      words = await session.wait(swapsScript, 20_000);
+    } catch {
+      await session.session('POST', '/refresh');
+      words = await session.wait(swapsScript, 20_000);
+    }
+    console.log(`swapped ${words.length}: ${words.join(', ')}`);
+    const skipped = await session.eval(`return {
+      code: document.querySelectorAll('code .wordtide-word').length,
+      input: document.querySelector('input')?.value ?? '',
+    };`);
+    if (skipped.code) fail('swapped inside <code>');
+    if (skipped.input !== 'house and garden') fail('changed an input');
+    await shot('article-swapped.png');
+
+    const sourcesBefore = await session.eval(`return [...document.querySelectorAll('.wordtide-word')].map((el) => el.dataset.source)`);
+    const source = sourcesBefore[0];
+    await session.eval(`document.querySelector('.wordtide-word').click()`);
+    await session.wait(`{
+      const card = document.querySelector('wordtide-card')?.shadowRoot?.querySelector('.card');
+      return card && !card.hidden;
+    }`);
+    await shot('word-card.png');
+    const speakLabel = await session.eval(`{
+      const btn = document.querySelector('wordtide-card')?.shadowRoot?.querySelector('button.speak');
+      if (!btn || btn.hidden || getComputedStyle(btn).display === 'none') return null;
+      return btn.getAttribute('aria-label');
+    }`);
+    if (speakLabel) {
+      if (!speakLabel.startsWith('Pronounce ')) fail(`pronounce button has no accessible name: ${speakLabel}`);
+      await session.eval(`document.querySelector('wordtide-card').shadowRoot.querySelector('button.speak').click()`);
+      console.log(`pronounce button visible (${speakLabel})`);
+    } else {
+      console.log('pronounce button hidden (this browser has no matching voice)');
+    }
+    await session.eval(`document.querySelector('wordtide-card').shadowRoot.querySelector('button.known').click()`);
+    await session.wait(`return !document.querySelector('.wordtide-word[data-source="' + arguments[0] + '"]')`, 10_000, source);
+    const sourcesAfter = await session.eval(`return [...document.querySelectorAll('.wordtide-word')].map((el) => el.dataset.source)`);
+    if (sourcesAfter.join() !== sourcesBefore.filter((word) => word !== source).join()) {
+      fail(`marking "${source}" changed the other swaps: ${sourcesBefore.join()} -> ${sourcesAfter.join()}`);
+    }
+    await session.goto(url);
+    await session.wait(`return !!document.querySelector('.wordtide-word')`);
+    if (await session.eval(`return !!document.querySelector('.wordtide-word[data-source="' + arguments[0] + '"]')`, source)) {
+      fail(`"${source}" swapped again after reload`);
+    } else console.log(`marked "${source}" known; it stays unswapped after reload`);
+
+    await session.switchToUrl('/welcome.html');
+    await session.wait(`return !!document.querySelector('#demo .wordtide-word')`);
+    const demo = await session.eval(`return [...document.querySelectorAll('#demo .wordtide-word')].map((el) => el.textContent)`);
+    console.log(`welcome demo: ${demo.join(', ')}`);
+    if (demo.length < 3) fail('welcome demo has too few swaps');
+    await shot('welcome.png');
+
+    await session.openExtension('/popup.html');
+    await session.wait(`return document.getElementById('known')?.textContent === '1'`);
+    const popupWidth = await session.eval(`return parseFloat(getComputedStyle(document.documentElement).width)`);
+    if (popupWidth < 279 || popupWidth > 281) fail(`popup html width is ${popupWidth}px, not 280px`);
+    else console.log(`popup html width ${popupWidth}px`);
+    await session.eval(`
+      const el = document.getElementById('level');
+      el.value = '3';
+      el.dispatchEvent(new Event('change'));
+    `);
+    await shot('popup.png');
+    await session.switchToUrl(articlePage);
+    await sleep(500);
+    const level3 = await session.eval(`return [...document.querySelectorAll('.wordtide-word')].map((el) => el.dataset.source)`);
+    console.log(`level 3 swaps: ${level3.join(', ') || '(none)'}`);
+    if (level3.some((word) => words.some((line) => line.startsWith(`${word}→`)))) fail('level 1 words still swapped at level 3');
+
+    await session.openExtension('/options.html');
+    await session.wait(`return !!document.getElementById('sync')`);
+    if (await session.eval(`return document.getElementById('sync').checked`)) fail('sync starts on');
+    else console.log('sync starts off');
+    if (!await session.eval(`return document.getElementById('sync-marks')?.disabled`)) fail('marks sync is enabled before settings sync');
+    if (await session.eval(`return document.getElementById('sync-marks')?.checked`)) fail('marks sync starts on');
+    else console.log('marks sync starts off and disabled');
+    await session.eval(`document.getElementById('sync').click()`);
+    await session.wait(`return document.getElementById('sync').checked === true || document.getElementById('sync-status')?.classList.contains('error')`);
+    if (!await session.eval(`return document.getElementById('sync').checked`)) {
+      fail(`turning sync on failed: ${await session.eval(`return document.getElementById('sync-status')?.textContent ?? ''`)}`);
+    } else console.log('sync turned on');
+    await session.eval(`
+      document.getElementById('site-input').value = arguments[0];
+      document.getElementById('add-site').requestSubmit();
+    `, url);
+    await session.wait(`return !!document.querySelector('#sites button')`);
+    await session.switchToUrl(articlePage);
+    await session.wait(`return !document.querySelector('.wordtide-word')`);
+    console.log('site turned off in options: page restored');
+    await session.switchToUrl('/options.html');
+    await session.eval(`document.querySelector('#sites button').click()`);
+    await session.switchToUrl(articlePage);
+    await session.wait(`return !!document.querySelector('.wordtide-word')`);
+    console.log('site removed in options: swaps are back');
+
+    await session.switchToUrl('/options.html');
+    const known = await session.eval(`return [...document.querySelectorAll('#known button')].map((b) => b.textContent.replace(' ×', ''))`);
+    if (!known.includes(source)) fail(`"${source}" missing from the known list`);
+    await session.eval(`
+      const query = document.getElementById('word-query');
+      query.value = arguments[0];
+      query.dispatchEvent(new Event('input'));
+    `, source);
+    await session.wait(`return [...document.querySelectorAll('#known button')].some((b) => b.textContent.includes(arguments[0]))`, 5_000, source);
+    await shot('options-search.png');
+    await session.eval(`[...document.querySelectorAll('#known button')].find((b) => b.textContent.includes(arguments[0])).click()`, source);
+    await session.eval(`
+      const query = document.getElementById('word-query');
+      query.value = '';
+      query.dispatchEvent(new Event('input'));
+    `);
+    await session.wait(`return ![...document.querySelectorAll('#known button')].some((b) => b.textContent.includes(arguments[0]))`, 5_000, source);
+    console.log(`"${source}" taken back in options`);
+
+    await session.switchToUrl('/popup.html');
+    await session.eval(`
+      const el = document.getElementById('pack');
+      el.value = 'en-ja';
+      el.dispatchEvent(new Event('change'));
+    `);
+    await session.switchToUrl(articlePage);
+    await session.wait(`return document.querySelector('.wordtide-word')?.lang === 'ja'`);
+    const ja = await session.eval(`return [...document.querySelectorAll('.wordtide-word')].map((el) => el.dataset.original + '→' + el.textContent)`);
+    console.log(`japanese swapped ${ja.length}: ${ja.join(', ')}`);
+    if (ja.length < 3) fail('expected at least 3 Japanese swaps at level 1');
+    await shot('article-japanese.png');
+
+    await session.switchToUrl('/popup.html');
+    await session.eval(`
+      const pack = document.getElementById('pack');
+      pack.value = 'en-es';
+      pack.dispatchEvent(new Event('change'));
+      const level = document.getElementById('level');
+      level.value = '1';
+      level.dispatchEvent(new Event('change'));
+      const density = document.getElementById('density');
+      density.value = 'high';
+      density.dispatchEvent(new Event('change'));
+    `);
+    await session.wait(`return document.getElementById('pack')?.value === 'en-es' && document.getElementById('level')?.value === '1'`);
+    await session.switchToUrl(articlePage);
+    await session.goto(`${new URL(url).origin}/embedded.html`);
+    await session.wait(`return !!document.getElementById('open-host')?.shadowRoot?.querySelector('.wordtide-word')`);
+    const shadow = await session.eval(`return {
+      swaps: document.getElementById('open-host').shadowRoot.querySelectorAll('.wordtide-word').length,
+      code: document.getElementById('open-host').shadowRoot.querySelector('code').textContent,
+      input: document.getElementById('open-host').shadowRoot.querySelector('input').value,
+    };`);
+    if (shadow.swaps < 1) fail('open shadow root has no swaps');
+    if (shadow.code !== 'const house = 1') fail(`swapped code inside a shadow root: ${shadow.code}`);
+    if (shadow.input !== 'house and garden') fail('changed an input inside a shadow root');
+    else console.log(`open shadow swaps: ${shadow.swaps}`);
+    await session.wait(`return (document.querySelector('iframe[name="same"]')?.contentDocument?.querySelectorAll('.wordtide-word').length ?? 0) > 0`);
+    const frame = await session.eval(`{
+      const doc = document.querySelector('iframe[name="same"]').contentDocument;
+      return {
+        swaps: doc.querySelectorAll('.wordtide-word').length,
+        code: doc.querySelector('code')?.textContent ?? '',
+        input: doc.querySelector('input')?.value ?? '',
+      };
+    }`);
+    if (frame.swaps < 1) fail('same-origin frame has no swaps');
+    if (frame.code !== 'const house = new Room()') fail(`swapped code inside a frame: ${frame.code}`);
+    if (frame.input !== 'house and garden') fail('changed an input inside a frame');
+    else console.log(`same-origin frame swaps: ${frame.swaps}`);
+    const closed = await session.eval(`return {
+      text: window.__closedRoot.querySelector('#closed-text').textContent,
+      swaps: window.__closedRoot.querySelectorAll('.wordtide-word').length,
+    };`);
+    if (closed.swaps !== 0 || closed.text !== 'The dog slept in the house.') fail(`closed shadow root was changed: ${JSON.stringify(closed)}`);
+    else console.log('closed shadow root left alone');
+    const cross = await session.eval(`{
+      const doc = document.querySelector('iframe[name="cross"]').contentDocument;
+      if (!doc) return { swaps: 0, text: 'The house across the road.', unreachable: true };
+      return { swaps: doc.querySelectorAll('.wordtide-word').length, text: doc.querySelector('#cross-text')?.innerText ?? '' };
+    }`);
+    if (cross.swaps !== 0 || (cross.text && cross.text !== 'The house across the road.' && !cross.unreachable)) {
+      fail(`cross-origin frame was changed: ${JSON.stringify(cross)}`);
+    } else console.log('cross-origin frame left alone');
+    await shot('embedded-swapped.png');
+  } finally {
+    await close();
+  }
+  console.log(process.exitCode ? 'FAILED' : `ok, screenshots in ${outDir}`);
+}
