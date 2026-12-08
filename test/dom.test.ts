@@ -61,7 +61,7 @@ describe('swapping a page', () => {
     const html = '<p>The family sat.</p>';
     const swap: Swap = {
       start: 4, end: 10, original: 'family', shown: '家族', learning: false, lang: 'ja',
-      entry: { source: 'family', target: '家族', level: 1, reading: 'かぞく' },
+      entry: { source: 'family', target: '家族', level: 1, partOfSpeech: 'noun', reading: 'かぞく' },
     };
     for (const furigana of [false, true]) {
       document.body.innerHTML = html;
@@ -89,7 +89,7 @@ describe('swapping a page', () => {
     document.body.innerHTML = '<p>team</p>';
     const swap: Swap = {
       start: 0, end: 4, original: 'team', shown: 'チーム', learning: false, lang: 'ja',
-      entry: { source: 'team', target: 'チーム', level: 1 },
+      entry: { source: 'team', target: 'チーム', level: 1, partOfSpeech: 'noun' },
     };
     applySwaps(document.querySelector('p')!.firstChild as Text, [swap], { furigana: true });
     const el = document.querySelector<HTMLElement>(`.${SWAP_CLASS}`)!;

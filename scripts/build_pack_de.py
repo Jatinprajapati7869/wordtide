@@ -4,7 +4,8 @@ Sources (all CC BY-SA 4.0, see NOTICE):
   - English and German frequency: hermitdave/FrequencyWords, content/2018/{en,de}/*_50k.txt
   - English <-> German translations: WikDict en-de and de-en (Wiktionary via DBnary)
 
-Same selection rules as scripts/build_pack.py. A German noun is stored with its capital
+Same selection rules as scripts/build_pack.py, including the WikDict part of speech
+on each entry. A German noun is stored with its capital
 letter ("Haus", not "haus" and not "das Haus"): the page swaps one English word, which
 often already has "the" or "a", and German nouns keep their capital in running text.
 Adjectives stay lowercase ("klein"). Compounds are kept only as one unhyphenated word
@@ -85,7 +86,7 @@ def best_translation(db, back, german_rank, word):
     target = min(candidates, key=lambda t: german_rank[t.lower()])
     total = sum(score for score, _ in senses)
     covered = sum(score for score, translations in senses if target in translations)
-    return target if covered >= MIN_COVERAGE * total else None
+    return (target, pos.lower()) if covered >= MIN_COVERAGE * total else None
 
 
 def apply_overrides(db, word, target, overrides):
@@ -126,16 +127,18 @@ def main(freq_path, db_path, back_path, german_path):
             word = line.split(" ")[0]
             if not WORD.match(word):
                 continue
-            target = best_translation(db, back, german_rank, word)
-            target = apply_overrides(db, word, target, overrides) if target else None
-            if target:
-                entries.append((word, target))
+            match = best_translation(db, back, german_rank, word)
+            if match:
+                target, part_of_speech = match
+                target = apply_overrides(db, word, target, overrides)
+                if target:
+                    entries.append((word, target, part_of_speech))
             if len(entries) == total:
                 break
     out, i = [], 0
     for band, size in enumerate(BANDS, start=1):
-        for source, target in entries[i : i + size]:
-            out.append({"source": source, "target": target, "level": band})
+        for source, target, part_of_speech in entries[i : i + size]:
+            out.append({"source": source, "target": target, "level": band, "partOfSpeech": part_of_speech})
         i += size
     json.dump(out, open("src/packs/en-de.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print(f"wrote {len(out)} entries")
