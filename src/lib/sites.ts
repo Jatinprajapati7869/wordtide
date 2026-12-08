@@ -21,9 +21,12 @@ const covers = (site: string, host: string) => host === site || host.endsWith(`.
 /**
  * The host stored when turning a site off. A leading `www.` is the site itself, so pausing
  * www.example.com also pauses example.com and news.example.com. Other labels stay (`mail.google.com`).
+ * `www.com` stays `www.com`: stripping that `www.` would leave the TLD `com` and turn every .com site off.
  */
 export function siteToDisable(host: string): string {
-  return canonicalHost(host).replace(/^www\./, '');
+  const here = canonicalHost(host);
+  const rest = here.startsWith('www.') ? here.slice(4) : here;
+  return rest.includes('.') ? rest : here;
 }
 
 /** True when `host` is one of the sites, or a subdomain of one. Turning off example.com also turns it off on www.example.com. */

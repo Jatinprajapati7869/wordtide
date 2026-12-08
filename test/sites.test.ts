@@ -59,6 +59,8 @@ describe('siteToDisable', () => {
     ['mail.google.com', 'mail.google.com'],
     ['www.news.example.co.uk', 'news.example.co.uk'],
     ['www2.example.com', 'www2.example.com'],
+    ['www.com', 'www.com'],
+    ['WWW.COM', 'www.com'],
   ])('turns %j into %j', (host, site) => expect(siteToDisable(host)).toBe(site));
 });
 
@@ -73,6 +75,11 @@ describe('sitesWith', () => {
   });
   it('leaves other hosts alone', () => {
     expect(sitesWith([], 'mail.google.com')).toEqual(['mail.google.com']);
+  });
+  it('does not turn off every .com site when the host is only www.com', () => {
+    expect(sitesWith([], 'www.com')).toEqual(['www.com']);
+    expect(isSiteDisabled(sitesWith([], 'www.com'), 'www.com')).toBe(true);
+    expect(isSiteDisabled(sitesWith([], 'www.com'), 'nytimes.com')).toBe(false);
   });
   it('does not add a host that a parent domain already covers', () => {
     expect(sitesWith(['example.com'], 'www.example.com')).toEqual(['example.com']);
