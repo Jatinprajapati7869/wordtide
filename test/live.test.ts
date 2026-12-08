@@ -271,6 +271,30 @@ describe('shadow roots and frames that change', () => {
     expect(frame.contentDocument!.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('casa');
   });
 
+  it('swaps a same-origin frame that finished loading before the watcher started', async () => {
+    const frame = document.createElement('iframe');
+    document.body.append(frame);
+    frame.contentDocument!.body.innerHTML = '<p>The house was quiet</p>';
+    ({ live } = wire());
+    live.start();
+    await later();
+    expect(frame.contentDocument!.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('casa');
+  });
+
+  it('scans a frame when its load event fires for a document already being watched', async () => {
+    const frame = document.createElement('iframe');
+    document.body.append(frame);
+    frame.contentDocument!.body.innerHTML = '<p>The house was quiet</p>';
+    Object.defineProperty(frame.contentDocument!, 'readyState', { configurable: true, get: () => 'loading' });
+    ({ live } = wire());
+    live.start();
+    expect(frame.contentDocument!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    Object.defineProperty(frame.contentDocument!, 'readyState', { configurable: true, get: () => 'complete' });
+    frame.dispatchEvent(new Event('load'));
+    await later();
+    expect(frame.contentDocument!.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('casa');
+  });
+
   it('does not throw for a closed shadow root or a cross-origin frame', async () => {
     ({ live } = wire());
     live.start();

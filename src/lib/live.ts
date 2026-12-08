@@ -142,18 +142,22 @@ export function createLive(options: LiveOptions): Live {
     if (frameListeners.has(frame)) return;
     const onLoad = () => noteFrame(frame, true);
     frameListeners.set(frame, onLoad);
-    // The frame element is scanned for its current document. A later load brings a new one.
-    noteFrame(frame, false);
     frame.addEventListener('load', onLoad);
+    // A frame that already finished loading will not fire load again.
+    const ready = frameDocument(frame)?.readyState;
+    noteFrame(frame, ready === 'interactive' || ready === 'complete');
   }
 
   function noteFrame(frame: HTMLIFrameElement, fromLoad: boolean) {
     const doc = frameDocument(frame);
     const target = doc?.documentElement;
-    if (!doc || !target || seenDocs.has(doc)) return;
-    seenDocs.add(doc);
-    options.onFrame?.(doc);
-    observeRoot(target);
+    if (!doc || !target) return;
+    if (!seenDocs.has(doc)) {
+      seenDocs.add(doc);
+      options.onFrame?.(doc);
+      observeRoot(target);
+    }
+    // A document we saw while it was still loading needs a scan when load fires.
     if (!fromLoad) return;
     pending.add(target);
     schedule();

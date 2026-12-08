@@ -1,15 +1,16 @@
-// Loads the built Chrome extension in headless Chromium, opens a sample article,
-// and checks that words are swapped, the card opens from a click and from the
+// Loads the built extension in headless Chromium (or Firefox with --firefox),
+// opens a sample article, and checks that words are swapped, the card opens from a click and from the
 // keyboard, "I know it" works, and the settings page can search the word lists.
-// Run after `npm run build`: node scripts/screenshot.mjs [outDir]
+// Run after `npm run build`: node scripts/screenshot.mjs [--firefox] [outDir]
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
 import { readFileSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-const outDir = resolve(process.argv[2] ?? 'screenshots');
-const extension = resolve('output/chrome-mv3');
+const firefoxMode = process.argv.includes('--firefox');
+const outDir = resolve(process.argv.slice(2).find((arg) => !arg.startsWith('--')) ?? 'screenshots');
+const extension = resolve(firefoxMode ? 'output/firefox-mv3' : 'output/chrome-mv3');
 const article = readFileSync('scripts/fixtures/article.html');
 const frameHtml = readFileSync('scripts/fixtures/frame.html');
 const crossHtml = readFileSync('scripts/fixtures/cross.html');
@@ -30,14 +31,36 @@ const server = createServer((req, res) => {
   if (path === '/embedded.html') return res.end(embeddedHtml);
   res.end(article);
 });
-await new Promise((resolve) => server.listen(0, resolve));
+await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 const url = `http://localhost:${server.address().port}/`;
+
+if (firefoxMode) {
+  try {
+    const { runFirefoxCheck } = await import('./screenshot-firefox.mjs');
+    await runFirefoxCheck({ outDir, extension, url });
+  } catch (error) {
+    console.error(error);
+    process.exitCode = 1;
+  } finally {
+    server.close();
+    crossServer.close();
+  }
+  process.exit(process.exitCode ?? 0);
+}
+
 const context = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), 'wordtide-')), {
   channel: 'chromium',
   headless: true,
   viewport: { width: 900, height: 900 },
   args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`],
 });
+const probe = await context.newPage();
+await probe.goto('chrome://extensions');
+await probe.waitForFunction(async () => (await chrome.management.getAll()).some((e) => e.name === 'wordtide'), null, { timeout: 10_000 });
+const id = await probe.evaluate(async () => (await chrome.management.getAll()).find((e) => e.name === 'wordtide')?.id);
+await probe.close();
+if (!id) throw new Error('could not find the wordtide extension id');
+const origin = `chrome-extension://${id}`;
 
 const fail = (msg) => { console.error(`FAIL ${msg}`); process.exitCode = 1; };
 const page = await context.newPage();
@@ -107,13 +130,14 @@ await page.waitForSelector('.wordtide-word');
 if (await page.$(`.wordtide-word[data-source="${source}"]`)) fail(`"${source}" swapped again after reload`);
 else console.log(`marked "${source}" known; it stays unswapped after reload`);
 
-// Popup: find the extension id, raise the level, and check the article follows.
+// Popup: raise the level, and check the article follows.
 const ext = await context.newPage();
-await ext.goto('chrome://extensions');
-const id = await ext.evaluate(async () => (await chrome.management.getAll()).find((e) => e.name === 'wordtide')?.id);
-await ext.goto(`chrome-extension://${id}/popup.html`);
+await ext.goto(`${origin}/popup.html`);
 await ext.setViewportSize({ width: 300, height: 400 });
 await ext.waitForFunction(() => document.getElementById('known')?.textContent === '1');
+const popupWidth = await ext.evaluate(() => parseFloat(getComputedStyle(document.documentElement).width));
+if (popupWidth < 279 || popupWidth > 281) fail(`popup html width is ${popupWidth}px, not 280px`);
+else console.log(`popup html width ${popupWidth}px`);
 const commandNames = await ext.evaluate(async () => (await chrome.commands.getAll()).map((c) => c.name));
 if (!commandNames.includes('toggle')) fail(`toggle command missing; have ${commandNames.join(', ') || 'none'}`);
 await ext.selectOption('#level', '3');
@@ -223,7 +247,7 @@ await page.waitForFunction(everyLang, 'es', { timeout: 5000 }).catch(() => fail(
 // Options page: sites, words, export and import.
 const options = await context.newPage();
 await options.setViewportSize({ width: 900, height: 1860 });
-await options.goto(`chrome-extension://${id}/options.html`);
+await options.goto(`${origin}/options.html`);
 await options.waitForSelector('#known button');
 await options.locator('#variantRow').waitFor({ state: 'visible', timeout: 5000 }).catch(() => fail('Spanish variety hidden on the settings page'));
 if (await options.locator('#sync').isChecked()) fail('sync starts on');
@@ -290,7 +314,7 @@ await options.evaluate(() => {
   set('level', '4');
 });
 await options.waitForTimeout(500);
-const quick = await ext.evaluate(async () => (await chrome.storage.local.get('settings')).settings);
+const quick = await ext.evaluate(async () => (await (globalThis.browser ?? globalThis.chrome).storage.local.get('settings')).settings);
 if (quick.pack !== 'en-ja' || quick.levels['en-ja'] !== 4) fail(`quick changes lost one: ${JSON.stringify(quick)}`);
 else console.log('two quick changes in options both saved');
 await options.evaluate(() => { const el = document.getElementById('pack'); el.value = 'en-es'; el.dispatchEvent(new Event('change')); });
@@ -397,10 +421,10 @@ else {
   const demoSource = await welcome.locator('#demo .wordtide-word').first().getAttribute('data-source');
   await welcome.locator('wordtide-card button.known').click();
   if (await welcome.$(`#demo .wordtide-word[data-source="${demoSource}"]`)) fail('marking a word in the welcome demo changed nothing');
-  const demoSaved = await ext.evaluate(async () => (await chrome.storage.local.get('progress:en-ja'))['progress:en-ja']);
+  const demoSaved = await ext.evaluate(async () => (await (globalThis.browser ?? globalThis.chrome).storage.local.get('progress:en-ja'))['progress:en-ja']);
   if (demoSaved && Object.keys(demoSaved).length) fail(`a mark in the welcome demo was saved: ${JSON.stringify(demoSaved)}`);
   else console.log('welcome demo: a mark shows in the demo and is not saved');
-  const saved = await ext.evaluate(async () => (await chrome.storage.local.get('settings')).settings);
+  const saved = await ext.evaluate(async () => (await (globalThis.browser ?? globalThis.chrome).storage.local.get('settings')).settings);
   if (saved.pack !== 'en-ja' || saved.levels['en-ja'] !== 3) fail(`welcome choices not saved: ${JSON.stringify(saved)}`);
   await Promise.all([welcome.waitForEvent('close', { timeout: 3000 }), welcome.click('#done')]).catch(() => fail('"Start reading" did not close the welcome tab'));
 }
@@ -410,7 +434,7 @@ await ext.selectOption('#pack', 'en-es');
 await ext.selectOption('#level', '1');
 await ext.selectOption('#density', 'high');
 await ext.waitForFunction(async () => {
-  const settings = (await chrome.storage.local.get('settings')).settings;
+  const settings = (await (globalThis.browser ?? globalThis.chrome).storage.local.get('settings')).settings;
   return settings.pack === 'en-es' && settings.levels['en-es'] === 1 && settings.density === 'high';
 });
 const embeddedErrors = [];

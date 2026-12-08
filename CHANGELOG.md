@@ -26,9 +26,13 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - A settings page: language, level and density, the sites where wordtide is off (add or remove), and the words you marked, where one click takes a mark back.
 - Export and import of your settings and word marks as a file, and a button to forget the words in one language.
 - A welcome page on first install, with a live demo and a choice of language and starting level.
+- The browser check can run in Firefox (`npm run verify:firefox`).
 
 ### Changed
 
+- The toolbar popup sets its width on `html` as well as `body`, so Firefox sizes the panel to 280px.
+- Turning on settings sync and word-mark sync still works in Firefox, which does not expose `storage.sync` quota constants.
+- Same-origin frames that finish loading before the page watcher starts, or that fire `load` on a document already being watched, are still swapped. Firefox often hits this; Chromium often does not.
 - The Spanish word for toilet is now inodoro. retrete is old-fashioned in Spain and in Latin America.
 - Turning off a site now also turns it off on its subdomains.
 - Single-page apps keep getting swaps as you move between views. Before, a page's swaps were used up after a few views and never came back.
