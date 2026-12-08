@@ -67,6 +67,7 @@ describe('the word lists on the settings page', () => {
     const button = document.querySelector('#known button') as HTMLButtonElement;
     expect(button.textContent).toBe('house');
     expect(button.title).toBe('Take back the mark on “house”');
+    expect(button.getAttribute('aria-label')).toBe('Take back the mark on “house”');
     expect(document.querySelector('#learning button')).toBeNull();
     button.click();
     expect(taken).toEqual(['house']);
