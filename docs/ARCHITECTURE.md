@@ -40,7 +40,7 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | `src/entrypoints/options/` | The settings page: language, Spanish variety, level, density, sites where wordtide is off, your marked words (search them, click one to take the mark back), export, import, reset, and the sync switch. `words.ts` filters the two lists. | Yes |
 | `src/entrypoints/welcome/` | The page shown once after install, with a live demo built from the real planner and DOM code. `demo.ts` holds the demo text, which `test/welcome.test.ts` checks swaps at the starting levels of every pack. | Yes |
 | `src/entrypoints/popup/` | The toolbar popup: language, Spanish variety, on/off, off on this site, level, words per page, known and learning counts, and furigana when the pack has readings. | Yes |
-| `src/packs/*.json` | Generated word lists: `{ source, target, level, reading?, variants? }`. English to Spanish, French, Japanese and German. Do not edit by hand. | No |
+| `src/packs/*.json` | Generated word lists: `{ source, target, level, partOfSpeech, reading?, variants? }`. English to Spanish, French, Japanese and German. Do not edit by hand. | No |
 | `scripts/` | Python scripts that build the word lists, their reviewed `*-overrides.json` and `en-es-variants.json` files, and the Playwright check (`screenshot.mjs`). | No |
 | `wxt.config.ts` | Manifest for Chrome and Firefox (MV3). Permissions are only `storage` and `activeTab`. | No |
 
@@ -54,7 +54,7 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 
 ## Word lists
 
-The files in `src/packs/` are generated. Their sources and the CC BY-SA 4.0 terms are in `NOTICE`, next to each other.
+The files in `src/packs/` are generated. Their sources and the CC BY-SA 4.0 terms are in `NOTICE`, next to each other. Every entry has `partOfSpeech` for the English source word, `noun` or `adjective`.
 
 | Pack | Script | Sources |
 | --- | --- | --- |
