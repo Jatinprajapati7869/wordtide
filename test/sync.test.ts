@@ -3,12 +3,21 @@ import {
   SYNC_QUOTA_BYTES,
   SYNC_QUOTA_BYTES_PER_ITEM,
   SYNC_SETTINGS_KEY,
+  chunkRecords,
   decideSync,
+  fitsSyncArea,
+  mergeMarks,
   nextTimestamp,
+  preferMark,
+  progressChunkKey,
+  progressIndexKey,
+  readRemotePack,
   readSyncLimits,
   syncItemBytes,
   toSyncable,
+  visibleProgress,
   withinSyncQuota,
+  type MarkRecord,
   type SyncPayload,
   type SyncableSettings,
 } from '../src/lib/sync';
@@ -51,9 +60,19 @@ vi.mock('wxt/browser', () => ({
         get QUOTA_BYTES_PER_ITEM() {
           return memory.quotas.QUOTA_BYTES_PER_ITEM;
         },
-        get: async (key: string) => {
+        get: async (keys?: string | string[] | null) => {
           memory.counts.syncReads += 1;
-          return memory.read(memory.sync, key);
+          if (keys === undefined || keys === null) {
+            return Object.fromEntries([...memory.sync.entries()].map(([key, value]) => [key, memory.clone(value)]));
+          }
+          if (Array.isArray(keys)) {
+            const found: Record<string, unknown> = {};
+            for (const key of keys) {
+              if (memory.sync.has(key)) found[key] = memory.clone(memory.sync.get(key));
+            }
+            return found;
+          }
+          return memory.read(memory.sync, keys);
         },
         set: async (items: Record<string, unknown>) => {
           memory.counts.syncWrites += 1;
@@ -67,26 +86,45 @@ vi.mock('wxt/browser', () => ({
             for (const listener of [...memory.listeners]) listener(changes, 'sync');
           });
         },
+        remove: async (keys: string | string[]) => {
+          const changes: Record<string, { newValue?: unknown }> = {};
+          for (const key of Array.isArray(keys) ? keys : [keys]) {
+            if (!memory.sync.has(key)) continue;
+            memory.sync.delete(key);
+            changes[key] = { newValue: undefined };
+          }
+          if (!Object.keys(changes).length) return;
+          queueMicrotask(() => {
+            for (const listener of [...memory.listeners]) listener(changes, 'sync');
+          });
+        },
       },
     },
   },
 }));
 
 const {
+  catchUpProgressSync,
   catchUpSettingsSync,
+  clearWord,
   getProgress,
   getSettings,
   getSyncEnabled,
+  getSyncMarksEnabled,
   importBackup,
   markWord,
+  resetProgress,
   setSettings,
   setSyncEnabled,
+  setSyncMarksEnabled,
+  watchProgressSync,
   watchSettingsSync,
   whenStored,
 } = await import('../src/lib/store');
 const { parseBackup } = await import('../src/lib/backup');
 
 watchSettingsSync();
+watchProgressSync();
 
 const saved = (): SyncPayload => {
   const value = memory.sync.get(SYNC_SETTINGS_KEY);
@@ -259,6 +297,7 @@ describe('sync while it is off', () => {
 
   it('does not read sync storage while catching up', async () => {
     await catchUpSettingsSync();
+    await catchUpProgressSync();
     expect(memory.counts.syncReads).toBe(0);
     expect(memory.counts.syncWrites).toBe(0);
   });
@@ -276,7 +315,7 @@ describe('sync once it is on', () => {
     });
     expect(saved().settings).not.toHaveProperty('level');
     expect(memory.counts.syncWrites).toBe(1);
-    expect(memory.listeners).toHaveLength(1);
+    expect(memory.listeners).toHaveLength(2);
   });
 
   it('copies the Spanish variety and furigana, and applies a later copy without touching word marks', async () => {
@@ -445,5 +484,239 @@ describe('sync once it is on', () => {
     await setSettings({ disabledSites: ['example.com'] });
     await settle();
     expect(saved().settings.disabledSites).toEqual(['example.com']);
+  });
+});
+
+const mark = (word: string, state: MarkRecord['state'], at: number): MarkRecord => ({ word, state, at });
+
+describe('merging word marks', () => {
+  it('keeps both words when each browser marked a different one', () => {
+    expect(mergeMarks([mark('house', 'known', 10)], [mark('dog', 'learning', 11)], 0)).toEqual([
+      mark('dog', 'learning', 11),
+      mark('house', 'known', 10),
+    ]);
+  });
+
+  it('keeps the later stamp when both marked the same word', () => {
+    expect(preferMark(mark('house', 'known', 10), mark('house', 'learning', 20))).toEqual(mark('house', 'learning', 20));
+    expect(mergeMarks([mark('house', 'known', 10)], [mark('house', 'learning', 20)], 0)).toEqual([mark('house', 'learning', 20)]);
+  });
+
+  it('keeps still learning when the stamps match and one side is still learning', () => {
+    expect(preferMark(mark('house', 'known', 10), mark('house', 'learning', 10))).toEqual(mark('house', 'learning', 10));
+    expect(mergeMarks([mark('house', 'known', 10)], [mark('house', 'learning', 10)], 0)).toEqual([mark('house', 'learning', 10)]);
+  });
+
+  it('keeps a later unmark, and a later mark after that', () => {
+    expect(mergeMarks([mark('house', 'cleared', 30)], [mark('house', 'known', 20)], 0)).toEqual([mark('house', 'cleared', 30)]);
+    expect(visibleProgress([mark('house', 'cleared', 30)])).toEqual({});
+    expect(mergeMarks([mark('house', 'cleared', 30)], [mark('house', 'known', 40)], 0)).toEqual([mark('house', 'known', 40)]);
+  });
+
+  it('drops marks older than a reset', () => {
+    expect(mergeMarks([mark('house', 'known', 50)], [mark('dog', 'learning', 10), mark('cat', 'known', 60)], 40)).toEqual([
+      mark('cat', 'known', 60),
+      mark('house', 'known', 50),
+    ]);
+  });
+});
+
+describe('chunking word marks', () => {
+  it('round-trips a language through compact chunks', () => {
+    const records = [mark('dog', 'learning', 20), mark('house', 'known', 10)];
+    const items = chunkRecords('en-es', records, 0);
+    expect(items).not.toBeNull();
+    expect(items![progressIndexKey('en-es')]).toEqual({ n: 1, r: 0 });
+    expect(readRemotePack(items!, 'en-es')).toEqual({ records: [mark('dog', 'learning', 20), mark('house', 'known', 10)], resetAt: 0 });
+  });
+
+  it('splits when one item would go over 8 KB', () => {
+    const records = Array.from({ length: 600 }, (_, index) => mark(`word${String(index).padStart(4, '0')}`, index % 2 ? 'known' : 'learning', 1_000 + index));
+    const items = chunkRecords('en-es', records, 7);
+    expect(items).not.toBeNull();
+    const chunkCount = Object.keys(items!).filter((key) => key.startsWith(`${progressIndexKey('en-es')}:`)).length;
+    expect(chunkCount).toBeGreaterThan(1);
+    expect(items![progressIndexKey('en-es')]).toEqual({ n: chunkCount, r: 7 });
+    expect(readRemotePack(items!, 'en-es')?.records).toEqual(records.sort((a, b) => (a.word < b.word ? -1 : 1)));
+    for (const [key, value] of Object.entries(items!)) {
+      expect(syncItemBytes(key, value)).toBeLessThanOrEqual(SYNC_QUOTA_BYTES_PER_ITEM);
+    }
+  });
+
+  it('returns null when the chunks do not fit in the total', () => {
+    const records = Array.from({ length: 50 }, (_, index) => mark(`word${String(index).padStart(4, '0')}`, 'known', 1));
+    expect(chunkRecords('en-es', records, 0, { perItem: SYNC_QUOTA_BYTES_PER_ITEM, total: 200 })).toBeNull();
+    expect(fitsSyncArea({ a: 'x'.repeat(50), b: 'y'.repeat(50) }, { perItem: 100, total: 80 })).toBe(false);
+    expect(fitsSyncArea({ a: 'x'.repeat(10) }, { perItem: 100, total: 80 })).toBe(true);
+  });
+
+  it('ignores a remote pack whose chunks are missing', () => {
+    expect(readRemotePack({ [progressIndexKey('en-es')]: { n: 2, r: 0 }, [progressChunkKey('en-es', 0)]: { b: 1, e: [['house', 1, 0]] } }, 'en-es')).toBeNull();
+    expect(readRemotePack({}, 'en-es')).toEqual({ records: [], resetAt: 0 });
+  });
+});
+
+function arriveProgress(items: Record<string, unknown>) {
+  const changes: Record<string, { newValue?: unknown }> = {};
+  for (const [key, value] of Object.entries(items)) {
+    memory.sync.set(key, value);
+    changes[key] = { newValue: value };
+  }
+  for (const listener of memory.listeners) listener(changes, 'sync');
+}
+
+describe('sync of word marks', () => {
+  it('starts off, and stays off while only settings sync is on', async () => {
+    expect(await getSyncMarksEnabled()).toBe(false);
+    await markWord('dog', 'known');
+    await setSyncEnabled(true, 1_000);
+    await settle();
+    expect(await getSyncMarksEnabled()).toBe(false);
+    expect([...memory.sync.keys()]).toEqual([SYNC_SETTINGS_KEY]);
+    expect(await getProgress('en-es')).toEqual({ dog: 'known' });
+  });
+
+  it('does not turn on until settings sync is on', async () => {
+    const refused = await setSyncMarksEnabled(true, 50);
+    await settle();
+    expect(refused).toEqual({ on: false, synced: false });
+    expect(await getSyncMarksEnabled()).toBe(false);
+    expect(memory.sync.size).toBe(0);
+  });
+
+  it('copies current marks up, including a language that is not selected', async () => {
+    await markWord('house', 'known');
+    await setSettings({ pack: 'en-ja' });
+    await markWord('book', 'learning');
+    await setSyncEnabled(true, 20);
+    const result = await setSyncMarksEnabled(true, 30);
+    await settle();
+    expect(result).toEqual({ on: true, synced: true });
+    expect(await getSyncMarksEnabled()).toBe(true);
+    expect(readRemotePack(Object.fromEntries(memory.sync), 'en-es')?.records).toEqual([mark('house', 'known', 30)]);
+    expect(readRemotePack(Object.fromEntries(memory.sync), 'en-ja')?.records).toEqual([mark('book', 'learning', 30)]);
+    expect(JSON.stringify([...memory.sync.keys()])).not.toContain('progress:');
+  });
+
+  it('sends a new mark and an unmark, and applies a copy from another browser', async () => {
+    await setSyncEnabled(true, 1_000);
+    await setSyncMarksEnabled(true, 1_000);
+    await markWord('house', 'known');
+    await settle();
+    expect(visibleProgress(readRemotePack(Object.fromEntries(memory.sync), 'en-es')!.records)).toEqual({ house: 'known' });
+
+    await clearWord('en-es', 'house');
+    await settle();
+    expect(visibleProgress(readRemotePack(Object.fromEntries(memory.sync), 'en-es')!.records)).toEqual({});
+    expect(readRemotePack(Object.fromEntries(memory.sync), 'en-es')!.records).toEqual([mark('house', 'cleared', expect.any(Number))]);
+
+    const remote = chunkRecords('en-es', [mark('dog', 'learning', Date.now() + 1_000)], 0)!;
+    arriveProgress(remote);
+    await settle();
+    expect(await getProgress('en-es')).toEqual({ dog: 'learning' });
+
+    const later = chunkRecords('en-es', [mark('dog', 'learning', Date.now() + 1_000), mark('house', 'known', Date.now() + 60_000)], 0)!;
+    arriveProgress(later);
+    await settle();
+    expect(await getProgress('en-es')).toEqual({ dog: 'learning', house: 'known' });
+  });
+
+  it('keeps both sides when two browsers mark different words', async () => {
+    await markWord('house', 'known');
+    await setSyncEnabled(true, 10);
+    await setSyncMarksEnabled(true, 10);
+    await settle();
+    const remote = chunkRecords('en-es', [mark('house', 'known', 10), mark('dog', 'learning', 20)], 0)!;
+    arriveProgress(remote);
+    await settle();
+    expect(await getProgress('en-es')).toEqual({ house: 'known', dog: 'learning' });
+    expect(visibleProgress(readRemotePack(Object.fromEntries(memory.sync), 'en-es')!.records)).toEqual({ house: 'known', dog: 'learning' });
+  });
+
+  it('catches up with marks that arrived while this page was not listening', async () => {
+    await setSyncEnabled(true, 1_000);
+    await setSyncMarksEnabled(true, 1_000);
+    await settle();
+    const remote = chunkRecords('en-es', [mark('house', 'known', 4_000)], 0)!;
+    for (const [key, value] of Object.entries(remote)) memory.sync.set(key, value);
+    await catchUpProgressSync();
+    await settle();
+    expect(await getProgress('en-es')).toEqual({ house: 'known' });
+  });
+
+  it('copies marks from a backup, and a reset drops older remote marks', async () => {
+    await setSyncEnabled(true, 1_000);
+    await setSyncMarksEnabled(true, 1_000);
+    await settle();
+    const backup = parseBackup(JSON.stringify({
+      app: 'wordtide',
+      version: 1,
+      settings: { enabled: true, disabledSites: [], density: 'medium', pack: 'en-es', levels: {} },
+      progress: { 'en-es': { house: 'known' }, 'en-ja': { book: 'learning' } },
+    }));
+    await importBackup(backup);
+    await settle();
+    expect(visibleProgress(readRemotePack(Object.fromEntries(memory.sync), 'en-es')!.records)).toEqual({ house: 'known' });
+    expect(visibleProgress(readRemotePack(Object.fromEntries(memory.sync), 'en-ja')!.records)).toEqual({ book: 'learning' });
+
+    await resetProgress('en-es');
+    await settle();
+    expect(await getProgress('en-es')).toEqual({});
+    const afterReset = readRemotePack(Object.fromEntries(memory.sync), 'en-es')!;
+    expect(afterReset.records).toEqual([]);
+    expect(afterReset.resetAt).toBeGreaterThan(0);
+
+    arriveProgress(chunkRecords('en-es', [mark('dog', 'learning', 1)], 0)!);
+    await settle();
+    expect(await getProgress('en-es')).toEqual({});
+  });
+
+  it('stops writing marks when that switch is off, and leaves the copy already there', async () => {
+    await setSyncEnabled(true, 1_000);
+    await setSyncMarksEnabled(true, 1_000);
+    await markWord('house', 'known');
+    await settle();
+    const keys = [...memory.sync.keys()].sort();
+    const copy = structuredClone(Object.fromEntries(memory.sync));
+    const writes = memory.counts.syncWrites;
+    await setSyncMarksEnabled(false);
+    await markWord('dog', 'learning');
+    await settle();
+    expect(await getSyncMarksEnabled()).toBe(false);
+    expect(await getProgress('en-es')).toEqual({ house: 'known', dog: 'learning' });
+    expect(memory.counts.syncWrites).toBe(writes);
+    expect([...memory.sync.keys()].sort()).toEqual(keys);
+    expect(Object.fromEntries(memory.sync)).toEqual(copy);
+  });
+
+  it('still turns marks sync on when the browser leaves the quota constants undefined', async () => {
+    await markWord('house', 'known');
+    await setSyncEnabled(true, 20);
+    memory.quotas.QUOTA_BYTES = undefined;
+    memory.quotas.QUOTA_BYTES_PER_ITEM = undefined;
+    const result = await setSyncMarksEnabled(true, 30);
+    await settle();
+    expect(result).toEqual({ on: true, synced: true });
+    expect(visibleProgress(readRemotePack(Object.fromEntries(memory.sync), 'en-es')!.records)).toEqual({ house: 'known' });
+  });
+
+  it('keeps marks on this browser when they do not fit, and still copies settings', async () => {
+    const lots = Object.fromEntries(Array.from({ length: 200 }, (_, index) => [`word${String(index).padStart(3, '0')}`, 'known']));
+    memory.local.set('progress:en-es', lots);
+    await setSyncEnabled(true, 1_000);
+    await settle();
+    memory.quotas.QUOTA_BYTES = 2_000;
+    const result = await setSyncMarksEnabled(true, 2_000);
+    await settle();
+    expect(result).toEqual({ on: true, synced: false });
+    expect(await getSyncMarksEnabled()).toBe(true);
+    expect(await getProgress('en-es')).toEqual(lots);
+    expect([...memory.sync.keys()]).toEqual([SYNC_SETTINGS_KEY]);
+    expect(saved().settings.pack).toBe('en-es');
+
+    await setSettings({ density: 'low' });
+    await settle();
+    expect(saved().settings.density).toBe('low');
+    expect([...memory.sync.keys()]).toEqual([SYNC_SETTINGS_KEY]);
   });
 });

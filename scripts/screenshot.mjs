@@ -203,16 +203,33 @@ await page.waitForFunction(everyLang, 'es', { timeout: 5000 }).catch(() => fail(
 
 // Options page: sites, words, export and import.
 const options = await context.newPage();
-await options.setViewportSize({ width: 900, height: 1680 });
+await options.setViewportSize({ width: 900, height: 1860 });
 await options.goto(`${origin}/options.html`);
 await options.waitForSelector('#known button');
 await options.locator('#variantRow').waitFor({ state: 'visible', timeout: 5000 }).catch(() => fail('Spanish variety hidden on the settings page'));
 if (await options.locator('#sync').isChecked()) fail('sync starts on');
 else console.log('sync starts off');
+if (!(await options.locator('#sync-marks').isDisabled())) fail('marks sync is enabled before settings sync');
+if (await options.locator('#sync-marks').isChecked()) fail('marks sync starts on');
+else console.log('marks sync starts off and disabled');
 await options.screenshot({ path: join(outDir, 'options.png') });
 await options.emulateMedia({ colorScheme: 'dark' });
 await options.screenshot({ path: join(outDir, 'options-dark.png') });
 await options.emulateMedia({ colorScheme: 'light' });
+
+await options.check('#sync');
+await options.waitForFunction(() => document.getElementById('sync-status')?.textContent?.includes('On.'), null, { timeout: 5000 }).catch(() => fail('settings sync did not turn on'));
+if (await options.locator('#sync-marks').isDisabled()) fail('marks sync stayed disabled after settings sync on');
+await options.check('#sync-marks');
+await options.waitForFunction(() => document.getElementById('sync-status')?.textContent?.includes('Word marks'), null, { timeout: 5000 }).catch(() => fail('marks sync did not turn on'));
+const syncArea = await ext.evaluate(async () => chrome.storage.sync.get(null));
+if (!syncArea.settings) fail('settings were not copied to sync');
+if (!Object.keys(syncArea).some((key) => key.startsWith('p:'))) fail(`marks were not copied to sync: ${Object.keys(syncArea).join(', ')}`);
+else console.log(`sync keys: ${Object.keys(syncArea).sort().join(', ')}`);
+await options.uncheck('#sync-marks');
+await options.waitForFunction(() => document.getElementById('sync-status')?.textContent?.includes('Word marks stay'), null, { timeout: 5000 }).catch(() => fail('marks sync did not turn off'));
+await options.uncheck('#sync');
+await options.waitForFunction(() => document.getElementById('sync-status')?.textContent?.includes('Nothing new is copied'), null, { timeout: 5000 }).catch(() => fail('settings sync did not turn off'));
 
 await options.fill('#site-input', 'not a site');
 await options.click('#add-site button');

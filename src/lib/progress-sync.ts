@@ -1,0 +1,300 @@
+import { browser } from 'wxt/browser';
+import { PACK_IDS, type PackId } from './pack-ids';
+import { getSyncEnabled, inOrder } from './settings-sync';
+import {
+  chunkRecords,
+  fitsSyncArea,
+  isPackSyncKey,
+  isProgressSyncKey,
+  mergeMarks,
+  nextTimestamp,
+  progressLocalKey,
+  progressMetaKey,
+  readRemotePack,
+  readSyncLimits,
+  visibleProgress,
+  type MarkRecord,
+  type MarkState,
+} from './sync';
+import type { Progress, WordState } from './swap';
+
+const MARKS_FLAG = 'syncMarksEnabled';
+
+export type MarkChange =
+  | { kind: 'set'; word: string; state: WordState }
+  | { kind: 'clear'; word: string }
+  | { kind: 'reset' };
+
+interface StoredMeta {
+  resetAt: number;
+  words: Record<string, { state: MarkState; at: number }>;
+}
+
+const EMPTY_META: StoredMeta = { resetAt: 0, words: {} };
+
+function syncLimits(): { perItem: number; total: number } {
+  return readSyncLimits(browser.storage.sync);
+}
+
+async function getSyncArea(): Promise<Record<string, unknown>> {
+  return (await browser.storage.sync.get(null)) as Record<string, unknown>;
+}
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+function readMeta(value: unknown): StoredMeta {
+  if (!isRecord(value)) return { ...EMPTY_META, words: {} };
+  const resetAt = typeof value.resetAt === 'number' && Number.isFinite(value.resetAt) ? value.resetAt : 0;
+  const raw = isRecord(value.words) ? value.words : {};
+  const words: StoredMeta['words'] = {};
+  for (const [word, rec] of Object.entries(raw)) {
+    if (!isRecord(rec) || typeof rec.at !== 'number' || !Number.isFinite(rec.at)) continue;
+    if (rec.state === 'learning' || rec.state === 'known' || rec.state === 'cleared') {
+      words[word] = { state: rec.state, at: rec.at };
+    }
+  }
+  return { resetAt, words };
+}
+
+function metaFromRecords(records: MarkRecord[], resetAt: number): StoredMeta {
+  const words: StoredMeta['words'] = {};
+  for (const rec of records) words[rec.word] = { state: rec.state, at: rec.at };
+  return { resetAt, words };
+}
+
+async function getMeta(pack: PackId): Promise<StoredMeta> {
+  const key = progressMetaKey(pack);
+  const stored = await browser.storage.local.get(key);
+  return readMeta(stored[key]);
+}
+
+async function localProgress(pack: PackId): Promise<Progress> {
+  const key = progressLocalKey(pack);
+  const stored = await browser.storage.local.get(key);
+  return (stored[key] as Progress | undefined) ?? {};
+}
+
+function recordsFromLocal(progress: Progress, meta: StoredMeta, now: number): MarkRecord[] {
+  const records: MarkRecord[] = [];
+  const seen = new Set<string>();
+  for (const [word, state] of Object.entries(progress)) {
+    seen.add(word);
+    const prev = meta.words[word];
+    records.push({ word, state, at: prev && prev.state === state ? prev.at : now });
+  }
+  for (const [word, rec] of Object.entries(meta.words)) {
+    if (seen.has(word) || rec.state !== 'cleared') continue;
+    records.push({ word, state: 'cleared', at: rec.at });
+  }
+  return records;
+}
+
+function sameProgress(left: Progress, right: Progress): boolean {
+  const words = Object.keys(left);
+  return words.length === Object.keys(right).length && words.every((word) => left[word] === right[word]);
+}
+
+function sameMeta(left: StoredMeta, right: StoredMeta): boolean {
+  if (left.resetAt !== right.resetAt) return false;
+  const words = Object.keys(left.words);
+  if (words.length !== Object.keys(right.words).length) return false;
+  return words.every((word) => {
+    const a = left.words[word];
+    const b = right.words[word];
+    return a !== undefined && b !== undefined && a.state === b.state && a.at === b.at;
+  });
+}
+
+async function marksSyncOn(): Promise<boolean> {
+  if (!(await getSyncEnabled())) return false;
+  const stored = await browser.storage.local.get(MARKS_FLAG);
+  return stored[MARKS_FLAG] === true;
+}
+
+async function applyChangeToMeta(pack: PackId, change: Extract<MarkChange, { kind: 'set' | 'clear' }>, now: number): Promise<void> {
+  const meta = await getMeta(pack);
+  switch (change.kind) {
+    case 'set':
+      meta.words[change.word] = { state: change.state, at: now };
+      break;
+    case 'clear':
+      meta.words[change.word] = { state: 'cleared', at: now };
+      break;
+    default: {
+      const unreachable: never = change;
+      return unreachable;
+    }
+  }
+  await browser.storage.local.set({ [progressMetaKey(pack)]: meta });
+}
+
+async function stampLocalMarks(now: number): Promise<void> {
+  const writes: Record<string, StoredMeta> = {};
+  for (const pack of PACK_IDS) {
+    const progress = await localProgress(pack);
+    const meta = await getMeta(pack);
+    const words: StoredMeta['words'] = { ...meta.words };
+    for (const [word, state] of Object.entries(progress)) {
+      const prev = words[word];
+      if (!prev || prev.state !== state) words[word] = { state, at: now };
+    }
+    writes[progressMetaKey(pack)] = { resetAt: meta.resetAt, words };
+  }
+  await browser.storage.local.set(writes);
+}
+
+/**
+ * Merge this browser's marks with the copy in sync storage, write the result locally, and push it
+ * if it fits. Returns false when the copy does not fit; local marks stay.
+ */
+async function writeAllProgress(now = Date.now()): Promise<boolean> {
+  const limits = syncLimits();
+  const area = await getSyncArea();
+  const planned: Record<string, unknown> = { ...area };
+  const localWrites: Record<string, unknown> = {};
+  let encodedAny = false;
+  let quotaFailed = false;
+
+  for (const pack of PACK_IDS) {
+    const remote = readRemotePack(area, pack);
+    if (remote === null) continue;
+    const progress = await localProgress(pack);
+    const meta = await getMeta(pack);
+    const resetAt = Math.max(meta.resetAt, remote.resetAt);
+    const merged = mergeMarks(recordsFromLocal(progress, meta, now), remote.records, resetAt);
+    const visible = visibleProgress(merged);
+    const nextMeta = metaFromRecords(merged, resetAt);
+    if (!sameProgress(visible, progress)) localWrites[progressLocalKey(pack)] = visible;
+    if (!sameMeta(nextMeta, meta)) localWrites[progressMetaKey(pack)] = nextMeta;
+
+    if (merged.length === 0 && resetAt === 0) {
+      for (const key of Object.keys(planned)) {
+        if (isPackSyncKey(pack, key)) delete planned[key];
+      }
+      encodedAny = true;
+      continue;
+    }
+
+    const encoded = chunkRecords(pack, merged, resetAt, limits);
+    if (encoded === null) {
+      quotaFailed = true;
+      continue;
+    }
+    encodedAny = true;
+    for (const key of Object.keys(planned)) {
+      if (isPackSyncKey(pack, key)) delete planned[key];
+    }
+    Object.assign(planned, encoded);
+  }
+
+  if (Object.keys(localWrites).length) await browser.storage.local.set(localWrites);
+  if (quotaFailed) return false;
+  if (!encodedAny) return true;
+  if (!fitsSyncArea(planned, limits)) return false;
+
+  const toSet: Record<string, unknown> = {};
+  const toRemove: string[] = [];
+  for (const key of new Set([...Object.keys(area), ...Object.keys(planned)])) {
+    if (!isProgressSyncKey(key)) continue;
+    if (!(key in planned)) toRemove.push(key);
+    else if (JSON.stringify(planned[key]) !== JSON.stringify(area[key])) toSet[key] = planned[key];
+  }
+
+  try {
+    if (Object.keys(toSet).length) await browser.storage.sync.set(toSet);
+    if (toRemove.length) await browser.storage.sync.remove(toRemove);
+  } catch {
+    return false;
+  }
+  return true;
+}
+
+/** True when the word-mark switch is on. Marks still only copy while settings sync is on too. */
+export async function getSyncMarksEnabled(): Promise<boolean> {
+  const stored = await browser.storage.local.get(MARKS_FLAG);
+  return stored[MARKS_FLAG] === true;
+}
+
+/**
+ * Turns word-mark sync on or off. Settings sync must already be on. Turning it on copies the
+ * current marks up and merges them with whatever the other browsers already stored. Nothing is
+ * written while it is off, and turning it off leaves the copy already there.
+ */
+export function setSyncMarksEnabled(on: boolean, now = Date.now()): Promise<{ on: boolean; synced: boolean }> {
+  return inOrder(async () => {
+    if (!on) {
+      await browser.storage.local.set({ [MARKS_FLAG]: false });
+      return { on: false, synced: false };
+    }
+    if (!(await getSyncEnabled())) return { on: false, synced: false };
+    await stampLocalMarks(now);
+    await browser.storage.local.set({ [MARKS_FLAG]: true });
+    const synced = await writeAllProgress(now);
+    return { on: true, synced };
+  });
+}
+
+/** Update meta for a local change and push, while mark sync is on. Caller must already be in the write queue. */
+export async function rememberPackMarks(pack: PackId, change: MarkChange, now = Date.now()): Promise<boolean> {
+  if (!(await marksSyncOn())) return false;
+  if (change.kind === 'reset') {
+    const meta = await getMeta(pack);
+    const remote = readRemotePack(await getSyncArea(), pack);
+    let latest = Math.max(now, meta.resetAt, remote?.resetAt ?? 0);
+    for (const rec of Object.values(meta.words)) latest = Math.max(latest, rec.at);
+    for (const rec of remote?.records ?? []) latest = Math.max(latest, rec.at);
+    await browser.storage.local.set({ [progressMetaKey(pack)]: { resetAt: nextTimestamp(now, latest), words: {} } });
+    return writeAllProgress(now);
+  }
+  await applyChangeToMeta(pack, change, now);
+  return writeAllProgress(now);
+}
+
+/**
+ * After a backup import, stamp every language and forget remote marks that the file did not hold.
+ * Caller must already be in the write queue.
+ */
+export async function replaceAllPackMarks(progress: Partial<Record<PackId, Progress>>, now = Date.now()): Promise<boolean> {
+  if (!(await marksSyncOn())) return false;
+  const writes: Record<string, StoredMeta> = {};
+  for (const pack of PACK_IDS) {
+    const words: StoredMeta['words'] = {};
+    for (const [word, state] of Object.entries(progress[pack] ?? {})) words[word] = { state, at: now };
+    writes[progressMetaKey(pack)] = { resetAt: now, words };
+  }
+  await browser.storage.local.set(writes);
+  return writeAllProgress(now);
+}
+
+let watching = false;
+
+/** Applies word marks saved on another browser. Call once, from the background page. */
+export function watchProgressSync(): void {
+  if (watching) return;
+  watching = true;
+  browser.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'sync') return;
+    if (!Object.keys(changes).some(isProgressSyncKey)) return;
+    void inOrder(async () => {
+      if (!(await marksSyncOn())) return;
+      await writeAllProgress();
+    });
+  });
+}
+
+/** Pulls marks that arrived while this background page was not running. */
+export function catchUpProgressSync(): Promise<void> {
+  return inOrder(async () => {
+    if (!(await marksSyncOn())) return;
+    await writeAllProgress();
+  });
+}
+
+/** Pushes marks after settings sync is turned on, if mark sync is already on. */
+export function pushProgressIfEnabled(now = Date.now()): Promise<boolean> {
+  return inOrder(async () => {
+    if (!(await marksSyncOn())) return false;
+    return writeAllProgress(now);
+  });
+}

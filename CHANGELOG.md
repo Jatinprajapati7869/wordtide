@@ -11,7 +11,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Regular Spanish noun plurals. "houses" becomes "casas", and marking it marks "house". Irregulars, verbs, and the other languages stay as they are.
 - English to French word list of 4,000 nouns and adjectives from FrequencyWords and WikDict. The swap is the bare word, without an article or gender agreement.
 - English to German word list of 4,000 nouns and adjectives, in the same six frequency levels as Spanish. Nouns are shown bare and capitalised ("Haus", not "das Haus").
-- Optional sync of language, level, words per page, the on/off switch, turned-off sites, the Spanish variety and furigana across browsers, through the browser's own account. Off unless you turn it on. Word marks stay on this browser.
+- Optional sync of language, level, words per page, the on/off switch, turned-off sites, the Spanish variety and furigana across browsers, through the browser's own account. Off unless you turn it on. Word marks have a second switch, also off until you turn it on. Marks that do not fit stay on this browser.
 - Swaps inside open shadow roots and same-origin frames, sharing one page of spacing and one cap. Closed shadow roots and cross-origin frames are left alone.
 - A Spanish variety in the popup and on the settings page: Spain or Latin America. Words that differ (such as computer, car and potato) follow the one you pick, and the page is tagged `es-ES` or `es-419`. Until you pick, the word list stays as it was. Word marks stay on the English word.
 - Furigana above Japanese words, turned on from the popup. The page updates without a reload.
@@ -27,7 +27,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - The toolbar popup sets its width on `html` as well as `body`, so Firefox sizes the panel to 280px.
-- Turning on sync still works in Firefox, which does not expose `storage.sync` quota constants.
+- Turning on settings sync and word-mark sync still works in Firefox, which does not expose `storage.sync` quota constants.
 - Same-origin frames that finish loading before the page watcher starts, or that fire `load` on a document already being watched, are still swapped. Firefox often hits this; Chromium often does not.
 - The Spanish word for toilet is now inodoro. retrete is old-fashioned in Spain and in Latin America.
 - Turning off a site now also turns it off on its subdomains.

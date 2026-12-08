@@ -18,7 +18,7 @@ fixes are made on a best-effort basis.
 
 wordtide runs entirely in the browser. It makes no network requests of its own and collects no
 data for itself. It reads and rewrites page text, and stores your word marks and settings in
-`storage.local`. Sync is off unless you turn it on. Then the browser copies your settings, not
-your word marks, through your own browser account. wordtide has no server. Reports about the
-content script (for example, a way for a page to read your marks or break out of the swap logic)
-are in scope.
+`storage.local`. Sync is off unless you turn it on. Then the browser copies your settings through
+your own browser account, and your word marks too if you turn that on. wordtide has no server.
+Reports about the content script (for example, a way for a page to read your marks or break out
+of the swap logic) are in scope.

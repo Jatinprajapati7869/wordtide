@@ -21,6 +21,18 @@ const pack = PACKS['en-es'];
 const swap = (text: string) =>
   createPlanner(pack, { level: 1, progress: { staff: 'learning', feel: 'learning', nut: 'learning' }, density: 'high' })(text).map((s) => s.shown);
 
+const BUNDLED_POS = ['noun', 'adjective'] as const;
+
+describe('bundled word lists', () => {
+  it('gives every entry a noun or adjective tag', () => {
+    for (const language of Object.values(PACKS)) {
+      for (const entry of language.entries.values()) {
+        expect(BUNDLED_POS, `${language.id} ${entry.source}`).toContain(entry.partOfSpeech);
+      }
+    }
+  });
+});
+
 describe('en-es word list', () => {
   it('has a unique, lowercase source word and a distinct target for every entry', () => {
     const seen = new Set<string>();
@@ -51,6 +63,11 @@ describe('en-es word list', () => {
     ['weather', 'tiempo'],
   ])('gives the common sense of "%s": %s', (word, target) => {
     expect(pack.entries.get(word)?.target).toBe(target);
+  });
+
+  it('tags house as a noun and big as an adjective', () => {
+    expect(pack.entries.get('house')?.partOfSpeech).toBe('noun');
+    expect(pack.entries.get('big')?.partOfSpeech).toBe('adjective');
   });
 
   it('keeps a usable size at every level', () => {

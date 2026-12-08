@@ -90,6 +90,9 @@ export async function runFirefoxCheck({ outDir, extension, url }) {
     await session.wait(`return !!document.getElementById('sync')`);
     if (await session.eval(`return document.getElementById('sync').checked`)) fail('sync starts on');
     else console.log('sync starts off');
+    if (!await session.eval(`return document.getElementById('sync-marks')?.disabled`)) fail('marks sync is enabled before settings sync');
+    if (await session.eval(`return document.getElementById('sync-marks')?.checked`)) fail('marks sync starts on');
+    else console.log('marks sync starts off and disabled');
     await session.eval(`document.getElementById('sync').click()`);
     await session.wait(`return document.getElementById('sync').checked === true || document.getElementById('sync-status')?.classList.contains('error')`);
     if (!await session.eval(`return document.getElementById('sync').checked`)) {
