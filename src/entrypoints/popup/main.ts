@@ -1,8 +1,9 @@
 import { browser } from 'wxt/browser';
+import { getActivity, summarizeActivity } from '@/lib/activity';
 import { applyDocumentI18n, packLabel, t } from '@/lib/i18n';
 import { hasReadings, isSpanishVariant, PACKS, type Level, type PackId } from '@/lib/pack';
 import { PACK_IDS } from '@/lib/pack-ids';
-import { canonicalHost, isSiteDisabled, sitesWithout } from '@/lib/sites';
+import { isSiteDisabled, siteToDisable, sitesWith, sitesWithout } from '@/lib/sites';
 import { getProgress, getSettings, setSettings, updateSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
 
@@ -24,11 +25,13 @@ const host = tab?.url?.startsWith('http') ? new URL(tab.url).hostname : null;
 
 async function show() {
   const settings = await getSettings();
-  const progress = Object.values(await getProgress(settings.pack));
+  const [marks, activity] = await Promise.all([getProgress(settings.pack), getActivity(settings.pack)]);
+  const progress = Object.values(marks);
+  const summary = summarizeActivity(activity);
   pack.value = settings.pack;
   variantRow.hidden = settings.pack !== 'en-es';
   variant.value = settings.variant ?? '';
-  $('site').textContent = host ?? t('thisPage');
+  $('site').textContent = host ? siteToDisable(host) : t('thisPage');
   enabled.checked = settings.enabled;
   siteOff.disabled = host === null;
   siteOff.checked = host !== null && isSiteDisabled(settings.disabledSites, host);
@@ -38,6 +41,10 @@ async function show() {
   furiganaRow.hidden = !hasReadings(PACKS[settings.pack]);
   $('known').textContent = String(progress.filter((s) => s === 'known').length);
   $('learning').textContent = String(progress.filter((s) => s === 'learning').length);
+  $('today-seen').textContent = String(summary.todaySeen);
+  $('today-known').textContent = String(summary.todayKnown);
+  $('week-seen').textContent = String(summary.weekSeen);
+  $('week-known').textContent = String(summary.weekKnown);
 }
 
 pack.replaceChildren(
@@ -56,7 +63,7 @@ siteOff.onchange = async () => {
   if (!host) return;
   // Turning it back on also removes a parent domain that keeps it off here, such as example.com for www.example.com.
   await updateSettings((now) => ({
-    disabledSites: siteOff.checked ? [...new Set([...now.disabledSites, canonicalHost(host)])] : sitesWithout(now.disabledSites, host),
+    disabledSites: siteOff.checked ? sitesWith(now.disabledSites, host) : sitesWithout(now.disabledSites, host),
   }));
 };
 

@@ -3,7 +3,7 @@ import { BackupError, parseBackup } from '@/lib/backup';
 import { applyDocumentI18n, levelLabel, packLabel, t } from '@/lib/i18n';
 import { isSpanishVariant, LEVELS, type Level, type PackId } from '@/lib/pack';
 import { PACK_IDS } from '@/lib/pack-ids';
-import { normalizeHost } from '@/lib/sites';
+import { isSiteDisabled, normalizeHost, siteToDisable, sitesWith } from '@/lib/sites';
 import { clearWord, exportBackup, getProgress, getSettings, getSyncEnabled, getSyncMarksEnabled, importBackup, resetProgress, setSettings, setSyncEnabled, setSyncMarksEnabled, updateSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
 import { actionButton, renderMarkedWords } from './words';
@@ -116,11 +116,12 @@ $<HTMLFormElement>('add-site').onsubmit = async (event) => {
   const input = $<HTMLInputElement>('site-input');
   const host = normalizeHost(input.value);
   if (!host) return setStatus('site-status', t('siteNotName'), true);
+  const added = siteToDisable(host);
   const { disabledSites } = await getSettings();
-  if (disabledSites.includes(host)) return setStatus('site-status', t('siteAlreadyOff', host));
-  await updateSettings((now) => ({ disabledSites: [...new Set([...now.disabledSites, host])] }));
+  if (isSiteDisabled(disabledSites, added)) return setStatus('site-status', t('siteAlreadyOff', added));
+  await updateSettings((now) => ({ disabledSites: sitesWith(now.disabledSites, host) }));
   input.value = '';
-  setStatus('site-status', t('siteNowOff', host));
+  setStatus('site-status', t('siteNowOff', added));
 };
 
 $('export').onclick = async () => {

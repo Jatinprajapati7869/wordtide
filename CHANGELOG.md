@@ -9,6 +9,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - Chrome strings (popup, settings, welcome, word card, and the store name) live in `public/_locales/en/messages.json`, so a later UI language is a copied catalog rather than a code change. English is unchanged.
+- Today's and this week's unique words seen and marked known, in the toolbar popup. Counts stay in this browser (`storage.local`) and are not copied by sync or backup.
 - A keyboard focus ring on the toolbar popup, matching the settings page and the word card, in light and dark. The popup paints an explicit white background in light mode so the contrast already tested is what you see.
 - Accessible names on settings chips so a screen reader hears that a word mark will be taken back, or that wordtide will turn back on at a site. The site field is described by the existing hint. The popup On checkbox is named "wordtide is on", and the known/learning counts are a live region.
 - A speaker button on the word card. It pronounces the shown word with the browser's own speech synthesis, in Spanish, Japanese, German or French, and stays hidden when the computer has no voice for that language. Japanese uses the kana reading when the list has one.
@@ -34,6 +35,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Turning a site off from the popup on www.example.com now turns it off on example.com and its other subdomains, not only on www. A host that is only www plus a TLD (www.com) stays that host, so other .com sites keep swapping. The settings page does the same, and does not add a host that is already covered.
 - The toolbar popup sets its width on `html` as well as `body`, so Firefox sizes the panel to 280px.
 - Turning on settings sync and word-mark sync still works in Firefox, which does not expose `storage.sync` quota constants.
 - Same-origin frames that finish loading before the page watcher starts, or that fire `load` on a document already being watched, are still swapped. Firefox often hits this; Chromium often does not.

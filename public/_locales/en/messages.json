@@ -107,6 +107,18 @@
     "message": "learning",
     "description": "Popup stats: count of learning words."
   },
+  "popupToday": {
+    "message": "Today",
+    "description": "Popup activity: today's unique words."
+  },
+  "popupThisWeek": {
+    "message": "This week",
+    "description": "Popup activity: this week's unique words."
+  },
+  "popupSeen": {
+    "message": "seen",
+    "description": "Popup activity: unique words seen."
+  },
   "popupSettings": {
     "message": "Settings, your words and backup",
     "description": "Popup link to the settings page."
@@ -177,7 +189,7 @@
     "description": "Settings section heading."
   },
   "optionsSitesHint": {
-    "message": "Turning off a site also turns it off on its subdomains.",
+    "message": "Turning off a site also turns it off on its subdomains. A leading www is the site itself.",
     "description": "Hint under the turned-off sites list."
   },
   "optionsSiteInput": {

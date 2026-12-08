@@ -9,6 +9,8 @@ h1 { font-size: 18px; margin: 0; color: #0f766e; }
 select { font: inherit; max-width: 175px; }
 .stats { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid #e3e7ee; color: #5b6475; }
 .stats b { color: #1d2433; }
+.period { margin: 4px 0 0; font-size: 13px; color: #5b6475; }
+.period b { color: #1d2433; }
 .sources { margin: 10px 0 0; font-size: 11px; color: #5b6475; }
 .sources a { color: #0f766e; }
 .more { margin: 10px 0 0; font-size: 13px; }
@@ -20,6 +22,8 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
   h1 { color: #2dd4bf; }
   .stats { border-color: #2d3748; color: #9aa5b8; }
   .stats b { color: #e8ecf3; }
+  .period { color: #9aa5b8; }
+  .period b { color: #e8ecf3; }
   .sources, .more { color: #9aa5b8; }
   .sources a, .more a { color: #2dd4bf; }
   button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline-color: #2dd4bf; }
