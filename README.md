@@ -27,7 +27,7 @@ Japanese it is "My **父親** told a story...", and the card shows the reading (
 - Everything runs in your browser. No API key and no wordtide account. The extension makes no network calls of its own. Settings and word marks stay in this browser (`storage.local`) unless you turn on sync, which copies them through your browser's own account. Word marks have their own switch, off until you turn it on.
 
 The popup has a language picker, an on/off switch, a per-site switch (turning it off on www.example.com turns it off on example.com too), your level (kept separately for each language), how many words to swap
-per page, how many words you know and are learning, and, for Japanese, a switch for furigana. For Spanish it also lets you choose Spain or Latin America. A few everyday words
+per page, how many words you know and are learning, how many you saw and marked known today and this week, and, for Japanese, a switch for furigana. For Spanish it also lets you choose Spain or Latin America. A few everyday words
 then change (computer is ordenador or computadora). Your word marks stay on the English word.
 
 Press **Alt+Shift+W** to turn wordtide off or on. The popup's On checkbox follows. Change the shortcut at

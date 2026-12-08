@@ -55,6 +55,7 @@ What is stored in `browser.storage.local` (`src/lib/store.ts` and `src/lib/setti
 - `syncMarksEnabled`: whether this browser also copies word marks. Off until you turn it on, and it only copies while settings sync is on.
 - `progress:en-es`, `progress:en-fr`, `progress:en-ja`, and `progress:en-de`: the English word, and `known` or `learning`.
 - `progressMeta:<pack>`: stamps and tombstones used to merge marks. Only written when mark sync is on.
+- `activity:<pack>`: unique English words seen (swapped on a page) and marked known, grouped by local calendar day, for the popup's today and this-week counts. Kept for about a week. Not copied to `storage.sync` and not written into a backup.
 
 Sync is off on each browser until you turn it on. While it is off, nothing is written to `browser.storage.sync`. Turning it on copies the current settings through your own browser account (Chrome sync or Firefox sync). A later save of that whole settings object wins. Word marks copy only after you turn that on too: compact chunks under the 8 KB item limit, merged by word (later stamp wins; "still learning" wins on a tie). If they do not fit in the 100 KB total, they stay in `storage.local` and settings still copy. Turning sync off stops further writes and leaves the copy already there. See `src/lib/sync.ts`, `src/lib/settings-sync.ts`, and `src/lib/progress-sync.ts`.
 

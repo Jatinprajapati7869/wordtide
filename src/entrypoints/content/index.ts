@@ -1,6 +1,7 @@
 import './style.css';
 import { browser } from 'wxt/browser';
 import { defineContentScript } from 'wxt/utils/define-content-script';
+import { rememberSeen, trackPlannerSources } from '@/lib/activity';
 import { isShadowRootNode, restore, swapElements, swapReadable, visitEmbedded } from '@/lib/dom';
 import { createLive } from '@/lib/live';
 import { PACKS, type PackId } from '@/lib/pack';
@@ -35,7 +36,10 @@ export default defineContentScript({
       visitEmbedded(root, (node) => {
         if (isShadowRootNode(node)) styleShadowRoot(node);
       });
-      return swapReadable(root, plan, budget, { furigana });
+      const sources = new Set<string>();
+      const added = swapReadable(root, trackPlannerSources(plan, sources), budget, { furigana });
+      if (added > 0) void rememberSeen(pack, [...sources]);
+      return added;
     }
 
     function bindDocument(doc: Document) {

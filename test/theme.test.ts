@@ -8,6 +8,7 @@ import { PACKS } from '../src/lib/pack';
 import { createPlanner } from '../src/lib/swap';
 
 const popupCss = readFileSync('src/entrypoints/popup/style.css', 'utf8');
+const popupHtml = readFileSync('src/entrypoints/popup/index.html', 'utf8');
 const pageCss = readFileSync('src/lib/page.css', 'utf8');
 const highlightCss = readFileSync('src/entrypoints/content/style.css', 'utf8');
 
@@ -64,6 +65,7 @@ describe('dark mode', () => {
       ['dark heading', '#2dd4bf', '#11161f'],
       ['dark muted on card', '#9aa5b8', '#1a212d'],
       ['dark muted on popup', '#9aa5b8', '#11161f'],
+      ['dark period on popup', '#9aa5b8', '#11161f'],
       ['dark known button', '#08201d', '#2dd4bf'],
       ['dark card button', '#e8ecf3', '#11161f'],
       ['dark options text on panel', '#e8ecf3', '#1a212d'],
@@ -91,6 +93,11 @@ describe('dark mode', () => {
     expect(popupCss).toContain('#11161f');
     expect(popupCss).toContain('#e8ecf3');
     expect(popupCss).toContain('#2dd4bf');
+    expect(popupCss).toContain('.period');
+    expect(popupHtml).toContain('id="today-seen"');
+    expect(popupHtml).toContain('id="today-known"');
+    expect(popupHtml).toContain('id="week-seen"');
+    expect(popupHtml).toContain('id="week-known"');
     expect(popupCss).toMatch(/background:\s*#fff/);
     expect(popupCss).toMatch(/button:focus-visible,\s*select:focus-visible,\s*input:focus-visible,\s*a:focus-visible\s*\{\s*outline:\s*2px\s+solid\s+#0f766e/);
     expect(popupCss).toMatch(/outline-color:\s*#2dd4bf/);

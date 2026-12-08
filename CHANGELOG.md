@@ -8,6 +8,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Today's and this week's unique words seen and marked known, in the toolbar popup. Counts stay in this browser (`storage.local`) and are not copied by sync or backup.
 - A keyboard focus ring on the toolbar popup, matching the settings page and the word card, in light and dark. The popup paints an explicit white background in light mode so the contrast already tested is what you see.
 - Accessible names on settings chips so a screen reader hears that a word mark will be taken back, or that wordtide will turn back on at a site. The site field is described by the existing hint. The popup On checkbox is named "wordtide is on", and the known/learning counts are a live region.
 - A speaker button on the word card. It pronounces the shown word with the browser's own speech synthesis, in Spanish, Japanese, German or French, and stays hidden when the computer has no voice for that language. Japanese uses the kana reading when the list has one.
