@@ -4,7 +4,7 @@ import { BackupError, parseBackup } from '@/lib/backup';
 import { normalizeHost } from '@/lib/sites';
 import { clearWord, exportBackup, getProgress, getSettings, getSyncEnabled, getSyncMarksEnabled, importBackup, resetProgress, setSettings, setSyncEnabled, setSyncMarksEnabled, updateSettings, type BackupImportMode } from '@/lib/store';
 import type { Density } from '@/lib/swap';
-import { renderMarkedWords } from './words';
+import { actionButton, renderMarkedWords } from './words';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const pack = $<HTMLSelectElement>('pack');
@@ -43,7 +43,7 @@ function importPrompt(mode: BackupImportMode, words: number): { confirm: string;
 
 function chip(label: string, onClick: () => void, title: string) {
   const li = document.createElement('li');
-  const button = Object.assign(document.createElement('button'), { type: 'button', textContent: label, title });
+  const button = actionButton(label, title);
   button.onclick = onClick;
   li.append(button);
   return li;
