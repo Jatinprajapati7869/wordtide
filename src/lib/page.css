@@ -26,5 +26,6 @@ button.danger { color: var(--danger); }
 button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 a { color: var(--accent); }
 .wordtide-word { background: var(--soft); border-bottom: 1.5px dotted var(--accent); border-radius: 3px; padding: 0 2px; cursor: pointer; }
+.wordtide-word:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .status { min-height: 1.4em; font-size: 13px; color: var(--muted); }
 .status.error { color: var(--danger); }

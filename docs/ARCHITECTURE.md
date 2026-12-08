@@ -11,9 +11,9 @@ page text ──► readableTextNodes (dom.ts)   // also open shadow roots and s
               plan(text) (swap.ts)  ◄── pack (pack.ts), level + density + word marks (store.ts)
                     │ list of Swap { start, end, shown, entry, ... }
                     ▼
-              applySwaps (dom.ts)  ──►  <span class="wordtide-word" data-source data-original data-target data-reading>
+              applySwaps (dom.ts)  ──►  <span class="wordtide-word" role="button" aria-haspopup="dialog" data-source data-original data-target data-reading>
                     │
-                    ▼  click
+                    ▼  click / Enter / Space
               card (card.ts) ──► "I know it" / "Still learning" ──► markWord (store.ts) ──► level may go up
 ```
 
@@ -34,7 +34,7 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | `src/lib/live.ts` | `createLive` keeps a page swapped while it changes. It gathers added nodes and text changes for 100 ms and scans each once, skips work when the page has used its swaps, starts a new budget when the address changes (single-page apps), ignores its own edits, and stops after repeated errors so a bug never breaks the page. It also watches open shadow roots and same-origin frame documents, which a single observer cannot see, including frames that already finished loading. | No (watches it) |
 | `src/lib/speech.ts` | Picks a `speechSynthesis` voice for a swapped word. Returns null when none match. Japanese speaks the kana reading when the entry has one. | No |
 | `src/entrypoints/content/index.ts` | The content script. Runs in every frame. The top frame plans and applies swaps for the page and its same-origin frames, restores the page, watches for new content, and gives each frame document a card. Other frames do nothing. | Yes |
-| `src/entrypoints/content/card.ts` | The small card under a clicked word, in a shadow root so page styles do not leak in. Shows the target, its `reading` (kana for Japanese) and the original, and a speaker button when a voice exists. Follows the OS light or dark color scheme. | Yes |
+| `src/entrypoints/content/card.ts` | The small card under a clicked or focused word, in a shadow root so page styles do not leak in. Shows the target, its `reading` (kana for Japanese) and the original, and a speaker button when a voice exists. Focus moves to the first button; Escape closes it and puts focus back on the word. Follows the OS light or dark color scheme. | Yes |
 | `src/entrypoints/content/style.css` | How swapped words look on the page, including a brighter tint when the OS is in dark mode. | Yes |
 | `src/entrypoints/content/word-css.ts` | The same highlight rules as `style.css`, for open shadow roots which do not receive the injected sheet. Keep the two copies in lockstep. | Yes |
 | `src/lib/sites.ts` | `normalizeHost` turns what a person types into a host name. `isSiteDisabled` matches a site and its subdomains. | No |
@@ -76,6 +76,7 @@ German nouns are stored bare and capitalised (`Haus`, not `das Haus`). Adjective
 | --- | --- |
 | `test/swap.test.ts` | The planner and `nextLevel`, with small fake packs |
 | `test/dom.test.ts` | Applying and restoring swaps in jsdom, which nodes are skipped, and shadow roots and frames |
+| `test/card.test.ts` | Card content, keyboard open and Escape, focus return, and words inside frames and shadow roots |
 | `test/store.test.ts` | Settings, per-language levels, the 0.1.0 migration, word marks (with `browser.storage` mocked), and toggling on/off |
 | `test/sync.test.ts` | Which synced copy wins, the 8 KB and 100 KB limits, mark merge and chunking, that sync stays empty until it is turned on, and that flipping on/off is copied |
 | `test/sites.test.ts`, `test/backup.test.ts`, `test/store-data.test.ts` | Host names and subdomains, reading and refusing backup files, un-marking words, export then import |

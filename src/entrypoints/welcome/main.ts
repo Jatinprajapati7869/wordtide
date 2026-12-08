@@ -1,5 +1,5 @@
 import { browser } from 'wxt/browser';
-import { createCard } from '@/entrypoints/content/card';
+import { bindCard, createCard } from '@/entrypoints/content/card';
 import { applySwaps, readableTextNodes, restore } from '@/lib/dom';
 import { PACKS, type Level, type PackId, type SpanishVariant } from '@/lib/pack';
 import { getSettings, setSettings } from '@/lib/store';
@@ -27,11 +27,7 @@ const card = createCard(async (el, state) => {
   demoMarks = { ...demoMarks, [el.dataset.source!]: state };
   renderDemo();
 });
-document.addEventListener('click', (event) => {
-  const el = (event.target as Element).closest<HTMLElement>('.wordtide-word');
-  if (el) card.show(el);
-  else if (!card.contains(event.target)) card.hide();
-});
+bindCard(document, card);
 
 async function save() {
   demoMarks = {};

@@ -15,6 +15,10 @@ export const WORD_CSS = `.wordtide-word {
   background: rgba(217, 119, 6, 0.14);
   border-bottom-color: #d97706;
 }
+.wordtide-word:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 2px;
+}
 .wordtide-word ruby {
   ruby-position: over;
 }
@@ -31,6 +35,9 @@ export const WORD_CSS = `.wordtide-word {
   .wordtide-word[data-state='learning'] {
     background: rgba(251, 191, 36, 0.18);
     border-bottom-color: #fbbf24;
+  }
+  .wordtide-word:focus-visible {
+    outline-color: #2dd4bf;
   }
   .wordtide-word rt {
     color: #2dd4bf;

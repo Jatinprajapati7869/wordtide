@@ -273,6 +273,8 @@ export function applySwaps(node: Text, swaps: Swap[], options?: { furigana?: boo
       el.append(ruby);
     } else el.textContent = swap.shown;
     el.tabIndex = 0;
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-haspopup', 'dialog');
     if (swap.learning) el.dataset.state = 'learning';
     parts.append(el);
     cursor = swap.end;

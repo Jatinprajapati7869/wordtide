@@ -20,6 +20,9 @@ describe('swapping a page', () => {
     const el = document.querySelector<HTMLElement>(`.${SWAP_CLASS}`)!;
     expect(el.textContent).toBe('casa');
     expect(el.title).toBe('house');
+    expect(el.tabIndex).toBe(0);
+    expect(el.getAttribute('role')).toBe('button');
+    expect(el.getAttribute('aria-haspopup')).toBe('dialog');
     expect(document.body.textContent).toBe('The casa was quiet.');
   });
 

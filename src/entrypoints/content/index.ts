@@ -1,13 +1,13 @@
 import './style.css';
 import { browser } from 'wxt/browser';
 import { defineContentScript } from 'wxt/utils/define-content-script';
-import { isShadowRootNode, restore, swapElements, swapReadable, swapTarget, visitEmbedded } from '@/lib/dom';
+import { isShadowRootNode, restore, swapElements, swapReadable, visitEmbedded } from '@/lib/dom';
 import { createLive } from '@/lib/live';
 import { PACKS, type PackId } from '@/lib/pack';
 import { isSiteDisabled } from '@/lib/sites';
 import { changesAffectPage, getProgress, getSettings, markWord } from '@/lib/store';
 import { DENSITY, createPlanner, type Progress, type Swap, type WordState } from '@/lib/swap';
-import { createCard } from './card';
+import { bindCard, createCard, type WordCard } from './card';
 import { styleShadowRoot } from './word-css';
 
 export default defineContentScript({
@@ -28,7 +28,7 @@ export default defineContentScript({
     let shown: Progress = {}; // the marks the page is swapped from
     let latest = 0; // the newest render, so a slower older one does not paint over it
     const bound = new Set<Document>();
-    const cards = new Map<Document, ReturnType<typeof createCard>>();
+    const cards = new Map<Document, WordCard>();
 
     function swapIn(root: Node): number {
       if (!plan) return 0;
@@ -43,15 +43,7 @@ export default defineContentScript({
       bound.add(doc);
       const card = createCard(onMark, doc);
       cards.set(doc, card);
-      doc.addEventListener('click', (event) => {
-        const el = swapTarget(event);
-        if (el) {
-          event.preventDefault();
-          event.stopPropagation();
-          for (const other of cards.values()) if (other !== card) other.hide();
-          card.show(el);
-        } else if (!card.contains(event.target)) card.hide();
-      }, true);
+      bindCard(doc, card, cards);
     }
 
     const live = createLive({
