@@ -78,6 +78,24 @@ describe('a page that changes', () => {
     expect(shown()).toEqual(['casa']); // "car" is one word later and inside the spacing gap
   });
 
+  it('does not swap text typed into an editor or a textarea', async () => {
+    document.body.innerHTML = '<div id="e" contenteditable="true"></div><textarea id="t"></textarea><p id="p">hello</p>';
+    ({ live } = wire());
+    live.start();
+    document.getElementById('e')!.textContent = 'The house was quiet';
+    document.getElementById('t')!.textContent = 'The house was quiet';
+    await later();
+    expect(document.getElementById('e')!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(document.getElementById('e')!.textContent).toBe('The house was quiet');
+    expect(document.querySelector('textarea')!.value).toBe('The house was quiet');
+    expect(document.querySelector('textarea')!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(shown()).toEqual([]);
+
+    document.getElementById('p')!.textContent = 'The dog was quiet';
+    await later();
+    expect(shown()).toEqual(['perro']);
+  });
+
   it('handles a burst of additions without scanning a node twice', async () => {
     const scan = vi.fn((_node: Node) => 0);
     ({ live } = wire({ scan }));
