@@ -1,6 +1,7 @@
 import './style.css';
 import { browser } from 'wxt/browser';
 import { defineContentScript } from 'wxt/utils/define-content-script';
+import { rememberSeen } from '@/lib/activity';
 import { isShadowRootNode, restore, swapElements, swapReadable, visitEmbedded } from '@/lib/dom';
 import { createLive } from '@/lib/live';
 import { PACKS, type PackId } from '@/lib/pack';
@@ -30,12 +31,23 @@ export default defineContentScript({
     const bound = new Set<Document>();
     const cards = new Map<Document, WordCard>();
 
+    function swappedSources(root: ParentNode): string[] {
+      const words = new Set<string>();
+      for (const el of swapElements(root)) {
+        const source = el.dataset.source;
+        if (source) words.add(source);
+      }
+      return [...words];
+    }
+
     function swapIn(root: Node): number {
       if (!plan) return 0;
       visitEmbedded(root, (node) => {
         if (isShadowRootNode(node)) styleShadowRoot(node);
       });
-      return swapReadable(root, plan, budget, { furigana });
+      const added = swapReadable(root, plan, budget, { furigana });
+      if (added > 0) void rememberSeen(pack, swappedSources(document.documentElement));
+      return added;
     }
 
     function bindDocument(doc: Document) {

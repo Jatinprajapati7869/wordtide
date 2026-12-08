@@ -166,8 +166,15 @@ else console.log(`marked "${source}" known; it stays unswapped after reload`);
 // Popup: raise the level, and check the article follows.
 const ext = await context.newPage();
 await ext.goto(`${origin}/popup.html`);
-await ext.setViewportSize({ width: 300, height: 400 });
+await ext.setViewportSize({ width: 300, height: 460 });
 await ext.waitForFunction(() => document.getElementById('known')?.textContent === '1');
+const todaySeen = await ext.evaluate(() => Number(document.getElementById('today-seen')?.textContent));
+const todayKnown = await ext.evaluate(() => document.getElementById('today-known')?.textContent);
+const weekSeen = await ext.evaluate(() => Number(document.getElementById('week-seen')?.textContent));
+const weekKnown = await ext.evaluate(() => document.getElementById('week-known')?.textContent);
+if (!(todaySeen >= 1) || todayKnown !== '1' || !(weekSeen >= todaySeen) || weekKnown !== '1') {
+  fail(`popup activity was today ${todaySeen} seen / ${todayKnown} known, week ${weekSeen} seen / ${weekKnown} known`);
+} else console.log(`popup activity today ${todaySeen} seen / ${todayKnown} known, week ${weekSeen} seen / ${weekKnown} known`);
 const popupWidth = await ext.evaluate(() => parseFloat(getComputedStyle(document.documentElement).width));
 if (popupWidth < 279 || popupWidth > 281) fail(`popup html width is ${popupWidth}px, not 280px`);
 else console.log(`popup html width ${popupWidth}px`);
@@ -191,7 +198,7 @@ if (ja.length < 3) fail('expected at least 3 Japanese swaps at level 1');
 await ext.locator('#furigana-row').waitFor({ state: 'visible', timeout: 5000 }).catch(() => fail('furigana switch hidden for Japanese'));
 await ext.locator('#variantRow').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('Spanish variety still shown for Japanese'));
 if (await page.locator('.wordtide-word ruby').count()) fail('ruby shown while furigana is off');
-await ext.setViewportSize({ width: 300, height: 400 });
+await ext.setViewportSize({ width: 300, height: 460 });
 await ext.screenshot({ path: join(outDir, 'popup-japanese.png') });
 await page.screenshot({ path: join(outDir, 'article-japanese.png') });
 const withReading = page.locator('.wordtide-word[data-reading]').first();
@@ -241,7 +248,7 @@ await ext.locator('#furigana-row').waitFor({ state: 'hidden', timeout: 5000 }).c
 await ext.locator('#variantRow').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('Spanish variety still shown for German'));
 await page.getByText('Sample article for testing wordtide').click();
 await page.locator('wordtide-card .card').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('a card from the previous language stayed open'));
-await ext.setViewportSize({ width: 300, height: 400 });
+await ext.setViewportSize({ width: 300, height: 460 });
 await ext.screenshot({ path: join(outDir, 'popup-german.png') });
 await page.screenshot({ path: join(outDir, 'article-german.png') });
 
@@ -259,7 +266,7 @@ if (await page.locator('wordtide-card .reading').isVisible()) fail('French card 
 const frenchTarget = await page.locator('wordtide-card .target').textContent();
 const frenchSource = await page.locator('.wordtide-word').first().getAttribute('data-target');
 if (frenchTarget !== frenchSource) fail(`French card showed "${frenchTarget}", wanted "${frenchSource}"`);
-await ext.setViewportSize({ width: 300, height: 400 });
+await ext.setViewportSize({ width: 300, height: 460 });
 await ext.screenshot({ path: join(outDir, 'popup-french.png') });
 await page.getByText('Sample article for testing wordtide').click();
 await page.locator('wordtide-card .card').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('French card stayed open'));

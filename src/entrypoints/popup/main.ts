@@ -1,6 +1,7 @@
 import { browser } from 'wxt/browser';
 import { hasReadings, isSpanishVariant, PACKS, type Level, type PackId } from '@/lib/pack';
 import { canonicalHost, isSiteDisabled, sitesWithout } from '@/lib/sites';
+import { getActivity, summarizeActivity } from '@/lib/activity';
 import { getProgress, getSettings, setSettings, updateSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
 
@@ -20,7 +21,9 @@ const host = tab?.url?.startsWith('http') ? new URL(tab.url).hostname : null;
 
 async function show() {
   const settings = await getSettings();
-  const progress = Object.values(await getProgress(settings.pack));
+  const [marks, activity] = await Promise.all([getProgress(settings.pack), getActivity(settings.pack)]);
+  const progress = Object.values(marks);
+  const summary = summarizeActivity(activity);
   pack.value = settings.pack;
   variantRow.hidden = settings.pack !== 'en-es';
   variant.value = settings.variant ?? '';
@@ -34,6 +37,10 @@ async function show() {
   furiganaRow.hidden = !hasReadings(PACKS[settings.pack]);
   $('known').textContent = String(progress.filter((s) => s === 'known').length);
   $('learning').textContent = String(progress.filter((s) => s === 'learning').length);
+  $('today-seen').textContent = String(summary.todaySeen);
+  $('today-known').textContent = String(summary.todayKnown);
+  $('week-seen').textContent = String(summary.weekSeen);
+  $('week-known').textContent = String(summary.weekKnown);
 }
 
 pack.replaceChildren(

@@ -90,6 +90,13 @@ export async function runFirefoxCheck({ outDir, extension, url }) {
 
     await session.openExtension('/popup.html');
     await session.wait(`return document.getElementById('known')?.textContent === '1'`);
+    const todaySeen = await session.eval(`return Number(document.getElementById('today-seen')?.textContent)`);
+    const todayKnown = await session.eval(`return document.getElementById('today-known')?.textContent`);
+    const weekSeen = await session.eval(`return Number(document.getElementById('week-seen')?.textContent)`);
+    const weekKnown = await session.eval(`return document.getElementById('week-known')?.textContent`);
+    if (!(todaySeen >= 1) || todayKnown !== '1' || !(weekSeen >= todaySeen) || weekKnown !== '1') {
+      fail(`popup activity was today ${todaySeen} seen / ${todayKnown} known, week ${weekSeen} seen / ${weekKnown} known`);
+    } else console.log(`popup activity today ${todaySeen} seen / ${todayKnown} known, week ${weekSeen} seen / ${weekKnown} known`);
     const popupWidth = await session.eval(`return parseFloat(getComputedStyle(document.documentElement).width)`);
     if (popupWidth < 279 || popupWidth > 281) fail(`popup html width is ${popupWidth}px, not 280px`);
     else console.log(`popup html width ${popupWidth}px`);
