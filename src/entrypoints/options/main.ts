@@ -6,7 +6,7 @@ import { PACK_IDS } from '@/lib/pack-ids';
 import { normalizeHost } from '@/lib/sites';
 import { clearWord, exportBackup, getProgress, getSettings, getSyncEnabled, getSyncMarksEnabled, importBackup, resetProgress, setSettings, setSyncEnabled, setSyncMarksEnabled, updateSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
-import { renderMarkedWords } from './words';
+import { actionButton, renderMarkedWords } from './words';
 
 applyDocumentI18n();
 
@@ -28,7 +28,7 @@ function setStatus(id: string, text: string, error = false) {
 
 function chip(label: string, onClick: () => void, title: string) {
   const li = document.createElement('li');
-  const button = Object.assign(document.createElement('button'), { type: 'button', textContent: label, title });
+  const button = actionButton(label, title);
   button.onclick = onClick;
   li.append(button);
   return li;

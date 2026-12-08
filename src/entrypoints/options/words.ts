@@ -11,13 +11,14 @@ export function matchingWords(progress: Progress, state: WordState, query: strin
     .sort();
 }
 
+/** A chip whose visible name is `label` and whose accessible name states the action. */
+export function actionButton(label: string, title: string): HTMLButtonElement {
+  return Object.assign(document.createElement('button'), { type: 'button', textContent: label, title, ariaLabel: title });
+}
+
 function wordChip(word: string, onTakeBack: (word: string) => void): HTMLLIElement {
   const li = document.createElement('li');
-  const button = Object.assign(document.createElement('button'), {
-    type: 'button',
-    textContent: word,
-    title: t('takeBackMark', word),
-  });
+  const button = actionButton(word, t('takeBackMark', word));
   button.onclick = () => onTakeBack(word);
   li.append(button);
   return li;

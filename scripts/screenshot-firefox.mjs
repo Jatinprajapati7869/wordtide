@@ -90,6 +90,10 @@ export async function runFirefoxCheck({ outDir, extension, url }) {
 
     await session.openExtension('/popup.html');
     await session.wait(`return document.getElementById('known')?.textContent === '1'`);
+    const onName = await session.eval(`return document.getElementById('enabled')?.getAttribute('aria-label')`);
+    if (onName !== 'wordtide is on') fail(`popup On checkbox aria-label was "${onName}"`);
+    const statsRole = await session.eval(`return document.querySelector('.stats')?.getAttribute('role')`);
+    if (statsRole !== 'status') fail(`popup stats role was "${statsRole}"`);
     const popupWidth = await session.eval(`return parseFloat(getComputedStyle(document.documentElement).width)`);
     if (popupWidth < 279 || popupWidth > 281) fail(`popup html width is ${popupWidth}px, not 280px`);
     else console.log(`popup html width ${popupWidth}px`);
@@ -107,6 +111,8 @@ export async function runFirefoxCheck({ outDir, extension, url }) {
 
     await session.openExtension('/options.html');
     await session.wait(`return !!document.getElementById('sync')`);
+    const siteDescribed = await session.eval(`return document.getElementById('site-input')?.getAttribute('aria-describedby')`);
+    if (siteDescribed !== 'sites-hint') fail(`site field aria-describedby was "${siteDescribed}"`);
     if (await session.eval(`return document.getElementById('sync').checked`)) fail('sync starts on');
     else console.log('sync starts off');
     if (!await session.eval(`return document.getElementById('sync-marks')?.disabled`)) fail('marks sync is enabled before settings sync');
