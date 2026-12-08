@@ -81,7 +81,7 @@ export class FirefoxSession {
     return this.session('POST', '/execute/sync', { script, args });
   }
 
-  async wait(script, timeout = 10_000, ...args) {
+  async wait(script, timeout = 20_000, ...args) {
     const start = Date.now();
     let last;
     while (Date.now() - start < timeout) {
@@ -199,7 +199,11 @@ export async function startFirefoxSession({ extension, geckoId, uuid }) {
   }).then((res) => res.json());
   if (created.value?.error) throw new Error(`${created.value.error}: ${created.value.message}`);
   const session = new FirefoxSession(base, created.value.sessionId, geckoId, uuid);
-  await session.session('POST', '/moz/addon/install', { path: extension, temporary: true });
+  const installed = await session.session('POST', '/moz/addon/install', { path: extension, temporary: true });
+  console.log('addon', installed);
+  // The content script is a large bundle. Give Firefox a moment to register it
+  // before the first page load, or the first navigation can miss the inject.
+  await sleep(1_500);
   return {
     session,
     firefox: binary,

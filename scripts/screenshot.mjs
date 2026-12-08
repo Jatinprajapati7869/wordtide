@@ -31,7 +31,7 @@ const server = createServer((req, res) => {
   if (path === '/embedded.html') return res.end(embeddedHtml);
   res.end(article);
 });
-await new Promise((resolve) => server.listen(0, resolve));
+await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 const url = `http://localhost:${server.address().port}/`;
 
 if (firefoxMode) {

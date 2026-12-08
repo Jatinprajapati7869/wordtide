@@ -29,10 +29,17 @@ export async function runFirefoxCheck({ outDir, extension, url }) {
     console.log(`firefox ${firefox}`);
     console.log(await session.eval('return navigator.userAgent'));
     await session.goto(url);
-    const words = await session.wait(`
+    const swapsScript = `
       const words = [...document.querySelectorAll('.wordtide-word')].map((el) => el.dataset.original + '→' + el.textContent);
       return words.length >= 3 ? words : null;
-    `);
+    `;
+    let words;
+    try {
+      words = await session.wait(swapsScript, 20_000);
+    } catch {
+      await session.session('POST', '/refresh');
+      words = await session.wait(swapsScript, 20_000);
+    }
     console.log(`swapped ${words.length}: ${words.join(', ')}`);
     const skipped = await session.eval(`return {
       code: document.querySelectorAll('code .wordtide-word').length,
