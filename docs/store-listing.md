@@ -23,7 +23,7 @@ Use this for the Chrome Web Store detailed description (the dashboard accepts 16
 ```text
 You read an English page as usual. wordtide swaps a few words into Spanish, French, Japanese, or German. The words it does not swap stay in English. Hover a swapped word to see the English. Click it to see the word and the English, and, for Japanese, the kana reading. A French word is the bare dictionary word, without an article. A German noun is the bare word with its capital, such as Haus, without der, die, or das. Mark it "I know it" and that word stops swapping on every site. Mark it "Still learning" and it keeps showing.
 
-From the toolbar icon you pick the language. For Spanish you can choose Spain or Latin America: a few everyday words change, and your marks stay on the English word. You turn wordtide on or off, turn it off on this site, set your level, and choose how many words to swap. For Japanese you can turn furigana on. Each language keeps its own level and its own marks. The settings page lists the sites you turned off and the words you marked. You can export or import that as a file, or forget the words in one language.
+From the toolbar icon you pick the language. For Spanish you can choose Spain or Latin America: a few everyday words change, and your marks stay on the English word. You turn wordtide on or off, turn it off on this site, set your level, and choose how many words to swap. Press Alt+Shift+W to turn it off or on; change that shortcut in the browser. For Japanese you can turn furigana on. Each language keeps its own level and its own marks. The settings page lists the sites you turned off and the words you marked. You can export or import that as a file, or forget the words in one language.
 
 Your level moves up when at least 10 of the words you marked at that level are known, and they are 80% or more of your marks there. It does not move you down on its own. You can change the level yourself.
 
@@ -34,7 +34,7 @@ English to Spanish, English to French, English to Japanese, and English to Germa
 No wordtide account and no analytics. The extension makes no network requests of its own. Settings and word marks stay on your device. You can turn on sync so language, level, words per page, the on/off switch, turned-off sites, the Spanish variety and furigana follow you through your own browser account. Sync is off until you turn it on, and word marks are not copied. The word lists ship inside the extension. The code is MIT. The lists are CC BY-SA 4.0, from FrequencyWords, WikDict, and JMdict. Attribution: https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE
 ```
 
-2,735 characters, under both limits.
+2,812 characters, under both limits.
 
 ## Permissions
 
@@ -62,7 +62,7 @@ Export writes a JSON file you choose to save. Import reads a file you choose. Th
 
 Marks on the welcome-page demo stay on that page and are not written to storage. The language and level you pick there are saved, because those are your settings (`src/entrypoints/welcome/main.ts`).
 
-The background script opens the welcome page on a fresh install, and applies settings that arrive through browser sync. It does nothing else (`src/entrypoints/background.ts`).
+The background script opens the welcome page on a fresh install, applies settings that arrive through browser sync, and turns wordtide on or off from the keyboard shortcut (`src/entrypoints/background.ts`).
 
 The Firefox manifest declares `data_collection_permissions: { required: ['none'] }` in `wxt.config.ts`.
 

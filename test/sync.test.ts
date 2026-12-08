@@ -71,6 +71,7 @@ const {
   markWord,
   setSettings,
   setSyncEnabled,
+  toggleEnabled,
   watchSettingsSync,
   whenStored,
 } = await import('../src/lib/store');
@@ -212,12 +213,14 @@ describe('sync while it is off', () => {
   it('starts off, and a settings change or a mark writes nothing to sync storage', async () => {
     expect(await getSyncEnabled()).toBe(false);
     await setSettings({ level: 3, density: 'high', disabledSites: ['example.com'] });
+    await toggleEnabled();
     await markWord('dog', 'known');
     await settle();
     expect(memory.counts.syncReads).toBe(0);
     expect(memory.counts.syncWrites).toBe(0);
     expect(memory.sync.size).toBe(0);
     expect(await getProgress('en-es')).toEqual({ dog: 'known' });
+    expect((await getSettings()).enabled).toBe(false);
   });
 
   it('does not apply a copy that arrives from another browser', async () => {
@@ -276,6 +279,17 @@ describe('sync once it is on', () => {
     expect(saved().updatedAt).toBe(5_001);
     expect(saved().settings).toMatchObject({ pack: 'en-es', density: 'low', disabledSites: ['example.com'], levels: { 'en-es': 4 }, enabled: true });
     expect(await getSettings()).toMatchObject({ pack: 'en-es', level: 4, density: 'low' });
+  });
+
+  it('copies the on/off switch when the shortcut flips it', async () => {
+    await setSyncEnabled(true, 1_000);
+    await settle();
+    expect((await toggleEnabled()).enabled).toBe(false);
+    await settle();
+    expect(saved().settings.enabled).toBe(false);
+    expect((await toggleEnabled()).enabled).toBe(true);
+    await settle();
+    expect(saved().settings.enabled).toBe(true);
   });
 
   it('sends a later change, and keeps several quick changes', async () => {

@@ -76,6 +76,8 @@ const id = await ext.evaluate(async () => (await chrome.management.getAll()).fin
 await ext.goto(`chrome-extension://${id}/popup.html`);
 await ext.setViewportSize({ width: 300, height: 400 });
 await ext.waitForFunction(() => document.getElementById('known')?.textContent === '1');
+const commandNames = await ext.evaluate(async () => (await chrome.commands.getAll()).map((c) => c.name));
+if (!commandNames.includes('toggle')) fail(`toggle command missing; have ${commandNames.join(', ') || 'none'}`);
 await ext.selectOption('#level', '3');
 await ext.screenshot({ path: join(outDir, 'popup.png') });
 await page.waitForTimeout(500);

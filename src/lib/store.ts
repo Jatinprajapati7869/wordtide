@@ -12,6 +12,7 @@ export {
   getSyncEnabled,
   setSettings,
   setSyncEnabled,
+  toggleEnabled,
   updateSettings,
   watchSettingsSync,
   whenStored,

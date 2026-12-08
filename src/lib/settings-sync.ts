@@ -223,3 +223,8 @@ export function setSettings(patch: Partial<Settings>): Promise<Settings> {
 export function updateSettings(change: (current: Settings) => Partial<Settings>): Promise<Settings> {
   return inOrder(async () => writeSettings(change(await getSettings())));
 }
+
+/** Turns swaps off when they are on, and on when they are off. Same write as the popup's On checkbox, so a synced copy follows. */
+export function toggleEnabled(): Promise<Settings> {
+  return updateSettings((current) => ({ enabled: !current.enabled }));
+}
