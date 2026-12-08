@@ -52,6 +52,7 @@ Look for [good first issues](https://github.com/Jatinprajapati7869/wordtide/labe
 | `npm run build` | Builds `output/chrome-mv3`, `output/firefox-mv3` and both zips |
 | `npm run verify` | Builds, loads the extension in headless Chromium and checks a sample article. Saves screenshots to `screenshots/` |
 | `npm run verify:firefox` | The same kind of check in real Firefox, via geckodriver |
+| `npm run record-demo` | Builds, records the sample page in Chromium, and writes `assets/demo.gif`. Needs ffmpeg |
 | `npm run build:pack` / `npm run build:pack:fr` / `npm run build:pack:ja` / `npm run build:pack:de` | Rebuild the Spanish, French, Japanese or German word list |
 | `npm run build:icons` | Renders `assets/icon.svg` to `public/icons/` |
 

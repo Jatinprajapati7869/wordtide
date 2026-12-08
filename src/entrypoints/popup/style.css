@@ -1,6 +1,7 @@
 /* Firefox sizes the toolbar popup from the html element, not body. */
 html { width: 280px; }
-body { width: 280px; margin: 0; padding: 14px 16px; font: 14px/1.4 system-ui, sans-serif; color: #1d2433; }
+body { width: 280px; margin: 0; padding: 14px 16px; font: 14px/1.4 system-ui, sans-serif; color: #1d2433;
+  color-scheme: light dark; }
 header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
 h1 { font-size: 18px; margin: 0; color: #0f766e; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; }
@@ -12,3 +13,11 @@ select { font: inherit; max-width: 175px; }
 .sources a { color: #0f766e; }
 .more { margin: 10px 0 0; font-size: 13px; }
 .more a { color: #0f766e; }
+@media (prefers-color-scheme: dark) {
+  body { background: #11161f; color: #e8ecf3; }
+  h1 { color: #2dd4bf; }
+  .stats { border-color: #2d3748; color: #9aa5b8; }
+  .stats b { color: #e8ecf3; }
+  .sources, .more { color: #9aa5b8; }
+  .sources a, .more a { color: #2dd4bf; }
+}
