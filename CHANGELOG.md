@@ -6,48 +6,53 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-08
+
 ### Added
 
-- Chrome strings (popup, settings, welcome, word card, and the store name) live in `public/_locales/en/messages.json`, so a later UI language is a copied catalog rather than a code change. English is unchanged.
-- Add marks from a file on the settings page. It keeps your settings and the words already marked here; if both marked the same word, the file's mark is kept. Importing still replaces everything.
-- Today's and this week's unique words seen and marked known, in the toolbar popup. Counts stay in this browser (`storage.local`) and are not copied by sync or backup.
-- A keyboard focus ring on the toolbar popup, matching the settings page and the word card, in light and dark. The popup paints an explicit white background in light mode so the contrast already tested is what you see.
-- Accessible names on settings chips so a screen reader hears that a word mark will be taken back, or that wordtide will turn back on at a site. The site field is described by the existing hint. The popup On checkbox is named "wordtide is on", and the known/learning counts are a live region.
-- A speaker button on the word card. It pronounces the shown word with the browser's own speech synthesis, in Spanish, Japanese, German or French, and stays hidden when the computer has no voice for that language. Japanese uses the kana reading when the list has one.
-- Keyboard access for swapped words. Tab to one, Enter or Space opens the card, Escape closes it and puts focus back on the word. The card is named for screen readers, and a focused word shows a ring.
-- A keyboard shortcut (Alt+Shift+W) to turn wordtide on or off. Change it at chrome://extensions/shortcuts, or in Firefox under Manage Extension Shortcuts.
-- A demo GIF in the README of swapped words, the word card, and the popup.
-- Dark color scheme for the word card, the toolbar popup, and the swapped-word highlight, following the OS setting. Light mode is unchanged.
-- Regular Spanish noun plurals. "houses" becomes "casas", and marking it marks "house". Irregulars, verbs, and the other languages stay as they are.
-- English to French word list of 4,000 nouns and adjectives from FrequencyWords and WikDict. The swap is the bare word, without an article or gender agreement.
-- English to German word list of 4,000 nouns and adjectives, in the same six frequency levels as Spanish. Nouns are shown bare and capitalised ("Haus", not "das Haus").
-- Optional sync of language, level, words per page, the on/off switch, turned-off sites, the Spanish variety and furigana across browsers, through the browser's own account. Off unless you turn it on. Word marks have a second switch, also off until you turn it on. Marks that do not fit stay on this browser.
-- Swaps inside open shadow roots and same-origin frames, sharing one page of spacing and one cap. Closed shadow roots and cross-origin frames are left alone.
-- A Spanish variety in the popup and on the settings page: Spain or Latin America. Words that differ (such as computer, car and potato) follow the one you pick, and the page is tagged `es-ES` or `es-419`. Until you pick, the word list stays as it was. Word marks stay on the English word.
-- Furigana above Japanese words, turned on from the popup. The page updates without a reload.
-- Search on the settings page. It filters Known and Still learning as you type, and the counts match what is on screen.
-- English to Japanese word list of about 1,900 nouns and adjectives from JMdict, with the kana reading on the card.
-- Language picker in the popup. Each language keeps its own level and word marks.
-- A line in the popup linking to the data sources and their licenses.
-- A settings page: language, level and density, the sites where wordtide is off (add or remove), and the words you marked, where one click takes a mark back.
-- Export and import of your settings and word marks as a file, and a button to forget the words in one language.
-- A welcome page on first install, with a live demo and a choice of language and starting level.
-- The browser check can run in Firefox (`npm run verify:firefox`).
+- Chrome strings (popup, settings, welcome, word card, and the store name) live in `public/_locales/en/messages.json`, so a later UI language is a copied catalog rather than a code change. English is unchanged. (#77)
+- Add marks from a file on the settings page. It keeps your settings and the words already marked here; if both marked the same word, the file's mark is kept. Importing still replaces everything. (#74)
+- Today's and this week's unique words seen and marked known, in the toolbar popup. Counts stay in this browser (`storage.local`) and are not copied by sync or backup. (#75)
+- A keyboard focus ring on the toolbar popup, matching the settings page and the word card, in light and dark. The popup paints an explicit white background in light mode so the contrast already tested is what you see. (#71)
+- Accessible names on settings chips so a screen reader hears that a word mark will be taken back, or that wordtide will turn back on at a site. The site field is described by the existing hint. The popup On checkbox is named "wordtide is on", and the known/learning counts are a live region. (#71)
+- A speaker button on the word card. It pronounces the shown word with the browser's own speech synthesis, in Spanish, Japanese, German or French, and stays hidden when the computer has no voice for that language. Japanese uses the kana reading when the list has one. (#58)
+- Keyboard access for swapped words. Tab to one, Enter or Space opens the card, Escape closes it and puts focus back on the word. The card is named for screen readers, and a focused word shows a ring. (#60)
+- A keyboard shortcut (Alt+Shift+W) to turn wordtide on or off. Change it at chrome://extensions/shortcuts, or in Firefox under Manage Extension Shortcuts. (#59)
+- A demo GIF in the README of swapped words, the word card, and the popup. (#57)
+- Dark color scheme for the word card, the toolbar popup, and the swapped-word highlight, following the OS setting. Light mode is unchanged. (#56)
+- Regular Spanish noun plurals. "houses" becomes "casas", and marking it marks "house". Irregulars, verbs, and the other languages stay as they are. (#47)
+- English to French word list of 4,000 nouns and adjectives from FrequencyWords and WikDict. The swap is the bare word, without an article or gender agreement. (#38)
+- English to German word list of 4,000 nouns and adjectives, in the same six frequency levels as Spanish. Nouns are shown bare and capitalised ("Haus", not "das Haus"). (#37)
+- Optional sync of language, level, words per page, the on/off switch, turned-off sites, the Spanish variety and furigana across browsers, through the browser's own account. Off unless you turn it on. Word marks have a second switch, also off until you turn it on. Marks that do not fit stay on this browser. (#39, #62)
+- Swaps inside open shadow roots and same-origin frames, sharing one page of spacing and one cap. Closed shadow roots and cross-origin frames are left alone. (#41)
+- A Spanish variety in the popup and on the settings page: Spain or Latin America. Words that differ (such as computer, car and potato) follow the one you pick, and the page is tagged `es-ES` or `es-419`. Until you pick, the word list stays as it was. Word marks stay on the English word. (#35)
+- Furigana above Japanese words, turned on from the popup. The page updates without a reload. (#33)
+- Search on the settings page. It filters Known and Still learning as you type, and the counts match what is on screen. (#34)
+- English to Japanese word list of about 1,900 nouns and adjectives from JMdict, with the kana reading on the card. (#9)
+- Language picker in the popup. Each language keeps its own level and word marks. (#9)
+- A line in the popup linking to the data sources and their licenses. (#9)
+- A settings page: language, level and density, the sites where wordtide is off (add or remove), and the words you marked, where one click takes a mark back. (#25)
+- Export and import of your settings and word marks as a file, and a button to forget the words in one language. (#25)
+- A welcome page on first install, with a live demo and a choice of language and starting level. (#25)
+- The browser check can run in Firefox (`npm run verify:firefox`). (#63)
 
 ### Changed
 
-- On a page that has used its swaps, the live watcher stops walking new nodes until the address changes, and a large burst of additions is scanned in short slices instead of one long turn.
-- Turning a site off from the popup on www.example.com now turns it off on example.com and its other subdomains, not only on www. A host that is only www plus a TLD (www.com) stays that host, so other .com sites keep swapping. The settings page does the same, and does not add a host that is already covered.
-- The toolbar popup sets its width on `html` as well as `body`, so Firefox sizes the panel to 280px.
-- Turning on settings sync and word-mark sync still works in Firefox, which does not expose `storage.sync` quota constants.
-- Same-origin frames that finish loading before the page watcher starts, or that fire `load` on a document already being watched, are still swapped. Firefox often hits this; Chromium often does not.
-- The Spanish word for toilet is now inodoro. retrete is old-fashioned in Spain and in Latin America.
-- Turning off a site now also turns it off on its subdomains.
-- Single-page apps keep getting swaps as you move between views. Before, a page's swaps were used up after a few views and never came back.
-- Text a page changes in place, such as a headline or a counter, is now swapped. Changes are gathered and handled together, so a page that updates constantly costs one pass.
-- An error while swapping can no longer reach the page. After repeated errors wordtide stops on that page.
-- The English to Spanish word list now leaves out words whose meaning depends on the sentence ("staff", "feel", "nut"), picks the most common Spanish word, and drops names and adult terms.
-- The English to Japanese list, levels 4 to 6, replaces clearly wrong or unnatural matches (for example "tool" is 道具, "distinction" is 区別, "physiology" is 生理学) and drops words whose only match was a different sense or an adult term.
+- Turning off a site now also turns it off on its subdomains. (#25)
+- On a page that has used its swaps, the live watcher stops walking new nodes until the address changes, and a large burst of additions is scanned in short slices instead of one long turn. (#76)
+- The Spanish word for toilet is now inodoro. retrete is old-fashioned in Spain and in Latin America. (#35)
+
+### Fixed
+
+- Single-page apps keep getting swaps as you move between views. Before, a page's swaps were used up after a few views and never came back. (#26)
+- Text a page changes in place, such as a headline or a counter, is now swapped. Changes are gathered and handled together, so a page that updates constantly costs one pass. (#26)
+- An error while swapping can no longer reach the page. After repeated errors wordtide stops on that page. (#26)
+- The English to Spanish word list now leaves out words whose meaning depends on the sentence ("staff", "feel", "nut"), picks the most common Spanish word, and drops names and adult terms. (#9)
+- The English to Japanese list, levels 4 to 6, replaces clearly wrong or unnatural matches (for example "tool" is 道具, "distinction" is 区別, "physiology" is 生理学) and drops words whose only match was a different sense or an adult term. (#36)
+- Turning a site off from the popup on www.example.com now turns it off on example.com and its other subdomains, not only on www. A host that is only www plus a TLD (www.com) stays that host, so other .com sites keep swapping. The settings page does the same, and does not add a host that is already covered. (#72)
+- The toolbar popup sets its width on `html` as well as `body`, so Firefox sizes the panel to 280px. (#63)
+- Turning on settings sync and word-mark sync still works in Firefox, which does not expose `storage.sync` quota constants. (#63)
+- Same-origin frames that finish loading before the page watcher starts, or that fire `load` on a document already being watched, are still swapped. Firefox often hits this; Chromium often does not. (#63)
 
 ## [0.1.0] - 2026-11-28
 
@@ -65,5 +70,6 @@ First test version. English to Spanish only.
 - Language pack interface so more languages can be added.
 - Extension icon.
 
-[Unreleased]: https://github.com/Jatinprajapati7869/wordtide/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Jatinprajapati7869/wordtide/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/Jatinprajapati7869/wordtide/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Jatinprajapati7869/wordtide/releases/tag/v0.1.0

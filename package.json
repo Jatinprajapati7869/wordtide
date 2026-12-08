@@ -1,6 +1,6 @@
 {
   "name": "wordtide",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Swap a few words on the pages you read into the language you're learning. Offline, adaptive, no account.",
   "private": true,
   "type": "module",
