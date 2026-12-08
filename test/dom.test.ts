@@ -37,11 +37,63 @@ describe('swapping a page', () => {
     expect(document.body.innerHTML).toBe(before);
   });
 
-  it('does not swap inside words it already swapped', () => {
-    document.body.innerHTML = '<p>house</p>';
+  it('does not swap English text inside a word that is already swapped', () => {
+    document.body.innerHTML = `<p><span class="${SWAP_CLASS}">The house</span> and the dog</p>`;
     swapPage();
     swapPage();
-    expect(shown()).toEqual(['casa']);
+    const words = [...document.querySelectorAll(`.${SWAP_CLASS}`)];
+    expect(words.map((el) => el.textContent)).toEqual(['The house', 'perro']);
+    expect(words[0]!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+  });
+
+  it('swaps prose next to inline code, but not inside it', () => {
+    for (const tag of ['code', 'kbd', 'samp', 'var']) {
+      document.body.innerHTML = `<p>The <${tag}>house</${tag}> and the dog</p>`;
+      swapPage();
+      expect(document.querySelector(tag)!.textContent).toBe('house');
+      expect(document.querySelector(tag)!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+      expect(shown()).toEqual(['perro']);
+    }
+  });
+
+  it('swaps prose next to a pre block, but not inside it', () => {
+    document.body.innerHTML = '<pre>house</pre><p>The dog</p>';
+    swapPage();
+    expect(document.querySelector('pre')!.textContent).toBe('house');
+    expect(document.querySelector('pre')!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(shown()).toEqual(['perro']);
+  });
+
+  it('leaves input values, textarea content and select options alone', () => {
+    document.body.innerHTML = `
+      <input value="house">
+      <textarea>house</textarea>
+      <select><option>The house</option></select>
+      <p>The dog</p>`;
+    swapPage();
+    expect(document.querySelector('input')!.value).toBe('house');
+    expect(document.querySelector('textarea')!.value).toBe('house');
+    expect(document.querySelector('textarea')!.textContent).toBe('house');
+    expect(document.querySelector('option')!.textContent).toBe('The house');
+    expect(document.querySelector('option')!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(document.querySelectorAll(`.${SWAP_CLASS}`)).toHaveLength(1);
+    expect(shown()).toEqual(['perro']);
+  });
+
+  it('skips editors, including plaintext-only, and still swaps contenteditable="false"', () => {
+    document.body.innerHTML = `
+      <div id="on" contenteditable="true">house</div>
+      <div id="plain" contenteditable="plaintext-only">house</div>
+      <div id="off" contenteditable="false">The dog</div>`;
+    swapPage();
+    const editable = document.getElementById('on')!;
+    const plaintext = document.getElementById('plain')!;
+    const locked = document.getElementById('off')!;
+    expect(editable.textContent).toBe('house');
+    expect(editable.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(plaintext.textContent).toBe('house');
+    expect(plaintext.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(locked.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('perro');
   });
 
   it('restores the page exactly, for one word or all of them', () => {
