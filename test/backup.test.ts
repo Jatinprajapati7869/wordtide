@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BackupError, createBackup, parseBackup } from '../src/lib/backup';
+import { BackupError, createBackup, mergeProgress, parseBackup } from '../src/lib/backup';
 
 const settings = { enabled: false, disabledSites: ['example.com'], density: 'high' as const, pack: 'en-ja' as const, levels: { 'en-es': 4 as const, 'en-ja': 2 as const }, furigana: true };
 const progress = { 'en-es': { house: 'known' as const, dog: 'learning' as const }, 'en-ja': { book: 'known' as const } };
@@ -41,5 +41,15 @@ describe('backup file', () => {
     const parsed = parseBackup(JSON.stringify(messy));
     expect(parsed.settings).toEqual({ enabled: true, disabledSites: ['example.com'], density: 'medium', pack: 'en-es', levels: { 'en-ja': 3 }, furigana: false });
     expect(parsed.progress).toEqual({ 'en-es': { house: 'known', dog: 'learning' } });
+  });
+
+  it('merges incoming marks over the ones already here and leaves other languages alone', () => {
+    const current = { 'en-es': { house: 'known' as const, dog: 'learning' as const }, 'en-ja': { book: 'known' as const } };
+    const incoming = { 'en-es': { dog: 'known' as const, time: 'learning' as const }, 'en-de': { house: 'known' as const } };
+    expect(mergeProgress(current, incoming)).toEqual({
+      'en-es': { house: 'known', dog: 'known', time: 'learning' },
+      'en-ja': { book: 'known' },
+      'en-de': { house: 'known' },
+    });
   });
 });

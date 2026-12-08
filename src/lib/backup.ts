@@ -28,6 +28,23 @@ export function createBackup(settings: Omit<Stored, 'level'>, progress: Partial<
 }
 
 /**
+ * Combines two sets of marks. A word in both keeps the incoming mark. Languages only in `current` stay.
+ * `parseBackup` has already dropped words this version does not know.
+ */
+export function mergeProgress(
+  current: Partial<Record<PackId, Progress>>,
+  incoming: Partial<Record<PackId, Progress>>,
+): Partial<Record<PackId, Progress>> {
+  const merged: Partial<Record<PackId, Progress>> = { ...current };
+  for (const id of packIds) {
+    const extra = incoming[id];
+    if (!extra) continue;
+    merged[id] = { ...current[id], ...extra };
+  }
+  return merged;
+}
+
+/**
  * Reads a backup file. Throws a BackupError with a message fit to show a person when the file is not
  * a wordtide backup. Anything it does not recognise inside a real backup (a language this version does
  * not have, a bad site name, a word that is not in the language's list, a mark that is not known or learning) is left out rather than failing the import.

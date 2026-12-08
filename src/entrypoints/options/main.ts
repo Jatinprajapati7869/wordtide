@@ -4,7 +4,7 @@ import { applyDocumentI18n, levelLabel, packLabel, t } from '@/lib/i18n';
 import { isSpanishVariant, LEVELS, type Level, type PackId } from '@/lib/pack';
 import { PACK_IDS } from '@/lib/pack-ids';
 import { isSiteDisabled, normalizeHost, siteToDisable, sitesWith } from '@/lib/sites';
-import { clearWord, exportBackup, getProgress, getSettings, getSyncEnabled, getSyncMarksEnabled, importBackup, resetProgress, setSettings, setSyncEnabled, setSyncMarksEnabled, updateSettings } from '@/lib/store';
+import { clearWord, exportBackup, getProgress, getSettings, getSyncEnabled, getSyncMarksEnabled, importBackup, resetProgress, setSettings, setSyncEnabled, setSyncMarksEnabled, updateSettings, type BackupImportMode } from '@/lib/store';
 import type { Density } from '@/lib/swap';
 import { actionButton, renderMarkedWords } from './words';
 
@@ -24,6 +24,26 @@ function setStatus(id: string, text: string, error = false) {
   const el = $(id);
   el.textContent = text;
   el.classList.toggle('error', error);
+}
+
+function importPrompt(mode: BackupImportMode, words: number): { confirm: string; done: string } {
+  const count = String(words);
+  switch (mode) {
+    case 'merge':
+      return {
+        confirm: t('importMergeConfirm', count),
+        done: t('importMergeDone', count),
+      };
+    case 'replace':
+      return {
+        confirm: t('importConfirm', count),
+        done: t('imported', count),
+      };
+    default: {
+      const unreachable: never = mode;
+      return unreachable;
+    }
+  }
 }
 
 function chip(label: string, onClick: () => void, title: string) {
@@ -136,18 +156,28 @@ $('export').onclick = async () => {
 };
 
 const file = $<HTMLInputElement>('import-file');
-$('import').onclick = () => file.click();
+let importMode: BackupImportMode = 'replace';
+$('import').onclick = () => {
+  importMode = 'replace';
+  file.click();
+};
+$('import-merge').onclick = () => {
+  importMode = 'merge';
+  file.click();
+};
 file.onchange = async () => {
   const chosen = file.files?.[0];
   file.value = '';
   if (!chosen) return;
+  const mode = importMode;
   try {
     if (chosen.size > 10_000_000) throw new BackupError(t('fileTooBig'));
     const backup = parseBackup(await chosen.text());
     const words = Object.values(backup.progress).reduce((n, marks) => n + Object.keys(marks ?? {}).length, 0);
-    if (!confirm(t('importConfirm', String(words)))) return;
-    await importBackup(backup);
-    setStatus('data-status', t('imported', String(words)));
+    const prompt = importPrompt(mode, words);
+    if (!confirm(prompt.confirm)) return;
+    await importBackup(backup, mode);
+    setStatus('data-status', prompt.done);
   } catch (error) {
     setStatus('data-status', error instanceof BackupError ? error.message : t('couldNotReadFile'), true);
   }

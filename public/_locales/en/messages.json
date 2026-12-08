@@ -249,7 +249,7 @@
     "description": "Settings section heading."
   },
   "optionsDataHint": {
-    "message": "A backup holds your settings and every word you marked, in every language. Importing replaces what is here now.",
+    "message": "A backup holds your settings and every word you marked, in every language. Importing replaces what is here now. Adding marks from a file keeps your settings and the words already marked here; if both marked the same word, the file's mark is kept.",
     "description": "Hint under Your data."
   },
   "optionsExport": {
@@ -259,6 +259,10 @@
   "optionsImport": {
     "message": "Import from a file…",
     "description": "Import backup button."
+  },
+  "optionsImportMerge": {
+    "message": "Add marks from a file…",
+    "description": "Merge word marks from a backup without replacing settings."
   },
   "optionsReset": {
     "message": "Forget my words in this language",
@@ -386,6 +390,20 @@
   "imported": {
     "message": "Imported $COUNT$ marked words and your settings.",
     "description": "Status after a successful import.",
+    "placeholders": {
+      "count": { "content": "$1", "example": "12" }
+    }
+  },
+  "importMergeConfirm": {
+    "message": "Add $COUNT$ marked words from this backup to the ones already here? Your settings stay as they are.",
+    "description": "Confirm before merging word marks from a file.",
+    "placeholders": {
+      "count": { "content": "$1", "example": "12" }
+    }
+  },
+  "importMergeDone": {
+    "message": "Added $COUNT$ marked words from the file.",
+    "description": "Status after merging word marks from a file.",
     "placeholders": {
       "count": { "content": "$1", "example": "12" }
     }

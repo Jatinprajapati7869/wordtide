@@ -22,6 +22,8 @@ describe('t()', () => {
     expect(t('cardPronounce', 'casa')).toBe('Pronounce casa');
     expect(t('siteNowOff', 'example.com')).toBe('wordtide is off at example.com.');
     expect(t('importConfirm', '12')).toBe('Replace your settings and word marks with this backup (12 marked words)?');
+    expect(t('importMergeConfirm', '12')).toBe('Add 12 marked words from this backup to the ones already here? Your settings stay as they are.');
+    expect(t('importMergeDone', '12')).toBe('Added 12 marked words from the file.');
   });
 
   it('returns the key when the catalog has no such message', () => {
@@ -127,6 +129,7 @@ describe('English catalog', () => {
     const options = readFileSync('src/entrypoints/options/index.html', 'utf8');
     expect(options).toContain('data-i18n="optionsTitle"');
     expect(options).toContain('data-i18n="optionsPrivacy"');
+    expect(options).toContain('data-i18n="optionsImportMerge"');
 
     const welcome = readFileSync('src/entrypoints/welcome/index.html', 'utf8');
     expect(welcome).toContain('data-i18n="welcomeTitle"');

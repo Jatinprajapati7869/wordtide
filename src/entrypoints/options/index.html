@@ -64,10 +64,11 @@
 
       <section aria-labelledby="h-data">
         <h2 id="h-data" data-i18n="optionsData">Your data</h2>
-        <p class="hint" data-i18n="optionsDataHint">A backup holds your settings and every word you marked, in every language. Importing replaces what is here now.</p>
+        <p class="hint" data-i18n="optionsDataHint">A backup holds your settings and every word you marked, in every language. Importing replaces what is here now. Adding marks from a file keeps your settings and the words already marked here; if both marked the same word, the file's mark is kept.</p>
         <div class="inline">
           <button type="button" id="export" data-i18n="optionsExport">Export my data</button>
           <button type="button" id="import" data-i18n="optionsImport">Import from a file…</button>
+          <button type="button" id="import-merge" data-i18n="optionsImportMerge">Add marks from a file…</button>
           <input type="file" id="import-file" accept="application/json,.json" hidden />
           <button type="button" id="reset" class="danger" data-i18n="optionsReset">Forget my words in this language</button>
         </div>

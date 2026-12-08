@@ -1,10 +1,11 @@
 import { browser } from 'wxt/browser';
 import { clearActivity, recordKnown } from './activity';
-import { createBackup, type Backup } from './backup';
+import { createBackup, mergeProgress, type Backup } from './backup';
 import { PACKS, type PackId } from './pack';
 import {
   catchUpProgressSync,
   getSyncMarksEnabled,
+  mergeAllPackMarks,
   pushProgressIfEnabled,
   rememberPackMarks,
   replaceAllPackMarks,
@@ -95,14 +96,45 @@ export async function exportBackup(): Promise<Backup> {
   return createBackup(settings, progress);
 }
 
-/** Replaces the settings and the marks of every language with what the backup holds. A language the backup does not mention ends up with no marks. */
-export function importBackup(backup: Backup): Promise<void> {
+export type BackupImportMode = 'replace' | 'merge';
+
+/**
+ * `replace` writes the backup's settings and the marks of every language. A language the backup does not mention ends up with no marks.
+ * `merge` adds the backup's marks to the ones already here (the file wins on a word both marked) and leaves settings as they are.
+ */
+export function importBackup(backup: Backup, mode: BackupImportMode = 'replace'): Promise<void> {
   return inOrder(async () => {
-    const settings: Stored = withDefaults(backup.settings);
-    const writes: Record<string, unknown> = { settings };
-    for (const id of Object.keys(PACKS) as PackId[]) writes[progressKey(id)] = backup.progress[id] ?? {};
-    await browser.storage.local.set(writes);
-    if (await getSyncEnabled()) await copySettingsToSync(toSyncable(settings));
-    await replaceAllPackMarks(backup.progress);
+    switch (mode) {
+      case 'replace': {
+        const settings: Stored = withDefaults(backup.settings);
+        const writes: Record<string, unknown> = { settings };
+        for (const id of Object.keys(PACKS) as PackId[]) writes[progressKey(id)] = backup.progress[id] ?? {};
+        await browser.storage.local.set(writes);
+        if (await getSyncEnabled()) await copySettingsToSync(toSyncable(settings));
+        await replaceAllPackMarks(backup.progress);
+        return;
+      }
+      case 'merge': {
+        const current: Partial<Record<PackId, Progress>> = {};
+        for (const id of Object.keys(PACKS) as PackId[]) current[id] = await getProgress(id);
+        const merged = mergeProgress(current, backup.progress);
+        const writes: Record<string, Progress> = {};
+        for (const id of Object.keys(PACKS) as PackId[]) {
+          const next = merged[id] ?? {};
+          const prev = current[id] ?? {};
+          const words = Object.keys(next);
+          if (words.length === Object.keys(prev).length && words.every((word) => next[word] === prev[word])) continue;
+          writes[progressKey(id)] = next;
+        }
+        if (!Object.keys(writes).length) return;
+        await browser.storage.local.set(writes);
+        await mergeAllPackMarks();
+        return;
+      }
+      default: {
+        const unreachable: never = mode;
+        return unreachable;
+      }
+    }
   });
 }
