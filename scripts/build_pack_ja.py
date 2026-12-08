@@ -107,18 +107,16 @@ def main(jmdict_path):
         if not options:
             continue
         written, reading = display(options[0][1])
-        entries.append({
-            "source": word,
-            "target": written,
-            **({"reading": reading} if reading else {}),
-            "partOfSpeech": spanish_entry["partOfSpeech"],
-        })
+        entry = {"source": word, "target": written}
+        if reading:
+            entry["reading"] = reading
+        entries.append((entry, spanish_entry["partOfSpeech"]))
     # Same six levels in the same proportions as the Spanish list, whatever the final size.
     scale = len(entries) / sum(BANDS)
     out, start = [], 0
     for level, size in enumerate(BANDS, start=1):
         end = len(entries) if level == len(BANDS) else start + round(size * scale)
-        out += [{**e, "level": level} for e in entries[start:end]]
+        out += [{**e, "level": level, "partOfSpeech": pos} for e, pos in entries[start:end]]
         start = end
     json.dump(out, open("src/packs/en-ja.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print(f"wrote {len(out)} entries")

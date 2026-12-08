@@ -4,7 +4,8 @@ Sources (all CC BY-SA 4.0, see NOTICE):
   - English and German frequency: hermitdave/FrequencyWords, content/2018/{en,de}/*_50k.txt
   - English <-> German translations: WikDict en-de and de-en (Wiktionary via DBnary)
 
-Same selection rules as scripts/build_pack.py, including the WikDict part of speech on each entry. A German noun is stored with its capital
+Same selection rules as scripts/build_pack.py, including the WikDict part of speech
+on each entry. A German noun is stored with its capital
 letter ("Haus", not "haus" and not "das Haus"): the page swaps one English word, which
 often already has "the" or "a", and German nouns keep their capital in running text.
 Adjectives stay lowercase ("klein"). Compounds are kept only as one unhyphenated word

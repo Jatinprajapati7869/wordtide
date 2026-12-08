@@ -15,7 +15,6 @@ from collections import defaultdict
 
 BANDS = [300, 300, 500, 700, 900, 1300]  # words per level, most frequent first
 KEEP_POS = {"Noun", "Adjective"}
-# Keep the WikDict part of speech with each entry so later grammar can tell nouns from adjectives.
 MIN_COVERAGE = 0.5  # share of the word's senses the chosen French word must fit
 MAX_FR_RANK = 50000  # the French word must be common, or learners will not meet it again
 SYNONYM_SHARE = 0.6  # a French word within this share of the best vote can win on frequency
