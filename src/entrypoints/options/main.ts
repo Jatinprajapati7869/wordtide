@@ -1,7 +1,7 @@
 import { browser } from 'wxt/browser';
 import { isSpanishVariant, LEVELS, PACKS, type Level, type PackId } from '@/lib/pack';
 import { BackupError, parseBackup } from '@/lib/backup';
-import { normalizeHost } from '@/lib/sites';
+import { isSiteDisabled, normalizeHost, siteToDisable, sitesWith } from '@/lib/sites';
 import { clearWord, exportBackup, getProgress, getSettings, getSyncEnabled, getSyncMarksEnabled, importBackup, resetProgress, setSettings, setSyncEnabled, setSyncMarksEnabled, updateSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
 import { actionButton, renderMarkedWords } from './words';
@@ -114,11 +114,12 @@ $<HTMLFormElement>('add-site').onsubmit = async (event) => {
   const input = $<HTMLInputElement>('site-input');
   const host = normalizeHost(input.value);
   if (!host) return setStatus('site-status', 'That is not a site name. Try something like example.com.', true);
+  const added = siteToDisable(host);
   const { disabledSites } = await getSettings();
-  if (disabledSites.includes(host)) return setStatus('site-status', `wordtide is already off at ${host}.`);
-  await updateSettings((now) => ({ disabledSites: [...new Set([...now.disabledSites, host])] }));
+  if (isSiteDisabled(disabledSites, added)) return setStatus('site-status', `wordtide is already off at ${added}.`);
+  await updateSettings((now) => ({ disabledSites: sitesWith(now.disabledSites, host) }));
   input.value = '';
-  setStatus('site-status', `wordtide is off at ${host}.`);
+  setStatus('site-status', `wordtide is off at ${added}.`);
 };
 
 $('export').onclick = async () => {
