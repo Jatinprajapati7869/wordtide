@@ -267,6 +267,16 @@ export async function replaceAllPackMarks(progress: Partial<Record<PackId, Progr
   return writeAllProgress(now);
 }
 
+/**
+ * After a merge import, stamp added or changed marks so they copy, without dropping marks this
+ * browser already had. Local progress is already saved. Caller must already be in the write queue.
+ */
+export async function mergeAllPackMarks(now = Date.now()): Promise<boolean> {
+  if (!(await marksSyncOn())) return false;
+  await stampLocalMarks(now);
+  return writeAllProgress(now);
+}
+
 let watching = false;
 
 /** Applies word marks saved on another browser. Call once, from the background page. */

@@ -8,6 +8,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add marks from a file on the settings page. It keeps your settings and the words already marked here; if both marked the same word, the file's mark is kept. Importing still replaces everything.
 - Today's and this week's unique words seen and marked known, in the toolbar popup. Counts stay in this browser (`storage.local`) and are not copied by sync or backup.
 - A keyboard focus ring on the toolbar popup, matching the settings page and the word card, in light and dark. The popup paints an explicit white background in light mode so the contrast already tested is what you see.
 - Accessible names on settings chips so a screen reader hears that a word mark will be taken back, or that wordtide will turn back on at a site. The site field is described by the existing hint. The popup On checkbox is named "wordtide is on", and the known/learning counts are a live region.
