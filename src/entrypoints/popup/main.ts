@@ -1,6 +1,6 @@
 import { browser } from 'wxt/browser';
 import { hasReadings, isSpanishVariant, PACKS, type Level, type PackId } from '@/lib/pack';
-import { canonicalHost, isSiteDisabled, sitesWithout } from '@/lib/sites';
+import { isSiteDisabled, siteToDisable, sitesWith, sitesWithout } from '@/lib/sites';
 import { getProgress, getSettings, setSettings, updateSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
 
@@ -24,7 +24,7 @@ async function show() {
   pack.value = settings.pack;
   variantRow.hidden = settings.pack !== 'en-es';
   variant.value = settings.variant ?? '';
-  $('site').textContent = host ?? 'this page';
+  $('site').textContent = host ? siteToDisable(host) : 'this page';
   enabled.checked = settings.enabled;
   siteOff.disabled = host === null;
   siteOff.checked = host !== null && isSiteDisabled(settings.disabledSites, host);
@@ -52,7 +52,7 @@ siteOff.onchange = async () => {
   if (!host) return;
   // Turning it back on also removes a parent domain that keeps it off here, such as example.com for www.example.com.
   await updateSettings((now) => ({
-    disabledSites: siteOff.checked ? [...new Set([...now.disabledSites, canonicalHost(host)])] : sitesWithout(now.disabledSites, host),
+    disabledSites: siteOff.checked ? sitesWith(now.disabledSites, host) : sitesWithout(now.disabledSites, host),
   }));
 };
 

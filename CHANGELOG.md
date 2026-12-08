@@ -31,6 +31,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Turning a site off from the popup on www.example.com now turns it off on example.com and its other subdomains, not only on www. The settings page does the same, and does not add a host that is already covered.
 - The toolbar popup sets its width on `html` as well as `body`, so Firefox sizes the panel to 280px.
 - Turning on settings sync and word-mark sync still works in Firefox, which does not expose `storage.sync` quota constants.
 - Same-origin frames that finish loading before the page watcher starts, or that fire `load` on a document already being watched, are still swapped. Firefox often hits this; Chromium often does not.

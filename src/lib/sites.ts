@@ -18,6 +18,14 @@ export const canonicalHost = (host: string): string => host.toLowerCase().replac
 
 const covers = (site: string, host: string) => host === site || host.endsWith(`.${site}`);
 
+/**
+ * The host stored when turning a site off. A leading `www.` is the site itself, so pausing
+ * www.example.com also pauses example.com and news.example.com. Other labels stay (`mail.google.com`).
+ */
+export function siteToDisable(host: string): string {
+  return canonicalHost(host).replace(/^www\./, '');
+}
+
 /** True when `host` is one of the sites, or a subdomain of one. Turning off example.com also turns it off on www.example.com. */
 export function isSiteDisabled(sites: readonly string[], host: string): boolean {
   const here = canonicalHost(host);
@@ -28,4 +36,14 @@ export function isSiteDisabled(sites: readonly string[], host: string): boolean 
 export function sitesWithout(sites: readonly string[], host: string): string[] {
   const here = canonicalHost(host);
   return sites.filter((site) => !covers(site, here));
+}
+
+/**
+ * The list with `host` turned off. Uses `siteToDisable`, skips the add when a parent already covers
+ * it, and drops subdomain entries the new site now covers.
+ */
+export function sitesWith(sites: readonly string[], host: string): string[] {
+  const added = siteToDisable(host);
+  if (isSiteDisabled(sites, added)) return [...sites];
+  return [...sites.filter((site) => !covers(added, canonicalHost(site))), added];
 }
