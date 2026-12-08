@@ -1,10 +1,14 @@
 import { browser } from 'wxt/browser';
-import { isSpanishVariant, LEVELS, PACKS, type Level, type PackId } from '@/lib/pack';
 import { BackupError, parseBackup } from '@/lib/backup';
+import { applyDocumentI18n, levelLabel, packLabel, t } from '@/lib/i18n';
+import { isSpanishVariant, LEVELS, type Level, type PackId } from '@/lib/pack';
+import { PACK_IDS } from '@/lib/pack-ids';
 import { normalizeHost } from '@/lib/sites';
 import { clearWord, exportBackup, getProgress, getSettings, getSyncEnabled, getSyncMarksEnabled, importBackup, resetProgress, setSettings, setSyncEnabled, setSyncMarksEnabled, updateSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
 import { renderMarkedWords } from './words';
+
+applyDocumentI18n();
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const pack = $<HTMLSelectElement>('pack');
@@ -12,8 +16,8 @@ const variantRow = $<HTMLLabelElement>('variantRow');
 const variant = $<HTMLSelectElement>('variant');
 const level = $<HTMLSelectElement>('level');
 
-pack.replaceChildren(...Object.values(PACKS).map((p) => new Option(p.label, p.id)));
-level.replaceChildren(...LEVELS.map((l) => new Option(l === 1 ? '1 · Most common words' : l === 6 ? '6 · Rarest words' : String(l), String(l))));
+pack.replaceChildren(...PACK_IDS.map((id) => new Option(packLabel(id), id)));
+level.replaceChildren(...LEVELS.map((l) => new Option(levelLabel(l), String(l))));
 $('version').textContent = `v${browser.runtime.getManifest().version}`;
 
 function setStatus(id: string, text: string, error = false) {
@@ -44,9 +48,7 @@ async function show() {
   const marksBox = $<HTMLInputElement>('sync-marks');
   marksBox.checked = syncingMarks;
   marksBox.disabled = !syncing;
-  $('sync-marks-hint').textContent = syncing
-    ? 'Copies the words you marked known or still learning. If they do not fit, they stay on this browser.'
-    : 'Turn on Sync settings first.';
+  $('sync-marks-hint').textContent = syncing ? t('optionsSyncMarksHintOn') : t('optionsSyncMarksHintOff');
   level.value = String(settings.level);
   $<HTMLSelectElement>('density').value = settings.density;
 
@@ -54,12 +56,12 @@ async function show() {
     ...settings.disabledSites.map((site) =>
       chip(site, async () => {
         await updateSettings((now) => ({ disabledSites: now.disabledSites.filter((s) => s !== site) }));
-        setStatus('site-status', `wordtide is back on at ${site}.`);
-      }, `Turn wordtide back on at ${site}`),
+        setStatus('site-status', t('siteBackOn', site));
+      }, t('siteTurnBackOn', site)),
     ),
   );
 
-  $('words-pack').textContent = PACKS[settings.pack].label;
+  $('words-pack').textContent = packLabel(settings.pack);
   renderMarkedWords(document, progress, $<HTMLInputElement>('word-query').value, (word) => clearWord(settings.pack, word));
 }
 
@@ -70,14 +72,14 @@ $<HTMLInputElement>('sync').onchange = async (event) => {
     const result = await setSyncEnabled(want);
     if (want && !result.synced) {
       box.checked = false;
-      setStatus('sync-status', 'These settings are too big to sync. They stay on this browser.', true);
+      setStatus('sync-status', t('syncTooBig'), true);
       return;
     }
-    setStatus('sync-status', want ? 'On. Browsers where you turn this on will follow these settings.' : 'Off. Nothing new is copied.');
+    setStatus('sync-status', want ? t('syncOn') : t('syncOff'));
     await show();
   } catch {
     box.checked = !want;
-    setStatus('sync-status', 'Could not change sync. Try again.', true);
+    setStatus('sync-status', t('syncCouldNot'), true);
   }
 };
 
@@ -88,17 +90,17 @@ $<HTMLInputElement>('sync-marks').onchange = async (event) => {
     const result = await setSyncMarksEnabled(want);
     if (want && !result.on) {
       box.checked = false;
-      setStatus('sync-status', 'Turn on Sync settings first.', true);
+      setStatus('sync-status', t('syncMarksNeedSettings'), true);
       return;
     }
     if (want && !result.synced) {
-      setStatus('sync-status', 'Word marks are too many to sync. They stay on this browser. Settings still copy.', true);
+      setStatus('sync-status', t('syncMarksTooMany'), true);
       return;
     }
-    setStatus('sync-status', want ? 'On. Word marks will follow too, when they fit.' : 'Off. Word marks stay on this browser.');
+    setStatus('sync-status', want ? t('syncMarksOn') : t('syncMarksOff'));
   } catch {
     box.checked = !want;
-    setStatus('sync-status', 'Could not change sync. Try again.', true);
+    setStatus('sync-status', t('syncCouldNot'), true);
   }
 };
 
@@ -113,12 +115,12 @@ $<HTMLFormElement>('add-site').onsubmit = async (event) => {
   event.preventDefault();
   const input = $<HTMLInputElement>('site-input');
   const host = normalizeHost(input.value);
-  if (!host) return setStatus('site-status', 'That is not a site name. Try something like example.com.', true);
+  if (!host) return setStatus('site-status', t('siteNotName'), true);
   const { disabledSites } = await getSettings();
-  if (disabledSites.includes(host)) return setStatus('site-status', `wordtide is already off at ${host}.`);
+  if (disabledSites.includes(host)) return setStatus('site-status', t('siteAlreadyOff', host));
   await updateSettings((now) => ({ disabledSites: [...new Set([...now.disabledSites, host])] }));
   input.value = '';
-  setStatus('site-status', `wordtide is off at ${host}.`);
+  setStatus('site-status', t('siteNowOff', host));
 };
 
 $('export').onclick = async () => {
@@ -129,7 +131,7 @@ $('export').onclick = async () => {
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10_000); // Firefox starts the download after the click returns
-  setStatus('data-status', 'Backup saved to your downloads.');
+  setStatus('data-status', t('backupSaved'));
 };
 
 const file = $<HTMLInputElement>('import-file');
@@ -139,22 +141,22 @@ file.onchange = async () => {
   file.value = '';
   if (!chosen) return;
   try {
-    if (chosen.size > 10_000_000) throw new BackupError('That file is too big to be a wordtide backup.');
+    if (chosen.size > 10_000_000) throw new BackupError(t('fileTooBig'));
     const backup = parseBackup(await chosen.text());
     const words = Object.values(backup.progress).reduce((n, marks) => n + Object.keys(marks ?? {}).length, 0);
-    if (!confirm(`Replace your settings and word marks with this backup (${words} marked words)?`)) return;
+    if (!confirm(t('importConfirm', String(words)))) return;
     await importBackup(backup);
-    setStatus('data-status', `Imported ${words} marked words and your settings.`);
+    setStatus('data-status', t('imported', String(words)));
   } catch (error) {
-    setStatus('data-status', error instanceof BackupError ? error.message : 'Could not read that file.', true);
+    setStatus('data-status', error instanceof BackupError ? error.message : t('couldNotReadFile'), true);
   }
 };
 
 $('reset').onclick = async () => {
   const { pack: id } = await getSettings();
-  if (!confirm(`Forget every word you marked in ${PACKS[id].label}? Your level and settings stay.`)) return;
+  if (!confirm(t('resetConfirm', packLabel(id)))) return;
   await resetProgress(id);
-  setStatus('data-status', 'Done. Your words in this language are cleared.');
+  setStatus('data-status', t('resetDone'));
 };
 
 browser.storage.onChanged.addListener((_changes, area) => {

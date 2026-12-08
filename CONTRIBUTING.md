@@ -101,11 +101,19 @@ A pack is a word list plus a pattern that matches one word in the source languag
 
 1. Find openly licensed sources for word frequency and translations. Record them in `NOTICE` with their licenses. Do not invent data.
 2. Write a script in `scripts/` that generates `src/packs/<source>-<target>.json` as an array of `{ "source", "target", "level", "partOfSpeech" }`. Levels are 1 to 6. `partOfSpeech` is `noun` or `adjective` and describes the English source word. Add `reading` when the target needs one, such as kana. `scripts/build_pack.py` (Spanish), `scripts/build_pack_fr.py` (French), `scripts/build_pack_ja.py` (Japanese) and `scripts/build_pack_de.py` (German) are the examples. Keep hand-made fixes in an `*-overrides.json` next to the script, and make the script fail if a fix is not in the source data.
-3. Register the pack in `src/lib/pack.ts` with `pack(id, label, targetLang, wordPattern, entries)`, and add its id to `PACK_IDS` in `src/lib/pack-ids.ts` (sync recognises a language from that list). The pattern must use the `g` flag. It then shows up in the popup's language picker.
+3. Register the pack in `src/lib/pack.ts` with `pack(id, label, targetLang, wordPattern, entries)`, and add its id to `PACK_IDS` in `src/lib/pack-ids.ts` (sync recognises a language from that list). Add `pack_<source>_<target>` to `public/_locales/en/messages.json` and a case in `packLabel` in `src/lib/i18n.ts`. The pattern must use the `g` flag. It then shows up in the popup's language picker.
 4. Add tests next to the existing ones in `test/`. Cover behavior a user would see, such as which words swap and how levels move.
 5. Update the README's data and license section.
 
 Languages that do not separate words with spaces (Japanese, Chinese) need a segmenter. Open an issue to discuss before building one.
+
+## Translating the UI
+
+The popup, settings page, welcome page, word card, and the store name live in `public/_locales/`. English (`en`) is the default. The browser language picks the locale; there is no in-extension language picker.
+
+To add a language, copy `public/_locales/en/messages.json` to `public/_locales/<locale>/messages.json` (for example `es` or `ja`). Translate every `"message"` value. Leave keys, `"description"`, and `"placeholders"` as they are. Keys whose English message contains HTML should keep the same tags and attributes.
+
+HTML uses `data-i18n` (and `data-i18n-placeholder`, `data-i18n-title`, `data-i18n-aria-label`, `data-i18n-html`). JS strings go through `t()` in `src/lib/i18n.ts`. A new locale should not need TypeScript changes. `npm test` fails if a key used in source is missing from English.
 
 ## Reporting a bad swap
 

@@ -1,4 +1,5 @@
 import { swapTarget } from '@/lib/dom';
+import { t } from '@/lib/i18n';
 import { pickSpeech } from '@/lib/speech';
 import type { WordState } from '@/lib/swap';
 
@@ -118,18 +119,18 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
   const reading = el('div', 'reading');
   const original = el('div', 'original');
   const row = el('div', 'row');
-  const buttons = { known: el('button', 'known', 'I know it'), learning: el('button', 'learning', 'Still learning') };
+  const buttons = { known: el('button', 'known', t('cardKnown')), learning: el('button', 'learning', t('cardLearning')) };
   head.append(target, speakBtn);
   row.append(buttons.known, buttons.learning);
   card.append(head, reading, original, row);
   card.hidden = true;
   card.setAttribute('role', 'dialog');
-  card.setAttribute('aria-label', 'Wordtide');
+  card.setAttribute('aria-label', t('cardAria'));
   root.append(style, card);
   let current: HTMLElement | null = null;
 
   function syncSpeakButton() {
-    speakBtn.setAttribute('aria-label', current?.dataset.target ? `Pronounce ${current.dataset.target}` : 'Pronounce');
+    speakBtn.setAttribute('aria-label', current?.dataset.target ? t('cardPronounce', current.dataset.target) : t('cardPronounceBare'));
     const speech = synthesis(win);
     if (!speech || !current) {
       speakBtn.hidden = true;
@@ -181,10 +182,10 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
     reading.textContent = word.dataset.reading ?? '';
     reading.hidden = !word.dataset.reading;
     reading.lang = word.lang;
-    original.textContent = `= ${word.dataset.original}`;
+    original.textContent = t('originalEquals', word.dataset.original ?? '');
     syncSpeakButton();
     const name = [word.dataset.target, word.dataset.original].filter(Boolean).join(' = ');
-    card.setAttribute('aria-label', name ? `Wordtide: ${name}` : 'Wordtide');
+    card.setAttribute('aria-label', name ? t('cardAriaNamed', name) : t('cardAria'));
     const box = word.getBoundingClientRect();
     card.style.left = `${box.left + win.scrollX}px`;
     card.style.top = `${box.bottom + win.scrollY + 6}px`;

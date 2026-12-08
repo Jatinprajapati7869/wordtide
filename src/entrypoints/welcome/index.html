@@ -3,48 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Welcome to wordtide</title>
+    <title data-i18n="welcomeTitle">Welcome to wordtide</title>
     <link rel="stylesheet" href="../../lib/page.css" />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
     <main>
-      <h1>Welcome to wordtide</h1>
-      <p class="lead">Read what you already read. A few words at a time turn into the language you are learning.</p>
+      <h1 data-i18n="welcomeTitle">Welcome to wordtide</h1>
+      <p class="lead" data-i18n="welcomeLead">Read what you already read. A few words at a time turn into the language you are learning.</p>
 
       <section aria-labelledby="h-try">
-        <h2 id="h-try">Try it</h2>
+        <h2 id="h-try" data-i18n="welcomeTry">Try it</h2>
         <p class="demo" id="demo" lang="en"></p>
-        <p class="hint">Click a highlighted word to see what it means and to mark it. Marks in this demo are not saved. Hover to see the original.</p>
+        <p class="hint" data-i18n="welcomeTryHint">Click a highlighted word to see what it means and to mark it. Marks in this demo are not saved. Hover to see the original.</p>
       </section>
 
       <section aria-labelledby="h-setup">
-        <h2 id="h-setup">Set it up</h2>
-        <label class="row"><span>I am learning</span><select id="pack"></select></label>
+        <h2 id="h-setup" data-i18n="welcomeSetup">Set it up</h2>
+        <label class="row"><span data-i18n="welcomeLearning">I am learning</span><select id="pack"></select></label>
         <fieldset class="row">
-          <legend class="visually-hidden">How much do you know?</legend>
-          <span>How much do you know?</span>
+          <legend class="visually-hidden" data-i18n="welcomeHowMuch">How much do you know?</legend>
+          <span data-i18n="welcomeHowMuch">How much do you know?</span>
           <span class="choices">
-            <label><input type="radio" name="know" value="1" checked /> Just starting</label>
-            <label><input type="radio" name="know" value="3" /> The basics</label>
+            <label><input type="radio" name="know" value="1" checked /> <span data-i18n="welcomeStarting">Just starting</span></label>
+            <label><input type="radio" name="know" value="3" /> <span data-i18n="welcomeBasics">The basics</span></label>
           </span>
         </fieldset>
-        <p class="hint">Level 1 uses the most common words. wordtide moves you up by itself as you mark words as known.</p>
+        <p class="hint" data-i18n="welcomeSetupHint">Level 1 uses the most common words. wordtide moves you up by itself as you mark words as known.</p>
       </section>
 
       <section aria-labelledby="h-how">
-        <h2 id="h-how">How it works</h2>
+        <h2 id="h-how" data-i18n="welcomeHow">How it works</h2>
         <ol>
-          <li>Open any page in English. A few words are swapped, spaced out so the text stays readable.</li>
-          <li>Click a swapped word, then choose <b>I know it</b> or <b>Still learning</b>.</li>
-          <li>Use the toolbar icon to turn wordtide off, or off on one site. More choices are in <a href="./options.html">settings</a>.</li>
+          <li data-i18n="welcomeHow1">Open any page in English. A few words are swapped, spaced out so the text stays readable.</li>
+          <li data-i18n-html="welcomeHow2Html">Click a swapped word, then choose <b>I know it</b> or <b>Still learning</b>.</li>
+          <li data-i18n-html="welcomeHow3Html">Use the toolbar icon to turn wordtide off, or off on one site. More choices are in <a href="./options.html">settings</a>.</li>
         </ol>
-        <p class="hint"><b>Private by design:</b> the word lists are inside the extension. Nothing you read leaves your browser. Settings and word marks stay here, unless you turn on sync in settings. That copies them through your browser account. Word marks have their own switch. wordtide has no server.</p>
+        <p class="hint" data-i18n-html="welcomePrivacyHtml"><b>Private by design:</b> the word lists are inside the extension. Nothing you read leaves your browser. Settings and word marks stay here, unless you turn on sync in settings. That copies them through your browser account. Word marks have their own switch. wordtide has no server.</p>
       </section>
 
       <div class="actions">
-        <button type="button" class="primary" id="done">Start reading</button>
-        <a href="./options.html">Open settings</a>
+        <button type="button" class="primary" id="done" data-i18n="welcomeStart">Start reading</button>
+        <a href="./options.html" data-i18n="welcomeOpenSettings">Open settings</a>
       </div>
     </main>
     <script type="module" src="./main.ts"></script>

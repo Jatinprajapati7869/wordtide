@@ -39,13 +39,15 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | `src/entrypoints/content/word-css.ts` | The same highlight rules as `style.css`, for open shadow roots which do not receive the injected sheet. Keep the two copies in lockstep. | Yes |
 | `src/lib/sites.ts` | `normalizeHost` turns what a person types into a host name. `isSiteDisabled` matches a site and its subdomains. | No |
 | `src/lib/backup.ts` | The backup file: `createBackup`, and `parseBackup`, which refuses files that are not wordtide backups and drops what it does not recognise inside real ones. | No |
+| `src/lib/i18n.ts` | Chrome strings: `t()` and `applyI18n()`. Uses `browser.i18n` when it exists, otherwise the English catalog. | No |
 | `src/entrypoints/background.ts` | Opens the welcome page on a fresh install, applies settings and word marks that arrive through browser sync, and turns wordtide on or off from the keyboard shortcut. | No |
 | `src/entrypoints/options/` | The settings page: language, Spanish variety, level, density, sites where wordtide is off, your marked words (search them, click one to take the mark back), export, import, reset, and the sync switches. `words.ts` filters the two lists. | Yes |
 | `src/entrypoints/welcome/` | The page shown once after install, with a live demo built from the real planner and DOM code. `demo.ts` holds the demo text, which `test/welcome.test.ts` checks swaps at the starting levels of every pack. | Yes |
 | `src/entrypoints/popup/` | The toolbar popup: language, Spanish variety, on/off, off on this site, level, words per page, known and learning counts, and furigana when the pack has readings. Follows the OS light or dark color scheme. | Yes |
 | `src/packs/*.json` | Generated word lists: `{ source, target, level, partOfSpeech, reading?, variants? }`. English to Spanish, French, Japanese and German. Do not edit by hand. | No |
+| `public/_locales/` | WebExtension locale files. English (`en`) is the default. Copy `en/messages.json` to add a UI language. | No |
 | `scripts/` | Python scripts that build the word lists, their reviewed `*-overrides.json` and `en-es-variants.json` files, and the Playwright check (`screenshot.mjs`). | No |
-| `wxt.config.ts` | Manifest for Chrome and Firefox (MV3). Permissions are only `storage` and `activeTab`. A `toggle` command (Alt+Shift+W) turns swaps on or off. | No |
+| `wxt.config.ts` | Manifest for Chrome and Firefox (MV3). Permissions are only `storage` and `activeTab`. A `toggle` command (Alt+Shift+W) turns swaps on or off. Name, description and the command text come from `_locales`. | No |
 
 ## Ideas worth keeping in mind
 
@@ -83,6 +85,7 @@ German nouns are stored bare and capitalised (`Haus`, not `das Haus`). Adjective
 | `test/speech.test.ts` | Voice picking for each pack language, Spanish varieties, Japanese readings, and no matching voice |
 | `test/card.test.ts` | The word card: target, reading, marks, frames, and the pronounce button |
 | `test/welcome.test.ts` | The welcome demo has swaps at the starting levels of every pack |
+| `test/i18n.test.ts` | English catalog keys, `t()` substitutions, `applyI18n`, and that source keys exist in the catalog |
 | `test/options-words.test.ts` | Search on the settings page filters Known and Still learning, updates the counts, and still takes a mark back |
 | `test/theme.test.ts` | Card, popup and highlight CSS follow the OS color scheme, the shadow copy matches `style.css`, and named color pairs meet WCAG AA |
 | `test/pack.test.ts`, `test/french.test.ts`, `test/japanese.test.ts`, `test/german.test.ts` | Properties of the bundled word lists |

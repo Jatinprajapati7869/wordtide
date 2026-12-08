@@ -1,0 +1,475 @@
+{
+  "extName": {
+    "message": "wordtide",
+    "description": "Extension name in the browser and on the popup heading."
+  },
+  "extDescription": {
+    "message": "Swap a few words on the pages you read into the language you're learning.",
+    "description": "Short description in the browser's extension list."
+  },
+  "cmdToggle": {
+    "message": "Turn wordtide on or off",
+    "description": "Keyboard shortcut description on chrome://extensions/shortcuts."
+  },
+  "pack_en_es": {
+    "message": "English → Spanish",
+    "description": "Language picker label."
+  },
+  "pack_en_fr": {
+    "message": "English → French",
+    "description": "Language picker label."
+  },
+  "pack_en_ja": {
+    "message": "English → Japanese",
+    "description": "Language picker label."
+  },
+  "pack_en_de": {
+    "message": "English → German",
+    "description": "Language picker label."
+  },
+  "learn": {
+    "message": "Learn",
+    "description": "Popup language picker label."
+  },
+  "spanishFrom": {
+    "message": "Spanish from",
+    "description": "Spain / Latin America picker label."
+  },
+  "spanishFromHint": {
+    "message": "Some everyday words differ. Your word marks stay either way.",
+    "description": "Hint under the Spanish variety picker on the settings page."
+  },
+  "variantList": {
+    "message": "the word list",
+    "description": "Spanish variety meaning: keep the list's own words."
+  },
+  "variantSpain": {
+    "message": "Spain",
+    "description": "Spanish variety: Spain."
+  },
+  "variantLatam": {
+    "message": "Latin America",
+    "description": "Spanish variety: Latin America."
+  },
+  "on": {
+    "message": "On",
+    "description": "Popup master switch label."
+  },
+  "popupOffOnPrefix": {
+    "message": "Off on",
+    "description": "Popup per-site switch, in front of the host name."
+  },
+  "thisSite": {
+    "message": "this site",
+    "description": "Fallback host name on the popup per-site switch."
+  },
+  "thisPage": {
+    "message": "this page",
+    "description": "Popup per-site label when the tab has no http host."
+  },
+  "level": {
+    "message": "Level",
+    "description": "Level picker label on the popup and settings page."
+  },
+  "levelMostCommon": {
+    "message": "1 · Most common words",
+    "description": "Level 1 option."
+  },
+  "levelRarest": {
+    "message": "6 · Rarest words",
+    "description": "Level 6 option."
+  },
+  "wordsPerPage": {
+    "message": "Words per page",
+    "description": "Density picker label."
+  },
+  "densityLow": {
+    "message": "A few",
+    "description": "Density: few swaps."
+  },
+  "densityMedium": {
+    "message": "Some",
+    "description": "Density: medium swaps."
+  },
+  "densityHigh": {
+    "message": "Lots",
+    "description": "Density: many swaps."
+  },
+  "furigana": {
+    "message": "Furigana",
+    "description": "Popup switch for Japanese readings above words."
+  },
+  "popupKnown": {
+    "message": "known",
+    "description": "Popup stats: count of known words."
+  },
+  "popupLearning": {
+    "message": "learning",
+    "description": "Popup stats: count of learning words."
+  },
+  "popupSettings": {
+    "message": "Settings, your words and backup",
+    "description": "Popup link to the settings page."
+  },
+  "popupSourcesHtml": {
+    "message": "Word lists from <a href=\"https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE\" target=\"_blank\" rel=\"noreferrer\">JMdict, WikDict and FrequencyWords</a> (CC BY-SA 4.0).",
+    "description": "Popup attribution. Keep the <a> tag and its href."
+  },
+  "cardKnown": {
+    "message": "I know it",
+    "description": "Word card button: mark known."
+  },
+  "cardLearning": {
+    "message": "Still learning",
+    "description": "Word card button: mark still learning."
+  },
+  "cardPronounce": {
+    "message": "Pronounce $WORD$",
+    "description": "Word card speaker button name.",
+    "placeholders": {
+      "word": { "content": "$1", "example": "casa" }
+    }
+  },
+  "cardPronounceBare": {
+    "message": "Pronounce",
+    "description": "Speaker button name when the word is missing."
+  },
+  "cardAria": {
+    "message": "Wordtide",
+    "description": "Word card dialog name when empty."
+  },
+  "cardAriaNamed": {
+    "message": "Wordtide: $NAME$",
+    "description": "Word card dialog name with the shown pair.",
+    "placeholders": {
+      "name": { "content": "$1", "example": "casa = house" }
+    }
+  },
+  "originalEquals": {
+    "message": "= $WORD$",
+    "description": "Word card line showing the original English.",
+    "placeholders": {
+      "word": { "content": "$1", "example": "house" }
+    }
+  },
+  "optionsTitle": {
+    "message": "wordtide settings",
+    "description": "Settings page title."
+  },
+  "optionsLead": {
+    "message": "Saved in this browser. Sync is off until you turn it on.",
+    "description": "Settings page lead."
+  },
+  "optionsReading": {
+    "message": "Reading",
+    "description": "Settings section heading."
+  },
+  "optionsEnabled": {
+    "message": "wordtide is on",
+    "description": "Settings master switch."
+  },
+  "optionsLevelHint": {
+    "message": "Level 1 is the most common words. It goes up by itself as you mark words as known.",
+    "description": "Hint under the level picker on the settings page."
+  },
+  "optionsSites": {
+    "message": "Sites where wordtide is off",
+    "description": "Settings section heading."
+  },
+  "optionsSitesHint": {
+    "message": "Turning off a site also turns it off on its subdomains.",
+    "description": "Hint under the turned-off sites list."
+  },
+  "optionsSiteInput": {
+    "message": "Site to turn off",
+    "description": "Accessible name of the add-site field."
+  },
+  "optionsSitePlaceholder": {
+    "message": "example.com",
+    "description": "Placeholder for the add-site field."
+  },
+  "optionsTurnOffHere": {
+    "message": "Turn off here",
+    "description": "Button that adds a turned-off site."
+  },
+  "optionsWords": {
+    "message": "Your words",
+    "description": "Settings section heading."
+  },
+  "optionsWordsHintBefore": {
+    "message": "Words you marked in",
+    "description": "Before the language name on the Your words hint."
+  },
+  "thisLanguage": {
+    "message": "this language",
+    "description": "Fallback language name on the Your words hint."
+  },
+  "optionsWordsHintAfter": {
+    "message": ". Click one to take the mark back, so it can show up again.",
+    "description": "After the language name on the Your words hint."
+  },
+  "optionsSearchLabel": {
+    "message": "Search your words",
+    "description": "Accessible name of the word search field."
+  },
+  "optionsSearchPlaceholder": {
+    "message": "Search your words",
+    "description": "Placeholder of the word search field."
+  },
+  "optionsKnown": {
+    "message": "Known",
+    "description": "Heading for known words."
+  },
+  "optionsKnownAria": {
+    "message": "Known words",
+    "description": "Accessible name of the known-words list."
+  },
+  "optionsLearning": {
+    "message": "Still learning",
+    "description": "Heading for learning words."
+  },
+  "optionsLearningAria": {
+    "message": "Words you are still learning",
+    "description": "Accessible name of the learning-words list."
+  },
+  "optionsData": {
+    "message": "Your data",
+    "description": "Settings section heading."
+  },
+  "optionsDataHint": {
+    "message": "A backup holds your settings and every word you marked, in every language. Importing replaces what is here now.",
+    "description": "Hint under Your data."
+  },
+  "optionsExport": {
+    "message": "Export my data",
+    "description": "Export backup button."
+  },
+  "optionsImport": {
+    "message": "Import from a file…",
+    "description": "Import backup button."
+  },
+  "optionsReset": {
+    "message": "Forget my words in this language",
+    "description": "Reset word marks button."
+  },
+  "optionsPrivacy": {
+    "message": "Privacy",
+    "description": "Settings section heading."
+  },
+  "optionsPrivacy1": {
+    "message": "wordtide has no server. Pages you read stay in this browser. Nothing is copied unless you turn sync on.",
+    "description": "First privacy paragraph."
+  },
+  "optionsPrivacy2": {
+    "message": "Sync uses the browser's own account (Google or Firefox), not a wordtide account. It copies your language, level, words per page, whether wordtide is on, and the sites you turned off. Turn it on here and on the other browser, and a change shows up there without a reload. If both change at once, the later save wins. Word marks stay on this browser until you turn that on too. If two browsers mark the same word, the later mark wins. If the marks do not fit, they stay on this browser.",
+    "description": "Second privacy paragraph."
+  },
+  "optionsSyncSettings": {
+    "message": "Sync settings",
+    "description": "Settings sync switch."
+  },
+  "optionsSyncMarks": {
+    "message": "Also sync word marks",
+    "description": "Word-mark sync switch."
+  },
+  "optionsSyncMarksHintOff": {
+    "message": "Turn on Sync settings first.",
+    "description": "Hint when settings sync is off."
+  },
+  "optionsSyncMarksHintOn": {
+    "message": "Copies the words you marked known or still learning. If they do not fit, they stay on this browser.",
+    "description": "Hint when settings sync is on."
+  },
+  "optionsAbout": {
+    "message": "About",
+    "description": "Settings section heading."
+  },
+  "optionsSource": {
+    "message": "Source and issues",
+    "description": "About link."
+  },
+  "optionsLicenses": {
+    "message": "Word list sources and licenses",
+    "description": "About link."
+  },
+  "optionsShowWelcome": {
+    "message": "Show the welcome page",
+    "description": "About link."
+  },
+  "siteBackOn": {
+    "message": "wordtide is back on at $SITE$.",
+    "description": "Status after removing a turned-off site.",
+    "placeholders": {
+      "site": { "content": "$1", "example": "example.com" }
+    }
+  },
+  "siteTurnBackOn": {
+    "message": "Turn wordtide back on at $SITE$",
+    "description": "Title on a turned-off site chip.",
+    "placeholders": {
+      "site": { "content": "$1", "example": "example.com" }
+    }
+  },
+  "siteNotName": {
+    "message": "That is not a site name. Try something like example.com.",
+    "description": "Error when the add-site field is not a host."
+  },
+  "siteAlreadyOff": {
+    "message": "wordtide is already off at $SITE$.",
+    "description": "Status when that site is already turned off.",
+    "placeholders": {
+      "site": { "content": "$1", "example": "example.com" }
+    }
+  },
+  "siteNowOff": {
+    "message": "wordtide is off at $SITE$.",
+    "description": "Status after turning a site off.",
+    "placeholders": {
+      "site": { "content": "$1", "example": "example.com" }
+    }
+  },
+  "syncTooBig": {
+    "message": "These settings are too big to sync. They stay on this browser.",
+    "description": "Error when settings do not fit in sync storage."
+  },
+  "syncOn": {
+    "message": "On. Browsers where you turn this on will follow these settings.",
+    "description": "Status after turning settings sync on."
+  },
+  "syncOff": {
+    "message": "Off. Nothing new is copied.",
+    "description": "Status after turning settings sync off."
+  },
+  "syncCouldNot": {
+    "message": "Could not change sync. Try again.",
+    "description": "Error when toggling sync throws."
+  },
+  "syncMarksNeedSettings": {
+    "message": "Turn on Sync settings first.",
+    "description": "Error when turning on mark sync without settings sync."
+  },
+  "syncMarksTooMany": {
+    "message": "Word marks are too many to sync. They stay on this browser. Settings still copy.",
+    "description": "Error when word marks do not fit in sync storage."
+  },
+  "syncMarksOn": {
+    "message": "On. Word marks will follow too, when they fit.",
+    "description": "Status after turning mark sync on."
+  },
+  "syncMarksOff": {
+    "message": "Off. Word marks stay on this browser.",
+    "description": "Status after turning mark sync off."
+  },
+  "backupSaved": {
+    "message": "Backup saved to your downloads.",
+    "description": "Status after export."
+  },
+  "importConfirm": {
+    "message": "Replace your settings and word marks with this backup ($COUNT$ marked words)?",
+    "description": "Confirm before import.",
+    "placeholders": {
+      "count": { "content": "$1", "example": "12" }
+    }
+  },
+  "imported": {
+    "message": "Imported $COUNT$ marked words and your settings.",
+    "description": "Status after a successful import.",
+    "placeholders": {
+      "count": { "content": "$1", "example": "12" }
+    }
+  },
+  "couldNotReadFile": {
+    "message": "Could not read that file.",
+    "description": "Error when import fails for a reason other than BackupError."
+  },
+  "fileTooBig": {
+    "message": "That file is too big to be a wordtide backup.",
+    "description": "Error when the chosen backup file is huge."
+  },
+  "resetConfirm": {
+    "message": "Forget every word you marked in $PACK$? Your level and settings stay.",
+    "description": "Confirm before clearing marks for one language.",
+    "placeholders": {
+      "pack": { "content": "$1", "example": "English → Spanish" }
+    }
+  },
+  "resetDone": {
+    "message": "Done. Your words in this language are cleared.",
+    "description": "Status after clearing marks."
+  },
+  "takeBackMark": {
+    "message": "Take back the mark on “$WORD$”",
+    "description": "Title on a word chip in Your words.",
+    "placeholders": {
+      "word": { "content": "$1", "example": "house" }
+    }
+  },
+  "welcomeTitle": {
+    "message": "Welcome to wordtide",
+    "description": "Welcome page title."
+  },
+  "welcomeLead": {
+    "message": "Read what you already read. A few words at a time turn into the language you are learning.",
+    "description": "Welcome page lead."
+  },
+  "welcomeTry": {
+    "message": "Try it",
+    "description": "Welcome section heading."
+  },
+  "welcomeTryHint": {
+    "message": "Click a highlighted word to see what it means and to mark it. Marks in this demo are not saved. Hover to see the original.",
+    "description": "Hint under the welcome demo."
+  },
+  "welcomeSetup": {
+    "message": "Set it up",
+    "description": "Welcome section heading."
+  },
+  "welcomeLearning": {
+    "message": "I am learning",
+    "description": "Welcome language picker."
+  },
+  "welcomeHowMuch": {
+    "message": "How much do you know?",
+    "description": "Welcome starting-level prompt."
+  },
+  "welcomeStarting": {
+    "message": "Just starting",
+    "description": "Welcome level: 1."
+  },
+  "welcomeBasics": {
+    "message": "The basics",
+    "description": "Welcome level: 3."
+  },
+  "welcomeSetupHint": {
+    "message": "Level 1 uses the most common words. wordtide moves you up by itself as you mark words as known.",
+    "description": "Hint under the welcome level choice."
+  },
+  "welcomeHow": {
+    "message": "How it works",
+    "description": "Welcome section heading."
+  },
+  "welcomeHow1": {
+    "message": "Open any page in English. A few words are swapped, spaced out so the text stays readable.",
+    "description": "Welcome how-it-works step 1."
+  },
+  "welcomeHow2Html": {
+    "message": "Click a swapped word, then choose <b>I know it</b> or <b>Still learning</b>.",
+    "description": "Welcome how-it-works step 2. Keep the <b> tags."
+  },
+  "welcomeHow3Html": {
+    "message": "Use the toolbar icon to turn wordtide off, or off on one site. More choices are in <a href=\"./options.html\">settings</a>.",
+    "description": "Welcome how-it-works step 3. Keep the settings link."
+  },
+  "welcomePrivacyHtml": {
+    "message": "<b>Private by design:</b> the word lists are inside the extension. Nothing you read leaves your browser. Settings and word marks stay here, unless you turn on sync in settings. That copies them through your browser account. Word marks have their own switch. wordtide has no server.",
+    "description": "Welcome privacy note. Keep the <b> tag."
+  },
+  "welcomeStart": {
+    "message": "Start reading",
+    "description": "Welcome primary button."
+  },
+  "welcomeOpenSettings": {
+    "message": "Open settings",
+    "description": "Welcome link to settings."
+  }
+}

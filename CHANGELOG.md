@@ -8,6 +8,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Chrome strings (popup, settings, welcome, word card, and the store name) live in `public/_locales/en/messages.json`, so a later UI language is a copied catalog rather than a code change. English is unchanged.
 - A speaker button on the word card. It pronounces the shown word with the browser's own speech synthesis, in Spanish, Japanese, German or French, and stays hidden when the computer has no voice for that language. Japanese uses the kana reading when the list has one.
 - Keyboard access for swapped words. Tab to one, Enter or Space opens the card, Escape closes it and puts focus back on the word. The card is named for screen readers, and a focused word shows a ring.
 - A keyboard shortcut (Alt+Shift+W) to turn wordtide on or off. Change it at chrome://extensions/shortcuts, or in Firefox under Manage Extension Shortcuts.

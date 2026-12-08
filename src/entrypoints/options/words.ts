@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 import type { Progress, WordState } from '@/lib/swap';
 
 /** Alphabetical words in one list. An empty search shows the whole list; otherwise only words that contain what was typed. */
@@ -15,7 +16,7 @@ function wordChip(word: string, onTakeBack: (word: string) => void): HTMLLIEleme
   const button = Object.assign(document.createElement('button'), {
     type: 'button',
     textContent: word,
-    title: `Take back the mark on “${word}”`,
+    title: t('takeBackMark', word),
   });
   button.onclick = () => onTakeBack(word);
   li.append(button);

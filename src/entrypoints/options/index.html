@@ -4,91 +4,91 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="manifest.open_in_tab" content="true" />
-    <title>wordtide settings</title>
+    <title data-i18n="optionsTitle">wordtide settings</title>
     <link rel="stylesheet" href="../../lib/page.css" />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
     <main>
-      <h1>wordtide settings</h1>
-      <p class="lead">Saved in this browser. Sync is off until you turn it on.</p>
+      <h1 data-i18n="optionsTitle">wordtide settings</h1>
+      <p class="lead" data-i18n="optionsLead">Saved in this browser. Sync is off until you turn it on.</p>
 
       <section aria-labelledby="h-reading">
-        <h2 id="h-reading">Reading</h2>
-        <label class="row"><span>Learn</span><select id="pack"></select></label>
+        <h2 id="h-reading" data-i18n="optionsReading">Reading</h2>
+        <label class="row"><span data-i18n="learn">Learn</span><select id="pack"></select></label>
         <label class="row" id="variantRow" hidden>
-          <span>Spanish from<p class="hint">Some everyday words differ. Your word marks stay either way.</p></span>
+          <span><span data-i18n="spanishFrom">Spanish from</span><p class="hint" data-i18n="spanishFromHint">Some everyday words differ. Your word marks stay either way.</p></span>
           <select id="variant">
-            <option value="">the word list</option>
-            <option value="es">Spain</option>
-            <option value="latam">Latin America</option>
+            <option value="" data-i18n="variantList">the word list</option>
+            <option value="es" data-i18n="variantSpain">Spain</option>
+            <option value="latam" data-i18n="variantLatam">Latin America</option>
           </select>
         </label>
-        <label class="row"><span>wordtide is on</span><input type="checkbox" id="enabled" /></label>
+        <label class="row"><span data-i18n="optionsEnabled">wordtide is on</span><input type="checkbox" id="enabled" /></label>
         <label class="row">
-          <span>Level<p class="hint">Level 1 is the most common words. It goes up by itself as you mark words as known.</p></span>
+          <span><span data-i18n="level">Level</span><p class="hint" data-i18n="optionsLevelHint">Level 1 is the most common words. It goes up by itself as you mark words as known.</p></span>
           <select id="level"></select>
         </label>
         <label class="row">
-          <span>Words per page</span>
+          <span data-i18n="wordsPerPage">Words per page</span>
           <select id="density">
-            <option value="low">A few</option>
-            <option value="medium">Some</option>
-            <option value="high">Lots</option>
+            <option value="low" data-i18n="densityLow">A few</option>
+            <option value="medium" data-i18n="densityMedium">Some</option>
+            <option value="high" data-i18n="densityHigh">Lots</option>
           </select>
         </label>
       </section>
 
       <section aria-labelledby="h-sites">
-        <h2 id="h-sites">Sites where wordtide is off</h2>
-        <p class="hint" id="sites-hint">Turning off a site also turns it off on its subdomains.</p>
+        <h2 id="h-sites" data-i18n="optionsSites">Sites where wordtide is off</h2>
+        <p class="hint" id="sites-hint" data-i18n="optionsSitesHint">Turning off a site also turns it off on its subdomains.</p>
         <ul id="sites" class="chips" aria-labelledby="h-sites"></ul>
         <form id="add-site" class="inline">
-          <label class="visually-hidden" for="site-input">Site to turn off</label>
-          <input type="text" id="site-input" placeholder="example.com" autocomplete="off" spellcheck="false" />
-          <button type="submit">Turn off here</button>
+          <label class="visually-hidden" for="site-input" data-i18n="optionsSiteInput">Site to turn off</label>
+          <input type="text" id="site-input" data-i18n-placeholder="optionsSitePlaceholder" placeholder="example.com" autocomplete="off" spellcheck="false" />
+          <button type="submit" data-i18n="optionsTurnOffHere">Turn off here</button>
         </form>
         <p class="status" id="site-status" role="status"></p>
       </section>
 
       <section aria-labelledby="h-words">
-        <h2 id="h-words">Your words</h2>
-        <p class="hint">Words you marked in <b id="words-pack">this language</b>. Click one to take the mark back, so it can show up again.</p>
-        <label class="visually-hidden" for="word-query">Search your words</label>
-        <input type="search" id="word-query" placeholder="Search your words" autocomplete="off" spellcheck="false" />
-        <h3>Known <span class="count" id="known-count">0</span></h3>
-        <ul id="known" class="chips" aria-label="Known words"></ul>
-        <h3>Still learning <span class="count" id="learning-count">0</span></h3>
-        <ul id="learning" class="chips" aria-label="Words you are still learning"></ul>
+        <h2 id="h-words" data-i18n="optionsWords">Your words</h2>
+        <p class="hint"><span data-i18n="optionsWordsHintBefore">Words you marked in</span> <b id="words-pack" data-i18n="thisLanguage">this language</b><span data-i18n="optionsWordsHintAfter">. Click one to take the mark back, so it can show up again.</span></p>
+        <label class="visually-hidden" for="word-query" data-i18n="optionsSearchLabel">Search your words</label>
+        <input type="search" id="word-query" data-i18n-placeholder="optionsSearchPlaceholder" placeholder="Search your words" autocomplete="off" spellcheck="false" />
+        <h3><span data-i18n="optionsKnown">Known</span> <span class="count" id="known-count">0</span></h3>
+        <ul id="known" class="chips" data-i18n-aria-label="optionsKnownAria" aria-label="Known words"></ul>
+        <h3><span data-i18n="optionsLearning">Still learning</span> <span class="count" id="learning-count">0</span></h3>
+        <ul id="learning" class="chips" data-i18n-aria-label="optionsLearningAria" aria-label="Words you are still learning"></ul>
       </section>
 
       <section aria-labelledby="h-data">
-        <h2 id="h-data">Your data</h2>
-        <p class="hint">A backup holds your settings and every word you marked, in every language. Importing replaces what is here now.</p>
+        <h2 id="h-data" data-i18n="optionsData">Your data</h2>
+        <p class="hint" data-i18n="optionsDataHint">A backup holds your settings and every word you marked, in every language. Importing replaces what is here now.</p>
         <div class="inline">
-          <button type="button" id="export">Export my data</button>
-          <button type="button" id="import">Import from a file…</button>
+          <button type="button" id="export" data-i18n="optionsExport">Export my data</button>
+          <button type="button" id="import" data-i18n="optionsImport">Import from a file…</button>
           <input type="file" id="import-file" accept="application/json,.json" hidden />
-          <button type="button" id="reset" class="danger">Forget my words in this language</button>
+          <button type="button" id="reset" class="danger" data-i18n="optionsReset">Forget my words in this language</button>
         </div>
         <p class="status" id="data-status" role="status"></p>
       </section>
 
       <section aria-labelledby="h-privacy">
-        <h2 id="h-privacy">Privacy</h2>
-        <p class="hint">wordtide has no server. Pages you read stay in this browser. Nothing is copied unless you turn sync on.</p>
-        <p class="hint">Sync uses the browser's own account (Google or Firefox), not a wordtide account. It copies your language, level, words per page, whether wordtide is on, and the sites you turned off. Turn it on here and on the other browser, and a change shows up there without a reload. If both change at once, the later save wins. Word marks stay on this browser until you turn that on too. If two browsers mark the same word, the later mark wins. If the marks do not fit, they stay on this browser.</p>
-        <label class="row"><span>Sync settings</span><input type="checkbox" id="sync" /></label>
+        <h2 id="h-privacy" data-i18n="optionsPrivacy">Privacy</h2>
+        <p class="hint" data-i18n="optionsPrivacy1">wordtide has no server. Pages you read stay in this browser. Nothing is copied unless you turn sync on.</p>
+        <p class="hint" data-i18n="optionsPrivacy2">Sync uses the browser's own account (Google or Firefox), not a wordtide account. It copies your language, level, words per page, whether wordtide is on, and the sites you turned off. Turn it on here and on the other browser, and a change shows up there without a reload. If both change at once, the later save wins. Word marks stay on this browser until you turn that on too. If two browsers mark the same word, the later mark wins. If the marks do not fit, they stay on this browser.</p>
+        <label class="row"><span data-i18n="optionsSyncSettings">Sync settings</span><input type="checkbox" id="sync" /></label>
         <label class="row">
-          <span>Also sync word marks<p class="hint" id="sync-marks-hint">Copies the words you marked known or still learning. Turn on Sync settings first.</p></span>
+          <span><span data-i18n="optionsSyncMarks">Also sync word marks</span><p class="hint" id="sync-marks-hint" data-i18n="optionsSyncMarksHintOff">Turn on Sync settings first.</p></span>
           <input type="checkbox" id="sync-marks" />
         </label>
         <p class="status" id="sync-status" role="status"></p>
       </section>
 
       <section aria-labelledby="h-about">
-        <h2 id="h-about">About</h2>
-        <p class="hint">wordtide <span id="version"></span> · <a href="https://github.com/Jatinprajapati7869/wordtide" target="_blank" rel="noreferrer">Source and issues</a> · <a href="https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE" target="_blank" rel="noreferrer">Word list sources and licenses</a> · <a href="./welcome.html">Show the welcome page</a></p>
+        <h2 id="h-about" data-i18n="optionsAbout">About</h2>
+        <p class="hint">wordtide <span id="version"></span> · <a href="https://github.com/Jatinprajapati7869/wordtide" target="_blank" rel="noreferrer" data-i18n="optionsSource">Source and issues</a> · <a href="https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE" target="_blank" rel="noreferrer" data-i18n="optionsLicenses">Word list sources and licenses</a> · <a href="./welcome.html" data-i18n="optionsShowWelcome">Show the welcome page</a></p>
       </section>
     </main>
     <script type="module" src="./main.ts"></script>

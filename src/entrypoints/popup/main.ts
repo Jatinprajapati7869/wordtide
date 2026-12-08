@@ -1,8 +1,12 @@
 import { browser } from 'wxt/browser';
+import { applyDocumentI18n, packLabel, t } from '@/lib/i18n';
 import { hasReadings, isSpanishVariant, PACKS, type Level, type PackId } from '@/lib/pack';
+import { PACK_IDS } from '@/lib/pack-ids';
 import { canonicalHost, isSiteDisabled, sitesWithout } from '@/lib/sites';
 import { getProgress, getSettings, setSettings, updateSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
+
+applyDocumentI18n();
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const pack = $<HTMLSelectElement>('pack');
@@ -24,7 +28,7 @@ async function show() {
   pack.value = settings.pack;
   variantRow.hidden = settings.pack !== 'en-es';
   variant.value = settings.variant ?? '';
-  $('site').textContent = host ?? 'this page';
+  $('site').textContent = host ?? t('thisPage');
   enabled.checked = settings.enabled;
   siteOff.disabled = host === null;
   siteOff.checked = host !== null && isSiteDisabled(settings.disabledSites, host);
@@ -37,7 +41,7 @@ async function show() {
 }
 
 pack.replaceChildren(
-  ...Object.values(PACKS).map((p) => Object.assign(document.createElement('option'), { value: p.id, textContent: p.label })),
+  ...PACK_IDS.map((id) => Object.assign(document.createElement('option'), { value: id, textContent: packLabel(id) })),
 );
 pack.onchange = async () => {
   await setSettings({ pack: pack.value as PackId });
