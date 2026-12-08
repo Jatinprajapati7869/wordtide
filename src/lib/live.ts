@@ -21,6 +21,8 @@ export interface LiveOptions {
   onFrame?: (doc: Document) => void;
   /** How long to gather changes before scanning them, in milliseconds. */
   delay?: number;
+  /** How many changed roots to scan in one flush. The rest run on the next turn. */
+  slice?: number;
 }
 
 export interface Live {
@@ -30,6 +32,9 @@ export interface Live {
 
 /** After this many failed scans in a row on one page, wordtide stops touching it. */
 const MAX_FAILURES = 3;
+
+/** Scans in one flush before yielding. A feed burst then costs several short turns, not one long one. */
+export const FLUSH_SLICE = 32;
 
 const OBSERVE = { childList: true, subtree: true, characterData: true } as const;
 
@@ -64,6 +69,7 @@ function hasChangedAncestor(node: Node, changed: ReadonlySet<Node>): boolean {
 
 export function createLive(options: LiveOptions): Live {
   const { root, delay = 100 } = options;
+  const slice = Math.max(1, options.slice ?? FLUSH_SLICE);
   const pending = new Set<Node>();
   let timer: ReturnType<typeof setTimeout> | undefined;
   let lastHref = options.href();
@@ -71,36 +77,69 @@ export function createLive(options: LiveOptions): Live {
   let observed = new Set<Node>();
   let seenDocs = new WeakSet<Document>();
   const frameListeners = new Map<HTMLIFrameElement, () => void>();
+  let flushing = false;
+  let waitingForHref = false;
 
   const observer = new MutationObserver((records) => {
+    // The page has used its swaps: ignore the records so a feed that keeps appending
+    // does not queue nodes or walk them for frames. A later flush still notices a new address.
+    if (options.left() <= 0 && options.href() === lastHref) {
+      waitingForHref = true;
+      schedule();
+      return;
+    }
     for (const record of records) {
       if (record.type === 'characterData') pending.add(record.target);
-      else for (const node of record.addedNodes) {
-        pending.add(node);
-        watchEmbedded(node);
-      }
+      else for (const node of record.addedNodes) pending.add(node);
     }
     schedule();
   });
 
-  function schedule() {
-    if (pending.size > 0 && timer === undefined) timer = setTimeout(flush, delay);
+  function schedule(soon = false) {
+    if (timer !== undefined) return;
+    if (pending.size === 0 && !waitingForHref) return;
+    timer = setTimeout(flush, soon ? 0 : delay);
+  }
+
+  function finish(more: boolean) {
+    flushing = false;
+    observer.takeRecords(); // our own edits are not new page content
+    if (more) schedule(true);
   }
 
   function flush() {
     timer = undefined;
-    const changed = new Set([...pending].filter((n) => n.isConnected));
-    pending.clear();
+    flushing = true;
+    waitingForHref = false;
     const href = options.href();
     if (href !== lastHref) {
       lastHref = href;
       options.onNavigate();
+      // Mutations during the spent-cap window were dropped. The new view is already in the tree.
+      if (pending.size === 0) pending.add(root);
+    }
+    if (options.left() <= 0) {
+      pending.clear();
+      finish(false);
+      return;
+    }
+    const changed = new Set([...pending].filter((n) => n.isConnected));
+    pending.clear();
+    const roots: Node[] = [];
+    for (const node of changed) {
+      if (hasChangedAncestor(node, changed)) continue;
+      roots.push(node);
     }
     let failed: unknown;
     let hadFailure = false;
-    for (const node of changed) {
-      if (options.left() <= 0) break; // the page has used its swaps; the rest of the batch is not worth reading
-      if (hasChangedAncestor(node, changed)) continue;
+    let scanned = 0;
+    for (const node of roots) {
+      if (options.left() <= 0) break;
+      if (scanned >= slice) {
+        pending.add(node);
+        continue;
+      }
+      watchEmbedded(node);
       try {
         options.scan(node);
       } catch (error) {
@@ -108,13 +147,16 @@ export function createLive(options: LiveOptions): Live {
         hadFailure = true;
         failed = error;
       }
+      scanned++;
     }
+    if (options.left() <= 0) pending.clear();
     if (!hadFailure) failures = 0;
     else if (++failures >= MAX_FAILURES) {
       stop();
       console.warn('[wordtide] stopped on this page after repeated errors', failed);
+      return;
     }
-    observer.takeRecords(); // our own edits are not new page content
+    finish(pending.size > 0);
   }
 
   function watchEmbedded(node: Node) {
@@ -124,6 +166,8 @@ export function createLive(options: LiveOptions): Live {
     }
     const type = node.nodeType;
     if (type !== Node.ELEMENT_NODE && type !== Node.DOCUMENT_NODE && type !== Node.DOCUMENT_FRAGMENT_NODE) return;
+    // A leaf element has no iframe or shadow root further down; skip the full walk.
+    if (isElementNode(node) && !node.firstElementChild) return;
     for (const el of (node as ParentNode).querySelectorAll('*')) {
       if (el.tagName === 'WORDTIDE-CARD') continue;
       if (el.shadowRoot) watchShadow(el.shadowRoot);
@@ -160,7 +204,7 @@ export function createLive(options: LiveOptions): Live {
     // A document we saw while it was still loading needs a scan when load fires.
     if (!fromLoad) return;
     pending.add(target);
-    schedule();
+    if (!flushing) schedule();
   }
 
   function observeRoot(target: Node) {
@@ -174,6 +218,7 @@ export function createLive(options: LiveOptions): Live {
     lastHref = options.href();
     observed = new Set();
     seenDocs = new WeakSet();
+    waitingForHref = false;
     clearFrames();
     observeRoot(root);
   }
@@ -188,6 +233,8 @@ export function createLive(options: LiveOptions): Live {
     clearTimeout(timer);
     timer = undefined;
     pending.clear();
+    waitingForHref = false;
+    flushing = false;
     clearFrames();
     observed = new Set();
   }

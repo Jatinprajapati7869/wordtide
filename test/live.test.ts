@@ -78,7 +78,7 @@ describe('a page that changes', () => {
     expect(shown()).toEqual(['casa']); // "car" is one word later and inside the spacing gap
   });
 
-  it('handles a burst of additions in one pass', async () => {
+  it('handles a burst of additions without scanning a node twice', async () => {
     const scan = vi.fn((_node: Node) => 0);
     ({ live } = wire({ scan }));
     live.start();
@@ -87,6 +87,28 @@ describe('a page that changes', () => {
     expect(scan.mock.calls.length).toBeLessThanOrEqual(200); // one call per added node at most
     const nodes = new Set(scan.mock.calls.map(([node]) => node));
     expect(nodes.size).toBe(scan.mock.calls.length);
+  });
+
+  it('scans a large burst across more than one turn', async () => {
+    const scan = vi.fn((_node: Node) => 0);
+    live = createLive({
+      root: document.body,
+      scan,
+      href: () => 'https://example.com/',
+      onNavigate: () => {},
+      left: () => 1000,
+      delay: 50,
+      slice: 3,
+    });
+    live.start();
+    for (let i = 0; i < 8; i++) document.body.append(Object.assign(document.createElement('p'), { textContent: `n${i}` }));
+    await Promise.resolve();
+    await vi.advanceTimersToNextTimerAsync();
+    expect(scan).toHaveBeenCalledTimes(3);
+    await vi.advanceTimersToNextTimerAsync();
+    expect(scan).toHaveBeenCalledTimes(6);
+    await vi.advanceTimersToNextTimerAsync();
+    expect(scan).toHaveBeenCalledTimes(8);
   });
 
   it('scans a changed node once when its parent changed too', async () => {
@@ -166,6 +188,47 @@ describe('page budget', () => {
     for (const text of ['one', 'two', 'three']) document.body.append(Object.assign(document.createElement('p'), { textContent: text }));
     await later();
     expect(seen).toEqual(['one']);
+  });
+
+  it('does not walk new nodes after the page has had its swaps', async () => {
+    const scan = vi.fn((_node: Node) => 0);
+    const { live: l } = wire({ cap: 0, scan });
+    live = l;
+    live.start();
+    const spy = vi.spyOn(Element.prototype, 'querySelectorAll');
+    for (let i = 0; i < 40; i++) {
+      const p = document.createElement('p');
+      p.append(Object.assign(document.createElement('span'), { textContent: 'the house' }));
+      document.body.append(p);
+    }
+    await later();
+    expect(scan).not.toHaveBeenCalled();
+    expect(spy).not.toHaveBeenCalled();
+    spy.mockRestore();
+  });
+
+  it('still scans a new view when the address changes after ignored mutations', async () => {
+    let href = 'https://example.com/a';
+    let left = 0;
+    const scan = vi.fn((_node: Node) => {
+      left = 5;
+      return 0;
+    });
+    live = createLive({
+      root: document.body,
+      scan,
+      href: () => href,
+      onNavigate: () => {
+        left = 5;
+      },
+      left: () => left,
+      delay: 50,
+    });
+    live.start();
+    document.body.append(Object.assign(document.createElement('p'), { textContent: 'ignored' }));
+    href = 'https://example.com/b';
+    await later();
+    expect(scan).toHaveBeenCalled();
   });
 
   it('gives a single-page app a new budget when its address changes', async () => {
