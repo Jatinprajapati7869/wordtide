@@ -9,7 +9,9 @@
 
 Swap a few words on the pages you already read into the language you're learning. Offline, adaptive, no account.
 
-> **Demo GIF goes here.** Record one with `npm run dev`, a real article, and a click on a swapped word.
+<p align="center">
+  <img src="assets/demo.gif" width="800" alt="wordtide swapping Spanish words into a short story, opening the word card, then changing the level in the popup">
+</p>
 
 > **Test version.** This is a one-week experiment to find out whether people keep it switched on.
 > It ships English → Spanish, English → French, English → Japanese and English → German, the word lists have rough edges, and nothing is on a store yet.
@@ -77,6 +79,7 @@ Other commands:
 npm test             # unit tests (vitest)
 npm run typecheck
 npm run verify       # build, load it in headless Chromium, check a sample article, save screenshots/
+npm run record-demo  # rebuild assets/demo.gif (needs ffmpeg)
 npm run dev          # live-reloading dev browser
 ```
 
