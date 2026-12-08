@@ -1,6 +1,7 @@
 /**
  * Highlight for a swapped word. The same text lives in `style.css`, which the
  * browser injects into each frame. Open shadow roots do not receive that sheet.
+ * Keep this string identical to that file, including the dark-mode rules.
  */
 export const WORD_CSS = `.wordtide-word {
   color: inherit;
@@ -17,6 +18,30 @@ export const WORD_CSS = `.wordtide-word {
 .wordtide-word:focus-visible {
   outline: 2px solid #0f766e;
   outline-offset: 2px;
+}
+.wordtide-word ruby {
+  ruby-position: over;
+}
+.wordtide-word rt {
+  font-size: 0.55em;
+  line-height: 1;
+  color: #0f766e;
+}
+@media (prefers-color-scheme: dark) {
+  .wordtide-word {
+    background: rgba(45, 212, 191, 0.16);
+    border-bottom-color: #2dd4bf;
+  }
+  .wordtide-word[data-state='learning'] {
+    background: rgba(251, 191, 36, 0.18);
+    border-bottom-color: #fbbf24;
+  }
+  .wordtide-word:focus-visible {
+    outline-color: #2dd4bf;
+  }
+  .wordtide-word rt {
+    color: #2dd4bf;
+  }
 }
 `;
 

@@ -98,6 +98,9 @@ The script also writes these. They are for checking the build, not for the five 
 - [ ] `screenshots/article-japanese.png` — the sample article in Japanese. Use it instead of the Japanese card if that card is hard to read at store size.
 - [ ] `screenshots/popup-japanese.png` — the popup after switching to Japanese.
 - [ ] `screenshots/options-dark.png` — settings in the dark color scheme.
+- [ ] `screenshots/word-card-dark.png` — the word card in the dark color scheme.
+- [ ] `screenshots/popup-dark.png` — the popup in the dark color scheme.
+- [ ] `screenshots/article-swapped-dark.png` — swapped words on the sample article in the dark color scheme.
 - [ ] `screenshots/options-imported.png` — settings after a backup was imported.
 - [ ] `screenshots/welcome.png` — the welcome page and its demo.
 - [ ] `screenshots/welcome-japanese.png` — the welcome demo in Japanese, with the card open.
