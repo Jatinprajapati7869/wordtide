@@ -2,7 +2,7 @@ import { browser } from 'wxt/browser';
 import { isSpanishVariant, LEVELS, PACKS, type Level, type PackId } from '@/lib/pack';
 import { BackupError, parseBackup } from '@/lib/backup';
 import { normalizeHost } from '@/lib/sites';
-import { clearWord, exportBackup, getProgress, getSettings, getSyncEnabled, importBackup, resetProgress, setSettings, setSyncEnabled, updateSettings } from '@/lib/store';
+import { clearWord, exportBackup, getProgress, getSettings, getSyncEnabled, getSyncMarksEnabled, importBackup, resetProgress, setSettings, setSyncEnabled, setSyncMarksEnabled, updateSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
 import { renderMarkedWords } from './words';
 
@@ -34,13 +34,19 @@ let latest = 0; // the newest refresh, so a slower older one does not paint over
 async function show() {
   const mine = ++latest;
   const settings = await getSettings();
-  const [progress, syncing] = await Promise.all([getProgress(settings.pack), getSyncEnabled()]);
+  const [progress, syncing, syncingMarks] = await Promise.all([getProgress(settings.pack), getSyncEnabled(), getSyncMarksEnabled()]);
   if (mine !== latest) return;
   pack.value = settings.pack;
   variantRow.hidden = settings.pack !== 'en-es';
   variant.value = settings.variant ?? '';
   $<HTMLInputElement>('enabled').checked = settings.enabled;
   $<HTMLInputElement>('sync').checked = syncing;
+  const marksBox = $<HTMLInputElement>('sync-marks');
+  marksBox.checked = syncingMarks;
+  marksBox.disabled = !syncing;
+  $('sync-marks-hint').textContent = syncing
+    ? 'Copies the words you marked known or still learning. If they do not fit, they stay on this browser.'
+    : 'Turn on Sync settings first.';
   level.value = String(settings.level);
   $<HTMLSelectElement>('density').value = settings.density;
 
@@ -68,6 +74,28 @@ $<HTMLInputElement>('sync').onchange = async (event) => {
       return;
     }
     setStatus('sync-status', want ? 'On. Browsers where you turn this on will follow these settings.' : 'Off. Nothing new is copied.');
+    await show();
+  } catch {
+    box.checked = !want;
+    setStatus('sync-status', 'Could not change sync. Try again.', true);
+  }
+};
+
+$<HTMLInputElement>('sync-marks').onchange = async (event) => {
+  const box = event.target as HTMLInputElement;
+  const want = box.checked;
+  try {
+    const result = await setSyncMarksEnabled(want);
+    if (want && !result.on) {
+      box.checked = false;
+      setStatus('sync-status', 'Turn on Sync settings first.', true);
+      return;
+    }
+    if (want && !result.synced) {
+      setStatus('sync-status', 'Word marks are too many to sync. They stay on this browser. Settings still copy.', true);
+      return;
+    }
+    setStatus('sync-status', want ? 'On. Word marks will follow too, when they fit.' : 'Off. Word marks stay on this browser.');
   } catch {
     box.checked = !want;
     setStatus('sync-status', 'Could not change sync. Try again.', true);

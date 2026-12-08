@@ -76,9 +76,13 @@
 
       <section aria-labelledby="h-privacy">
         <h2 id="h-privacy">Privacy</h2>
-        <p class="hint">wordtide has no server. Pages you read and words you mark stay in this browser. Nothing is copied unless you turn sync on.</p>
-        <p class="hint">Sync uses the browser's own account (Google or Firefox), not a wordtide account. It copies your language, level, words per page, whether wordtide is on, and the sites you turned off. Turn it on here and on the other browser, and a change shows up there without a reload. If both change at once, the later save wins. Word marks stay on this browser.</p>
+        <p class="hint">wordtide has no server. Pages you read stay in this browser. Nothing is copied unless you turn sync on.</p>
+        <p class="hint">Sync uses the browser's own account (Google or Firefox), not a wordtide account. It copies your language, level, words per page, whether wordtide is on, and the sites you turned off. Turn it on here and on the other browser, and a change shows up there without a reload. If both change at once, the later save wins. Word marks stay on this browser until you turn that on too. If two browsers mark the same word, the later mark wins. If the marks do not fit, they stay on this browser.</p>
         <label class="row"><span>Sync settings</span><input type="checkbox" id="sync" /></label>
+        <label class="row">
+          <span>Also sync word marks<p class="hint" id="sync-marks-hint">Copies the words you marked known or still learning. Turn on Sync settings first.</p></span>
+          <input type="checkbox" id="sync-marks" />
+        </label>
         <p class="status" id="sync-status" role="status"></p>
       </section>
 

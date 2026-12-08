@@ -52,6 +52,11 @@ describe('en-de word list', () => {
     expect(pack.entries.get(word)?.target).toBe(target);
   });
 
+  it('tags house as a noun and big as an adjective', () => {
+    expect(pack.entries.get('house')?.partOfSpeech).toBe('noun');
+    expect(pack.entries.get('big')?.partOfSpeech).toBe('adjective');
+  });
+
   it('keeps a usable size at every level', () => {
     expect(pack.entries.size).toBeGreaterThanOrEqual(1500);
     for (const level of LEVELS) {
