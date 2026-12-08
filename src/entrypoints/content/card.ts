@@ -4,7 +4,7 @@ import type { WordState } from '@/lib/swap';
 const CSS = `
   .card { position: absolute; z-index: 2147483647; font: 14px/1.4 system-ui, sans-serif; color: #1d2433;
     background: #fff; border: 1px solid #d5dae3; border-radius: 10px; padding: 10px 12px; min-width: 180px;
-    box-shadow: 0 6px 24px rgba(20, 30, 60, .18); }
+    box-shadow: 0 6px 24px rgba(20, 30, 60, .18); color-scheme: light dark; }
   .card[hidden] { display: none; }
   .head { display: flex; align-items: center; gap: 6px; }
   .target { font-weight: 600; font-size: 16px; }
@@ -17,6 +17,15 @@ const CSS = `
   button.speak[hidden] { display: none; }
   button.speak svg { width: 16px; height: 16px; display: block; }
   button:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+  @media (prefers-color-scheme: dark) {
+    .card { color: #e8ecf3; background: #1a212d; border-color: #2d3748;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, .45); }
+    .reading { color: #2dd4bf; }
+    .original { color: #9aa5b8; }
+    button { background: #11161f; border-color: #2d3748; color: inherit; }
+    button.known { background: #2dd4bf; border-color: #2dd4bf; color: #08201d; }
+    button:focus-visible { outline-color: #2dd4bf; }
+  }
 `;
 
 function synthesis(view: Window): SpeechSynthesis | undefined {
