@@ -1,4 +1,5 @@
 import { browser } from 'wxt/browser';
+import { clearActivity, recordKnown } from './activity';
 import { createBackup, mergeProgress, type Backup } from './backup';
 import { PACKS, type PackId } from './pack';
 import {
@@ -49,6 +50,7 @@ export function markWord(source: string, state: WordState): Promise<void> {
     const settings = await getSettings();
     const progress = { ...(await getProgress(settings.pack)), [source]: state };
     await browser.storage.local.set({ [progressKey(settings.pack)]: progress });
+    if (state === 'known') await recordKnown(settings.pack, source);
     await rememberPackMarks(settings.pack, { kind: 'set', word: source, state });
     const level = nextLevel(settings.level, PACKS[settings.pack], progress);
     if (level !== settings.level) await writeSettings({ level });
@@ -68,6 +70,7 @@ export function clearWord(pack: PackId, source: string): Promise<void> {
 export function resetProgress(pack: PackId): Promise<void> {
   return inOrder(async () => {
     await browser.storage.local.remove(progressKey(pack));
+    await clearActivity(pack);
     await rememberPackMarks(pack, { kind: 'reset' });
   });
 }

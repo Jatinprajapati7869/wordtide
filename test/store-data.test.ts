@@ -150,5 +150,6 @@ describe('telling an open page to swap again', () => {
   it('does not for a mark the page already shows, or for another language', () => {
     expect(changesAffectPage({ 'progress:en-es': { newValue: { house: 'known' } } }, 'en-es', { house: 'known' })).toBe(false);
     expect(changesAffectPage({ 'progress:en-ja': { newValue: { book: 'known' } } }, 'en-es', {})).toBe(false);
+    expect(changesAffectPage({ 'activity:en-es': { newValue: { days: {} } } }, 'en-es', {})).toBe(false);
   });
 });

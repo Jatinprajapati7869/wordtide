@@ -7,6 +7,7 @@ vi.mock('wxt/browser', () => ({
       local: {
         get: async (key: string) => (data.has(key) ? { [key]: data.get(key) } : {}),
         set: async (items: Record<string, unknown>) => void Object.entries(items).forEach(([k, v]) => data.set(k, v)),
+        remove: async (key: string) => void data.delete(key),
       },
     },
   },
