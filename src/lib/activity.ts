@@ -153,6 +153,18 @@ async function writeActivity(pack: PackId, next: Activity, today: string): Promi
   await browser.storage.local.set({ [key]: pruned });
 }
 
+/** Runs `plan` and records the source of each swap it returns, ignoring anything else in the DOM. */
+export function trackPlannerSources<T extends { entry: { source: string } }>(
+  plan: (text: string) => T[],
+  into: Set<string>,
+): (text: string) => T[] {
+  return (text) => {
+    const swaps = plan(text);
+    for (const swap of swaps) into.add(swap.entry.source);
+    return swaps;
+  };
+}
+
 /** Records unique swapped words for the local day. Safe to call outside the write queue. */
 export function rememberSeen(pack: PackId, words: readonly string[], now = new Date()): Promise<void> {
   return inOrder(async () => {

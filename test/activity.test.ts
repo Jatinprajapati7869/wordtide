@@ -8,8 +8,12 @@ import {
   pruneActivity,
   sameActivity,
   summarizeActivity,
+  trackPlannerSources,
   type Activity,
 } from '../src/lib/activity';
+import { swapElements, swapReadable } from '../src/lib/dom';
+import { PACKS } from '../src/lib/pack';
+import { createPlanner } from '../src/lib/swap';
 
 const data = new Map<string, unknown>();
 vi.mock('wxt/browser', () => ({
@@ -27,7 +31,10 @@ vi.mock('wxt/browser', () => ({
 const { rememberSeen, recordKnown, getActivity, clearActivity } = await import('../src/lib/activity');
 const { markWord, resetProgress, setSettings, exportBackup } = await import('../src/lib/store');
 
-beforeEach(() => data.clear());
+beforeEach(() => {
+  data.clear();
+  document.body.innerHTML = '';
+});
 
 const today = '2026-12-08';
 const activity = (days: Activity['days']): Activity => ({ days });
@@ -122,6 +129,18 @@ describe('stored activity', () => {
       weekKnown: 0,
     });
     expect(data.has(activityLocalKey('en-fr'))).toBe(false);
+  });
+
+  it('counts only words the planner swapped, not page-injected wordtide-word spans', async () => {
+    document.body.innerHTML = `<p>house</p>${Array.from({ length: 20 }, (_, i) => `<span class="wordtide-word" data-source="fake${i}"></span>`).join('')}`;
+    const plan = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
+    const sources = new Set<string>();
+    const added = swapReadable(document.body, trackPlannerSources(plan, sources), { swapped: 0, cap: 60 });
+    expect(added).toBeGreaterThan(0);
+    expect(swapElements(document.body).some((el) => el.dataset.source?.startsWith('fake'))).toBe(true);
+    expect([...sources]).toEqual(['house']);
+    await rememberSeen('en-es', [...sources]);
+    expect(summarizeActivity(await getActivity('en-es')).todaySeen).toBe(1);
   });
 
   it('skips a write when every word is already recorded', async () => {
