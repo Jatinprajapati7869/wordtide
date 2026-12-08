@@ -1,6 +1,6 @@
 // Loads the built Chrome extension in headless Chromium, opens a sample article,
-// and checks that words are swapped, the card opens, "I know it" works, and the
-// settings page can search the word lists.
+// and checks that words are swapped, the card opens from a click and from the
+// keyboard, "I know it" works, and the settings page can search the word lists.
 // Run after `npm run build`: node scripts/screenshot.mjs [outDir]
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
@@ -50,6 +50,38 @@ if (words.length < 3) fail('expected at least 3 swaps at level 1');
 if ((await page.$$('code .wordtide-word')).length) fail('swapped inside <code>');
 if ((await page.inputValue('input')) !== 'house and garden') fail('changed an input');
 await page.screenshot({ path: join(outDir, 'article-swapped.png') });
+
+const kbWord = page.locator('.wordtide-word').nth(1);
+const kbAttrs = await kbWord.evaluate((el) => ({
+  tab: el.tabIndex,
+  popup: el.getAttribute('aria-haspopup'),
+  role: el.getAttribute('role'),
+}));
+if (kbAttrs.tab !== 0 || kbAttrs.popup !== 'dialog' || kbAttrs.role !== 'button') {
+  fail(`swapped word a11y attrs were ${JSON.stringify(kbAttrs)}`);
+}
+await kbWord.evaluate((el) => el.focus({ focusVisible: true }));
+await page.screenshot({ path: join(outDir, 'word-focus.png') });
+await kbWord.press('Enter');
+await page.waitForTimeout(200);
+if (!(await page.locator('wordtide-card .card').isVisible())) fail('card did not open from Enter');
+const kbFocus = await page.evaluate(() => document.querySelector('wordtide-card')?.shadowRoot?.activeElement?.className);
+if (kbFocus !== 'known') fail(`focus was "${kbFocus}" after opening from the keyboard, wanted the known button`);
+const kbLabel = await page.locator('wordtide-card .card').getAttribute('aria-label');
+if (!kbLabel?.startsWith('Wordtide:')) fail(`dialog aria-label was "${kbLabel}"`);
+await page.screenshot({ path: join(outDir, 'word-card-keyboard.png') });
+await page.keyboard.press('Escape');
+await page.waitForTimeout(200);
+if (await page.locator('wordtide-card .card').isVisible()) fail('Escape did not close the card');
+const kbBack = await kbWord.evaluate((el) => document.activeElement === el);
+if (!kbBack) fail('Escape did not return focus to the word');
+await kbWord.press(' ');
+await page.waitForTimeout(200);
+if (!(await page.locator('wordtide-card .card').isVisible())) fail('card did not open from Space');
+await page.keyboard.press('Escape');
+await page.waitForTimeout(200);
+if (await page.locator('wordtide-card .card').isVisible()) fail('Escape did not close the card after Space');
+console.log('keyboard: Enter and Space open the card, Escape closes it and returns focus');
 
 const sourcesBefore = await page.$$eval('.wordtide-word', (els) => els.map((el) => el.dataset.source));
 const first = page.locator('.wordtide-word').first();
@@ -375,10 +407,17 @@ if (shadowFields.code !== 'const house = 1') fail(`swapped code inside a shadow 
 if (shadowFields.input !== 'house and garden') fail('changed an input inside a shadow root');
 if (shadowFields.edit !== 'house') fail('changed editable text inside a shadow root');
 else console.log(`open shadow swaps: ${shadowFields.swaps}`);
-await page.locator('#open-host').locator('.wordtide-word').first().click();
+const shadowWord = page.locator('#open-host').locator('.wordtide-word').first();
+await shadowWord.press('Enter');
+await page.waitForTimeout(200);
+if (!(await page.locator('wordtide-card .card').isVisible())) fail('card did not open from the keyboard for a shadow word');
+await page.keyboard.press('Escape');
+await page.waitForTimeout(200);
+if (await page.locator('wordtide-card .card').isVisible()) fail('Escape did not close the shadow word card');
+await shadowWord.click();
 await page.waitForTimeout(200);
 if (!(await page.locator('wordtide-card .card').isVisible())) fail('card did not open for a shadow word');
-else console.log('card opened for a shadow word');
+else console.log('card opened for a shadow word from the keyboard and the mouse');
 
 const sameFrame = page.frame({ name: 'same' });
 if (!sameFrame) fail('same-origin frame did not load');
@@ -395,10 +434,17 @@ else {
   if (frameFields.input !== 'house and garden') fail('changed an input inside a frame');
   if (frameFields.edit !== 'house') fail('changed editable text inside a frame');
   else console.log(`same-origin frame swaps: ${frameFields.swaps}`);
-  await sameFrame.locator('.wordtide-word').first().click();
+  const frameWord = sameFrame.locator('.wordtide-word').first();
+  await frameWord.press('Enter');
+  await sameFrame.waitForTimeout(200);
+  if (!(await sameFrame.locator('wordtide-card .card').isVisible())) fail('card did not open from the keyboard in the frame');
+  await sameFrame.locator('wordtide-card .card').press('Escape');
+  await sameFrame.waitForTimeout(200);
+  if (await sameFrame.locator('wordtide-card .card').isVisible()) fail('Escape did not close the frame card');
+  await frameWord.click();
   await sameFrame.waitForTimeout(200);
   if (!(await sameFrame.locator('wordtide-card .card').isVisible())) fail('card did not open in the frame');
-  else console.log('card opened in the same-origin frame');
+  else console.log('card opened in the same-origin frame from the keyboard and the mouse');
 }
 
 const closed = await page.evaluate(() => ({

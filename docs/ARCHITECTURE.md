@@ -11,9 +11,9 @@ page text ──► readableTextNodes (dom.ts)   // also open shadow roots and s
               plan(text) (swap.ts)  ◄── pack (pack.ts), level + density + word marks (store.ts)
                     │ list of Swap { start, end, shown, entry, ... }
                     ▼
-              applySwaps (dom.ts)  ──►  <span class="wordtide-word" data-source data-original data-target data-reading>
+              applySwaps (dom.ts)  ──►  <span class="wordtide-word" role="button" aria-haspopup="dialog" data-source data-original data-target data-reading>
                     │
-                    ▼  click
+                    ▼  click / Enter / Space
               card (card.ts) ──► "I know it" / "Still learning" ──► markWord (store.ts) ──► level may go up
 ```
 
@@ -32,7 +32,7 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | `src/lib/store.ts` | Word marks in `storage.local`, plus the settings functions above. Each pack has its own level (`levels`) and its own marks (`progress:<pack id>`). A level saved by 0.1.0 still applies to Spanish. `variant` is the Spanish variety; a save without it keeps the list's own words. | No (storage only) |
 | `src/lib/live.ts` | `createLive` keeps a page swapped while it changes. It gathers added nodes and text changes for 100 ms and scans each once, skips work when the page has used its swaps, starts a new budget when the address changes (single-page apps), ignores its own edits, and stops after repeated errors so a bug never breaks the page. It also watches open shadow roots and same-origin frame documents, which a single observer cannot see. | No (watches it) |
 | `src/entrypoints/content/index.ts` | The content script. Runs in every frame. The top frame plans and applies swaps for the page and its same-origin frames, restores the page, watches for new content, and gives each frame document a card. Other frames do nothing. | Yes |
-| `src/entrypoints/content/card.ts` | The small card under a clicked word, in a shadow root so page styles do not leak in. Shows the target, its `reading` (kana for Japanese) and the original. | Yes |
+| `src/entrypoints/content/card.ts` | The small card under a clicked or focused word, in a shadow root so page styles do not leak in. Shows the target, its `reading` (kana for Japanese) and the original. Focus moves to the first button; Escape closes it and puts focus back on the word. | Yes |
 | `src/entrypoints/content/style.css` | How swapped words look on the page. | Yes |
 | `src/lib/sites.ts` | `normalizeHost` turns what a person types into a host name. `isSiteDisabled` matches a site and its subdomains. | No |
 | `src/lib/backup.ts` | The backup file: `createBackup`, and `parseBackup`, which refuses files that are not wordtide backups and drops what it does not recognise inside real ones. | No |
@@ -73,6 +73,7 @@ German nouns are stored bare and capitalised (`Haus`, not `das Haus`). Adjective
 | --- | --- |
 | `test/swap.test.ts` | The planner and `nextLevel`, with small fake packs |
 | `test/dom.test.ts` | Applying and restoring swaps in jsdom, which nodes are skipped, and shadow roots and frames |
+| `test/card.test.ts` | Card content, keyboard open and Escape, focus return, and words inside frames and shadow roots |
 | `test/store.test.ts` | Settings, per-language levels, the 0.1.0 migration, word marks (with `browser.storage` mocked) |
 | `test/sync.test.ts` | Which synced copy wins, the 8 KB and 100 KB limits, and that sync stays empty until it is turned on |
 | `test/sites.test.ts`, `test/backup.test.ts`, `test/store-data.test.ts` | Host names and subdomains, reading and refusing backup files, un-marking words, export then import |

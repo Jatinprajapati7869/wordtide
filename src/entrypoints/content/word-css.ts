@@ -14,6 +14,10 @@ export const WORD_CSS = `.wordtide-word {
   background: rgba(217, 119, 6, 0.14);
   border-bottom-color: #d97706;
 }
+.wordtide-word:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 2px;
+}
 `;
 
 const styled = new WeakSet<ShadowRoot>();

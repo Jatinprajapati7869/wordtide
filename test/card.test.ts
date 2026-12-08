@@ -1,14 +1,38 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createCard } from '../src/entrypoints/content/card';
+import { bindCard, createCard } from '../src/entrypoints/content/card';
 import { applySwaps, readableTextNodes, SWAP_CLASS } from '../src/lib/dom';
 import { PACKS, type PackId } from '../src/lib/pack';
 import { createPlanner } from '../src/lib/swap';
 
-function swapSingleWord(packId: PackId, word: string): HTMLElement {
-  document.body.innerHTML = `<p>${word}</p>`;
+function swapHtml(root: ParentNode & { innerHTML: string }, html: string, packId: PackId = 'en-es'): HTMLElement {
+  root.innerHTML = html;
   const plan = createPlanner(PACKS[packId], { level: 1, progress: {}, density: 'high' });
-  for (const node of readableTextNodes(document.body)) applySwaps(node, plan(node.data));
-  return document.querySelector<HTMLElement>(`.${SWAP_CLASS}`)!;
+  for (const node of readableTextNodes(root)) applySwaps(node, plan(node.data));
+  return root.querySelector<HTMLElement>(`.${SWAP_CLASS}`)!;
+}
+
+function swapSingleWord(packId: PackId, word: string): HTMLElement {
+  return swapHtml(document.body, `<p>${word}</p>`, packId);
+}
+
+function press(target: EventTarget, key: string, extra: KeyboardEventInit = {}) {
+  return target.dispatchEvent(new KeyboardEvent('keydown', {
+    key, bubbles: true, cancelable: true, composed: true, ...extra,
+  }));
+}
+
+function cardDialog(scope: Document) {
+  return scope.querySelector('wordtide-card')!.shadowRoot!.querySelector<HTMLElement>('.card')!;
+}
+
+function cardRoot(scope: Document) {
+  return scope.querySelector('wordtide-card')!.shadowRoot!;
+}
+
+function frameDoc() {
+  const frame = document.createElement('iframe');
+  document.body.append(frame);
+  return frame.contentDocument!;
 }
 
 beforeEach(() => {
@@ -103,5 +127,102 @@ describe('word card', () => {
     expect(card.contains(host)).toBe(true);
     expect(card.contains(wordEl)).toBe(false);
     expect(card.contains(null)).toBe(false);
+  });
+
+  it('names the dialog and moves focus to the first button, then Escape closes and returns focus', () => {
+    const card = createCard(async () => {});
+    const wordEl = swapSingleWord('en-es', 'house');
+    wordEl.focus();
+    card.show(wordEl);
+
+    const root = cardRoot(document);
+    const dialog = cardDialog(document);
+    expect(dialog.getAttribute('role')).toBe('dialog');
+    expect(dialog.getAttribute('aria-label')).toBe('Wordtide: casa = house');
+    expect(root.activeElement).toBe(root.querySelector('button.known'));
+
+    expect(press(root.activeElement!, 'Escape')).toBe(false);
+    expect(dialog.hidden).toBe(true);
+    expect(document.activeElement).toBe(wordEl);
+  });
+
+  it('opens from Enter or Space on a focused word inside a link', () => {
+    const doc = frameDoc();
+    const card = createCard(async () => {}, doc);
+    bindCard(doc, card);
+    const word = swapHtml(doc.body, '<p><a href="https://example.com/gone">the house</a></p>');
+
+    word.focus();
+    expect(press(word, 'Enter')).toBe(false);
+    expect(cardDialog(doc).hidden).toBe(false);
+    expect(cardRoot(doc).activeElement?.className).toBe('known');
+
+    press(cardRoot(doc).activeElement!, 'Escape');
+    expect(cardDialog(doc).hidden).toBe(true);
+    expect(doc.activeElement).toBe(word);
+
+    expect(press(word, ' ')).toBe(false);
+    expect(cardDialog(doc).hidden).toBe(false);
+  });
+
+  it('closes on a click elsewhere without moving focus back to the word', () => {
+    const doc = frameDoc();
+    const card = createCard(async () => {}, doc);
+    bindCard(doc, card);
+    const word = swapHtml(doc.body, '<p>the house</p>');
+    word.focus();
+    press(word, 'Enter');
+    expect(cardDialog(doc).hidden).toBe(false);
+
+    const outside = doc.createElement('button');
+    outside.textContent = 'away';
+    doc.body.append(outside);
+    outside.focus();
+    outside.click();
+    expect(cardDialog(doc).hidden).toBe(true);
+    expect(doc.activeElement).toBe(outside);
+  });
+
+  it('opens a word inside an open shadow root from the keyboard', () => {
+    const host = document.createElement('div');
+    document.body.append(host);
+    const shadow = host.attachShadow({ mode: 'open' });
+    const word = swapHtml(shadow, '<p>the house</p>');
+    const card = createCard(async () => {});
+    bindCard(document, card);
+
+    word.focus();
+    press(word, 'Enter');
+    expect(cardDialog(document).hidden).toBe(false);
+    expect(cardRoot(document).activeElement?.className).toBe('known');
+  });
+
+  it('opens a word inside a same-origin frame from the keyboard and Escape returns focus there', () => {
+    const doc = frameDoc();
+    const card = createCard(async () => {}, doc);
+    bindCard(doc, card);
+    const word = swapHtml(doc.body, '<p>the house</p>');
+
+    word.focus();
+    press(word, 'Enter');
+    expect(cardDialog(doc).hidden).toBe(false);
+    press(cardRoot(doc).activeElement!, 'Escape');
+    expect(cardDialog(doc).hidden).toBe(true);
+    expect(doc.activeElement).toBe(word);
+  });
+
+  it('does not open from a modified Enter, and a mouse click still opens and preventDefault', () => {
+    const doc = frameDoc();
+    const card = createCard(async () => {}, doc);
+    bindCard(doc, card);
+    const word = swapHtml(doc.body, '<p>the house</p>');
+    word.focus();
+    press(word, 'Enter', { ctrlKey: true });
+    expect(doc.querySelector('wordtide-card')).toBeNull();
+
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true, composed: true });
+    word.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(true);
+    expect(cardDialog(doc).hidden).toBe(false);
   });
 });
