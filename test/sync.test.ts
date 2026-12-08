@@ -658,6 +658,29 @@ describe('sync of word marks', () => {
     expect(await getProgress('en-es')).toEqual({ house: 'known' });
   });
 
+  it('copies merged backup marks without dropping marks the file did not list', async () => {
+    await setSyncEnabled(true, 1_000);
+    await setSyncMarksEnabled(true, 1_000);
+    await markWord('house', 'known');
+    await settle();
+
+    const backup = parseBackup(JSON.stringify({
+      app: 'wordtide',
+      version: 1,
+      settings: { pack: 'en-ja', density: 'low' },
+      progress: { 'en-es': { dog: 'learning' }, 'en-ja': { book: 'learning' } },
+    }));
+    await importBackup(backup, 'merge');
+    await settle();
+
+    expect(await getSettings()).toMatchObject({ pack: 'en-es', density: 'medium' });
+    expect(await getProgress('en-es')).toEqual({ house: 'known', dog: 'learning' });
+    expect(await getProgress('en-ja')).toEqual({ book: 'learning' });
+    expect(visibleProgress(readRemotePack(Object.fromEntries(memory.sync), 'en-es')!.records)).toEqual({ house: 'known', dog: 'learning' });
+    expect(visibleProgress(readRemotePack(Object.fromEntries(memory.sync), 'en-ja')!.records)).toEqual({ book: 'learning' });
+    expect(saved().settings).toMatchObject({ pack: 'en-es', density: 'medium' });
+  });
+
   it('copies marks from a backup, and a reset drops older remote marks', async () => {
     await setSyncEnabled(true, 1_000);
     await setSyncMarksEnabled(true, 1_000);

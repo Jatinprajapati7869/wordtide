@@ -8,6 +8,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add marks from a file on the settings page. It keeps your settings and the words already marked here; if both marked the same word, the file's mark is kept. Importing still replaces everything.
 - A speaker button on the word card. It pronounces the shown word with the browser's own speech synthesis, in Spanish, Japanese, German or French, and stays hidden when the computer has no voice for that language. Japanese uses the kana reading when the list has one.
 - Keyboard access for swapped words. Tab to one, Enter or Space opens the card, Escape closes it and puts focus back on the word. The card is named for screen readers, and a focused word shows a ring.
 - A keyboard shortcut (Alt+Shift+W) to turn wordtide on or off. Change it at chrome://extensions/shortcuts, or in Firefox under Manage Extension Shortcuts.

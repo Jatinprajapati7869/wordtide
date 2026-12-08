@@ -2,7 +2,7 @@ import { browser } from 'wxt/browser';
 import { isSpanishVariant, LEVELS, PACKS, type Level, type PackId } from '@/lib/pack';
 import { BackupError, parseBackup } from '@/lib/backup';
 import { normalizeHost } from '@/lib/sites';
-import { clearWord, exportBackup, getProgress, getSettings, getSyncEnabled, getSyncMarksEnabled, importBackup, resetProgress, setSettings, setSyncEnabled, setSyncMarksEnabled, updateSettings } from '@/lib/store';
+import { clearWord, exportBackup, getProgress, getSettings, getSyncEnabled, getSyncMarksEnabled, importBackup, resetProgress, setSettings, setSyncEnabled, setSyncMarksEnabled, updateSettings, type BackupImportMode } from '@/lib/store';
 import type { Density } from '@/lib/swap';
 import { renderMarkedWords } from './words';
 
@@ -20,6 +20,25 @@ function setStatus(id: string, text: string, error = false) {
   const el = $(id);
   el.textContent = text;
   el.classList.toggle('error', error);
+}
+
+function importPrompt(mode: BackupImportMode, words: number): { confirm: string; done: string } {
+  switch (mode) {
+    case 'merge':
+      return {
+        confirm: `Add ${words} marked words from this backup to the ones already here? Your settings stay as they are.`,
+        done: `Added ${words} marked words from the file.`,
+      };
+    case 'replace':
+      return {
+        confirm: `Replace your settings and word marks with this backup (${words} marked words)?`,
+        done: `Imported ${words} marked words and your settings.`,
+      };
+    default: {
+      const unreachable: never = mode;
+      return unreachable;
+    }
+  }
 }
 
 function chip(label: string, onClick: () => void, title: string) {
@@ -133,18 +152,28 @@ $('export').onclick = async () => {
 };
 
 const file = $<HTMLInputElement>('import-file');
-$('import').onclick = () => file.click();
+let importMode: BackupImportMode = 'replace';
+$('import').onclick = () => {
+  importMode = 'replace';
+  file.click();
+};
+$('import-merge').onclick = () => {
+  importMode = 'merge';
+  file.click();
+};
 file.onchange = async () => {
   const chosen = file.files?.[0];
   file.value = '';
   if (!chosen) return;
+  const mode = importMode;
   try {
     if (chosen.size > 10_000_000) throw new BackupError('That file is too big to be a wordtide backup.');
     const backup = parseBackup(await chosen.text());
     const words = Object.values(backup.progress).reduce((n, marks) => n + Object.keys(marks ?? {}).length, 0);
-    if (!confirm(`Replace your settings and word marks with this backup (${words} marked words)?`)) return;
-    await importBackup(backup);
-    setStatus('data-status', `Imported ${words} marked words and your settings.`);
+    const prompt = importPrompt(mode, words);
+    if (!confirm(prompt.confirm)) return;
+    await importBackup(backup, mode);
+    setStatus('data-status', prompt.done);
   } catch (error) {
     setStatus('data-status', error instanceof BackupError ? error.message : 'Could not read that file.', true);
   }

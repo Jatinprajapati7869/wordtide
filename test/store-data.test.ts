@@ -73,6 +73,30 @@ describe('moving your data to another browser', () => {
     expect(await getProgress('en-es')).toEqual({ dog: 'learning' });
     expect(await getProgress('en-ja')).toEqual({});
   });
+
+  it('adds a file\'s marks without replacing settings or the other languages', async () => {
+    await setSettings({ pack: 'en-es', level: 3, density: 'high' });
+    await markWord('house', 'known');
+    await setSettings({ pack: 'en-ja', level: 2 });
+    await markWord('book', 'known');
+    const backup = parseBackup(JSON.stringify({
+      app: 'wordtide',
+      version: 1,
+      settings: { pack: 'en-es', density: 'low', enabled: false },
+      progress: { 'en-es': { dog: 'learning', house: 'learning' } },
+    }));
+    await importBackup(backup, 'merge');
+    expect(await getSettings()).toMatchObject({ pack: 'en-ja', level: 2, density: 'high', enabled: true });
+    expect(await getProgress('en-es')).toEqual({ house: 'learning', dog: 'learning' });
+    expect(await getProgress('en-ja')).toEqual({ book: 'known' });
+  });
+
+  it('leaves marks alone when the file has none to add', async () => {
+    await markWord('house', 'known');
+    const backup = parseBackup(JSON.stringify({ app: 'wordtide', version: 1, settings: { pack: 'en-es' }, progress: {} }));
+    await importBackup(backup, 'merge');
+    expect(await getProgress('en-es')).toEqual({ house: 'known' });
+  });
 });
 
 describe('exporting a level from version 0.1.0', () => {
