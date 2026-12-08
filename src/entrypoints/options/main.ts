@@ -4,7 +4,7 @@ import { BackupError, parseBackup } from '@/lib/backup';
 import { isSiteDisabled, normalizeHost, siteToDisable, sitesWith } from '@/lib/sites';
 import { clearWord, exportBackup, getProgress, getSettings, getSyncEnabled, getSyncMarksEnabled, importBackup, resetProgress, setSettings, setSyncEnabled, setSyncMarksEnabled, updateSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
-import { renderMarkedWords } from './words';
+import { actionButton, renderMarkedWords } from './words';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const pack = $<HTMLSelectElement>('pack');
@@ -24,7 +24,7 @@ function setStatus(id: string, text: string, error = false) {
 
 function chip(label: string, onClick: () => void, title: string) {
   const li = document.createElement('li');
-  const button = Object.assign(document.createElement('button'), { type: 'button', textContent: label, title });
+  const button = actionButton(label, title);
   button.onclick = onClick;
   li.append(button);
   return li;

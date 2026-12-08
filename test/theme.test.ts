@@ -8,6 +8,7 @@ import { PACKS } from '../src/lib/pack';
 import { createPlanner } from '../src/lib/swap';
 
 const popupCss = readFileSync('src/entrypoints/popup/style.css', 'utf8');
+const pageCss = readFileSync('src/lib/page.css', 'utf8');
 const highlightCss = readFileSync('src/entrypoints/content/style.css', 'utf8');
 
 function srgb(channel: number) {
@@ -54,6 +55,9 @@ describe('dark mode', () => {
       ['light muted', '#5b6475', '#ffffff'],
       ['light known button', '#ffffff', '#0f766e'],
       ['light card button', '#1d2433', '#f5f7fa'],
+      ['light options text on page', '#1d2433', '#f6f8fb'],
+      ['light options muted on panel', '#5b6475', '#ffffff'],
+      ['light options danger', '#b42318', '#ffffff'],
       ['dark card text', '#e8ecf3', '#1a212d'],
       ['dark popup text', '#e8ecf3', '#11161f'],
       ['dark reading', '#2dd4bf', '#1a212d'],
@@ -62,6 +66,9 @@ describe('dark mode', () => {
       ['dark muted on popup', '#9aa5b8', '#11161f'],
       ['dark known button', '#08201d', '#2dd4bf'],
       ['dark card button', '#e8ecf3', '#11161f'],
+      ['dark options text on panel', '#e8ecf3', '#1a212d'],
+      ['dark options muted on panel', '#9aa5b8', '#1a212d'],
+      ['dark options danger', '#f87171', '#1a212d'],
     ];
     for (const [name, fg, bg] of pairs) {
       expect(contrast(fg, bg), name).toBeGreaterThanOrEqual(4.5);
@@ -84,6 +91,18 @@ describe('dark mode', () => {
     expect(popupCss).toContain('#11161f');
     expect(popupCss).toContain('#e8ecf3');
     expect(popupCss).toContain('#2dd4bf');
+    expect(popupCss).toMatch(/background:\s*#fff/);
+    expect(popupCss).toMatch(/button:focus-visible,\s*select:focus-visible,\s*input:focus-visible,\s*a:focus-visible\s*\{\s*outline:\s*2px\s+solid\s+#0f766e/);
+    expect(popupCss).toMatch(/outline-color:\s*#2dd4bf/);
+  });
+
+  it('puts the same focus ring and contrast tokens on the settings page', () => {
+    followsOsTheme(pageCss);
+    expect(pageCss).toMatch(/button:focus-visible,\s*select:focus-visible,\s*input:focus-visible,\s*a:focus-visible/);
+    expect(pageCss).toContain('--accent: #0f766e');
+    expect(pageCss).toContain('--accent: #2dd4bf');
+    expect(pageCss).toContain('--danger: #b42318');
+    expect(pageCss).toContain('--danger: #f87171');
   });
 
   it('keeps the shadow-root highlight copy identical to the page sheet, including dark mode', () => {
