@@ -8,6 +8,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- A speaker button on the word card. It pronounces the shown word with the browser's own speech synthesis, in Spanish, Japanese, German or French, and stays hidden when the computer has no voice for that language. Japanese uses the kana reading when the list has one.
 - Regular Spanish noun plurals. "houses" becomes "casas", and marking it marks "house". Irregulars, verbs, and the other languages stay as they are.
 - English to French word list of 4,000 nouns and adjectives from FrequencyWords and WikDict. The swap is the bare word, without an article or gender agreement.
 - English to German word list of 4,000 nouns and adjectives, in the same six frequency levels as Spanish. Nouns are shown bare and capitalised ("Haus", not "das Haus").

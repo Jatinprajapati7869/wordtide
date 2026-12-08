@@ -1,3 +1,4 @@
+import { pickSpeech } from '@/lib/speech';
 import type { WordState } from '@/lib/swap';
 
 const CSS = `
@@ -5,13 +6,89 @@ const CSS = `
     background: #fff; border: 1px solid #d5dae3; border-radius: 10px; padding: 10px 12px; min-width: 180px;
     box-shadow: 0 6px 24px rgba(20, 30, 60, .18); }
   .card[hidden] { display: none; }
+  .head { display: flex; align-items: center; gap: 6px; }
   .target { font-weight: 600; font-size: 16px; }
   .reading { color: #0f766e; font-size: 14px; }
   .original { color: #5b6475; margin: 2px 0 8px; }
   .row { display: flex; gap: 6px; }
   button { font: inherit; border: 1px solid #d5dae3; background: #f5f7fa; border-radius: 6px; padding: 4px 8px; cursor: pointer; }
   button.known { background: #0f766e; border-color: #0f766e; color: #fff; }
+  button.speak { padding: 2px 6px; line-height: 0; }
+  button.speak[hidden] { display: none; }
+  button.speak svg { width: 16px; height: 16px; display: block; }
+  button:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
 `;
+
+function synthesis(view: Window): SpeechSynthesis | undefined {
+  try {
+    const speech = view.speechSynthesis;
+    if (speech && typeof speech.getVoices === 'function' && typeof speech.speak === 'function') return speech;
+  } catch {
+    // No engine, or the page blocked it. The button stays hidden.
+  }
+  return undefined;
+}
+
+function voicesOf(speech: SpeechSynthesis): SpeechSynthesisVoice[] {
+  try {
+    return [...speech.getVoices()];
+  } catch {
+    return [];
+  }
+}
+
+function stopSpeech(view: Window) {
+  try {
+    synthesis(view)?.cancel();
+  } catch {
+    // Closing the card must not throw if the engine is missing or busy.
+  }
+}
+
+function speakWord(view: Window, word: HTMLElement) {
+  const speech = synthesis(view);
+  if (!speech) return;
+  const plan = pickSpeech(
+    { text: word.dataset.target ?? '', lang: word.lang, reading: word.dataset.reading },
+    voicesOf(speech),
+  );
+  if (!plan) return;
+  const Utterance = Reflect.get(view, 'SpeechSynthesisUtterance') as typeof SpeechSynthesisUtterance | undefined;
+  if (typeof Utterance !== 'function') return;
+  let uttered: SpeechSynthesisUtterance;
+  try {
+    uttered = new Utterance(plan.text);
+  } catch {
+    return;
+  }
+  uttered.lang = plan.lang;
+  try {
+    uttered.voice = plan.voice;
+  } catch {
+    // lang still selects a voice when the object is not assignable.
+  }
+  stopSpeech(view);
+  try {
+    speech.speak(uttered);
+  } catch {
+    // Stay quiet: a missing voice or a blocked speak() is not a page error.
+  }
+}
+
+function speakerIcon(doc: Document): SVGSVGElement {
+  const svg = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 16 16');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  const horn = doc.createElementNS('http://www.w3.org/2000/svg', 'path');
+  horn.setAttribute('fill', 'currentColor');
+  horn.setAttribute('d', 'M2.5 6h2.3L8 3.4v9.2L4.8 10H2.5V6z');
+  const wave = doc.createElementNS('http://www.w3.org/2000/svg', 'path');
+  wave.setAttribute('fill', 'currentColor');
+  wave.setAttribute('d', 'M9.7 5.2a3 3 0 010 5.6l-.7-1a1.8 1.8 0 000-3.6zm1.8-2a5.2 5.2 0 010 9.6l-.7-1.1a4 4 0 000-7.4z');
+  svg.append(horn, wave);
+  return svg;
+}
 
 /** The small card under a clicked word: what it means, and buttons to mark it. One card per document, so a frame can position it. */
 export function createCard(onMark: (el: HTMLElement, state: WordState) => Promise<void>, doc: Document = document) {
@@ -23,17 +100,46 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
   const style = doc.createElement('style');
   style.textContent = CSS;
   const card = el('div', 'card');
+  const head = el('div', 'head');
   const target = el('div', 'target');
+  const speakBtn = Object.assign(doc.createElement('button'), { className: 'speak', type: 'button' });
+  speakBtn.hidden = true;
+  speakBtn.append(speakerIcon(doc));
   const reading = el('div', 'reading');
   const original = el('div', 'original');
   const row = el('div', 'row');
   const buttons = { known: el('button', 'known', 'I know it'), learning: el('button', 'learning', 'Still learning') };
+  head.append(target, speakBtn);
   row.append(buttons.known, buttons.learning);
-  card.append(target, reading, original, row);
+  card.append(head, reading, original, row);
   card.hidden = true;
   card.setAttribute('role', 'dialog');
   root.append(style, card);
   let current: HTMLElement | null = null;
+
+  function syncSpeakButton() {
+    speakBtn.setAttribute('aria-label', current?.dataset.target ? `Pronounce ${current.dataset.target}` : 'Pronounce');
+    const speech = synthesis(win);
+    if (!speech || !current) {
+      speakBtn.hidden = true;
+      return;
+    }
+    speakBtn.hidden = pickSpeech(
+      { text: current.dataset.target ?? '', lang: current.lang, reading: current.dataset.reading },
+      voicesOf(speech),
+    ) === null;
+  }
+
+  const speech = synthesis(win);
+  if (speech) {
+    try {
+      speech.getVoices();
+      if (typeof speech.addEventListener === 'function') speech.addEventListener('voiceschanged', syncSpeakButton);
+      else speech.onvoiceschanged = syncSpeakButton;
+    } catch {
+      // getVoices can throw before the engine is ready; show() tries again.
+    }
+  }
 
   for (const state of ['known', 'learning'] as const) {
     buttons[state].addEventListener('click', async () => {
@@ -44,7 +150,12 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
     });
   }
 
+  speakBtn.addEventListener('click', () => {
+    if (current) speakWord(win, current);
+  });
+
   function show(word: HTMLElement) {
+    stopSpeech(win);
     if (!host.isConnected) doc.documentElement.append(host);
     current = word;
     target.textContent = word.dataset.target ?? '';
@@ -53,6 +164,7 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
     reading.hidden = !word.dataset.reading;
     reading.lang = word.lang;
     original.textContent = `= ${word.dataset.original}`;
+    syncSpeakButton();
     const box = word.getBoundingClientRect();
     card.style.left = `${box.left + win.scrollX}px`;
     card.style.top = `${box.bottom + win.scrollY + 6}px`;
@@ -60,6 +172,7 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
   }
 
   function hide() {
+    stopSpeech(win);
     card.hidden = true;
     current = null;
   }

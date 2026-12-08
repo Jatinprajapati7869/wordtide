@@ -38,6 +38,24 @@ const context = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir()
   viewport: { width: 900, height: 900 },
   args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`],
 });
+// Headless Chromium often has no OS voices. Seed getVoices so the card's speaker button can show.
+await context.addInitScript(() => {
+  const voices = [
+    { lang: 'es-ES', name: 'Spanish', voiceURI: 'es-ES', default: true, localService: true },
+    { lang: 'es-MX', name: 'Spanish Mexico', voiceURI: 'es-MX', default: false, localService: true },
+    { lang: 'ja-JP', name: 'Japanese', voiceURI: 'ja-JP', default: false, localService: true },
+    { lang: 'de-DE', name: 'German', voiceURI: 'de-DE', default: false, localService: true },
+    { lang: 'fr-FR', name: 'French', voiceURI: 'fr-FR', default: false, localService: true },
+  ];
+  const patch = () => {
+    try {
+      if (!window.speechSynthesis) return;
+      Object.defineProperty(window.speechSynthesis, 'getVoices', { configurable: true, value: () => voices });
+    } catch { /* native getter */ }
+  };
+  patch();
+  window.addEventListener('load', patch);
+});
 
 const fail = (msg) => { console.error(`FAIL ${msg}`); process.exitCode = 1; };
 const page = await context.newPage();
@@ -58,6 +76,21 @@ await first.click();
 await page.waitForTimeout(200);
 await page.screenshot({ path: join(outDir, 'word-card.png') });
 if (!(await page.locator('wordtide-card .card').isVisible())) fail('card did not open on click');
+const speakBtn = page.locator('wordtide-card button.speak');
+if (await speakBtn.isVisible()) {
+  const speakLabel = await speakBtn.getAttribute('aria-label');
+  if (!speakLabel?.startsWith('Pronounce ')) fail(`pronounce button has no accessible name: ${speakLabel}`);
+  const cardErrors = [];
+  const onCardError = (err) => cardErrors.push(String(err));
+  page.on('pageerror', onCardError);
+  await speakBtn.click();
+  await page.waitForTimeout(200);
+  page.off('pageerror', onCardError);
+  if (cardErrors.length) fail(`pronounce click threw: ${cardErrors.join(' | ')}`);
+  else console.log(`pronounce button visible (${speakLabel})`);
+} else {
+  console.log('pronounce button hidden (this browser has no matching voice)');
+}
 await page.locator('wordtide-card button.known').click();
 await page.waitForTimeout(300);
 const left = await page.$$eval(`.wordtide-word[data-source="${source}"]`, (els) => els.length);
@@ -310,6 +343,16 @@ else {
   const demoWords = () => welcome.$$eval('#demo .wordtide-word', (els) => els.map((el) => el.textContent));
   const level1 = await demoWords();
   await welcome.screenshot({ path: join(outDir, 'welcome.png') });
+  await welcome.locator('#demo .wordtide-word').first().click();
+  await welcome.waitForTimeout(200);
+  const welcomeSpeak = welcome.locator('wordtide-card button.speak');
+  if (!(await welcomeSpeak.isVisible())) fail('pronounce button hidden on the welcome page');
+  const welcomeLabel = await welcomeSpeak.getAttribute('aria-label');
+  if (!welcomeLabel?.startsWith('Pronounce ')) fail(`welcome pronounce button has no accessible name: ${welcomeLabel}`);
+  else console.log(`welcome pronounce button visible (${welcomeLabel})`);
+  await welcome.screenshot({ path: join(outDir, 'welcome-card.png') });
+  await welcome.locator('h1').click();
+  await welcome.locator('wordtide-card .card').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('welcome card stayed open'));
   await welcome.check('input[name="know"][value="3"]');
   await welcome.waitForFunction((before) => [...document.querySelectorAll('#demo .wordtide-word')].map((e) => e.textContent).join() !== before, level1.join());
   await welcome.selectOption('#pack', 'en-ja');
@@ -333,6 +376,7 @@ else {
   await welcome.waitForFunction(() => document.querySelector('#demo .wordtide-word')?.lang === 'ja');
   await welcome.locator('#demo .wordtide-word').first().click();
   if (!(await welcome.locator('wordtide-card .card').isVisible())) fail('card did not open on the welcome page');
+  if (!(await welcome.locator('wordtide-card button.speak').isVisible())) fail('pronounce button hidden on the Japanese welcome card');
   await welcome.screenshot({ path: join(outDir, 'welcome-japanese.png') });
   const demoSource = await welcome.locator('#demo .wordtide-word').first().getAttribute('data-source');
   await welcome.locator('wordtide-card button.known').click();

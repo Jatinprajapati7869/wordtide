@@ -31,8 +31,9 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | `src/lib/settings-sync.ts` | Saves settings in `storage.local` and, when sync is on, copies them to `storage.sync`. The background page imports this and not the word lists. | No (storage only) |
 | `src/lib/store.ts` | Word marks in `storage.local`, plus the settings functions above. Each pack has its own level (`levels`) and its own marks (`progress:<pack id>`). A level saved by 0.1.0 still applies to Spanish. `variant` is the Spanish variety; a save without it keeps the list's own words. | No (storage only) |
 | `src/lib/live.ts` | `createLive` keeps a page swapped while it changes. It gathers added nodes and text changes for 100 ms and scans each once, skips work when the page has used its swaps, starts a new budget when the address changes (single-page apps), ignores its own edits, and stops after repeated errors so a bug never breaks the page. It also watches open shadow roots and same-origin frame documents, which a single observer cannot see. | No (watches it) |
+| `src/lib/speech.ts` | Picks a `speechSynthesis` voice for a swapped word. Returns null when none match. Japanese speaks the kana reading when the entry has one. | No |
 | `src/entrypoints/content/index.ts` | The content script. Runs in every frame. The top frame plans and applies swaps for the page and its same-origin frames, restores the page, watches for new content, and gives each frame document a card. Other frames do nothing. | Yes |
-| `src/entrypoints/content/card.ts` | The small card under a clicked word, in a shadow root so page styles do not leak in. Shows the target, its `reading` (kana for Japanese) and the original. | Yes |
+| `src/entrypoints/content/card.ts` | The small card under a clicked word, in a shadow root so page styles do not leak in. Shows the target, its `reading` (kana for Japanese) and the original, and a speaker button when a voice exists. | Yes |
 | `src/entrypoints/content/style.css` | How swapped words look on the page. | Yes |
 | `src/lib/sites.ts` | `normalizeHost` turns what a person types into a host name. `isSiteDisabled` matches a site and its subdomains. | No |
 | `src/lib/backup.ts` | The backup file: `createBackup`, and `parseBackup`, which refuses files that are not wordtide backups and drops what it does not recognise inside real ones. | No |
@@ -76,6 +77,8 @@ German nouns are stored bare and capitalised (`Haus`, not `das Haus`). Adjective
 | `test/store.test.ts` | Settings, per-language levels, the 0.1.0 migration, word marks (with `browser.storage` mocked) |
 | `test/sync.test.ts` | Which synced copy wins, the 8 KB and 100 KB limits, and that sync stays empty until it is turned on |
 | `test/sites.test.ts`, `test/backup.test.ts`, `test/store-data.test.ts` | Host names and subdomains, reading and refusing backup files, un-marking words, export then import |
+| `test/speech.test.ts` | Voice picking for each pack language, Spanish varieties, Japanese readings, and no matching voice |
+| `test/card.test.ts` | The word card: target, reading, marks, frames, and the pronounce button |
 | `test/welcome.test.ts` | The welcome demo has swaps at the starting levels of every pack |
 | `test/options-words.test.ts` | Search on the settings page filters Known and Still learning, updates the counts, and still takes a mark back |
 | `test/pack.test.ts`, `test/french.test.ts`, `test/japanese.test.ts`, `test/german.test.ts` | Properties of the bundled word lists |

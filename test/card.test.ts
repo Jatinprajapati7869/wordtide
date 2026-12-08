@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createCard } from '../src/entrypoints/content/card';
 import { applySwaps, readableTextNodes, SWAP_CLASS } from '../src/lib/dom';
 import { PACKS, type PackId } from '../src/lib/pack';
@@ -11,9 +11,44 @@ function swapSingleWord(packId: PackId, word: string): HTMLElement {
   return document.querySelector<HTMLElement>(`.${SWAP_CLASS}`)!;
 }
 
+class FakeUtterance {
+  text: string;
+  lang = '';
+  voice: { lang: string; name: string } | null = null;
+  onerror: ((event: Event) => void) | null = null;
+  constructor(text: string) {
+    this.text = text;
+  }
+}
+
+function mockSpeech(voices: Array<{ lang: string; name: string }>) {
+  const speak = vi.fn();
+  const cancel = vi.fn();
+  const listeners = new Map<string, Array<() => void>>();
+  const speech = {
+    getVoices: () => voices,
+    speak,
+    cancel,
+    addEventListener: (type: string, fn: () => void) => {
+      const list = listeners.get(type) ?? [];
+      list.push(fn);
+      listeners.set(type, list);
+    },
+    removeEventListener: vi.fn(),
+  };
+  Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: speech });
+  Object.defineProperty(window, 'SpeechSynthesisUtterance', { configurable: true, value: FakeUtterance });
+  return { speak, cancel, speech, listeners, voices };
+}
+
 beforeEach(() => {
   document.body.innerHTML = '';
   document.querySelectorAll('wordtide-card').forEach((el) => el.remove());
+});
+
+afterEach(() => {
+  delete (window as { speechSynthesis?: unknown }).speechSynthesis;
+  delete (window as { SpeechSynthesisUtterance?: unknown }).SpeechSynthesisUtterance;
 });
 
 describe('word card', () => {
@@ -103,5 +138,94 @@ describe('word card', () => {
     expect(card.contains(host)).toBe(true);
     expect(card.contains(wordEl)).toBe(false);
     expect(card.contains(null)).toBe(false);
+  });
+
+  it('hides the pronounce button when speech synthesis is missing or has no matching voice', () => {
+    const card = createCard(async () => {});
+    card.show(swapSingleWord('en-es', 'house'));
+    const root = document.querySelector('wordtide-card')!.shadowRoot!;
+    const speak = root.querySelector<HTMLButtonElement>('.speak')!;
+    expect(speak.hidden).toBe(true);
+
+    mockSpeech([{ lang: 'ja-JP', name: 'Japanese' }]);
+    const other = createCard(async () => {});
+    other.show(swapSingleWord('en-es', 'house'));
+    expect(document.querySelectorAll('wordtide-card')[1]!.shadowRoot!.querySelector<HTMLButtonElement>('.speak')!.hidden).toBe(true);
+  });
+
+  it('shows a real pronounce button and speaks the word in the span language', () => {
+    const { speak, cancel } = mockSpeech([{ lang: 'es-ES', name: 'Spanish' }]);
+    const card = createCard(async () => {});
+    const word = swapSingleWord('en-es', 'house');
+    card.show(word);
+
+    const btn = document.querySelector('wordtide-card')!.shadowRoot!.querySelector<HTMLButtonElement>('.speak')!;
+    expect(btn.hidden).toBe(false);
+    expect(btn.tagName).toBe('BUTTON');
+    expect(btn.getAttribute('aria-label')).toBe('Pronounce casa');
+
+    btn.click();
+    expect(cancel).toHaveBeenCalled();
+    expect(speak).toHaveBeenCalledTimes(1);
+    const uttered = speak.mock.calls[0]![0] as FakeUtterance;
+    expect(uttered).toBeInstanceOf(FakeUtterance);
+    expect(uttered.text).toBe('casa');
+    expect(uttered.lang).toBe(word.lang);
+    expect(uttered.voice).toEqual({ lang: 'es-ES', name: 'Spanish' });
+  });
+
+  it('speaks the Japanese reading and cancels speech when the card closes or the next word is shown', () => {
+    const { speak, cancel } = mockSpeech([
+      { lang: 'ja-JP', name: 'Japanese' },
+      { lang: 'es-ES', name: 'Spanish' },
+    ]);
+    const card = createCard(async () => {});
+    const jaWord = swapSingleWord('en-ja', 'time');
+    card.show(jaWord);
+
+    const root = document.querySelector('wordtide-card')!.shadowRoot!;
+    const btn = root.querySelector<HTMLButtonElement>('.speak')!;
+    expect(btn.getAttribute('aria-label')).toBe('Pronounce 時間');
+    btn.click();
+    expect((speak.mock.calls[0]![0] as FakeUtterance).text).toBe('じかん');
+    expect((speak.mock.calls[0]![0] as FakeUtterance).lang).toBe('ja');
+
+    card.hide();
+    expect(cancel).toHaveBeenCalled();
+
+    cancel.mockClear();
+    const esWord = swapSingleWord('en-es', 'house');
+    card.show(esWord);
+    expect(cancel).toHaveBeenCalled();
+    expect(btn.getAttribute('aria-label')).toBe('Pronounce casa');
+  });
+
+  it('does not throw when speak or cancel fails', () => {
+    const { speak, cancel } = mockSpeech([{ lang: 'es-ES', name: 'Spanish' }]);
+    speak.mockImplementation(() => {
+      throw new Error('no engine');
+    });
+    cancel.mockImplementation(() => {
+      throw new Error('busy');
+    });
+    const card = createCard(async () => {});
+    const word = swapSingleWord('en-es', 'house');
+    expect(() => card.show(word)).not.toThrow();
+    const btn = document.querySelector('wordtide-card')!.shadowRoot!.querySelector<HTMLButtonElement>('.speak')!;
+    expect(btn.hidden).toBe(false);
+    expect(() => btn.click()).not.toThrow();
+    expect(() => card.hide()).not.toThrow();
+  });
+
+  it('shows the button after voiceschanged when getVoices was empty at first', () => {
+    const { listeners, voices } = mockSpeech([]);
+    const card = createCard(async () => {});
+    card.show(swapSingleWord('en-es', 'house'));
+    const btn = document.querySelector('wordtide-card')!.shadowRoot!.querySelector<HTMLButtonElement>('.speak')!;
+    expect(btn.hidden).toBe(true);
+
+    voices.push({ lang: 'es-ES', name: 'Spanish' });
+    for (const fn of listeners.get('voiceschanged') ?? []) fn();
+    expect(btn.hidden).toBe(false);
   });
 });
