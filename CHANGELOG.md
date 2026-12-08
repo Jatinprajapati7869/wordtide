@@ -6,6 +6,10 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- New extension icon: a green rounded square with an open cream book and a teal wave. The 16, 32, 48 and 128 px icons and the README logo use it.
+
 ## [0.1.1] - 2026-12-08
 
 ### Added
