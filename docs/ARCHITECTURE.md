@@ -82,3 +82,4 @@ German nouns are stored bare and capitalised (`Haus`, not `das Haus`). Adjective
 | `test/live.test.ts` | Text set in place, bare text nodes, bursts, the page budget, navigation, errors, shadow roots and frames |
 | `scripts/bench.mjs` | `npm run bench` (builds first): a 750,000-word page, a feed that keeps adding posts, a single-page app that navigates, text rewritten in place. Fails on a main-thread block over 250 ms and on the two dynamic-page bugs |
 | `scripts/screenshot.mjs` | Loads the built extension in headless Chromium and checks a sample article. Run with `npm run verify` |
+| `scripts/record-demo.mjs` | Records `assets/demo.gif` from the built Chrome extension on `scripts/fixtures/demo.html`. Run with `npm run record-demo` (needs ffmpeg) |
