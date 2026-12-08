@@ -106,6 +106,8 @@ await ext.waitForFunction(() => document.getElementById('known')?.textContent ==
 const popupWidth = await ext.evaluate(() => parseFloat(getComputedStyle(document.documentElement).width));
 if (popupWidth < 279 || popupWidth > 281) fail(`popup html width is ${popupWidth}px, not 280px`);
 else console.log(`popup html width ${popupWidth}px`);
+const commandNames = await ext.evaluate(async () => (await chrome.commands.getAll()).map((c) => c.name));
+if (!commandNames.includes('toggle')) fail(`toggle command missing; have ${commandNames.join(', ') || 'none'}`);
 await ext.selectOption('#level', '3');
 await ext.screenshot({ path: join(outDir, 'popup.png') });
 await ext.emulateMedia({ colorScheme: 'dark' });
