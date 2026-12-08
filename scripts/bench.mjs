@@ -1,9 +1,10 @@
 // Measures what wordtide costs a page, with the built extension loaded in headless Chromium.
 // Run with `npm run bench` (it builds first), or `node scripts/bench.mjs [--json]` after `npm run build`.
 //
-// Three pages: a very long static one, a page that keeps adding text, and a single-page app that
-// swaps its content on navigation. For each it reports how long the main thread was blocked
-// (long tasks, > 50 ms) and whether words still get swapped.
+// Pages: a very long static one, a page that keeps adding text (including after the swap cap),
+// a single-page app that swaps its content on navigation, and text rewritten in place.
+// For each it reports how long the main thread was blocked (long tasks, > 50 ms) and whether
+// words still get swapped.
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
 import { readFileSync, mkdtempSync } from 'node:fs';
@@ -101,6 +102,27 @@ for (const n of [3000, 15000]) {
   });
   await p.waitForTimeout(1500);
   results['feed adding 1500 posts'] = { swaps: await swaps(p), ...(await blocking(p)) };
+  await p.close();
+}
+
+{
+  const p = await context.newPage();
+  await p.goto(`${base}/storm`);
+  await p.waitForSelector('.wordtide-word');
+  await settle(p);
+  await p.evaluate(() => (window.__long.length = 0));
+  // The page cap is already spent. Keep appending, the way infinite scroll does.
+  await p.evaluate(async () => {
+    const feed = document.getElementById('feed');
+    for (let i = 0; i < 4000; i++) {
+      const el = document.createElement('p');
+      el.innerHTML = '<span>My father found a book about the family and the river near the village.</span>';
+      feed.append(el);
+      if (i % 25 === 0) await new Promise((r) => setTimeout(r, 0));
+    }
+  });
+  await p.waitForTimeout(1500);
+  results['feed adding 4000 posts after cap'] = { swaps: await swaps(p), ...(await blocking(p)) };
   await p.close();
 }
 
