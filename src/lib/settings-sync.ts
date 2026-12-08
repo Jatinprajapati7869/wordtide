@@ -1,6 +1,6 @@
 import { browser } from 'wxt/browser';
 import { isSpanishVariant, type Level, type PackId, type SpanishVariant } from './pack-ids';
-import { decideSync, nextTimestamp, readSyncPayload, SYNC_SETTINGS_KEY, toSyncable, withinSyncQuota, type SyncPayload, type SyncableSettings } from './sync';
+import { decideSync, fitsSyncArea, nextTimestamp, readSyncPayload, SYNC_SETTINGS_KEY, toSyncable, withinSyncQuota, type SyncPayload, type SyncableSettings } from './sync';
 import type { Density } from './swap';
 
 /** What the rest of the extension sees. `level` is the level in the current `pack`. */
@@ -65,6 +65,17 @@ function syncLimits(): { perItem: number; total: number } {
   return { perItem: browser.storage.sync.QUOTA_BYTES_PER_ITEM, total: browser.storage.sync.QUOTA_BYTES };
 }
 
+async function getSyncArea(): Promise<Record<string, unknown>> {
+  return (await browser.storage.sync.get(null)) as Record<string, unknown>;
+}
+
+async function canWriteSync(key: string, value: unknown, area?: Record<string, unknown>): Promise<boolean> {
+  const limits = syncLimits();
+  if (!withinSyncQuota(key, value, limits)) return false;
+  const current = area ?? (await getSyncArea());
+  return fitsSyncArea({ ...current, [key]: value }, limits);
+}
+
 async function syncOn(): Promise<boolean> {
   const stored = await browser.storage.local.get(SYNC_FLAG);
   return stored[SYNC_FLAG] === true;
@@ -76,17 +87,18 @@ async function localUpdatedAt(): Promise<number> {
   return typeof value === 'number' && Number.isFinite(value) ? value : 0;
 }
 
-async function remoteUpdatedAt(): Promise<number> {
-  const stored = await browser.storage.sync.get(SYNC_SETTINGS_KEY);
+async function remoteUpdatedAt(area?: Record<string, unknown>): Promise<number> {
+  const stored = area ?? (await getSyncArea());
   return readSyncPayload(stored[SYNC_SETTINGS_KEY])?.updatedAt ?? 0;
 }
 
 /** Writes the settings to sync storage. The local copy is already saved. Returns false when the copy does not fit or the browser refuses it. */
 export async function copySettingsToSync(settings: SyncableSettings, now = Date.now()): Promise<boolean> {
-  const updatedAt = nextTimestamp(now, Math.max(await localUpdatedAt(), await remoteUpdatedAt()));
+  const area = await getSyncArea();
+  const updatedAt = nextTimestamp(now, Math.max(await localUpdatedAt(), await remoteUpdatedAt(area)));
   await browser.storage.local.set({ [UPDATED_AT]: updatedAt });
   const payload: SyncPayload = { updatedAt, settings };
-  if (!withinSyncQuota(SYNC_SETTINGS_KEY, payload, syncLimits())) return false;
+  if (!(await canWriteSync(SYNC_SETTINGS_KEY, payload, area))) return false;
   try {
     await browser.storage.sync.set({ [SYNC_SETTINGS_KEY]: payload });
   } catch {
@@ -97,7 +109,7 @@ export async function copySettingsToSync(settings: SyncableSettings, now = Date.
 
 async function writeBack(updatedAt: number): Promise<void> {
   const payload: SyncPayload = { updatedAt, settings: toSyncable(await getStored()) };
-  if (!withinSyncQuota(SYNC_SETTINGS_KEY, payload, syncLimits())) return;
+  if (!(await canWriteSync(SYNC_SETTINGS_KEY, payload))) return;
   try {
     await browser.storage.sync.set({ [SYNC_SETTINGS_KEY]: payload });
   } catch {
@@ -162,9 +174,10 @@ export function setSyncEnabled(on: boolean, now = Date.now()): Promise<{ on: boo
       return { on: false, synced: false };
     }
     const settings = toSyncable(await getStored());
-    const updatedAt = nextTimestamp(now, Math.max(await localUpdatedAt(), await remoteUpdatedAt()));
+    const area = await getSyncArea();
+    const updatedAt = nextTimestamp(now, Math.max(await localUpdatedAt(), await remoteUpdatedAt(area)));
     const payload: SyncPayload = { updatedAt, settings };
-    if (!withinSyncQuota(SYNC_SETTINGS_KEY, payload, syncLimits())) return { on: false, synced: false };
+    if (!(await canWriteSync(SYNC_SETTINGS_KEY, payload, area))) return { on: false, synced: false };
     await browser.storage.local.set({ [SYNC_FLAG]: true, [UPDATED_AT]: updatedAt });
     try {
       await browser.storage.sync.set({ [SYNC_SETTINGS_KEY]: payload });

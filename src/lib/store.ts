@@ -1,8 +1,17 @@
 import { browser } from 'wxt/browser';
 import { createBackup, type Backup } from './backup';
 import { PACKS, type PackId } from './pack';
-import { copySettingsToSync, getSettings, getStored, getSyncEnabled, inOrder, withDefaults, writeSettings, type Stored } from './settings-sync';
-import { toSyncable } from './sync';
+import {
+  catchUpProgressSync,
+  getSyncMarksEnabled,
+  pushProgressIfEnabled,
+  rememberPackMarks,
+  replaceAllPackMarks,
+  setSyncMarksEnabled,
+  watchProgressSync,
+} from './progress-sync';
+import { copySettingsToSync, getSettings, getStored, getSyncEnabled, inOrder, setSyncEnabled as writeSyncEnabled, withDefaults, writeSettings, type Stored } from './settings-sync';
+import { progressLocalKey, toSyncable } from './sync';
 import { nextLevel, type Progress, type WordState } from './swap';
 
 export type { Settings, Stored } from './settings-sync';
@@ -11,14 +20,21 @@ export {
   getSettings,
   getSyncEnabled,
   setSettings,
-  setSyncEnabled,
   toggleEnabled,
   updateSettings,
   watchSettingsSync,
   whenStored,
 } from './settings-sync';
+export { catchUpProgressSync, getSyncMarksEnabled, setSyncMarksEnabled, watchProgressSync };
 
-const progressKey = (pack: PackId) => `progress:${pack}`;
+const progressKey = progressLocalKey;
+
+export function setSyncEnabled(on: boolean, now = Date.now()): Promise<{ on: boolean; synced: boolean }> {
+  return writeSyncEnabled(on, now).then(async (result) => {
+    if (result.on) await pushProgressIfEnabled(now);
+    return result;
+  });
+}
 
 export async function getProgress(pack: PackId): Promise<Progress> {
   const key = progressKey(pack);
@@ -32,6 +48,7 @@ export function markWord(source: string, state: WordState): Promise<void> {
     const settings = await getSettings();
     const progress = { ...(await getProgress(settings.pack)), [source]: state };
     await browser.storage.local.set({ [progressKey(settings.pack)]: progress });
+    await rememberPackMarks(settings.pack, { kind: 'set', word: source, state });
     const level = nextLevel(settings.level, PACKS[settings.pack], progress);
     if (level !== settings.level) await writeSettings({ level });
   });
@@ -42,12 +59,16 @@ export function clearWord(pack: PackId, source: string): Promise<void> {
   return inOrder(async () => {
     const { [source]: _removed, ...rest } = await getProgress(pack);
     await browser.storage.local.set({ [progressKey(pack)]: rest });
+    await rememberPackMarks(pack, { kind: 'clear', word: source });
   });
 }
 
 /** Forgets every mark for one language. Settings stay. */
 export function resetProgress(pack: PackId): Promise<void> {
-  return inOrder(() => browser.storage.local.remove(progressKey(pack)));
+  return inOrder(async () => {
+    await browser.storage.local.remove(progressKey(pack));
+    await rememberPackMarks(pack, { kind: 'reset' });
+  });
 }
 
 /**
@@ -79,5 +100,6 @@ export function importBackup(backup: Backup): Promise<void> {
     for (const id of Object.keys(PACKS) as PackId[]) writes[progressKey(id)] = backup.progress[id] ?? {};
     await browser.storage.local.set(writes);
     if (await getSyncEnabled()) await copySettingsToSync(toSyncable(settings));
+    await replaceAllPackMarks(backup.progress);
   });
 }

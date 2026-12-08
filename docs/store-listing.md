@@ -1,6 +1,6 @@
 # Store listing and privacy
 
-Copy for the Chrome Web Store and Firefox Add-ons. It describes this version only: English to Spanish, English to French, English to Japanese, and English to German, with settings and word marks kept in the browser.
+Copy for the Chrome Web Store and Firefox Add-ons. It describes this version only: English to Spanish, English to French, English to Japanese, and English to German, with settings and word marks kept in the browser unless you turn on sync.
 
 Check it against `wxt.config.ts` and `src/lib/store.ts`. File names below are for claims that are easy to miss.
 
@@ -31,16 +31,16 @@ Words at your level can swap, and so can words you marked as still learning. "A 
 
 English to Spanish, English to French, English to Japanese, and English to German. One meaning per word, so a swap can be off for the sentence. A regular Spanish noun plural swaps too: "house" becomes "casa" and "houses" becomes "casas". Irregular plurals, verbs, and the other languages stay exact. French, Japanese, and German are nouns and adjectives. French and German nouns are shown without an article, so gender is not on the page. German compounds stay one word, and German verbs, including separable verbs, are left out. The six levels are frequency bands. They are not CEFR or JLPT levels. Words that are not in the list stay as they are.
 
-No wordtide account and no analytics. The extension makes no network requests of its own. Settings and word marks stay on your device. You can turn on sync so language, level, words per page, the on/off switch, turned-off sites, the Spanish variety and furigana follow you through your own browser account. Sync is off until you turn it on, and word marks are not copied. The word lists ship inside the extension. The code is MIT. The lists are CC BY-SA 4.0, from FrequencyWords, WikDict, and JMdict. Attribution: https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE
+No wordtide account and no analytics. The extension makes no network requests of its own. Settings and word marks stay on your device. You can turn on sync so language, level, words per page, the on/off switch, turned-off sites, the Spanish variety and furigana follow you through your own browser account. A second switch copies word marks too. Both are off until you turn them on. If the marks do not fit, they stay on this browser. The word lists ship inside the extension. The code is MIT. The lists are CC BY-SA 4.0, from FrequencyWords, WikDict, and JMdict. Attribution: https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE
 ```
 
-2,812 characters, under both limits.
+2,875 characters, under both limits.
 
 ## Permissions
 
 `wxt.config.ts` declares `storage` and `activeTab` only. There is no separate host-permission list there. The content script match is what browsers treat as access to every site.
 
-- **storage.** Saves your level and word marks, plus the rest of your settings: language, Spanish variety, furigana, how many words to swap, on or off, and sites you turned off. See `src/lib/store.ts`.
+- **storage.** Saves your level and word marks, plus the rest of your settings: language, Spanish variety, furigana, how many words to swap, on or off, and sites you turned off. When you turn sync on, the same data can be copied through the browser's own account. See `src/lib/store.ts`.
 - **activeTab.** The popup reads the current site's host name for "Off on this site". See `src/entrypoints/popup/main.ts`, which takes the host name from the active tab's URL. The host name is saved only when you turn that site off.
 - **Pages, from the content script.** The content script swaps words in the text you are reading, including open shadow roots and same-origin frames. `src/entrypoints/content/index.ts` sets `matches: ['<all_urls>']`, `allFrames: true`, and `matchAboutBlank: true`. Chrome shows that as "Read and change all your data on all websites". Firefox shows it as "Access your data for all websites", and may ask you to allow the extension on sites before it runs. The script reads the page text in that tab, swaps words from the bundled list, and does not send the page anywhere. It does not run on the browser's own pages. A cross-origin frame is left alone. You can turn it off for a site.
 
@@ -52,9 +52,11 @@ What is stored in `browser.storage.local` (`src/lib/store.ts` and `src/lib/setti
 
 - `settings`: on or off, the sites you turned off (host names), how many words to swap (`low`, `medium`, or `high`), the language (`en-es`, `en-fr`, `en-ja`, or `en-de`), the Spanish variety when you set one (`es` for Spain or `latam` for Latin America; left unset keeps the list's own words), furigana on or off, and the level for each language. A level saved by version 0.1.0 is still read for Spanish.
 - `syncEnabled`: whether this browser copies settings. Off until you turn it on.
-- `progress:en-es`, `progress:en-fr`, `progress:en-ja`, and `progress:en-de`: the English word, and `known` or `learning`. These stay in `storage.local`. They are not copied.
+- `syncMarksEnabled`: whether this browser also copies word marks. Off until you turn it on, and it only copies while settings sync is on.
+- `progress:en-es`, `progress:en-fr`, `progress:en-ja`, and `progress:en-de`: the English word, and `known` or `learning`.
+- `progressMeta:<pack>`: stamps and tombstones used to merge marks. Only written when mark sync is on.
 
-Sync is off on each browser until you turn it on. While it is off, nothing is written to `browser.storage.sync`. Turning it on copies the current settings through your own browser account (Chrome sync or Firefox sync): the fields in `settings` above, not your word marks. A later save of that whole settings object wins. Turning sync off stops further writes and leaves the copy already there. See `src/lib/sync.ts` and `src/lib/settings-sync.ts`.
+Sync is off on each browser until you turn it on. While it is off, nothing is written to `browser.storage.sync`. Turning it on copies the current settings through your own browser account (Chrome sync or Firefox sync). A later save of that whole settings object wins. Word marks copy only after you turn that on too: compact chunks under the 8 KB item limit, merged by word (later stamp wins; "still learning" wins on a tie). If they do not fit in the 100 KB total, they stay in `storage.local` and settings still copy. Turning sync off stops further writes and leaves the copy already there. See `src/lib/sync.ts`, `src/lib/settings-sync.ts`, and `src/lib/progress-sync.ts`.
 
 The text of a page, its address, and the sentence a word appeared in are not stored. The content script uses the text in the tab and does not write it (`src/entrypoints/content/index.ts`). A host name is stored only when you turn wordtide off for that site.
 
@@ -62,7 +64,7 @@ Export writes a JSON file you choose to save. Import reads a file you choose. Th
 
 Marks on the welcome-page demo stay on that page and are not written to storage. The language and level you pick there are saved, because those are your settings (`src/entrypoints/welcome/main.ts`).
 
-The background script opens the welcome page on a fresh install, applies settings that arrive through browser sync, and turns wordtide on or off from the keyboard shortcut (`src/entrypoints/background.ts`).
+The background script opens the welcome page on a fresh install, applies settings and word marks that arrive through browser sync, and turns wordtide on or off from the keyboard shortcut (`src/entrypoints/background.ts`).
 
 The Firefox manifest declares `data_collection_permissions: { required: ['none'] }` in `wxt.config.ts`.
 
