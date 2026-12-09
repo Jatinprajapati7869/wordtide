@@ -70,11 +70,13 @@ await mark(1, 'learning');
 await mark(1, 'learning');
 
 const popup = await context.newPage();
-await popup.setViewportSize({ width: 300, height: 420 });
+await popup.setViewportSize({ width: 300, height: 700 });
 await popup.goto(`${origin}/popup.html`);
 await popup.waitForFunction(() => document.getElementById('known')?.textContent !== '0');
 await popup.selectOption('#level', '2');
 await popup.waitForTimeout(300);
+// Cut the picture to the popup's own height, so the store image has no empty strip under it.
+await popup.setViewportSize({ width: 300, height: await popup.evaluate(() => Math.ceil(document.body.getBoundingClientRect().height)) });
 shots.popup = await popup.screenshot();
 
 const options = await context.newPage();
@@ -95,6 +97,8 @@ await popup.selectOption('#pack', 'en-ja');
 await page.waitForFunction(() => document.querySelector('.wordtide-word')?.lang === 'ja', null, { timeout: 5000 });
 await popup.check('#furigana');
 await page.waitForFunction(() => document.querySelector('.wordtide-word ruby rt'), null, { timeout: 5000 });
+// The card fades in, and a tab in the background does not run animations, so bring the article forward first.
+await page.bringToFront();
 await word(1).click();
 await page.waitForSelector('wordtide-card .reading', { state: 'visible' });
 await page.waitForTimeout(300);
