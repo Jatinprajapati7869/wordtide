@@ -75,6 +75,7 @@ describe('packLabel()', () => {
     expect(packLabel('en-fr')).toBe('English → French');
     expect(packLabel('en-ja')).toBe('English → Japanese');
     expect(packLabel('en-de')).toBe('English → German');
+    expect(packLabel('en-it')).toBe('English → Italian');
   });
 });
 
@@ -99,6 +100,12 @@ describe('English catalog', () => {
     }
   });
 
+  it('keeps the store name and summary inside the store limits', () => {
+    expect(catalog.extName?.message.length).toBeLessThanOrEqual(50);
+    expect(catalog.extStoreName?.message.length).toBeLessThanOrEqual(75);
+    expect(catalog.extDescription?.message.length).toBeLessThanOrEqual(132);
+  });
+
   it('covers every t(), data-i18n and __MSG_ key used in source', () => {
     const used = usedKeys('.');
     for (const id of PACK_IDS) used.add(`pack_${id.replaceAll('-', '_')}`);
@@ -110,6 +117,7 @@ describe('English catalog', () => {
     const config = readFileSync('wxt.config.ts', 'utf8');
     expect(config).toMatch(/default_locale:\s*['"]en['"]/);
     expect(config).toContain('__MSG_extName__');
+    expect(config).toContain('__MSG_extStoreName__');
     expect(config).toContain('__MSG_extDescription__');
     expect(config).toContain('__MSG_cmdToggle__');
 

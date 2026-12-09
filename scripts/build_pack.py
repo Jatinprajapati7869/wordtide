@@ -35,15 +35,19 @@ STOP = {"will", "even", "well", "may", "might", "can", "must", "shall", "like", 
 PROFANITY = {"fucked", "fuck", "shit", "bitch", "damn", "bloody", "ass", "bastard", "dick", "cock", "pussy", "whore", "slut", "crap", "hell", "piss", "screwed"}
 
 
-def round_trips(back, target, word):
-    """The Spanish word must translate back to the English word as a first sense."""
+def round_trips(back, target, word, unlisted_ok=False):
+    """The Spanish word must translate back to the English word as a first sense.
+    `unlisted_ok` accepts a word the reverse dictionary has no entry of its own for."""
     rows = back.execute(
         "SELECT trans_list FROM translation WHERE written_rep = ? AND is_good = 1", (target,)
     ).fetchall()
+    if unlisted_ok and not rows:
+        return True
     return any(r[0].split(" | ")[0].strip() == word for r in rows)
 
 
-def best_translation(db, back, spanish_rank, word):
+def best_translation(db, back, spanish_rank, word, target_re=TARGET, max_rank=MAX_ES_RANK, banned=(), unlisted_ok=False):
+    """`target_re`, `max_rank` and `banned` let another language reuse this selection (see build_pack_it.py)."""
     if word in STOP or word in PROFANITY or word.endswith("ing"):
         return None
     rows = db.execute(
@@ -80,9 +84,9 @@ def best_translation(db, back, spanish_rank, word):
     candidates = [
         t for t, v in votes.items()
         if v >= SYNONYM_SHARE * best
-        and TARGET.match(t) and t != word
-        and spanish_rank.get(t, MAX_ES_RANK) < MAX_ES_RANK
-        and round_trips(back, t, word)
+        and target_re.match(t) and t != word and t not in banned
+        and spanish_rank.get(t, max_rank) < max_rank
+        and round_trips(back, t, word, unlisted_ok)
     ]
     if not candidates:
         return None

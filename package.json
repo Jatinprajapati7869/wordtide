@@ -9,18 +9,21 @@
     "dev": "wxt",
     "dev:firefox": "wxt -b firefox",
     "build": "wxt zip && wxt zip -b firefox",
+    "zip:edge": "wxt zip -b edge",
     "typecheck": "wxt prepare && tsc --noEmit",
     "test": "vitest run",
     "postinstall": "wxt prepare",
     "verify": "npm run build && node scripts/screenshot.mjs",
     "verify:firefox": "npm run build && node scripts/screenshot.mjs --firefox",
     "record-demo": "npm run build && node scripts/record-demo.mjs",
+    "store-assets": "npm run build && node scripts/store-assets.mjs",
     "bench": "npm run build && node scripts/bench.mjs",
     "build:pack": "python3 scripts/build_pack.py",
     "build:pack:fr": "python3 scripts/build_pack_fr.py",
     "build:icons": "node scripts/render_icons.mjs",
     "build:pack:ja": "python3 scripts/build_pack_ja.py",
-    "build:pack:de": "python3 scripts/build_pack_de.py"
+    "build:pack:de": "python3 scripts/build_pack_de.py",
+    "build:pack:it": "python3 scripts/build_pack_it.py"
   },
   "devDependencies": {
     "jsdom": "^31.0.1",

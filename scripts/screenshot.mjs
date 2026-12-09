@@ -62,6 +62,7 @@ await context.addInitScript(() => {
     { lang: 'ja-JP', name: 'Japanese', voiceURI: 'ja-JP', default: false, localService: true },
     { lang: 'de-DE', name: 'German', voiceURI: 'de-DE', default: false, localService: true },
     { lang: 'fr-FR', name: 'French', voiceURI: 'fr-FR', default: false, localService: true },
+    { lang: 'it-IT', name: 'Italian', voiceURI: 'it-IT', default: false, localService: true },
   ];
   const patch = () => {
     try {
@@ -74,8 +75,8 @@ await context.addInitScript(() => {
 });
 const probe = await context.newPage();
 await probe.goto('chrome://extensions');
-await probe.waitForFunction(async () => (await chrome.management.getAll()).some((e) => e.name === 'wordtide'), null, { timeout: 10_000 });
-const id = await probe.evaluate(async () => (await chrome.management.getAll()).find((e) => e.name === 'wordtide')?.id);
+await probe.waitForFunction(async () => (await chrome.management.getAll()).some((e) => e.name.startsWith('wordtide')), null, { timeout: 10_000 });
+const id = await probe.evaluate(async () => (await chrome.management.getAll()).find((e) => e.name.startsWith('wordtide'))?.id);
 await probe.close();
 if (!id) throw new Error('could not find the wordtide extension id');
 const origin = `chrome-extension://${id}`;
@@ -284,6 +285,18 @@ await ext.screenshot({ path: join(outDir, 'popup-french.png') });
 await page.getByText('Sample article for testing wordtide').click();
 await page.locator('wordtide-card .card').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('French card stayed open'));
 await page.screenshot({ path: join(outDir, 'article-french.png') });
+
+// Italian: the bare dictionary word, like French. No reading and no Spanish variety.
+await ext.selectOption('#pack', 'en-it');
+await page.waitForFunction(() => document.querySelector('.wordtide-word')?.lang === 'it', null, { timeout: 5000 }).catch(() => fail('page did not switch to Italian'));
+const it = await page.$$eval('.wordtide-word', (els) => els.map((el) => `${el.dataset.original}→${el.textContent}`));
+console.log(`italian swapped ${it.length}: ${it.join(', ')}`);
+if (it.length < 3) fail('expected at least 3 Italian swaps');
+await ext.locator('#furigana-row').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('furigana switch still shown for Italian'));
+await ext.locator('#variantRow').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('Spanish variety still shown for Italian'));
+await ext.setViewportSize({ width: 300, height: 460 });
+await ext.screenshot({ path: join(outDir, 'popup-italian.png') });
+await page.screenshot({ path: join(outDir, 'article-italian.png') });
 
 await ext.selectOption('#pack', 'en-es');
 await page.waitForFunction(() => document.querySelector('.wordtide-word')?.lang === 'es', null, { timeout: 5000 }).catch(() => fail('page did not switch back to Spanish'));
@@ -509,6 +522,12 @@ else {
   console.log(`welcome demo French: ${frDemo.join(', ')}`);
   if (frDemo.length < 3) fail('welcome demo has too few French swaps');
   await welcome.screenshot({ path: join(outDir, 'welcome-french.png') });
+  await welcome.selectOption('#pack', 'en-it');
+  await welcome.waitForFunction(() => document.querySelector('#demo .wordtide-word')?.lang === 'it');
+  const itDemo = await demoWords();
+  console.log(`welcome demo Italian: ${itDemo.join(', ')}`);
+  if (itDemo.length < 3) fail('welcome demo has too few Italian swaps');
+  await welcome.screenshot({ path: join(outDir, 'welcome-italian.png') });
   await welcome.selectOption('#pack', 'en-ja');
   await welcome.waitForFunction(() => document.querySelector('#demo .wordtide-word')?.lang === 'ja');
   await welcome.locator('#demo .wordtide-word').first().click();

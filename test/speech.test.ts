@@ -6,6 +6,7 @@ const mx = { lang: 'es-MX', name: 'Spanish Mexico' };
 const ja = { lang: 'ja-JP', name: 'Japanese' };
 const de = { lang: 'de-DE', name: 'German' };
 const fr = { lang: 'fr-FR', name: 'French' };
+const itVoice = { lang: 'it-IT', name: 'Italian' };
 const en = { lang: 'en-US', name: 'English' };
 
 describe('pickSpeech', () => {
@@ -14,10 +15,11 @@ describe('pickSpeech', () => {
     expect(plan).toEqual({ text: 'casa', lang: 'es', voice: es });
   });
 
-  it('picks a Japanese, German or French voice for that pack', () => {
+  it('picks a Japanese, German, French or Italian voice for that pack', () => {
     expect(pickSpeech({ text: '時間', lang: 'ja', reading: 'じかん' }, [es, ja, de, fr])?.voice).toBe(ja);
     expect(pickSpeech({ text: 'Haus', lang: 'de' }, [es, ja, de, fr])).toEqual({ text: 'Haus', lang: 'de', voice: de });
     expect(pickSpeech({ text: 'maison', lang: 'fr' }, [es, ja, de, fr])).toEqual({ text: 'maison', lang: 'fr', voice: fr });
+    expect(pickSpeech({ text: 'casa', lang: 'it' }, [es, ja, de, fr, itVoice])).toEqual({ text: 'casa', lang: 'it', voice: itVoice });
   });
 
   it('speaks the kana reading for Japanese when the word has one', () => {

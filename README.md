@@ -14,7 +14,7 @@ Swap a few words on the pages you already read into the language you're learning
 </p>
 
 > **Test version.** This is a one-week experiment to find out whether people keep it switched on.
-> It ships English → Spanish, English → French, English → Japanese and English → German, the word lists have rough edges, and nothing is on a store yet.
+> It ships English → Spanish, English → French, English → Japanese, English → German and English → Italian, the word lists have rough edges, and nothing is on a store yet.
 
 ## What it does
 
@@ -37,7 +37,7 @@ Manage Extension Shortcuts.
 
 ## How the levels work
 
-The Spanish list has about 3,800 words, grouped into six levels by how common they are in English. The French and German lists each have 4,000 nouns and adjectives in those same bands. The Japanese list has about 1,900 of the Spanish list's words, grouped the same way, in the same proportions. The examples are for Spanish:
+The Spanish list has about 3,800 words, grouped into six levels by how common they are in English. The French, German and Italian lists each have 4,000 nouns and adjectives in those same bands. The Japanese list has about 1,900 of the Spanish list's words, grouped the same way, in the same proportions. The examples are for Spanish:
 
 | Level | Words | Examples |
 | --- | --- | --- |
@@ -66,6 +66,7 @@ Needs Node 22, the version CI uses. Node 20 or newer works.
 ```sh
 npm install
 npm run build        # writes output/wordtide-<version>-chrome.zip and -firefox.zip
+npm run zip:edge     # writes output/wordtide-<version>-edge.zip
 ```
 
 Prefer a prebuilt zip? Download it from [Releases](https://github.com/Jatinprajapati7869/wordtide/releases/latest) and load it the same way (unzip it first for Chrome).
@@ -92,7 +93,7 @@ is built by `scripts/build_pack.py` from [FrequencyWords](https://github.com/her
 (OpenSubtitles frequencies, English and Spanish) and [WikDict](https://www.wikdict.com/) (Wiktionary translations).
 The French list is built by `scripts/build_pack_fr.py` from the same projects (English and French
 frequencies, and WikDict en-fr / fr-en). The German list is built by `scripts/build_pack_de.py` from the same FrequencyWords project (English and German)
-and WikDict (English to German). The Japanese list is built by `scripts/build_pack_ja.py` from [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project)
+and WikDict (English to German). The Italian list is built by `scripts/build_pack_it.py` from the same projects (English and Italian frequencies, and WikDict en-it / it-en). The Japanese list is built by `scripts/build_pack_ja.py` from [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project)
 (© the Electronic Dictionary Research and Development Group, CC BY-SA 4.0).
 See `NOTICE` for attribution and what was changed. To rebuild them:
 
@@ -117,11 +118,17 @@ curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/cont
 curl -LO https://download.wikdict.com/dictionaries/sqlite/2/en-de.sqlite3
 curl -LO https://download.wikdict.com/dictionaries/sqlite/2/de-en.sqlite3
 npm run build:pack:de -- en_50k.txt en-de.sqlite3 de-en.sqlite3 de_50k.txt
+
+# Italian
+curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/it/it_50k.txt
+curl -LO https://download.wikdict.com/dictionaries/sqlite/2/en-it.sqlite3
+curl -LO https://download.wikdict.com/dictionaries/sqlite/2/it-en.sqlite3
+npm run build:pack:it -- en_50k.txt en-it.sqlite3 it-en.sqlite3 it_50k.txt
 ```
 
 ## Store listing
 
-Text for the Chrome Web Store and Firefox Add-ons, including each permission and the privacy statement, is in [docs/store-listing.md](docs/store-listing.md).
+Listing text, permission justifications, the privacy statement and a submission checklist for the Chrome Web Store, Firefox Add-ons and Edge Add-ons are in [docs/store-listing.md](docs/store-listing.md). `npm run store-assets` rebuilds the store screenshots and promo images in `docs/store-assets/`.
 
 ## Roadmap
 
@@ -138,6 +145,7 @@ Bug reports, bad-swap reports and language packs are welcome. See [CONTRIBUTING.
 - One meaning per word. Words with several common meanings ("staff", "feel", "nut") are left out, but a few that remain can still be off for the sentence.
 - Latin America is one choice. Words that split further inside it (cake, apartment, banana, and others) stay as the list has them. A few of the Latin America words are the widespread one, not every country's.
 - French, like Spanish, shows the dictionary word only. Articles and gender agreement are left for later.
+- Italian is the same: the bare dictionary word, with no article. An adjective is its masculine singular form ("piccolo"), so it will not agree with the noun it sits next to. The Italian dictionary data is thinner than the others, so the list has had a lighter automatic check and a longer hand-reviewed set of drops (`scripts/en-it-overrides.json`). No native speaker has reviewed it yet.
 - Japanese is nouns and adjectives only, and some picks are the formal word rather than the everyday one. The card always shows the kana reading. Furigana above the word stays off until you turn it on in the popup.
 - German nouns are shown without their article, so the gender is not on the page ("Haus", not "das Haus"). Compounds stay one word ("Handschuh"). Verbs, including separable verbs, are left out.
 - Regular Spanish noun plurals swap ("houses" becomes "casas"). Irregular plurals, verbs, and the other languages stay exact: "children" does not swap.
