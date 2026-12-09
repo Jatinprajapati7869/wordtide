@@ -8,6 +8,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Store submission kit for Chrome, Firefox and Edge: five 1280×800 store screenshots, a 440×280 promo tile and a 300×300 logo in `docs/store-assets/` (rebuilt with `npm run store-assets`), per-store listing text, permission justifications and a submission checklist in `docs/store-listing.md`, and `npm run zip:edge` for the Edge package.
 - A Furigana switch on the settings page, in the Reading section. Like the popup's switch, it only shows when Japanese is chosen.
 
 ### Fixed
@@ -16,6 +17,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The store name and summary say what wordtide does. Chrome and Edge show "wordtide: learn Spanish, Japanese, French and German while you browse"; Firefox keeps "wordtide". The summary now starts with "Free, offline, no account."
 - New extension icon: a green rounded square with an open cream book and a teal wave. The 16, 32, 48 and 128 px icons and the README logo use it.
 
 ## [0.1.1] - 2026-12-08

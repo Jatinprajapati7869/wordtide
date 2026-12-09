@@ -56,7 +56,7 @@ const context = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir()
 
 const probe = await context.newPage();
 await probe.goto('chrome://extensions');
-const id = await probe.evaluate(async () => (await chrome.management.getAll()).find((e) => e.name === 'wordtide')?.id);
+const id = await probe.evaluate(async () => (await chrome.management.getAll()).find((e) => e.name.startsWith('wordtide'))?.id);
 if (!id) {
   console.error('wordtide did not load in Chromium');
   process.exit(1);

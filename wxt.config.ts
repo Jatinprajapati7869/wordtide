@@ -4,8 +4,11 @@ export default defineConfig({
   srcDir: 'src',
   outDir: 'output',
   manifestVersion: 3,
+  // The store screenshots are not source; keep them out of the zip that Firefox reviewers read.
+  zip: { excludeSources: ['docs/store-assets/**'] },
   manifest: ({ browser }) => ({
-    name: '__MSG_extName__',
+    // Chrome and Edge take the store name from the manifest, so it says what the extension does. Firefox's name field is 50 characters.
+    name: browser === 'firefox' ? '__MSG_extName__' : '__MSG_extStoreName__',
     description: '__MSG_extDescription__',
     default_locale: 'en',
     icons: { 16: 'icons/16.png', 32: 'icons/32.png', 48: 'icons/48.png', 128: 'icons/128.png' },

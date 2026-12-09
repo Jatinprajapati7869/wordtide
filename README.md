@@ -65,6 +65,7 @@ Needs Node 22, the version CI uses. Node 20 or newer works.
 ```sh
 npm install
 npm run build        # writes output/wordtide-<version>-chrome.zip and -firefox.zip
+npm run zip:edge     # writes output/wordtide-<version>-edge.zip
 ```
 
 Prefer a prebuilt zip? Download it from [Releases](https://github.com/Jatinprajapati7869/wordtide/releases/latest) and load it the same way (unzip it first for Chrome).
@@ -120,7 +121,7 @@ npm run build:pack:de -- en_50k.txt en-de.sqlite3 de-en.sqlite3 de_50k.txt
 
 ## Store listing
 
-Text for the Chrome Web Store and Firefox Add-ons, including each permission and the privacy statement, is in [docs/store-listing.md](docs/store-listing.md).
+Listing text, permission justifications, the privacy statement and a submission checklist for the Chrome Web Store, Firefox Add-ons and Edge Add-ons are in [docs/store-listing.md](docs/store-listing.md). `npm run store-assets` rebuilds the store screenshots and promo images in `docs/store-assets/`.
 
 ## Roadmap
 
