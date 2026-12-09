@@ -12,10 +12,13 @@ import {
   progressMetaKey,
   readRemotePack,
   readSyncLimits,
+  reviewLocalKey,
   visibleProgress,
+  visibleReview,
   type MarkRecord,
   type MarkState,
 } from './sync';
+import { readSchedule, sameReview, type ReviewMap, type Schedule } from './review';
 import type { Progress, WordState } from './swap';
 
 const MARKS_FLAG = 'syncMarksEnabled';
@@ -75,13 +78,27 @@ async function localProgress(pack: PackId): Promise<Progress> {
   return (stored[key] as Progress | undefined) ?? {};
 }
 
-function recordsFromLocal(progress: Progress, meta: StoredMeta, now: number): MarkRecord[] {
+async function localReview(pack: PackId): Promise<ReviewMap> {
+  const key = reviewLocalKey(pack);
+  const stored = await browser.storage.local.get(key);
+  const raw = stored[key];
+  if (typeof raw !== 'object' || raw === null) return {};
+  const review: Record<string, Schedule> = {};
+  for (const [word, value] of Object.entries(raw)) {
+    const schedule = readSchedule(value);
+    if (schedule) review[word] = schedule;
+  }
+  return review;
+}
+
+function recordsFromLocal(progress: Progress, meta: StoredMeta, review: ReviewMap, now: number): MarkRecord[] {
   const records: MarkRecord[] = [];
   const seen = new Set<string>();
   for (const [word, state] of Object.entries(progress)) {
     seen.add(word);
     const prev = meta.words[word];
-    records.push({ word, state, at: prev && prev.state === state ? prev.at : now });
+    const schedule = state === 'learning' ? review[word] : undefined;
+    records.push({ word, state, at: prev && prev.state === state ? prev.at : now, ...(schedule ? { review: schedule } : {}) });
   }
   for (const [word, rec] of Object.entries(meta.words)) {
     if (seen.has(word) || rec.state !== 'cleared') continue;
@@ -129,7 +146,8 @@ async function applyChangeToMeta(pack: PackId, change: Extract<MarkChange, { kin
   await browser.storage.local.set({ [progressMetaKey(pack)]: meta });
 }
 
-async function stampLocalMarks(now: number): Promise<void> {
+/** `again` names words whose review schedule changed without their mark changing, so they get a new stamp too. */
+async function stampLocalMarks(now: number, again: Partial<Record<PackId, string[]>> = {}): Promise<void> {
   const writes: Record<string, StoredMeta> = {};
   for (const pack of PACK_IDS) {
     const progress = await localProgress(pack);
@@ -137,7 +155,7 @@ async function stampLocalMarks(now: number): Promise<void> {
     const words: StoredMeta['words'] = { ...meta.words };
     for (const [word, state] of Object.entries(progress)) {
       const prev = words[word];
-      if (!prev || prev.state !== state) words[word] = { state, at: now };
+      if (!prev || prev.state !== state || again[pack]?.includes(word)) words[word] = { state, at: now };
     }
     writes[progressMetaKey(pack)] = { resetAt: meta.resetAt, words };
   }
@@ -161,11 +179,14 @@ async function writeAllProgress(now = Date.now()): Promise<boolean> {
     if (remote === null) continue;
     const progress = await localProgress(pack);
     const meta = await getMeta(pack);
+    const review = await localReview(pack);
     const resetAt = Math.max(meta.resetAt, remote.resetAt);
-    const merged = mergeMarks(recordsFromLocal(progress, meta, now), remote.records, resetAt);
+    const merged = mergeMarks(recordsFromLocal(progress, meta, review, now), remote.records, resetAt);
     const visible = visibleProgress(merged);
     const nextMeta = metaFromRecords(merged, resetAt);
     if (!sameProgress(visible, progress)) localWrites[progressLocalKey(pack)] = visible;
+    const nextReview = visibleReview(merged);
+    if (!sameReview(nextReview, review)) localWrites[reviewLocalKey(pack)] = nextReview;
     if (!sameMeta(nextMeta, meta)) localWrites[progressMetaKey(pack)] = nextMeta;
 
     if (merged.length === 0 && resetAt === 0) {
@@ -271,9 +292,9 @@ export async function replaceAllPackMarks(progress: Partial<Record<PackId, Progr
  * After a merge import, stamp added or changed marks so they copy, without dropping marks this
  * browser already had. Local progress is already saved. Caller must already be in the write queue.
  */
-export async function mergeAllPackMarks(now = Date.now()): Promise<boolean> {
+export async function mergeAllPackMarks(now = Date.now(), again: Partial<Record<PackId, string[]>> = {}): Promise<boolean> {
   if (!(await marksSyncOn())) return false;
-  await stampLocalMarks(now);
+  await stampLocalMarks(now, again);
   return writeAllProgress(now);
 }
 

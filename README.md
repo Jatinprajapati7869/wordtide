@@ -24,7 +24,8 @@ Japanese it is "My **父親** told a story...", and the card shows the reading (
 
 - Hover a swapped word to see the English.
 - Click it, or press Enter or Space when it is focused, to see the word, its kana reading for Japanese, and the English. A speaker button reads the word aloud when your browser has a voice for that language. Mark it **I know it** (it stops swapping, on every site) or **Still learning** (it keeps showing, in amber). Escape closes the card.
-- Everything runs in your browser. No API key and no wordtide account. The extension makes no network calls of its own. Settings and word marks stay in this browser (`storage.local`) unless you turn on sync, which copies them through your browser's own account. Word marks have their own switch, off until you turn it on. The settings page can export them as a file, import that file (which replaces what is here), or add a file's word marks to the ones you already have.
+- Words you mark **Still learning** come back for review. The popup's **Review N due** button opens one word at a time: you see the word, say the English to yourself, tap **Show answer**, then choose **Got it** or **Again**. A word you get right waits 1, 2, 4, 8 and then 16 days before it is due again, and **Again** sends it back to a one-day wait. After six right answers in a row it is marked known, the same as clicking **I know it**. Each sitting shows at most 20 words.
+- Everything runs in your browser. No API key and no wordtide account. The extension makes no network calls of its own. Settings and word marks stay in this browser (`storage.local`) unless you turn on sync, which copies them through your browser's own account. Word marks, and when each learning word is next due for review, have their own switch, off until you turn it on. The settings page can export them as a file, import that file (which replaces what is here), or add a file's word marks to the ones you already have.
 
 The popup has a language picker, an on/off switch, a per-site switch (turning it off on www.example.com turns it off on example.com too), your level (kept separately for each language), how many words to swap
 per page, how many words you know and are learning, how many you saw and marked known today and this week, and, for Japanese, a switch for furigana. For Spanish it also lets you choose Spain or Latin America. A few everyday words
@@ -126,8 +127,7 @@ Text for the Chrome Web Store and Firefox Add-ons, including each permission and
 
 1. Better grammar fit: plurals, word forms, and articles that match the Spanish noun's gender.
 2. Levels aligned with CEFR, and with JLPT for Japanese.
-3. A review list of the words you're learning.
-4. More languages, chosen by whoever turns up to help. See [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-language-pack).
+3. More languages, chosen by whoever turns up to help. See [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-language-pack).
 
 ## Contributing
 

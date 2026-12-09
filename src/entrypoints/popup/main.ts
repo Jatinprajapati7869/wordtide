@@ -4,7 +4,8 @@ import { applyDocumentI18n, packLabel, t } from '@/lib/i18n';
 import { hasReadings, isSpanishVariant, PACKS, type Level, type PackId } from '@/lib/pack';
 import { PACK_IDS } from '@/lib/pack-ids';
 import { isSiteDisabled, siteToDisable, sitesWith, sitesWithout } from '@/lib/sites';
-import { getProgress, getSettings, setSettings, updateSettings } from '@/lib/store';
+import { reviewCards } from '@/entrypoints/review/cards';
+import { getProgress, getReview, getSettings, setSettings, updateSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
 
 applyDocumentI18n();
@@ -19,13 +20,14 @@ const level = $<HTMLSelectElement>('level');
 const density = $<HTMLSelectElement>('density');
 const furigana = $<HTMLInputElement>('furigana');
 const furiganaRow = $<HTMLLabelElement>('furigana-row');
+const reviewButton = $<HTMLButtonElement>('review');
 
 const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
 const host = tab?.url?.startsWith('http') ? new URL(tab.url).hostname : null;
 
 async function show() {
   const settings = await getSettings();
-  const [marks, activity] = await Promise.all([getProgress(settings.pack), getActivity(settings.pack)]);
+  const [marks, activity, review] = await Promise.all([getProgress(settings.pack), getActivity(settings.pack), getReview(settings.pack)]);
   const progress = Object.values(marks);
   const summary = summarizeActivity(activity);
   pack.value = settings.pack;
@@ -39,6 +41,9 @@ async function show() {
   density.value = settings.density;
   furigana.checked = settings.furigana;
   furiganaRow.hidden = !hasReadings(PACKS[settings.pack]);
+  const due = reviewCards(PACKS[settings.pack], marks, review, settings.variant, Date.now()).length;
+  reviewButton.disabled = due === 0;
+  reviewButton.textContent = due === 0 ? t('popupReviewNone') : t('popupReviewDue', String(due));
   $('known').textContent = String(progress.filter((s) => s === 'known').length);
   $('learning').textContent = String(progress.filter((s) => s === 'learning').length);
   $('today-seen').textContent = String(summary.todaySeen);
@@ -70,6 +75,11 @@ siteOff.onchange = async () => {
 browser.storage.onChanged.addListener((_changes, area) => {
   if (area === 'local') void show();
 });
+
+reviewButton.onclick = async () => {
+  await browser.tabs.create({ url: browser.runtime.getURL('/review.html') });
+  window.close();
+};
 
 $<HTMLAnchorElement>('settings').onclick = async (event) => {
   event.preventDefault();

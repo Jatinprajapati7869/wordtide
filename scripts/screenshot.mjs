@@ -399,6 +399,35 @@ await options.waitForFunction(() => document.getElementById('learning').textCont
 await options.screenshot({ path: join(outDir, 'options-imported.png') });
 console.log('import replaced the word marks');
 
+// Review list: the popup counts due words, and the review page walks through them with the keyboard-reachable buttons.
+await ext.reload();
+await ext.waitForFunction(() => document.getElementById('review')?.textContent === 'Review 1 due', null, { timeout: 5000 }).catch(() => fail('popup did not offer "Review 1 due"'));
+await ext.screenshot({ path: join(outDir, 'popup-review.png') });
+const review = await context.newPage();
+await review.setViewportSize({ width: 900, height: 520 });
+await review.goto(`${origin}/review.html`);
+await review.waitForSelector('#review .target');
+const reviewLang = await review.locator('#review .target').getAttribute('lang');
+if (reviewLang !== 'es') fail(`review word lang was "${reviewLang}", not es`);
+if (await review.locator('#review .answer').isVisible()) fail('review showed the English before "Show answer"');
+await review.screenshot({ path: join(outDir, 'review-front.png') });
+await review.locator('#review button', { hasText: 'Show answer' }).click();
+if ((await review.locator('#review .answer').textContent()) !== 'dog') fail('review answer was not "dog"');
+const focusedGrade = await review.evaluate(() => document.activeElement?.textContent);
+if (focusedGrade !== 'Got it') fail(`focus after "Show answer" was "${focusedGrade}", not "Got it"`);
+await review.screenshot({ path: join(outDir, 'review.png') });
+await review.emulateMedia({ colorScheme: 'dark' });
+await review.screenshot({ path: join(outDir, 'review-dark.png') });
+await review.emulateMedia({ colorScheme: 'light' });
+await review.keyboard.press('Enter');
+await review.waitForSelector('#review .summary');
+const scheduled = await ext.evaluate(async () => (await chrome.storage.local.get('review:en-es'))['review:en-es']);
+if (scheduled?.dog?.box !== 1 || !(scheduled.dog.due > Date.now())) fail(`review did not schedule "dog": ${JSON.stringify(scheduled)}`);
+await ext.reload();
+await ext.waitForFunction(() => document.getElementById('review')?.disabled === true, null, { timeout: 5000 }).catch(() => fail('popup review button stayed on after the only word was reviewed'));
+await review.close();
+console.log('review list: popup count, reveal, "Got it" with the keyboard, schedule saved');
+
 // One search filters both lists. A miss shows "No matches"; a hit leaves the take-back button.
 const query = options.locator('#word-query');
 const labelled = await query.evaluate((input) => input.labels?.[0]?.textContent === 'Search your words');

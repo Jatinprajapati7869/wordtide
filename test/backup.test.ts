@@ -53,3 +53,30 @@ describe('backup file', () => {
     });
   });
 });
+
+describe('review schedules in a backup file', () => {
+  const review = { 'en-es': { dog: { box: 2, due: 1_800_000_000_000 } } };
+
+  it('reads back what was exported', () => {
+    const backup = createBackup(settings, progress, new Date('2026-11-30T10:00:00Z'), review);
+    expect(backup.review).toEqual(review);
+    expect(parseBackup(JSON.stringify(backup))).toEqual(backup);
+  });
+
+  it('has no review field when nothing is scheduled, as in a file from before the review list', () => {
+    expect('review' in createBackup(settings, progress, new Date(), { 'en-es': {} })).toBe(false);
+    expect('review' in parseBackup(JSON.stringify({ app: 'wordtide', version: 1, settings, progress }))).toBe(false);
+  });
+
+  it('keeps only schedules that are well formed and belong to a word the file marks as learning', () => {
+    const messy = {
+      app: 'wordtide',
+      version: 1,
+      settings,
+      progress,
+      review: { 'en-es': { dog: { box: 2, due: 5 }, house: { box: 1, due: 5 }, car: { box: 1, due: 5 }, time: { box: 9, due: 5 } }, 'en-xx': { dog: { box: 1, due: 1 } }, 'en-ja': 'no' },
+    };
+    expect(parseBackup(JSON.stringify(messy)).review).toEqual({ 'en-es': { dog: { box: 2, due: 5 } } });
+  });
+});
+

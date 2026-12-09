@@ -18,8 +18,9 @@ vi.mock('wxt/browser', () => ({
   },
 }));
 
-const { getSettings, setSettings, updateSettings, markWord, getProgress, clearWord, resetProgress, exportBackup, importBackup, changesAffectPage } = await import('../src/lib/store');
+const { getSettings, setSettings, updateSettings, markWord, reviewWord, getReview, getProgress, clearWord, resetProgress, exportBackup, importBackup, changesAffectPage } = await import('../src/lib/store');
 const { parseBackup } = await import('../src/lib/backup');
+const { PACKS } = await import('../src/lib/pack');
 
 beforeEach(() => {
   data.clear();
@@ -151,5 +152,127 @@ describe('telling an open page to swap again', () => {
     expect(changesAffectPage({ 'progress:en-es': { newValue: { house: 'known' } } }, 'en-es', { house: 'known' })).toBe(false);
     expect(changesAffectPage({ 'progress:en-ja': { newValue: { book: 'known' } } }, 'en-es', {})).toBe(false);
     expect(changesAffectPage({ 'activity:en-es': { newValue: { days: {} } } }, 'en-es', {})).toBe(false);
+  });
+});
+
+describe('reviewing words', () => {
+  const DAY = 24 * 60 * 60 * 1000;
+
+  it('schedules a learning word on "Got it" and sends it back to box 1 on "Again"', async () => {
+    await markWord('dog', 'learning');
+    expect(await reviewWord('en-es', 'dog', true, 1_000)).toBe('schedule');
+    expect(await getReview('en-es')).toEqual({ dog: { box: 1, due: 1_000 + DAY } });
+    await reviewWord('en-es', 'dog', true, 2_000);
+    expect((await getReview('en-es')).dog).toEqual({ box: 2, due: 2_000 + 2 * DAY });
+    await reviewWord('en-es', 'dog', false, 3_000);
+    expect((await getReview('en-es')).dog).toEqual({ box: 1, due: 3_000 + DAY });
+    expect(await getProgress('en-es')).toEqual({ dog: 'learning' });
+  });
+
+  it('marks the word known after six passes, drops its schedule, and counts it as known today', async () => {
+    await markWord('dog', 'learning');
+    for (let pass = 1; pass <= 5; pass++) expect(await reviewWord('en-es', 'dog', true, pass)).toBe('schedule');
+    expect(await reviewWord('en-es', 'dog', true, 6)).toBe('graduate');
+    expect(await getProgress('en-es')).toEqual({ dog: 'known' });
+    expect(await getReview('en-es')).toEqual({});
+    expect(data.get('activity:en-es')).toBeDefined();
+  });
+
+  it('lets graduated words raise the level like "I know it" does', async () => {
+    await setSettings({ level: 1 });
+    const level1 = [...PACKS['en-es'].entries.values()].filter((entry) => entry.level === 1).slice(0, 10).map((entry) => entry.source);
+    for (const word of level1) await markWord(word, 'learning');
+    for (const word of level1) {
+      for (let pass = 1; pass <= 6; pass++) await reviewWord('en-es', word, true, pass);
+    }
+    expect((await getSettings()).level).toBe(2);
+  });
+
+  it('ignores a review of a word that is not marked as learning', async () => {
+    await markWord('house', 'known');
+    expect(await reviewWord('en-es', 'house', true, 1)).toBeUndefined();
+    expect(await reviewWord('en-es', 'nothing', false, 1)).toBeUndefined();
+    expect(await getReview('en-es')).toEqual({});
+  });
+
+  it('keeps the schedule when a word is marked learning again, and drops it when known or taken back', async () => {
+    await markWord('dog', 'learning');
+    await reviewWord('en-es', 'dog', true, 1_000);
+    await markWord('dog', 'learning');
+    expect(await getReview('en-es')).toEqual({ dog: { box: 1, due: 1_000 + DAY } });
+    await markWord('dog', 'known');
+    expect(await getReview('en-es')).toEqual({});
+    await markWord('car', 'learning');
+    await reviewWord('en-es', 'car', true, 1_000);
+    await clearWord('en-es', 'car');
+    expect(await getReview('en-es')).toEqual({});
+  });
+
+  it('forgets every schedule of one language on reset, and leaves the others', async () => {
+    await markWord('dog', 'learning');
+    await reviewWord('en-es', 'dog', true, 1_000);
+    await markWord('book', 'learning').then(() => setSettings({ pack: 'en-ja' }));
+    await markWord('book', 'learning');
+    await reviewWord('en-ja', 'book', true, 1_000);
+    await resetProgress('en-ja');
+    expect(await getReview('en-ja')).toEqual({});
+    expect(Object.keys(await getReview('en-es'))).toEqual(['dog']);
+  });
+
+  it('ignores a stored schedule it cannot read', async () => {
+    data.set('review:en-es', { dog: { box: 99, due: 1 }, cat: { box: 2, due: 5 }, bad: 'x' });
+    expect(await getReview('en-es')).toEqual({ cat: { box: 2, due: 5 } });
+  });
+});
+
+describe('backups with review schedules', () => {
+  it('exports schedules and brings them back, replacing the ones already here', async () => {
+    await markWord('dog', 'learning');
+    await markWord('car', 'learning');
+    await reviewWord('en-es', 'dog', true, 1_000);
+    const backup = parseBackup(JSON.stringify(await exportBackup()));
+    expect(backup.review).toEqual({ 'en-es': { dog: { box: 1, due: 1_000 + 24 * 60 * 60 * 1000 } } });
+
+    await reviewWord('en-es', 'car', true, 5_000);
+    await importBackup(backup);
+    expect(Object.keys(await getReview('en-es'))).toEqual(['dog']);
+  });
+
+  it('leaves "review" out of the file when nothing is scheduled, so an old file and a new one look the same', async () => {
+    await markWord('dog', 'learning');
+    expect('review' in (await exportBackup())).toBe(false);
+  });
+
+  it('treats a backup from before the review list as having no schedules', async () => {
+    await markWord('dog', 'learning');
+    await reviewWord('en-es', 'dog', true, 1_000);
+    await importBackup(parseBackup(JSON.stringify({ app: 'wordtide', version: 1, settings: { pack: 'en-es' }, progress: { 'en-es': { dog: 'learning' } } })));
+    expect(await getReview('en-es')).toEqual({});
+    expect(await getProgress('en-es')).toEqual({ dog: 'learning' });
+  });
+
+  it('merges: the file wins on a word both have, a word it makes known loses its schedule, and other schedules stay', async () => {
+    await markWord('dog', 'learning');
+    await markWord('car', 'learning');
+    await markWord('door', 'learning');
+    await reviewWord('en-es', 'dog', true, 1_000);
+    await reviewWord('en-es', 'car', true, 1_000);
+    const file = parseBackup(JSON.stringify({
+      app: 'wordtide',
+      version: 1,
+      settings: { pack: 'en-es' },
+      progress: { 'en-es': { dog: 'learning', car: 'known', door: 'learning' } },
+      review: { 'en-es': { dog: { box: 4, due: 77 }, door: { box: 2, due: 88 } } },
+    }));
+    await importBackup(file, 'merge');
+    expect(await getReview('en-es')).toEqual({ dog: { box: 4, due: 77 }, door: { box: 2, due: 88 } });
+  });
+
+  it('merges a file that only changes a schedule', async () => {
+    await markWord('dog', 'learning');
+    await importBackup(parseBackup(JSON.stringify({
+      app: 'wordtide', version: 1, settings: { pack: 'en-es' }, progress: { 'en-es': { dog: 'learning' } }, review: { 'en-es': { dog: { box: 3, due: 5 } } },
+    })), 'merge');
+    expect(await getReview('en-es')).toEqual({ dog: { box: 3, due: 5 } });
   });
 });

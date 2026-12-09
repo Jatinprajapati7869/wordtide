@@ -505,5 +505,69 @@
   "welcomeOpenSettings": {
     "message": "Open settings",
     "description": "Welcome link to settings."
+  },
+  "popupReviewDue": {
+    "message": "Review $COUNT$ due",
+    "description": "Popup button that opens the review page. $COUNT$ is how many words are due.",
+    "placeholders": {
+      "count": { "content": "$1", "example": "12" }
+    }
+  },
+  "popupReviewNone": {
+    "message": "Nothing to review yet",
+    "description": "Popup button text, disabled, when no learning word is due."
+  },
+  "reviewTitle": {
+    "message": "Review your words",
+    "description": "Title and heading of the review page."
+  },
+  "reviewLead": {
+    "message": "Words you marked as still learning come back here after a while. Say the English word to yourself, then check.",
+    "description": "Intro line on the review page."
+  },
+  "reviewProgress": {
+    "message": "$CURRENT$ of $TOTAL$",
+    "description": "Review page, which card this is. $CURRENT$ and $TOTAL$ are numbers.",
+    "placeholders": {
+      "current": { "content": "$1", "example": "3" },
+      "total": { "content": "$2", "example": "20" }
+    }
+  },
+  "reviewShow": {
+    "message": "Show answer",
+    "description": "Review page button that shows the English word."
+  },
+  "reviewGot": {
+    "message": "Got it",
+    "description": "Review page button: the person knew the word."
+  },
+  "reviewAgain": {
+    "message": "Again",
+    "description": "Review page button: the person did not know the word, so it comes back sooner."
+  },
+  "reviewEmpty": {
+    "message": "Nothing is due right now. Words you are still learning come back here after a day or more.",
+    "description": "Review page, when no word is due."
+  },
+  "reviewDone": {
+    "message": "Done. Words reviewed: $COUNT$",
+    "description": "Review page, after the last card. $COUNT$ is a number.",
+    "placeholders": {
+      "count": { "content": "$1", "example": "12" }
+    }
+  },
+  "reviewGraduated": {
+    "message": "Now marked as known: $COUNT$",
+    "description": "Review page, after the last card, when words passed enough reviews to become known. $COUNT$ is a number.",
+    "placeholders": {
+      "count": { "content": "$1", "example": "2" }
+    }
+  },
+  "reviewMore": {
+    "message": "Review more ($COUNT$ still due)",
+    "description": "Review page button that starts another sitting. $COUNT$ is how many words are still due.",
+    "placeholders": {
+      "count": { "content": "$1", "example": "30" }
+    }
   }
 }

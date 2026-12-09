@@ -8,6 +8,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- A review list for words you marked "Still learning". The popup shows "Review N due" and opens a page that shows one word at a time: reveal the English, then "Got it" or "Again". A right answer waits 1, 2, 4, 8, then 16 days; "Again" goes back to 1 day; six right answers in a row mark the word known. The schedule is saved with your marks, in backups, and in word-mark sync (a few bytes per learning word).
 - A Furigana switch on the settings page, in the Reading section. Like the popup's switch, it only shows when Japanese is chosen.
 
 ### Fixed

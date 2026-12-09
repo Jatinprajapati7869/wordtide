@@ -105,6 +105,8 @@ vi.mock('wxt/browser', () => ({
 
 const {
   catchUpProgressSync,
+  getReview,
+  reviewWord,
   catchUpSettingsSync,
   clearWord,
   getProgress,
@@ -755,5 +757,114 @@ describe('sync of word marks', () => {
     await settle();
     expect(saved().settings.density).toBe('low');
     expect([...memory.sync.keys()]).toEqual([SYNC_SETTINGS_KEY]);
+  });
+});
+
+describe('review schedules in sync', () => {
+  const DAY = 24 * 60 * 60 * 1000;
+  const learning = (word: string, at: number, review?: { box: number; due: number }): MarkRecord => ({ word, state: 'learning', at, ...(review ? { review } : {}) });
+  const remoteRecords = () => readRemotePack(Object.fromEntries(memory.sync), 'en-es')!.records;
+
+  it('round-trips a schedule on a learning row, to the hour, and leaves other rows at three numbers', () => {
+    const at = 1_800_000_000_000;
+    const items = chunkRecords('en-es', [learning('dog', at, { box: 3, due: at + 4 * DAY }), learning('cat', at + 5), mark('house', 'known', at + 9)], 0)!;
+    const chunk = items[progressChunkKey('en-es', 0)] as { b: number; e: unknown[][] };
+    expect(chunk.e.map((row) => row.length)).toEqual([3, 5, 3]);
+    expect(readRemotePack(items, 'en-es')!.records).toEqual([learning('cat', at + 5), learning('dog', at, { box: 3, due: at + 4 * DAY }), mark('house', 'known', at + 9)]);
+  });
+
+  it('reads rows from before schedules existed, and ignores a bad schedule without losing the mark', () => {
+    const items = {
+      [progressIndexKey('en-es')]: { n: 1, r: 0 },
+      [progressChunkKey('en-es', 0)]: { b: 100, e: [['dog', 0, 1], ['cat', 0, 2, 9, 5], ['door', 1, 3, 2, 5], ['fish', 0, 4, 2]] },
+    };
+    expect(readRemotePack(items, 'en-es')!.records).toEqual([learning('dog', 101), learning('cat', 102), mark('door', 'known', 103), learning('fish', 104)]);
+  });
+
+  it('keeps the schedule when stamps tie, from whichever side has one', () => {
+    const review = { box: 2, due: 50 };
+    expect(preferMark(learning('dog', 5, review), learning('dog', 5))).toEqual(learning('dog', 5, review));
+    expect(preferMark(learning('dog', 5), learning('dog', 5, review))).toEqual(learning('dog', 5, review));
+    expect(preferMark(learning('dog', 5), learning('dog', 6, review))).toEqual(learning('dog', 6, review));
+    expect(preferMark(learning('dog', 7, review), learning('dog', 6))).toEqual(learning('dog', 7, review));
+  });
+
+  it('adds only a few bytes to a learning row, and the chunk limit still holds', () => {
+    const at = 1_800_000_000_000;
+    const plain = Array.from({ length: 700 }, (_, index) => learning(`word${String(index).padStart(4, '0')}`, at + index * 60_000));
+    const scheduled = plain.map((rec, index) => ({ ...rec, review: { box: 1 + (index % 5), due: at + (1 + (index % 16)) * DAY } }));
+    const total = (records: MarkRecord[]) => Object.entries(chunkRecords('en-es', records, 0)!).reduce((sum, [key, value]) => sum + syncItemBytes(key, value), 0);
+    const extraPerWord = (total(scheduled) - total(plain)) / plain.length;
+    expect(extraPerWord).toBeGreaterThan(4);
+    expect(extraPerWord).toBeLessThan(12);
+    for (const [key, value] of Object.entries(chunkRecords('en-es', scheduled, 0)!)) expect(syncItemBytes(key, value)).toBeLessThanOrEqual(SYNC_QUOTA_BYTES_PER_ITEM);
+  });
+
+  it('sends a review to sync, and brings back one made on another browser', async () => {
+    const t0 = Date.now();
+    await setSyncEnabled(true, t0);
+    await setSyncMarksEnabled(true, t0);
+    await markWord('dog', 'learning');
+    await reviewWord('en-es', 'dog', true, t0 + 1_000);
+    await settle();
+    expect(remoteRecords()).toEqual([learning('dog', t0 + 1_000, { box: 1, due: t0 + 1_000 + DAY })]);
+
+    const later = t0 + 60_000;
+    arriveProgress(chunkRecords('en-es', [learning('dog', later, { box: 3, due: later + 7 * DAY })], 0)!);
+    await settle();
+    expect((await getReview('en-es')).dog?.box).toBe(3);
+    expect((await getReview('en-es')).dog?.due).toBe(later + 7 * DAY);
+  });
+
+  it('does not let an older remote schedule replace a newer review made here', async () => {
+    const t0 = Date.now();
+    await markWord('dog', 'learning');
+    await setSyncEnabled(true, t0);
+    await setSyncMarksEnabled(true, t0);
+    await reviewWord('en-es', 'dog', true, t0 + 5_000);
+    await settle();
+    arriveProgress(chunkRecords('en-es', [learning('dog', t0 + 20, { box: 4, due: t0 + DAY })], 0)!);
+    await settle();
+    expect((await getReview('en-es')).dog).toEqual({ box: 1, due: t0 + 5_000 + DAY });
+  });
+
+  it('drops a schedule when the other browser made the word known', async () => {
+    const t0 = Date.now();
+    await markWord('dog', 'learning');
+    await reviewWord('en-es', 'dog', true, t0);
+    await setSyncEnabled(true, t0);
+    await setSyncMarksEnabled(true, t0 + 100);
+    await settle();
+    arriveProgress(chunkRecords('en-es', [mark('dog', 'known', t0 + 60_000)], 0)!);
+    await settle();
+    expect(await getProgress('en-es')).toEqual({ dog: 'known' });
+    expect(await getReview('en-es')).toEqual({});
+  });
+
+  it('copies schedules when marks sync is turned on, and writes nothing while it is off', async () => {
+    const t0 = Date.now();
+    await markWord('dog', 'learning');
+    await reviewWord('en-es', 'dog', true, t0);
+    await setSyncEnabled(true, t0);
+    await settle();
+    expect([...memory.sync.keys()]).toEqual([SYNC_SETTINGS_KEY]);
+    await setSyncMarksEnabled(true, t0 + 3_000);
+    await settle();
+    const [record] = remoteRecords();
+    expect(record).toMatchObject({ word: 'dog', state: 'learning', at: t0 + 3_000, review: { box: 1 } });
+    expect(Math.abs(record!.review!.due - (t0 + DAY))).toBeLessThanOrEqual(30 * 60 * 1000); // the due time travels to the nearest hour
+  });
+
+  it('copies a schedule that arrives with a merged backup', async () => {
+    const due = Date.now() + 9 * DAY;
+    await markWord('dog', 'learning');
+    await setSyncEnabled(true, 10);
+    await setSyncMarksEnabled(true, 20);
+    await settle();
+    await importBackup(parseBackup(JSON.stringify({ app: 'wordtide', version: 1, settings: { pack: 'en-es' }, progress: { 'en-es': { dog: 'learning' } }, review: { 'en-es': { dog: { box: 2, due } } } })), 'merge');
+    await settle();
+    const [record] = remoteRecords();
+    expect(record).toMatchObject({ word: 'dog', review: { box: 2 } });
+    expect(Math.abs(record!.review!.due - due)).toBeLessThanOrEqual(30 * 60 * 1000);
   });
 });

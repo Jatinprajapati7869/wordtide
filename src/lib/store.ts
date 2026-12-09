@@ -13,7 +13,8 @@ import {
   watchProgressSync,
 } from './progress-sync';
 import { copySettingsToSync, getSettings, getStored, getSyncEnabled, inOrder, setSyncEnabled as writeSyncEnabled, withDefaults, writeSettings, type Stored } from './settings-sync';
-import { progressLocalKey, toSyncable } from './sync';
+import { grade, pruneReview, readSchedule, sameReview, type Outcome, type ReviewMap, type Schedule } from './review';
+import { progressLocalKey, reviewLocalKey, toSyncable } from './sync';
 import { nextLevel, type Progress, type WordState } from './swap';
 
 export type { Settings, Stored } from './settings-sync';
@@ -44,16 +45,56 @@ export async function getProgress(pack: PackId): Promise<Progress> {
   return (stored[key] as Progress | undefined) ?? {};
 }
 
-/** Records a mark and moves the level up when the marks say it is too easy. */
+export async function getReview(pack: PackId): Promise<ReviewMap> {
+  const key = reviewLocalKey(pack);
+  const raw = (await browser.storage.local.get(key))[key];
+  if (typeof raw !== 'object' || raw === null) return {};
+  const review: Record<string, Schedule> = {};
+  for (const [word, value] of Object.entries(raw)) {
+    const schedule = readSchedule(value);
+    if (schedule) review[word] = schedule;
+  }
+  return review;
+}
+
+/** Writes the mark and moves the level up when the marks say it is too easy. A word that is known has no review schedule. */
+async function writeMark(pack: PackId, source: string, state: WordState, now = Date.now()): Promise<void> {
+  const progress = { ...(await getProgress(pack)), [source]: state };
+  await browser.storage.local.set({ [progressKey(pack)]: progress });
+  if (state === 'known') {
+    const { [source]: _scheduled, ...review } = await getReview(pack);
+    await browser.storage.local.set({ [reviewLocalKey(pack)]: review });
+    await recordKnown(pack, source);
+  }
+  await rememberPackMarks(pack, { kind: 'set', word: source, state }, now);
+  const settings = await getSettings();
+  // The level in the settings belongs to the language that is on, so a mark in another one waits for its next mark.
+  if (settings.pack !== pack) return;
+  const level = nextLevel(settings.level, PACKS[pack], progress);
+  if (level !== settings.level) await writeSettings({ level });
+}
+
+/** Records a mark. Marking a word known ends its review schedule; marking it learning again keeps the schedule. */
 export function markWord(source: string, state: WordState): Promise<void> {
+  return inOrder(async () => writeMark((await getSettings()).pack, source, state));
+}
+
+/**
+ * Records one review of a word that is marked as learning. The schedule moves as `grade` says. A word that
+ * passes the top box becomes known the way a click on "I know it" does, so the level can go up with it.
+ */
+export function reviewWord(pack: PackId, source: string, gotIt: boolean, now = Date.now()): Promise<Outcome['kind'] | undefined> {
   return inOrder(async () => {
-    const settings = await getSettings();
-    const progress = { ...(await getProgress(settings.pack)), [source]: state };
-    await browser.storage.local.set({ [progressKey(settings.pack)]: progress });
-    if (state === 'known') await recordKnown(settings.pack, source);
-    await rememberPackMarks(settings.pack, { kind: 'set', word: source, state });
-    const level = nextLevel(settings.level, PACKS[settings.pack], progress);
-    if (level !== settings.level) await writeSettings({ level });
+    if ((await getProgress(pack))[source] !== 'learning') return undefined;
+    const review = await getReview(pack);
+    const outcome = grade(review[source], gotIt, now);
+    if (outcome.kind === 'graduate') {
+      await writeMark(pack, source, 'known', now);
+      return 'graduate';
+    }
+    await browser.storage.local.set({ [reviewLocalKey(pack)]: { ...review, [source]: outcome.schedule } });
+    await rememberPackMarks(pack, { kind: 'set', word: source, state: 'learning' }, now);
+    return 'schedule';
   });
 }
 
@@ -61,7 +102,8 @@ export function markWord(source: string, state: WordState): Promise<void> {
 export function clearWord(pack: PackId, source: string): Promise<void> {
   return inOrder(async () => {
     const { [source]: _removed, ...rest } = await getProgress(pack);
-    await browser.storage.local.set({ [progressKey(pack)]: rest });
+    const { [source]: _scheduled, ...review } = await getReview(pack);
+    await browser.storage.local.set({ [progressKey(pack)]: rest, [reviewLocalKey(pack)]: review });
     await rememberPackMarks(pack, { kind: 'clear', word: source });
   });
 }
@@ -70,6 +112,7 @@ export function clearWord(pack: PackId, source: string): Promise<void> {
 export function resetProgress(pack: PackId): Promise<void> {
   return inOrder(async () => {
     await browser.storage.local.remove(progressKey(pack));
+    await browser.storage.local.remove(reviewLocalKey(pack));
     await clearActivity(pack);
     await rememberPackMarks(pack, { kind: 'reset' });
   });
@@ -92,8 +135,10 @@ export async function exportBackup(): Promise<Backup> {
   const { level: legacy, ...settings } = await getStored();
   // A level saved by version 0.1.0 still counts for English to Spanish, so it goes into the file as that language's level.
   if (legacy !== undefined && settings.levels['en-es'] === undefined) settings.levels = { ...settings.levels, 'en-es': legacy };
-  const progress = Object.fromEntries(await Promise.all((Object.keys(PACKS) as PackId[]).map(async (id) => [id, await getProgress(id)] as const)));
-  return createBackup(settings, progress);
+  const ids = Object.keys(PACKS) as PackId[];
+  const progress = Object.fromEntries(await Promise.all(ids.map(async (id) => [id, await getProgress(id)] as const)));
+  const review = Object.fromEntries(await Promise.all(ids.map(async (id) => [id, pruneReview(await getReview(id), progress[id] ?? {})] as const)));
+  return createBackup(settings, progress, new Date(), review);
 }
 
 export type BackupImportMode = 'replace' | 'merge';
@@ -108,27 +153,41 @@ export function importBackup(backup: Backup, mode: BackupImportMode = 'replace')
       case 'replace': {
         const settings: Stored = withDefaults(backup.settings);
         const writes: Record<string, unknown> = { settings };
-        for (const id of Object.keys(PACKS) as PackId[]) writes[progressKey(id)] = backup.progress[id] ?? {};
+        for (const id of Object.keys(PACKS) as PackId[]) {
+          writes[progressKey(id)] = backup.progress[id] ?? {};
+          writes[reviewLocalKey(id)] = backup.review?.[id] ?? {};
+        }
         await browser.storage.local.set(writes);
         if (await getSyncEnabled()) await copySettingsToSync(toSyncable(settings));
         await replaceAllPackMarks(backup.progress);
         return;
       }
       case 'merge': {
+        const ids = Object.keys(PACKS) as PackId[];
         const current: Partial<Record<PackId, Progress>> = {};
-        for (const id of Object.keys(PACKS) as PackId[]) current[id] = await getProgress(id);
+        const currentReview: Partial<Record<PackId, ReviewMap>> = {};
+        for (const id of ids) {
+          current[id] = await getProgress(id);
+          currentReview[id] = await getReview(id);
+        }
         const merged = mergeProgress(current, backup.progress);
-        const writes: Record<string, Progress> = {};
-        for (const id of Object.keys(PACKS) as PackId[]) {
+        const writes: Record<string, unknown> = {};
+        const again: Partial<Record<PackId, string[]>> = {};
+        for (const id of ids) {
           const next = merged[id] ?? {};
           const prev = current[id] ?? {};
           const words = Object.keys(next);
-          if (words.length === Object.keys(prev).length && words.every((word) => next[word] === prev[word])) continue;
-          writes[progressKey(id)] = next;
+          if (!(words.length === Object.keys(prev).length && words.every((word) => next[word] === prev[word]))) writes[progressKey(id)] = next;
+          // The file wins on a word both have, so its schedule replaces ours, and a word the file made known has none.
+          const review = pruneReview({ ...currentReview[id], ...backup.review?.[id] }, next);
+          if (!sameReview(review, currentReview[id] ?? {})) {
+            writes[reviewLocalKey(id)] = review;
+            again[id] = Object.keys(review).filter((word) => review[word]?.due !== currentReview[id]?.[word]?.due || review[word]?.box !== currentReview[id]?.[word]?.box);
+          }
         }
         if (!Object.keys(writes).length) return;
         await browser.storage.local.set(writes);
-        await mergeAllPackMarks();
+        await mergeAllPackMarks(Date.now(), again);
         return;
       }
       default: {

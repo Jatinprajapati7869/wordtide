@@ -1,4 +1,5 @@
 import { isSpanishVariant, LEVELS, PACKS, type Level, type PackId } from './pack';
+import { pruneReview, readSchedule, type ReviewMap, type Schedule } from './review';
 import type { Stored } from './store';
 import type { Density, Progress, WordState } from './swap';
 import { normalizeHost } from './sites';
@@ -11,6 +12,8 @@ export interface Backup {
   settings: Omit<Stored, 'level'>;
   /** Word marks for each language, keyed by the English word. */
   progress: Partial<Record<PackId, Progress>>;
+  /** When each "still learning" word is next due for review. Absent in files from before the review list; those words are simply due. */
+  review?: Partial<Record<PackId, ReviewMap>>;
 }
 
 export class BackupError extends Error {}
@@ -23,8 +26,14 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 const packIds = Object.keys(PACKS) as PackId[];
 
-export function createBackup(settings: Omit<Stored, 'level'>, progress: Partial<Record<PackId, Progress>>, now = new Date()): Backup {
-  return { app: 'wordtide', version: 1, exportedAt: now.toISOString(), settings, progress };
+export function createBackup(
+  settings: Omit<Stored, 'level'>,
+  progress: Partial<Record<PackId, Progress>>,
+  now = new Date(),
+  review: Partial<Record<PackId, ReviewMap>> = {},
+): Backup {
+  const scheduled = Object.fromEntries(Object.entries(review).filter(([, map]) => Object.keys(map).length > 0));
+  return { app: 'wordtide', version: 1, exportedAt: now.toISOString(), settings, progress, ...(Object.keys(scheduled).length ? { review: scheduled } : {}) };
 }
 
 /**
@@ -89,6 +98,22 @@ export function parseBackup(text: string): Backup {
     }
   }
 
+  // A schedule only counts for a word the file marks as learning.
+  const review: Partial<Record<PackId, ReviewMap>> = {};
+  if (isRecord(raw.review)) {
+    for (const id of packIds) {
+      const saved = raw.review[id];
+      if (!isRecord(saved)) continue;
+      const clean: Record<string, Schedule> = {};
+      for (const [word, value] of Object.entries(saved)) {
+        const schedule = readSchedule(value);
+        if (schedule) clean[word] = schedule;
+      }
+      const kept = pruneReview(clean, progress[id] ?? {});
+      if (Object.keys(kept).length) review[id] = kept;
+    }
+  }
+
   const variant = isSpanishVariant(s.variant) ? s.variant : undefined;
   return {
     app: 'wordtide',
@@ -96,5 +121,6 @@ export function parseBackup(text: string): Backup {
     exportedAt: typeof raw.exportedAt === 'string' ? raw.exportedAt : '',
     settings: { enabled: s.enabled !== false, disabledSites, density, pack, levels, furigana: s.furigana === true, ...(variant ? { variant } : {}) },
     progress,
+    ...(Object.keys(review).length ? { review } : {}),
   };
 }
