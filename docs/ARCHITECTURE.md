@@ -45,7 +45,7 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | `src/entrypoints/options/` | The settings page: language, Spanish variety, level, density, sites where wordtide is off, your marked words (search them, click one to take the mark back), export, import, reset, and the sync switches. `words.ts` filters the two lists. | Yes |
 | `src/entrypoints/welcome/` | The page shown once after install, with a live demo built from the real planner and DOM code. `demo.ts` holds the demo text, which `test/welcome.test.ts` checks swaps at the starting levels of every pack. | Yes |
 | `src/entrypoints/popup/` | The toolbar popup: language, Spanish variety, on/off, off on this site, level, words per page, known and learning counts, today's and this week's seen and known counts, and furigana when the pack has readings. Follows the OS light or dark color scheme. | Yes |
-| `src/packs/*.json` | Generated word lists: `{ source, target, level, partOfSpeech, reading?, variants? }`. English to Spanish, French, Japanese and German. Do not edit by hand. | No |
+| `src/packs/*.json` | Generated word lists: `{ source, target, level, partOfSpeech, reading?, variants? }`. English to Spanish, French, Japanese, German and Italian. Do not edit by hand. | No |
 | `public/_locales/` | WebExtension locale files. English (`en`) is the default. Copy `en/messages.json` to add a UI language. | No |
 | `scripts/` | Python scripts that build the word lists, their reviewed `*-overrides.json` and `en-es-variants.json` files, and the Playwright check (`screenshot.mjs`). | No |
 | `wxt.config.ts` | Manifest for Chrome and Firefox (MV3). Permissions are only `storage` and `activeTab`. A `toggle` command (Alt+Shift+W) turns swaps on or off. Name, description and the command text come from `_locales`. | No |
@@ -68,10 +68,13 @@ The files in `src/packs/` are generated. Their sources and the CC BY-SA 4.0 term
 | `en-fr` | `scripts/build_pack_fr.py` | FrequencyWords English and French, WikDict en-fr and fr-en |
 | `en-ja` | `scripts/build_pack_ja.py` | JMdict, using the English words of the Spanish list |
 | `en-de` | `scripts/build_pack_de.py` | FrequencyWords English and German, WikDict en-de and de-en |
+| `en-it` | `scripts/build_pack_it.py` | FrequencyWords English and Italian, WikDict en-it and it-en |
 
 French swaps are the bare dictionary word, with no article and no gender agreement. Hand-reviewed fixes are in `scripts/en-fr-overrides.json`, and the script refuses a fix WikDict does not list.
 
 German nouns are stored bare and capitalised (`Haus`, not `das Haus`). Adjectives stay lowercase. A compound is one unhyphenated word (`Handschuh`); phrases and hyphenated forms are left out. Verbs, including separable verbs, are left out. Hand-reviewed fixes are in `scripts/en-de-overrides.json`, and the script refuses a fix WikDict does not list.
+
+Italian swaps are the bare dictionary word, in lowercase with its accents, and an adjective is its masculine singular form. The selection is `best_translation` in `scripts/build_pack.py`, called from `scripts/build_pack_it.py` with the Italian word pattern, a vulgar-word list and `unlisted_ok`. WikDict's it-en file has no entry of its own for many common Italian words (`mondo`, `piccolo`, `amico`), so the round-trip check is skipped for those and the other checks (frequency, sense coverage, part of speech) still apply. That makes the hand-reviewed drops and fixes in `scripts/en-it-overrides.json` carry more weight than for the other packs, and the script refuses a fix WikDict does not list.
 
 ## Tests
 
@@ -89,7 +92,7 @@ German nouns are stored bare and capitalised (`Haus`, not `das Haus`). Adjective
 | `test/i18n.test.ts` | English catalog keys, `t()` substitutions, `applyI18n`, and that source keys exist in the catalog |
 | `test/options-words.test.ts` | Search on the settings page filters Known and Still learning, updates the counts, and still takes a mark back |
 | `test/theme.test.ts` | Card, popup and highlight CSS follow the OS color scheme, the shadow copy matches `style.css`, and named color pairs meet WCAG AA |
-| `test/pack.test.ts`, `test/french.test.ts`, `test/japanese.test.ts`, `test/german.test.ts` | Properties of the bundled word lists |
+| `test/pack.test.ts`, `test/french.test.ts`, `test/japanese.test.ts`, `test/german.test.ts`, `test/italian.test.ts` | Properties of the bundled word lists |
 | `test/live.test.ts` | Text set in place, bare text nodes, bursts, sliced flushes, the page budget, pausing after the cap, navigation, errors, shadow roots and frames |
 | `scripts/bench.mjs` | `npm run bench` (builds first): a 750,000-word page, a feed that keeps adding posts (including after the swap cap), a single-page app that navigates, text rewritten in place. Fails on a main-thread block over 250 ms and on the two dynamic-page bugs |
 | `scripts/screenshot.mjs` | Loads the built extension in headless Chromium, or real Firefox with `--firefox`, and checks a sample article. Run with `npm run verify` or `npm run verify:firefox` |

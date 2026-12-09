@@ -1,6 +1,7 @@
 import enDe from '../packs/en-de.json';
 import enEs from '../packs/en-es.json';
 import enFr from '../packs/en-fr.json';
+import enIt from '../packs/en-it.json';
 import enJa from '../packs/en-ja.json';
 import { type Level, type PackId, type SpanishVariant } from './pack-ids';
 
@@ -47,4 +48,5 @@ export const PACKS = {
   'en-fr': pack('en-fr', 'English → French', 'fr', ENGLISH_WORD, enFr as Entry[]),
   'en-ja': pack('en-ja', 'English → Japanese', 'ja', ENGLISH_WORD, enJa as Entry[]),
   'en-de': pack('en-de', 'English → German', 'de', ENGLISH_WORD, enDe as Entry[]),
+  'en-it': pack('en-it', 'English → Italian', 'it', ENGLISH_WORD, enIt as Entry[]),
 } satisfies Record<PackId, LanguagePack>;

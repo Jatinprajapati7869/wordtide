@@ -1,6 +1,6 @@
 # Store listing and privacy
 
-Copy for the Chrome Web Store and Firefox Add-ons. It describes this version only: English to Spanish, English to French, English to Japanese, and English to German, with settings and word marks kept in the browser unless you turn on sync.
+Copy for the Chrome Web Store and Firefox Add-ons. It describes this version only: English to Spanish, English to French, English to Japanese, English to German, and English to Italian, with settings and word marks kept in the browser unless you turn on sync.
 
 Check it against `wxt.config.ts` and `src/lib/store.ts`. File names below are for claims that are easy to miss.
 
@@ -11,17 +11,17 @@ The name on both stores is **wordtide** (8 characters). Chrome's manifest name l
 Use this for the Chrome Web Store summary (132 characters, plain text) and the Firefox Add-ons summary (250 characters).
 
 ```text
-Swap a few English words on pages you read into Spanish, French, Japanese, or German. No account. Your data stays on your device.
+Swap a few English words on pages you read into Spanish, French, Japanese, German or Italian. No account. Data stays on your device.
 ```
 
-129 characters. The extensions page shows a shorter line from `wxt.config.ts`: "Swap a few words on the pages you read into the language you're learning."
+132 characters. The extensions page shows a shorter line from `wxt.config.ts`: "Swap a few words on the pages you read into the language you're learning."
 
 ## Long description
 
 Use this for the Chrome Web Store detailed description (the dashboard accepts 16,000 characters, as plain text) and the Firefox description (the public docs treat it as unlimited; the addons-server field is 15,000). Copy the text inside the block.
 
 ```text
-You read an English page as usual. wordtide swaps a few words into Spanish, French, Japanese, or German. The words it does not swap stay in English. Hover a swapped word to see the English. Click it to see the word and the English, and, for Japanese, the kana reading. A French word is the bare dictionary word, without an article. A German noun is the bare word with its capital, such as Haus, without der, die, or das. Mark it "I know it" and that word stops swapping on every site. Mark it "Still learning" and it keeps showing.
+You read an English page as usual. wordtide swaps a few words into Spanish, French, Japanese, German, or Italian. The words it does not swap stay in English. Hover a swapped word to see the English. Click it to see the word and the English, and, for Japanese, the kana reading. A French or Italian word is the bare dictionary word, without an article. A German noun is the bare word with its capital, such as Haus, without der, die, or das. Mark it "I know it" and that word stops swapping on every site. Mark it "Still learning" and it keeps showing.
 
 From the toolbar icon you pick the language. For Spanish you can choose Spain or Latin America: a few everyday words change, and your marks stay on the English word. You turn wordtide on or off, turn it off on this site, set your level, and choose how many words to swap. Press Alt+Shift+W to turn it off or on; change that shortcut in the browser. For Japanese you can turn furigana on. Each language keeps its own level and its own marks. The settings page lists the sites you turned off and the words you marked. You can export or import that as a file, add a file's word marks to the ones already here, or forget the words in one language.
 
@@ -29,7 +29,7 @@ Your level moves up when at least 10 of the words you marked at that level are k
 
 Words at your level can swap, and so can words you marked as still learning. "A few", "Some", and "Lots" leave about 40, 20, and 10 words between swaps, and stop at 15, 30, and 60 swaps on a page. Code, form fields, editors, and buttons are skipped.
 
-English to Spanish, English to French, English to Japanese, and English to German. One meaning per word, so a swap can be off for the sentence. A regular Spanish noun plural swaps too: "house" becomes "casa" and "houses" becomes "casas". Irregular plurals, verbs, and the other languages stay exact. French, Japanese, and German are nouns and adjectives. French and German nouns are shown without an article, so gender is not on the page. German compounds stay one word, and German verbs, including separable verbs, are left out. The six levels are frequency bands. They are not CEFR or JLPT levels. Words that are not in the list stay as they are.
+English to Spanish, English to French, English to Japanese, English to German, and English to Italian. One meaning per word, so a swap can be off for the sentence. A regular Spanish noun plural swaps too: "house" becomes "casa" and "houses" becomes "casas". Irregular plurals, verbs, and the other languages stay exact. French, Japanese, German, and Italian are nouns and adjectives. French, German, and Italian nouns are shown without an article, so gender is not on the page. German compounds stay one word, and German verbs, including separable verbs, are left out. The six levels are frequency bands. They are not CEFR or JLPT levels. Words that are not in the list stay as they are.
 
 No wordtide account and no analytics. The extension makes no network requests of its own. Settings and word marks stay on your device. You can turn on sync so language, level, words per page, the on/off switch, turned-off sites, the Spanish variety and furigana follow you through your own browser account. A second switch copies word marks too. Both are off until you turn them on. If the marks do not fit, they stay on this browser. The word lists ship inside the extension. The code is MIT. The lists are CC BY-SA 4.0, from FrequencyWords, WikDict, and JMdict. Attribution: https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE
 ```
@@ -50,10 +50,10 @@ wordtide has no server and no analytics. The extension makes no network requests
 
 What is stored in `browser.storage.local` (`src/lib/store.ts` and `src/lib/settings-sync.ts`):
 
-- `settings`: on or off, the sites you turned off (host names), how many words to swap (`low`, `medium`, or `high`), the language (`en-es`, `en-fr`, `en-ja`, or `en-de`), the Spanish variety when you set one (`es` for Spain or `latam` for Latin America; left unset keeps the list's own words), furigana on or off, and the level for each language. A level saved by version 0.1.0 is still read for Spanish.
+- `settings`: on or off, the sites you turned off (host names), how many words to swap (`low`, `medium`, or `high`), the language (`en-es`, `en-fr`, `en-ja`, `en-de`, or `en-it`), the Spanish variety when you set one (`es` for Spain or `latam` for Latin America; left unset keeps the list's own words), furigana on or off, and the level for each language. A level saved by version 0.1.0 is still read for Spanish.
 - `syncEnabled`: whether this browser copies settings. Off until you turn it on.
 - `syncMarksEnabled`: whether this browser also copies word marks. Off until you turn it on, and it only copies while settings sync is on.
-- `progress:en-es`, `progress:en-fr`, `progress:en-ja`, and `progress:en-de`: the English word, and `known` or `learning`.
+- `progress:en-es`, `progress:en-fr`, `progress:en-ja`, `progress:en-de`, and `progress:en-it`: the English word, and `known` or `learning`.
 - `progressMeta:<pack>`: stamps and tombstones used to merge marks. Only written when mark sync is on.
 - `activity:<pack>`: unique English words seen (swapped on a page) and marked known, grouped by local calendar day, for the popup's today and this-week counts. Kept for about a week. Not copied to `storage.sync` and not written into a backup.
 
@@ -71,12 +71,13 @@ The Firefox manifest declares `data_collection_permissions: { required: ['none']
 
 ## Word list licenses
 
-The code is MIT ([LICENSE](../LICENSE)). The word lists in `src/packs/en-es.json`, `src/packs/en-fr.json`, `src/packs/en-ja.json`, and `src/packs/en-de.json` are not. They are CC BY-SA 4.0. Sources, owners, and what was changed are in [NOTICE](../NOTICE).
+The code is MIT ([LICENSE](../LICENSE)). The word lists in `src/packs/en-es.json`, `src/packs/en-fr.json`, `src/packs/en-ja.json`, `src/packs/en-de.json`, and `src/packs/en-it.json` are not. They are CC BY-SA 4.0. Sources, owners, and what was changed are in [NOTICE](../NOTICE).
 
 - English to Spanish is built by `scripts/build_pack.py` from FrequencyWords (Hermit Dave, OpenSubtitles 2018) and WikDict (Wiktionary via DBnary).
 - English to French is built by `scripts/build_pack_fr.py` from FrequencyWords and WikDict en-fr / fr-en. The swap is the bare word, with no article.
 - English to Japanese is built by `scripts/build_pack_ja.py` from JMdict, copyright the Electronic Dictionary Research and Development Group.
 - English to German is built by `scripts/build_pack_de.py` from FrequencyWords and WikDict en-de / de-en. Nouns are stored bare and capitalised.
+- English to Italian is built by `scripts/build_pack_it.py` from FrequencyWords and WikDict en-it / it-en. The swap is the bare word, without an article.
 
 The popup links to `NOTICE`. A modified word list has to stay under CC BY-SA 4.0.
 
@@ -111,3 +112,6 @@ The script also writes these. They are for checking the build, not for the five 
 - [ ] `screenshots/article-french.png` — the sample article in French.
 - [ ] `screenshots/popup-french.png` — the popup after switching to French.
 - [ ] `screenshots/welcome-french.png` — the welcome demo in French.
+- [ ] `screenshots/article-italian.png` — the sample article in Italian.
+- [ ] `screenshots/popup-italian.png` — the popup after switching to Italian.
+- [ ] `screenshots/welcome-italian.png` — the welcome demo in Italian.

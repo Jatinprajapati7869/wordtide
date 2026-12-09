@@ -27,6 +27,10 @@
     "message": "English → German",
     "description": "Language picker label."
   },
+  "pack_en_it": {
+    "message": "English → Italian",
+    "description": "Language picker label."
+  },
   "learn": {
     "message": "Learn",
     "description": "Popup language picker label."

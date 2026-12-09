@@ -65,8 +65,8 @@ describe('settings page furigana switch', () => {
     expect(box().checked).toBe(false);
   });
 
-  it('is hidden for Spanish, French and German', async () => {
-    for (const pack of ['en-es', 'en-fr', 'en-de']) {
+  it('is hidden for Spanish, French, German and Italian', async () => {
+    for (const pack of ['en-es', 'en-fr', 'en-de', 'en-it']) {
       await openSettings({ pack, furigana: true });
       expect(row().hidden, pack).toBe(true);
     }

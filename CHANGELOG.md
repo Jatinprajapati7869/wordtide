@@ -8,6 +8,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- English to Italian word list of 4,000 nouns and adjectives, in the same six frequency levels as Spanish, built from FrequencyWords and WikDict. The swap is the bare word, without an article or gender agreement.
 - A Furigana switch on the settings page, in the Reading section. Like the popup's switch, it only shows when Japanese is chosen.
 
 ### Fixed
