@@ -1,7 +1,7 @@
 import { browser } from 'wxt/browser';
 import { BackupError, parseBackup } from '@/lib/backup';
 import { applyDocumentI18n, levelLabel, packLabel, t } from '@/lib/i18n';
-import { isSpanishVariant, LEVELS, type Level, type PackId } from '@/lib/pack';
+import { hasReadings, isSpanishVariant, LEVELS, PACKS, type Level, type PackId } from '@/lib/pack';
 import { PACK_IDS } from '@/lib/pack-ids';
 import { isSiteDisabled, normalizeHost, siteToDisable, sitesWith } from '@/lib/sites';
 import { clearWord, exportBackup, getProgress, getSettings, getSyncEnabled, getSyncMarksEnabled, importBackup, resetProgress, setSettings, setSyncEnabled, setSyncMarksEnabled, updateSettings, type BackupImportMode } from '@/lib/store';
@@ -71,6 +71,8 @@ async function show() {
   $('sync-marks-hint').textContent = syncing ? t('optionsSyncMarksHintOn') : t('optionsSyncMarksHintOff');
   level.value = String(settings.level);
   $<HTMLSelectElement>('density').value = settings.density;
+  $<HTMLInputElement>('furigana').checked = settings.furigana;
+  $('furigana-row').hidden = !hasReadings(PACKS[settings.pack]);
 
   $('sites').replaceChildren(
     ...settings.disabledSites.map((site) =>
@@ -129,6 +131,7 @@ variant.onchange = () => setSettings({ variant: isSpanishVariant(variant.value) 
 $<HTMLInputElement>('enabled').onchange = (e) => setSettings({ enabled: (e.target as HTMLInputElement).checked });
 level.onchange = () => setSettings({ level: Number(level.value) as Level });
 $<HTMLSelectElement>('density').onchange = (e) => setSettings({ density: (e.target as HTMLSelectElement).value as Density });
+$<HTMLInputElement>('furigana').onchange = (e) => setSettings({ furigana: (e.target as HTMLInputElement).checked });
 $<HTMLInputElement>('word-query').oninput = () => void show();
 
 $<HTMLFormElement>('add-site').onsubmit = async (event) => {

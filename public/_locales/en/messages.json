@@ -99,6 +99,10 @@
     "message": "Furigana",
     "description": "Popup switch for Japanese readings above words."
   },
+  "furiganaHint": {
+    "message": "Show the kana reading above Japanese words.",
+    "description": "Hint under the furigana switch on the settings page."
+  },
   "popupKnown": {
     "message": "known",
     "description": "Popup stats: count of known words."

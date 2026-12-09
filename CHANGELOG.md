@@ -6,6 +6,10 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- A Furigana switch on the settings page, in the Reading section. Like the popup's switch, it only shows when Japanese is chosen.
+
 ### Changed
 
 - New extension icon: a green rounded square with an open cream book and a teal wave. The 16, 32, 48 and 128 px icons and the README logo use it.
