@@ -6,7 +6,7 @@ export type Level = (typeof LEVELS)[number];
  * Ids of the bundled languages. This file stays free of the word lists so the background page can
  * read a synced language without loading them. Add an id here when you add it to `PACKS`.
  */
-export const PACK_IDS = ['en-es', 'en-fr', 'en-ja', 'en-de', 'en-pt'] as const;
+export const PACK_IDS = ['en-es', 'en-fr', 'en-ja', 'en-de', 'en-it', 'en-pt'] as const;
 export type PackId = (typeof PACK_IDS)[number];
 
 /**

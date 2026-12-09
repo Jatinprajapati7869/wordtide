@@ -13,6 +13,9 @@ select { font: inherit; max-width: 175px; }
 .period b { color: #1d2433; }
 .sources { margin: 10px 0 0; font-size: 11px; color: #5b6475; }
 .sources a { color: #0f766e; }
+.review { margin: 12px 0 0; }
+#review { width: 100%; font: inherit; font-weight: 600; padding: 7px 10px; border-radius: 8px; border: 1px solid #0f766e; background: #0f766e; color: #fff; cursor: pointer; }
+#review:disabled { background: transparent; border-color: #d5dae3; color: #5b6475; font-weight: 400; cursor: default; }
 .more { margin: 10px 0 0; font-size: 13px; }
 .more a { color: #0f766e; }
 button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
@@ -24,6 +27,8 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
   .stats b { color: #e8ecf3; }
   .period { color: #9aa5b8; }
   .period b { color: #e8ecf3; }
+  #review { border-color: #2dd4bf; background: #2dd4bf; color: #08201d; }
+  #review:disabled { background: transparent; border-color: #2d3748; color: #9aa5b8; }
   .sources, .more { color: #9aa5b8; }
   .sources a, .more a { color: #2dd4bf; }
   button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline-color: #2dd4bf; }

@@ -1,0 +1,24 @@
+import { dueWords, type ReviewMap } from '@/lib/review';
+import { regionalForm, type Progress } from '@/lib/swap';
+import type { LanguagePack, Variant } from '@/lib/pack';
+
+/** One word to review: what is shown first, and the English word that is the answer. */
+export interface ReviewCard {
+  /** The English word, which is also the key of the mark. */
+  word: string;
+  target: string;
+  /** Language of `target`, for the browser's font and screen readers. */
+  lang: string;
+  /** How to read `target`, for scripts that need it (kana for Japanese). */
+  reading?: string;
+}
+
+/** Every due word the pack still has, in review order. The regional variety picks the form shown, as on pages. */
+export function reviewCards(pack: LanguagePack, progress: Progress, review: ReviewMap, variant: Variant | undefined, now: number): ReviewCard[] {
+  return dueWords(progress, review, now).flatMap((word) => {
+    const entry = pack.entries.get(word);
+    if (!entry) return [];
+    const form = regionalForm(pack, entry, variant);
+    return [{ word, target: form.target, lang: form.lang, ...(entry.reading ? { reading: entry.reading } : {}) }];
+  });
+}

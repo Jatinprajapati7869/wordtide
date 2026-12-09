@@ -1,0 +1,36 @@
+name: Add a language
+description: Propose a new word list, such as English to Italian.
+labels: [language pack, data, needs triage]
+body:
+  - type: input
+    id: pair
+    attributes:
+      label: Language pair
+      description: The language of the pages, then the language shown in its place.
+      placeholder: English → Italian
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Data sources and licenses
+      description: Links to openly licensed word frequency lists and dictionaries, with each license. CC BY-SA 4.0-compatible sources only, since the word lists are CC BY-SA 4.0. Please do not use machine-translation output.
+      placeholder: |
+        FrequencyWords it_50k.txt: CC BY-SA 4.0
+        WikDict en-it / it-en: CC BY-SA 4.0
+    validations:
+      required: true
+  - type: textarea
+    id: special
+    attributes:
+      label: Anything special about the language
+      description: For example a script that needs a reading (kana, pinyin), words not separated by spaces, regional variants, articles and gender, or verbs.
+  - type: input
+    id: reviewer
+    attributes:
+      label: Native speaker who can review the list
+      description: A GitHub username, if you know one. You can review it yourself.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else

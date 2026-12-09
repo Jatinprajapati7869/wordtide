@@ -14,7 +14,7 @@ Swap a few words on the pages you already read into the language you're learning
 </p>
 
 > **Test version.** This is a one-week experiment to find out whether people keep it switched on.
-> It ships English → Spanish, English → French, English → Japanese, English → German and English → Portuguese, the word lists have rough edges, and nothing is on a store yet.
+> It ships English → Spanish, English → French, English → Japanese, English → German, English → Italian and English → Portuguese, the word lists have rough edges, and nothing is on a store yet.
 
 ## What it does
 
@@ -24,7 +24,8 @@ Japanese it is "My **父親** told a story...", and the card shows the reading (
 
 - Hover a swapped word to see the English.
 - Click it, or press Enter or Space when it is focused, to see the word, its kana reading for Japanese, and the English. A speaker button reads the word aloud when your browser has a voice for that language. Mark it **I know it** (it stops swapping, on every site) or **Still learning** (it keeps showing, in amber). Escape closes the card.
-- Everything runs in your browser. No API key and no wordtide account. The extension makes no network calls of its own. Settings and word marks stay in this browser (`storage.local`) unless you turn on sync, which copies them through your browser's own account. Word marks have their own switch, off until you turn it on. The settings page can export them as a file, import that file (which replaces what is here), or add a file's word marks to the ones you already have.
+- Words you mark **Still learning** come back for review. The popup's **Review N due** button opens one word at a time: you see the word, say the English to yourself, tap **Show answer**, then choose **Got it** or **Again**. A word you get right waits 1, 2, 4, 8 and then 16 days before it is due again, and **Again** sends it back to a one-day wait. After six right answers in a row it is marked known, the same as clicking **I know it**. Each sitting shows at most 20 words.
+- Everything runs in your browser. No API key and no wordtide account. The extension makes no network calls of its own. Settings and word marks stay in this browser (`storage.local`) unless you turn on sync, which copies them through your browser's own account. Word marks, and when each learning word is next due for review, have their own switch, off until you turn it on. The settings page can export them as a file, import that file (which replaces what is here), or add a file's word marks to the ones you already have.
 
 The popup has a language picker, an on/off switch, a per-site switch (turning it off on www.example.com turns it off on example.com too), your level (kept separately for each language), how many words to swap
 per page, how many words you know and are learning, how many you saw and marked known today and this week, and, for Japanese, a switch for furigana. For Spanish it also lets you choose Spain or Latin America. A few everyday words
@@ -36,7 +37,7 @@ Manage Extension Shortcuts.
 
 ## How the levels work
 
-The Spanish list has about 3,800 words, grouped into six levels by how common they are in English. The French, German and Portuguese lists each have 4,000 nouns and adjectives in those same bands. The Japanese list has about 1,900 of the Spanish list's words, grouped the same way, in the same proportions. The examples are for Spanish:
+The Spanish list has about 3,800 words, grouped into six levels by how common they are in English. The French, German, Italian and Portuguese lists each have 4,000 nouns and adjectives in those same bands. The Japanese list has about 1,900 of the Spanish list's words, grouped the same way, in the same proportions. The examples are for Spanish:
 
 | Level | Words | Examples |
 | --- | --- | --- |
@@ -65,6 +66,7 @@ Needs Node 22, the version CI uses. Node 20 or newer works.
 ```sh
 npm install
 npm run build        # writes output/wordtide-<version>-chrome.zip and -firefox.zip
+npm run zip:edge     # writes output/wordtide-<version>-edge.zip
 ```
 
 Prefer a prebuilt zip? Download it from [Releases](https://github.com/Jatinprajapati7869/wordtide/releases/latest) and load it the same way (unzip it first for Chrome).
@@ -91,7 +93,7 @@ is built by `scripts/build_pack.py` from [FrequencyWords](https://github.com/her
 (OpenSubtitles frequencies, English and Spanish) and [WikDict](https://www.wikdict.com/) (Wiktionary translations).
 The French list is built by `scripts/build_pack_fr.py` from the same projects (English and French
 frequencies, and WikDict en-fr / fr-en). The German list is built by `scripts/build_pack_de.py` from the same FrequencyWords project (English and German)
-and WikDict (English to German). The Portuguese list is built by `scripts/build_pack_pt.py` from the same projects (English, Brazilian Portuguese and Portugal Portuguese frequencies, and WikDict en-pt / pt-en). The Japanese list is built by `scripts/build_pack_ja.py` from [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project)
+and WikDict (English to German). The Italian list is built by `scripts/build_pack_it.py` from the same projects (English and Italian frequencies, and WikDict en-it / it-en). The Portuguese list is built by `scripts/build_pack_pt.py` from the same projects (English, Brazilian Portuguese and Portugal Portuguese frequencies, and WikDict en-pt / pt-en). The Japanese list is built by `scripts/build_pack_ja.py` from [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project)
 (© the Electronic Dictionary Research and Development Group, CC BY-SA 4.0).
 See `NOTICE` for attribution and what was changed. To rebuild them:
 
@@ -117,6 +119,12 @@ curl -LO https://download.wikdict.com/dictionaries/sqlite/2/en-de.sqlite3
 curl -LO https://download.wikdict.com/dictionaries/sqlite/2/de-en.sqlite3
 npm run build:pack:de -- en_50k.txt en-de.sqlite3 de-en.sqlite3 de_50k.txt
 
+# Italian
+curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/it/it_50k.txt
+curl -LO https://download.wikdict.com/dictionaries/sqlite/2/en-it.sqlite3
+curl -LO https://download.wikdict.com/dictionaries/sqlite/2/it-en.sqlite3
+npm run build:pack:it -- en_50k.txt en-it.sqlite3 it-en.sqlite3 it_50k.txt
+
 # Portuguese: Brazil frequency first, then Portugal
 curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/pt_br/pt_br_50k.txt
 curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/pt/pt_50k.txt
@@ -127,14 +135,13 @@ npm run build:pack:pt -- en_50k.txt en-pt.sqlite3 pt-en.sqlite3 pt_br_50k.txt pt
 
 ## Store listing
 
-Text for the Chrome Web Store and Firefox Add-ons, including each permission and the privacy statement, is in [docs/store-listing.md](docs/store-listing.md).
+Listing text, permission justifications, the privacy statement and a submission checklist for the Chrome Web Store, Firefox Add-ons and Edge Add-ons are in [docs/store-listing.md](docs/store-listing.md). `npm run store-assets` rebuilds the store screenshots and promo images in `docs/store-assets/`.
 
 ## Roadmap
 
 1. Better grammar fit: plurals, word forms, and articles that match the Spanish noun's gender.
 2. Levels aligned with CEFR, and with JLPT for Japanese.
-3. A review list of the words you're learning.
-4. More languages, chosen by whoever turns up to help. See [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-language-pack).
+3. More languages, chosen by whoever turns up to help. See [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-language-pack).
 
 ## Contributing
 
@@ -145,6 +152,7 @@ Bug reports, bad-swap reports and language packs are welcome. See [CONTRIBUTING.
 - One meaning per word. Words with several common meanings ("staff", "feel", "nut") are left out, but a few that remain can still be off for the sentence.
 - Latin America is one choice. Words that split further inside it (cake, apartment, banana, and others) stay as the list has them. A few of the Latin America words are the widespread one, not every country's.
 - French, like Spanish, shows the dictionary word only. Articles and gender agreement are left for later.
+- Italian is the same: the bare dictionary word, with no article. An adjective is its masculine singular form ("piccolo"), so it will not agree with the noun it sits next to. The Italian dictionary data is thinner than the others, so the list has had a lighter automatic check and a longer hand-reviewed set of drops (`scripts/en-it-overrides.json`). No native speaker has reviewed it yet.
 - Japanese is nouns and adjectives only, and some picks are the formal word rather than the everyday one. The card always shows the kana reading. Furigana above the word stays off until you turn it on in the popup.
 - German nouns are shown without their article, so the gender is not on the page ("Haus", not "das Haus"). Compounds stay one word ("Handschuh"). Verbs, including separable verbs, are left out.
 - Portuguese is the bare dictionary word, with no article. An adjective is its masculine singular form ("pequeno"), so it will not agree with the noun it sits next to. The list is Brazilian by default, and about 50 words have a Portugal form (`scripts/en-pt-variants.json`). Only single words are listed, so pairs such as "café da manhã" and "pequeno-almoço" are left out, and pairs that differ only in older Portugal spellings (such as arquitectura) are not variants. WikDict is thin for Portuguese, so the list has had a long hand-reviewed set of drops and additions (`scripts/en-pt-overrides.json`). Levels 1 to 3 were read word by word and levels 4 to 6 skimmed. No native speaker has reviewed it yet.

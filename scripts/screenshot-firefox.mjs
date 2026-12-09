@@ -104,12 +104,16 @@ export async function runFirefoxCheck({ outDir, extension, url }) {
     const popupWidth = await session.eval(`return parseFloat(getComputedStyle(document.documentElement).width)`);
     if (popupWidth < 279 || popupWidth > 281) fail(`popup html width is ${popupWidth}px, not 280px`);
     else console.log(`popup html width ${popupWidth}px`);
+    if (!await session.eval(`return document.getElementById('review')?.disabled`)) fail('popup review button is on with no word to review');
     await session.eval(`
       const el = document.getElementById('level');
       el.value = '3';
       el.dispatchEvent(new Event('change'));
     `);
     await shot('popup.png');
+    await session.openExtension('/review.html');
+    await session.wait(`return !!document.querySelector('#review .summary')`);
+    console.log('review page opens and says nothing is due');
     await session.switchToUrl(articlePage);
     await sleep(500);
     const level3 = await session.eval(`return [...document.querySelectorAll('.wordtide-word')].map((el) => el.dataset.source)`);

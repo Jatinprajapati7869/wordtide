@@ -1,23 +1,25 @@
 wordtide
 Copyright (c) 2026 Jatin Prajapati. Code licensed under the MIT License (see LICENSE).
 
-The word lists in src/packs/en-es.json, src/packs/en-fr.json, src/packs/en-ja.json, src/packs/en-de.json and src/packs/en-pt.json are NOT
+The word lists in src/packs/en-es.json, src/packs/en-fr.json, src/packs/en-ja.json, src/packs/en-de.json,
+src/packs/en-it.json and src/packs/en-pt.json are NOT
 covered by the MIT License. They are derived works licensed under the Creative Commons
 Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0):
 https://creativecommons.org/licenses/by-sa/4.0/
 They were generated from the sources below by scripts/build_pack.py (English to Spanish),
 scripts/build_pack_fr.py (English to French), scripts/build_pack_ja.py (English to Japanese),
-scripts/build_pack_de.py (English to German) and scripts/build_pack_pt.py (English to Portuguese).
+scripts/build_pack_de.py (English to German), scripts/build_pack_it.py (English to Italian)
+and scripts/build_pack_pt.py (English to Portuguese).
 
 1. FrequencyWords by Hermit Dave, files content/2018/en/en_50k.txt,
    content/2018/es/es_50k.txt, content/2018/fr/fr_50k.txt, content/2018/de/de_50k.txt,
-   content/2018/pt_br/pt_br_50k.txt and content/2018/pt/pt_50k.txt
+   content/2018/it/it_50k.txt, content/2018/pt_br/pt_br_50k.txt and content/2018/pt/pt_50k.txt
    https://github.com/hermitdave/FrequencyWords
    Content license: CC BY-SA 4.0. Built from the OpenSubtitles 2018 corpus
    (http://opus.nlpl.eu/OpenSubtitles2018.php).
 
-2. WikDict by Karl Bartel (English to Spanish, French, German and Portuguese), dictionaries en-es,
-   es-en, en-fr, fr-en, en-de, de-en, en-pt and pt-en (sqlite, version 2)
+2. WikDict by Karl Bartel (English to Spanish, French, German, Italian and Portuguese), dictionaries
+   en-es, es-en, en-fr, fr-en, en-de, de-en, en-it, it-en, en-pt and pt-en (sqlite, version 2)
    https://www.wikdict.com/  https://download.wikdict.com/dictionaries/sqlite/2/
    Data from Wiktionary (https://www.wiktionary.org/) via DBnary
    (http://kaiko.getalp.org/about-dbnary/), licensed under CC BY-SA 4.0.
@@ -49,6 +51,17 @@ the sentence. A noun or adjective that comes from a verb can still be included. 
 hand-reviewed set of fixes and drops is in scripts/en-de-overrides.json, and the result
 is grouped into the same six frequency levels. If you share a modified word list, it must
 stay under CC BY-SA 4.0.
+
+Changes made to the Italian list (src/packs/en-it.json): the same selection as the Spanish
+list, using the Italian frequency file and WikDict en-it / it-en. The swap is the bare
+dictionary word, in lowercase with its accents, with no article and no gender or number
+agreement; an adjective is its masculine singular form. WikDict it-en has no entry of its
+own for many common Italian words, so the check that the Italian word translates back to
+the English word is skipped for those. A hand-reviewed set of drops and fixes (names, adult
+terms, slurs, false friends and words with two common senses) is in
+scripts/en-it-overrides.json, every fix is a translation WikDict already lists, and the
+result is grouped into the same six frequency levels. If you share a modified word list, it
+must stay under CC BY-SA 4.0.
 
 Changes made to the Portuguese list (src/packs/en-pt.json): the same selection as the Spanish
 list, using the Brazilian Portuguese frequency file (pt_br) and WikDict en-pt / pt-en, so the

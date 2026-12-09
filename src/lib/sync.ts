@@ -1,4 +1,5 @@
 import { readVariants, LEVELS, PACK_IDS, type Level, type PackId, type SavedVariants, type Variant } from './pack-ids';
+import { readSchedule, type ReviewMap, type Schedule } from './review';
 import { normalizeHost } from './sites';
 import type { Stored } from './settings-sync';
 import type { Density, Progress, WordState } from './swap';
@@ -198,9 +199,12 @@ export interface MarkRecord {
   word: string;
   state: MarkState;
   at: number;
+  /** Where a "still learning" word is in its review schedule. Only a learning word has one. */
+  review?: Schedule;
 }
 
 export const progressLocalKey = (pack: PackId) => `progress:${pack}`;
+export const reviewLocalKey = (pack: PackId) => `review:${pack}`;
 export const progressMetaKey = (pack: PackId) => `progressMeta:${pack}`;
 export const progressIndexKey = (pack: PackId) => `p:${pack}`;
 export const progressChunkKey = (pack: PackId, index: number) => `p:${pack}:${index}`;
@@ -238,13 +242,14 @@ function readState(code: unknown): MarkState | null {
 
 /**
  * Which of two records for the same word to keep. The later stamp wins. Equal stamps keep
- * "still learning" if either side is still learning, otherwise a tombstone, otherwise the second.
+ * "still learning" if either side is still learning (with its review schedule, if only one side has one), otherwise a tombstone, otherwise the second.
  */
 export function preferMark(first: MarkRecord, second: MarkRecord): MarkRecord {
   if (first.at !== second.at) return first.at > second.at ? first : second;
-  if (first.state === second.state) return second;
+  if (first.state === second.state) return second.review || !first.review ? second : first;
   if (first.state === 'learning' || second.state === 'learning') {
-    return { word: first.word, state: 'learning', at: first.at };
+    const review = first.state === 'learning' ? first.review : second.review;
+    return { word: first.word, state: 'learning', at: first.at, ...(review ? { review } : {}) };
   }
   if (second.state === 'cleared') return second;
   if (first.state === 'cleared') return first;
@@ -272,9 +277,27 @@ export function visibleProgress(records: MarkRecord[]): Progress {
   return progress;
 }
 
-function encodeChunk(records: MarkRecord[]): { b: number; e: Array<[string, 0 | 1 | 2, number]> } {
+/** The review schedules of the words a page still shows as learning. */
+export function visibleReview(records: MarkRecord[]): ReviewMap {
+  const review: Record<string, Schedule> = {};
+  for (const rec of records) if (rec.state === 'learning' && rec.review) review[rec.word] = rec.review;
+  return review;
+}
+
+const HOUR = 60 * 60 * 1000;
+
+type Row = [string, 0 | 1 | 2, number] | [string, 0, number, number, number];
+
+/** A schedule is two more numbers on the row: the box, and the due time in hours after the chunk's base stamp. */
+function encodeRow(rec: MarkRecord, b: number): Row {
+  const row: [string, 0 | 1 | 2, number] = [rec.word, stateCode(rec.state), rec.at - b];
+  if (rec.state !== 'learning' || !rec.review) return row;
+  return [rec.word, 0, rec.at - b, rec.review.box, Math.round((rec.review.due - b) / HOUR)];
+}
+
+function encodeChunk(records: MarkRecord[]): { b: number; e: Row[] } {
   const b = records.reduce((min, rec) => Math.min(min, rec.at), records[0]?.at ?? 0);
-  return { b, e: records.map((rec) => [rec.word, stateCode(rec.state), rec.at - b]) };
+  return { b, e: records.map((rec) => encodeRow(rec, b)) };
 }
 
 function decodeChunk(value: unknown): MarkRecord[] | null {
@@ -282,11 +305,12 @@ function decodeChunk(value: unknown): MarkRecord[] | null {
   const records: MarkRecord[] = [];
   for (const item of value.e) {
     if (!Array.isArray(item) || item.length < 3) continue;
-    const [word, code, delta] = item;
+    const [word, code, delta, box, dueHours] = item;
     if (typeof word !== 'string' || word.length === 0 || word.length > SYNC_MAX_WORD_LENGTH) continue;
     const state = readState(code);
     if (state === null || typeof delta !== 'number' || !Number.isFinite(delta)) continue;
-    records.push({ word, state, at: value.b + delta });
+    const review = state === 'learning' && item.length >= 5 ? readSchedule({ box, due: value.b + Number(dueHours) * HOUR }) : null;
+    records.push({ word, state, at: value.b + delta, ...(review ? { review } : {}) });
   }
   return records;
 }
@@ -327,7 +351,7 @@ export function chunkRecords(
   limits: { perItem: number; total: number } = { perItem: SYNC_QUOTA_BYTES_PER_ITEM, total: SYNC_QUOTA_BYTES },
 ): Record<string, unknown> | null {
   const sorted = [...records].sort((a, b) => (a.word < b.word ? -1 : a.word > b.word ? 1 : 0));
-  const chunks: Array<{ b: number; e: Array<[string, 0 | 1 | 2, number]> }> = [];
+  const chunks: Array<ReturnType<typeof encodeChunk>> = [];
   let current: MarkRecord[] = [];
 
   const fits = (entries: MarkRecord[], index: number) =>

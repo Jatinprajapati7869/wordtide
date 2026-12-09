@@ -14,6 +14,18 @@ describe('popup markup', () => {
   });
 });
 
+describe('review markup', () => {
+  it('has a real button in the popup and a labelled page that uses the shared page styles', () => {
+    const popup = new DOMParser().parseFromString(popupHtml, 'text/html');
+    expect(popup.getElementById('review')?.tagName).toBe('BUTTON');
+    expect(popup.getElementById('review')?.getAttribute('type')).toBe('button');
+    const page = new DOMParser().parseFromString(readFileSync('src/entrypoints/review/index.html', 'utf8'), 'text/html');
+    expect(page.querySelector('h1')?.getAttribute('data-i18n')).toBe('reviewTitle');
+    expect(page.querySelector('section#review')?.getAttribute('aria-labelledby')).toBe('h-review');
+    expect(page.querySelector('link[href$="page.css"]')).toBeTruthy();
+  });
+});
+
 describe('settings markup', () => {
   it('describes the site field with the existing hint', () => {
     const doc = new DOMParser().parseFromString(optionsHtml, 'text/html');
