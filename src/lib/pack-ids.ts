@@ -28,3 +28,38 @@ export function variantsFor(pack: string): readonly Variant[] {
 export function isVariant(value: unknown): value is Variant {
   return Object.values(PACK_VARIANTS).some((variants) => variants.some((variant) => variant === value));
 }
+
+/** The saved regional choice of each language, keyed by language id. */
+export type SavedVariants = Partial<Record<PackId, Variant>>;
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/**
+ * The saved choices per language, from a stored `variants` map. Before that map existed there was one
+ * `variant` for every language. An old Spanish choice (`es`, `latam`) is read as Spanish, and an old
+ * Portuguese one (`br`, `pt`) as Portuguese.
+ * A choice that the language does not offer is left out.
+ */
+export function readVariants(variants: unknown, legacy: unknown): SavedVariants {
+  const found: SavedVariants = {};
+  if (isRecord(variants)) {
+    for (const id of PACK_IDS) {
+      const value = variants[id];
+      if (isVariant(value) && variantsFor(id).includes(value)) found[id] = value;
+    }
+  }
+  if (isVariant(legacy)) {
+    const owner = PACK_IDS.find((id) => variantsFor(id).includes(legacy));
+    if (owner && found[owner] === undefined) found[owner] = legacy;
+  }
+  return found;
+}
+
+/** The same choices with one language's choice set, or removed when `variant` is undefined or not one it offers. */
+export function withVariant(saved: SavedVariants, pack: PackId, variant: Variant | undefined): SavedVariants {
+  const next = { ...saved };
+  if (variant !== undefined && variantsFor(pack).includes(variant)) next[pack] = variant;
+  else delete next[pack];
+  return next;
+}

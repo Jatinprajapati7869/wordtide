@@ -226,7 +226,7 @@ describe('which copy wins', () => {
       enabled: false, disabledSites: [], density: 'low', pack: 'en-es', levels: { 'en-es': 3 }, furigana: false,
     });
     expect(toSyncable({ enabled: true, disabledSites: [], density: 'medium', pack: 'en-es', levels: { 'en-es': 2 }, furigana: true, variant: 'latam', level: 4 })).toEqual({
-      enabled: true, disabledSites: [], density: 'medium', pack: 'en-es', levels: { 'en-es': 2 }, furigana: true, variant: 'latam',
+      enabled: true, disabledSites: [], density: 'medium', pack: 'en-es', levels: { 'en-es': 2 }, furigana: true, variant: 'latam', variants: { 'en-es': 'latam' },
     });
   });
 });

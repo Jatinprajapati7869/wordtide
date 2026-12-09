@@ -1,4 +1,5 @@
-import { isVariant, LEVELS, PACKS, type Level, type PackId } from './pack';
+import { LEVELS, PACKS, type Level, type PackId } from './pack';
+import { readVariants } from './pack-ids';
 import type { Stored } from './store';
 import type { Density, Progress, WordState } from './swap';
 import { normalizeHost } from './sites';
@@ -89,12 +90,12 @@ export function parseBackup(text: string): Backup {
     }
   }
 
-  const variant = isVariant(s.variant) ? s.variant : undefined;
+  const variants = readVariants(s.variants, s.variant);
   return {
     app: 'wordtide',
     version: 1,
     exportedAt: typeof raw.exportedAt === 'string' ? raw.exportedAt : '',
-    settings: { enabled: s.enabled !== false, disabledSites, density, pack, levels, furigana: s.furigana === true, ...(variant ? { variant } : {}) },
+    settings: { enabled: s.enabled !== false, disabledSites, density, pack, levels, furigana: s.furigana === true, ...(Object.keys(variants).length ? { variants } : {}), ...(variants['en-es'] ? { variant: variants['en-es'] } : {}) },
     progress,
   };
 }

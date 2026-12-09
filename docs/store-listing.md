@@ -50,7 +50,7 @@ wordtide has no server and no analytics. The extension makes no network requests
 
 What is stored in `browser.storage.local` (`src/lib/store.ts` and `src/lib/settings-sync.ts`):
 
-- `settings`: on or off, the sites you turned off (host names), how many words to swap (`low`, `medium`, or `high`), the language (`en-es`, `en-fr`, `en-ja`, `en-de`, or `en-pt`), the regional variety when you set one (`es` for Spain or `latam` for Latin America in Spanish, `br` for Brazil or `pt` for Portugal in Portuguese; left unset keeps the list's own words, which are Brazilian for Portuguese), furigana on or off, and the level for each language. A level saved by version 0.1.0 is still read for Spanish.
+- `settings`: on or off, the sites you turned off (host names), how many words to swap (`low`, `medium`, or `high`), the language (`en-es`, `en-fr`, `en-ja`, `en-de`, or `en-pt`), the regional variety of each language in `variants` when you set one (`es` for Spain or `latam` for Latin America in Spanish, `br` for Brazil or `pt` for Portugal in Portuguese; left unset keeps the list's own words, which are Brazilian for Portuguese). An older save has one `variant` for Spanish, which is still read. Also saved: furigana on or off, and the level for each language. A level saved by version 0.1.0 is still read for Spanish.
 - `syncEnabled`: whether this browser copies settings. Off until you turn it on.
 - `syncMarksEnabled`: whether this browser also copies word marks. Off until you turn it on, and it only copies while settings sync is on.
 - `progress:en-es`, `progress:en-fr`, `progress:en-ja`, and `progress:en-de`: the English word, and `known` or `learning`.

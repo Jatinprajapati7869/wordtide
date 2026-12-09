@@ -1,5 +1,5 @@
 import { browser } from 'wxt/browser';
-import { isVariant, type Level, type PackId, type Variant } from './pack-ids';
+import { readVariants, withVariant, type Level, type PackId, type SavedVariants, type Variant } from './pack-ids';
 import { decideSync, fitsSyncArea, nextTimestamp, readSyncLimits, readSyncPayload, SYNC_SETTINGS_KEY, toSyncable, withinSyncQuota, type SyncPayload, type SyncableSettings } from './sync';
 import type { Density } from './swap';
 
@@ -11,16 +11,21 @@ export interface Settings {
   level: Level;
   density: Density;
   pack: PackId;
-  /** Spain or Latin America. Missing means the word list's own `target`, which is what older saves did. */
+  /** The regional choice of the current `pack`: Spain or Latin America, or Brazil or Portugal. Missing means the word list's own `target`. */
   variant?: Variant;
+  /** The regional choice of every language, so choosing in one does not change another. */
+  variants: SavedVariants;
   /** Show the reading above a swapped word that has one, such as kana over Japanese. */
   furigana: boolean;
 }
 
 /** What is saved. Each pack keeps its own level. `level` is the single level that version 0.1.0 saved for English to Spanish. */
-export interface Stored extends Omit<Settings, 'level'> {
+export interface Stored extends Omit<Settings, 'level' | 'variant' | 'variants'> {
   levels: Partial<Record<PackId, Level>>;
   level?: Level;
+  variants?: SavedVariants;
+  /** Older saves: one regional choice for every language, read as the Spanish one. Kept in step with `variants['en-es']` so an older version still finds it. */
+  variant?: Variant;
 }
 
 const DEFAULTS: Stored = { enabled: true, disabledSites: [], density: 'medium', pack: 'en-es', levels: {}, furigana: false };
@@ -36,9 +41,10 @@ export async function getStored(): Promise<Stored> {
 }
 
 export async function getSettings(): Promise<Settings> {
-  const { level: legacy, levels, variant: saved, ...rest } = await getStored();
-  const variant = isVariant(saved) ? saved : undefined;
-  return { ...rest, ...(variant ? { variant } : {}), level: levels[rest.pack] ?? (rest.pack === 'en-es' ? legacy : undefined) ?? 1 };
+  const { level: legacy, levels, variant: oldVariant, variants: savedVariants, ...rest } = await getStored();
+  const variants = readVariants(savedVariants, oldVariant);
+  const variant = variants[rest.pack];
+  return { ...rest, variants, ...(variant ? { variant } : {}), level: levels[rest.pack] ?? (rest.pack === 'en-es' ? legacy : undefined) ?? 1 };
 }
 
 /**
@@ -127,6 +133,7 @@ function syncedSettings(settings: SyncableSettings): Stored {
     levels: settings.levels,
     furigana: settings.furigana,
   };
+  if (settings.variants && Object.keys(settings.variants).length) stored.variants = settings.variants;
   if (settings.variant) stored.variant = settings.variant;
   return stored;
 }
@@ -216,13 +223,20 @@ export function catchUpSettingsSync(): Promise<void> {
 }
 
 export async function writeSettings(patch: Partial<Settings>): Promise<Settings> {
-  const { level, ...rest } = patch;
+  const { level, variant, ...rest } = patch;
   const stored = await getStored();
   const pack = rest.pack ?? stored.pack;
   const next: Stored = { ...stored, ...rest };
   if (level !== undefined) next.levels = { ...stored.levels, [pack]: level };
-  // A cleared or unknown variety is left unset, so the word list keeps its current targets.
-  if (!isVariant(next.variant)) delete next.variant;
+  // A variety belongs to the language shown when it was picked. A cleared or unknown one is left unset,
+  // so the word list keeps its current targets.
+  if ('variant' in patch) {
+    const variants = withVariant(readVariants(stored.variants, stored.variant), pack, variant);
+    if (Object.keys(variants).length) next.variants = variants;
+    else delete next.variants;
+    if (variants['en-es']) next.variant = variants['en-es'];
+    else delete next.variant;
+  }
   await browser.storage.local.set({ settings: next });
   if (await syncOn()) await copySettingsToSync(toSyncable(next));
   return getSettings();
