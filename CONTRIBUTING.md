@@ -38,9 +38,15 @@ npx web-ext lint -s output/firefox-mv3   # what the `ci` job runs against the Fi
 
 The `verify` job installs Chromium (`npx playwright install --with-deps chromium`), runs `npm run verify`, and uploads the screenshots. The `verify-firefox` job downloads Firefox and geckodriver, then runs `npm run verify:firefox`. A failed check sets the script's exit code, so the job fails. Locally the Chromium check is optional and slower: `npx playwright install chromium` once, then `npm run verify`. It builds, loads the extension in headless Chromium, swaps a sample article, opens the card, marks a word and saves screenshots to `screenshots/`. The Firefox check needs a real Firefox binary and [geckodriver](https://github.com/mozilla/geckodriver/releases) (Playwright cannot open `moz-extension://` pages). Set `FIREFOX_PATH` and `GECKODRIVER` if they are not on your PATH, then `npm run verify:firefox`.
 
-### Where to start
+### Your first pull request
 
-Look for [good first issues](https://github.com/Jatinprajapati7869/wordtide/labels/good%20first%20issue) and [help wanted](https://github.com/Jatinprajapati7869/wordtide/labels/help%20wanted). Comment on the issue to say you are taking it. If you want to work on something that has no issue, open one first so we can agree on the shape of the change. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how the pieces fit.
+1. **Pick an issue.** Look for [good first issues](https://github.com/Jatinprajapati7869/wordtide/labels/good%20first%20issue) and [help wanted](https://github.com/Jatinprajapati7869/wordtide/labels/help%20wanted). The [roadmap](docs/ROADMAP.md) shows where each one fits. Comment on the issue to say you are taking it. If you want to work on something that has no issue, open one first so we can agree on the shape of the change.
+2. **Set up.** Fork the repository, clone your fork, and run the [quick start](#quick-start) above.
+3. **Branch and change.** Create a branch from `main` (`git switch -c fix/short-description`) and keep the change to one thing. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how the pieces fit.
+4. **Check.** Run the checks above and add a test if behavior changed.
+5. **Open the pull request.** Push your branch and open a pull request against `main`. Fill in the template and link the issue.
+
+No code to write? You can still help by reviewing a word list in a language you know ([how word lists are built](#how-word-lists-are-built)), [reporting a bad swap](#reporting-or-fixing-a-bad-swap), or [translating the UI](#translating-the-ui).
 
 ## Scripts
 
@@ -56,9 +62,20 @@ Look for [good first issues](https://github.com/Jatinprajapati7869/wordtide/labe
 | `npm run build:pack` / `npm run build:pack:fr` / `npm run build:pack:ja` / `npm run build:pack:de` / `npm run build:pack:it` | Rebuild the Spanish, French, Japanese, German or Italian word list |
 | `npm run build:icons` | Renders `assets/icon.svg` to `public/icons/` |
 
+## How word lists are built
+
+The lists in `src/packs/` are generated, not written by hand. Each one goes through the same steps:
+
+1. **Frequency list.** [FrequencyWords](https://github.com/hermitdave/FrequencyWords) gives the English words, ordered by how often they appear in film subtitles, and how common each target word is.
+2. **Dictionary.** [WikDict](https://www.wikdict.com/) (Spanish, French, German) or [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project) (Japanese) gives the translations.
+3. **Build script.** `scripts/build_pack*.py` keeps English nouns and adjectives whose translation fits most of the word's senses, drops names, adult words and words whose meaning depends on the sentence, and splits the result into six levels. The Japanese script takes its English words from the Spanish list.
+4. **Overrides JSON.** Reviewed fixes sit next to each script in `scripts/<source>-<target>-overrides.json`: `fix` picks a better word, `drop` removes a word.
+5. **Native review.** Speakers go through the list level by level and add what they find to the overrides file. See the open [language pack](https://github.com/Jatinprajapati7869/wordtide/labels/language%20pack) issues.
+6. **CI.** `npm test` checks the shape of every file in `src/packs/` (`test/pack-shape.test.ts`) and language-specific rules such as German capitals and Japanese readings.
+
 ## Rebuilding a word list
 
-The lists in `src/packs/` are generated. To change one, change the script, its `*-overrides.json`, or `scripts/en-es-variants.json` (Spain and Latin America) and rebuild. Review the diff, since it can be large. Run the commands from the repository root. The downloads are large, so keep them outside the repository.
+To change a list, change the script, its `*-overrides.json`, or `scripts/en-es-variants.json` (Spain and Latin America) and rebuild. Review the diff, since it can be large. Run the commands from the repository root. The downloads are large, so keep them outside the repository.
 
 ```sh
 mkdir -p ../wordtide-data && cd ../wordtide-data
@@ -103,6 +120,8 @@ The scripts print how many entries they wrote. The tests in `test/pack.test.ts`,
 
 A pack is a word list plus a pattern that matches one word in the source language.
 
+Open an [Add a language](https://github.com/Jatinprajapati7869/wordtide/issues/new?template=add_language.yml) issue first, so the data sources and reviewers are agreed before you build.
+
 1. Find openly licensed sources for word frequency and translations. Record them in `NOTICE` with their licenses. Do not invent data.
 2. Write a script in `scripts/` that generates `src/packs/<source>-<target>.json` as an array of `{ "source", "target", "level", "partOfSpeech" }`. Levels are 1 to 6. `partOfSpeech` is `noun` or `adjective` and describes the English source word. Add `reading` when the target needs one, such as kana. `scripts/build_pack.py` (Spanish), `scripts/build_pack_fr.py` (French), `scripts/build_pack_ja.py` (Japanese) and `scripts/build_pack_de.py` (German) are the examples. Keep hand-made fixes in an `*-overrides.json` next to the script, and make the script fail if a fix is not in the source data.
 3. Register the pack in `src/lib/pack.ts` with `pack(id, label, targetLang, wordPattern, entries)`, and add its id to `PACK_IDS` in `src/lib/pack-ids.ts` (sync recognises a language from that list). Add `pack_<source>_<target>` to `public/_locales/en/messages.json` and a case in `packLabel` in `src/lib/i18n.ts`. The pattern must use the `g` flag. It then shows up in the popup's language picker.
@@ -119,9 +138,16 @@ To add a language, copy `public/_locales/en/messages.json` to `public/_locales/<
 
 HTML uses `data-i18n` (and `data-i18n-placeholder`, `data-i18n-title`, `data-i18n-aria-label`, `data-i18n-html`). JS strings go through `t()` in `src/lib/i18n.ts`. A new locale should not need TypeScript changes. `npm test` fails if a key used in source is missing from English.
 
-## Reporting a bad swap
+## Reporting or fixing a bad swap
 
-Open a "Wrong translation" issue. If you can, include the sentence it appeared in.
+To report one, open a [Wrong translation](https://github.com/Jatinprajapati7869/wordtide/issues/new?template=wrong_translation.yml) issue with the English word, what wordtide showed and the sentence it appeared in.
+
+To fix one yourself:
+
+1. Open the overrides file for that language, for example `scripts/en-fr-overrides.json`. Look at the entries already there for the format.
+2. For a better word, add it under `fix`, for example `"area": "zone"`. If no single word fits, add the English word under `drop` so it is no longer swapped.
+3. Rebuild that list ([steps above](#rebuilding-a-word-list)). The script stops with an error if your fix is not a translation in the source dictionary, so a typo cannot slip in.
+4. Commit the overrides file and the regenerated file in `src/packs/`, and list the changed words in the pull request.
 
 ## Pull requests
 

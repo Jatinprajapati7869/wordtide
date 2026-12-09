@@ -75,8 +75,8 @@ await context.addInitScript(() => {
 });
 const probe = await context.newPage();
 await probe.goto('chrome://extensions');
-await probe.waitForFunction(async () => (await chrome.management.getAll()).some((e) => e.name === 'wordtide'), null, { timeout: 10_000 });
-const id = await probe.evaluate(async () => (await chrome.management.getAll()).find((e) => e.name === 'wordtide')?.id);
+await probe.waitForFunction(async () => (await chrome.management.getAll()).some((e) => e.name.startsWith('wordtide')), null, { timeout: 10_000 });
+const id = await probe.evaluate(async () => (await chrome.management.getAll()).find((e) => e.name.startsWith('wordtide'))?.id);
 await probe.close();
 if (!id) throw new Error('could not find the wordtide extension id');
 const origin = `chrome-extension://${id}`;

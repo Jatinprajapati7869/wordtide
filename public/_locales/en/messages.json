@@ -3,9 +3,13 @@
     "message": "wordtide",
     "description": "Extension name in the browser and on the popup heading."
   },
+  "extStoreName": {
+    "message": "wordtide: learn Spanish, Japanese, French and German while you browse",
+    "description": "Extension name in the Chrome and Edge stores and the extensions page. At most 75 characters. Firefox uses extName."
+  },
   "extDescription": {
-    "message": "Swap a few words on the pages you read into the language you're learning.",
-    "description": "Short description in the browser's extension list."
+    "message": "Free, offline, no account. Swap a few words on the pages you read into Spanish, French, German or Japanese as you browse.",
+    "description": "Short description in the browser's extension list and the store summary. At most 132 characters."
   },
   "cmdToggle": {
     "message": "Turn wordtide on or off",
