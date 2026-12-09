@@ -134,11 +134,11 @@ const wide = (head, sub, img) => `${brand}
   <div style="position:absolute;left:70px;top:112px;width:1140px"><h1>${head}</h1><p class="sub">${sub}</p></div>
   <div class="win" style="left:150px;top:262px;width:980px"><div class="bar"><i></i><i></i><i></i></div><img src="${data(img)}"></div>`;
 
-await compose('01-swap-words.png', wide('Learn a language on the pages you read', 'wordtide swaps a few words into Spanish, French, German or Japanese. The rest stays English.', shots.article));
+await compose('01-swap-words.png', wide('Learn a language on the pages you read', 'wordtide swaps a few words into Spanish, French, German, Japanese, Italian or Portuguese. The rest stays English.', shots.article));
 await compose('02-word-card.png', wide('Click a word to see the English', 'Mark it &ldquo;I know it&rdquo; and it stops swapping. Mark it &ldquo;Still learning&rdquo; and it stays.', shots.card));
 await compose('03-japanese-furigana.png', wide('Japanese with the reading above each word', 'Turn on furigana, and click a word for its kana reading.', shots.japanese));
 await compose('04-popup.png', `${brand}
-  <div style="position:absolute;left:70px;top:230px;width:600px"><h1>Pick your language and level</h1><p class="sub">Choose how many words show per page, Spain or Latin America for Spanish, and turn wordtide off on any site. Alt+Shift+W switches it on or off.</p></div>
+  <div style="position:absolute;left:70px;top:230px;width:600px"><h1>Pick your language and level</h1><p class="sub">Choose how many words show per page, Spain or Latin America for Spanish, Brazil or Portugal for Portuguese, and turn wordtide off on any site. Alt+Shift+W switches it on or off.</p></div>
   <div class="tall" style="left:800px;top:50px;width:380px"><img src="${data(shots.popup)}"></div>`);
 await compose('05-free-offline-private.png', `${brand}
   <div style="position:absolute;left:70px;top:230px;width:590px"><h1>Free, offline, no account</h1><p class="sub">No tracking and no network requests. Your word marks stay on your device, and you can export or import them.</p></div>

@@ -6,7 +6,7 @@ Check it against `wxt.config.ts`, `public/_locales/en/messages.json` and `src/li
 
 Positioning, used as the first paragraph of the long description:
 
-> wordtide: the free, open-source Toucan alternative. Learn Spanish, French, German or Japanese on the pages you already read. No account, no tracking, works offline, on Chrome, Firefox and Edge.
+> wordtide: the free, open-source Toucan alternative. Learn Spanish, French, German, Japanese, Italian or Portuguese on the pages you already read. No account, no tracking, works offline, on Chrome, Firefox and Edge.
 
 ## What each store reads from where
 
@@ -14,8 +14,8 @@ Chrome and Edge take the **name** and the **summary** from the manifest, so the 
 
 | Field | Chrome | Edge | Firefox (AMO) |
 | --- | --- | --- | --- |
-| Name | `extStoreName`: **wordtide: learn Spanish, Japanese, French and German while you browse** (69 of 75 characters) | same, from the manifest | `extName`: **wordtide: learn languages while you browse** (42 of 50 characters). The manifest says `wordtide`; type this in the listing form |
-| Summary | `extDescription`, 121 of 132 characters | same, from the manifest | same text, 250 characters allowed |
+| Name | `extStoreName`: **wordtide: learn Spanish, French, German, Japanese, Italian or Portuguese** (72 of 75 characters) | same, from the manifest | `extName`: **wordtide: learn languages while you browse** (42 of 50 characters). The manifest says `wordtide`; type this in the listing form |
+| Summary | `extDescription`, 128 of 132 characters | same, from the manifest | same text, 250 characters allowed |
 | Long description | up to 16,000 characters, plain text | 250 to 10,000 characters | up to 15,000 characters |
 | Category | Education | pick the closest one in Partner Center (Education if it is listed, otherwise Productivity) | Language Support (and, if it offers a second one, Education) |
 | Screenshots | up to 5, 1280×800 | up to 6, 1280×800 | any size; use the same five |
@@ -26,10 +26,10 @@ Edge reuses the Chrome copy and the Chrome package (`npm run zip:edge` builds th
 
 ## Summary
 
-Use this text. It is the manifest description, so it is already in the zips (121 characters, plain text).
+Use this text. It is the manifest description, so it is already in the zips (128 characters, plain text).
 
 ```text
-Free, offline, no account. Swap a few words on the pages you read into Spanish, French, German or Japanese as you browse.
+Free, offline, no account. Swap a few words on the pages you read into Spanish, French, German, Japanese, Italian or Portuguese.
 ```
 
 ## Long description
@@ -37,7 +37,7 @@ Free, offline, no account. Swap a few words on the pages you read into Spanish, 
 Use this for the Chrome Web Store detailed description, the Edge description and the Firefox description. Copy the text inside the block.
 
 ```text
-wordtide: the free, open-source Toucan alternative. Learn Spanish, French, German or Japanese on the pages you already read. No account, no tracking, works offline, on Chrome, Firefox and Edge.
+wordtide: the free, open-source Toucan alternative. Learn Spanish, French, German, Japanese, Italian or Portuguese on the pages you already read. No account, no tracking, works offline, on Chrome, Firefox and Edge.
 
 You read an English page as usual. wordtide swaps a few words into Spanish, French, Japanese, German, Italian, or Portuguese. The words it does not swap stay in English. Hover a swapped word to see the English. Click it to see the word and the English, and, for Japanese, the kana reading. A French, Italian, or Portuguese word is the bare dictionary word, without an article. A German noun is the bare word with its capital, such as Haus, without der, die, or das. Mark it "I know it" and that word stops swapping on every site. Mark it "Still learning" and it keeps showing.
 
@@ -57,14 +57,14 @@ No wordtide account and no analytics. The extension makes no network requests of
 ## Search terms, tags and category
 
 - **Chrome:** category **Education**. The Chrome dashboard has no keyword field; the name and description carry them.
-- **Edge search terms** (at most 7 terms, 30 characters each): `language learning`, `learn Spanish`, `learn Japanese`, `learn French`, `learn German`, `vocabulary`, `immersion`.
-- **AMO tags:** `language learning`, `Japanese`, `Spanish`, `French`, `German`, `vocabulary`, `immersion`, `education`.
+- **Edge search terms** (at most 7 terms, 30 characters each): `language learning`, `learn Spanish`, `learn Japanese`, `learn French`, `learn German`, `learn Italian`, `learn Portuguese`.
+- **AMO tags:** `language learning`, `Japanese`, `Spanish`, `French`, `German`, `Italian`, `Portuguese`, `vocabulary`, `immersion`, `education`.
 - **AMO license:** MIT. **Homepage and support site:** https://github.com/Jatinprajapati7869/wordtide and its Issues page.
 - **Privacy policy URL**, where a store asks for one: https://github.com/Jatinprajapati7869/wordtide/blob/main/docs/store-listing.md#privacy (it works once this file is on `main`).
 
 ## Single purpose
 
-wordtide helps you learn vocabulary in Spanish, French, German or Japanese. It swaps a few English words on the pages you read for words in the language you are learning, shows the English on a card, and lets you mark each word as known or still learning.
+wordtide helps you learn vocabulary in Spanish, French, German, Japanese, Italian or Portuguese. It swaps a few English words on the pages you read for words in the language you are learning, shows the English on a card, and lets you mark each word as known or still learning.
 
 ## Permissions
 
