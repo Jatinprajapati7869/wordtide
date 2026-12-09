@@ -20,6 +20,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Shared look for the settings, review and welcome pages: a warm paper and deep-sea ink palette (light and dark), a serif for the headings and the demo text, hairline sections instead of boxed cards, and one `tokens.css` that the other screens will read. The brand teal and every behaviour stay the same.
 - The store name and summary say what wordtide does. Chrome and Edge show "wordtide: learn Spanish, Japanese, French and German while you browse"; Firefox keeps "wordtide". The summary now starts with "Free, offline, no account."
 - New extension icon: a green rounded square with an open cream book and a teal wave. The 16, 32, 48 and 128 px icons and the README logo use it.
 

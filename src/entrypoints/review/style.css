@@ -1,7 +1,7 @@
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-#review { text-align: center; padding: 28px 20px; }
+#review { text-align: center; padding: 28px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
 .progress { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
-.target { font-size: 44px; font-weight: 600; line-height: 1.5; margin: 8px 0 20px; }
+.target { font: 600 44px/1.5 var(--font-word); margin: 8px 0 20px; }
 .target rt { font-size: 16px; color: var(--accent); }
 .answer { font-size: 24px; margin: 0 0 20px; }
 .answer[hidden], .grades[hidden], button[hidden] { display: none; }

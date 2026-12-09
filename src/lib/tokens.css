@@ -1,0 +1,44 @@
+/* Design tokens for every wordtide screen. `:host` lets the word card, which lives in a shadow root, read the same values. */
+:root, :host {
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  --font-word: ui-serif, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Noto Serif', serif;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+  --text-display: 48px;
+  --radius: 8px;
+  --radius-sm: 6px;
+  --bg: #f1efe8;
+  --panel: #fbfaf6;
+  --text: #14262b;
+  --muted: #52636a;
+  --line: #d8d4c6;
+  --accent: #0f766e;
+  --accent-text: #ffffff;
+  --soft: rgba(15, 118, 110, 0.12);
+  --learn: #a35200;
+  --learn-soft: rgba(217, 119, 6, 0.14);
+  --danger: #b42318;
+  --fade: 120ms;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root, :host {
+    --bg: #0b1417;
+    --panel: #111d22;
+    --text: #e4edee;
+    --muted: #93a7ad;
+    --line: #243a40;
+    --accent: #2dd4bf;
+    --accent-text: #06201d;
+    --soft: rgba(45, 212, 191, 0.16);
+    --learn: #fbbf24;
+    --learn-soft: rgba(251, 191, 36, 0.18);
+    --danger: #f87171;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root, :host { --fade: 0ms; }
+}

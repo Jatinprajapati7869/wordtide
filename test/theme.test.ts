@@ -10,6 +10,14 @@ import { createPlanner } from '../src/lib/swap';
 const popupCss = readFileSync('src/entrypoints/popup/style.css', 'utf8');
 const popupHtml = readFileSync('src/entrypoints/popup/index.html', 'utf8');
 const pageCss = readFileSync('src/lib/page.css', 'utf8');
+const tokensCss = readFileSync('src/lib/tokens.css', 'utf8');
+
+/** The custom properties declared in the light block (before the dark media query) or in the dark one. */
+function tokens(scheme: 'light' | 'dark'): Record<string, string> {
+  const [light, dark = ''] = tokensCss.split('prefers-color-scheme: dark');
+  const block = scheme === 'light' ? light! : dark.split('prefers-reduced-motion')[0]!;
+  return Object.fromEntries([...block.matchAll(/(--[\w-]+):\s*(#[0-9a-f]{6})\s*;/gi)].map((m) => [m[1]!, m[2]!]));
+}
 const highlightCss = readFileSync('src/entrypoints/content/style.css', 'utf8');
 
 function srgb(channel: number) {
@@ -56,9 +64,6 @@ describe('dark mode', () => {
       ['light muted', '#5b6475', '#ffffff'],
       ['light known button', '#ffffff', '#0f766e'],
       ['light card button', '#1d2433', '#f5f7fa'],
-      ['light options text on page', '#1d2433', '#f6f8fb'],
-      ['light options muted on panel', '#5b6475', '#ffffff'],
-      ['light options danger', '#b42318', '#ffffff'],
       ['dark card text', '#e8ecf3', '#1a212d'],
       ['dark popup text', '#e8ecf3', '#11161f'],
       ['dark reading', '#2dd4bf', '#1a212d'],
@@ -68,9 +73,6 @@ describe('dark mode', () => {
       ['dark period on popup', '#9aa5b8', '#11161f'],
       ['dark known button', '#08201d', '#2dd4bf'],
       ['dark card button', '#e8ecf3', '#11161f'],
-      ['dark options text on panel', '#e8ecf3', '#1a212d'],
-      ['dark options muted on panel', '#9aa5b8', '#1a212d'],
-      ['dark options danger', '#f87171', '#1a212d'],
     ];
     for (const [name, fg, bg] of pairs) {
       expect(contrast(fg, bg), name).toBeGreaterThanOrEqual(4.5);
@@ -103,13 +105,25 @@ describe('dark mode', () => {
     expect(popupCss).toMatch(/outline-color:\s*#2dd4bf/);
   });
 
-  it('puts the same focus ring and contrast tokens on the settings page', () => {
-    followsOsTheme(pageCss);
+  it('keeps every token pair on the full-page screens at WCAG AA in both schemes', () => {
+    for (const scheme of ['light', 'dark'] as const) {
+      const t = tokens(scheme);
+      const pairs: [string, string][] = [
+        ['--text', '--bg'], ['--text', '--panel'], ['--muted', '--bg'], ['--muted', '--panel'],
+        ['--accent', '--bg'], ['--accent', '--panel'], ['--accent-text', '--accent'],
+        ['--learn', '--bg'], ['--learn', '--panel'], ['--danger', '--panel'],
+      ];
+      for (const [fg, bg] of pairs) expect(contrast(t[fg]!, t[bg]!), `${scheme} ${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it('puts the tokens in one file, for both pages and the shadow root, and turns motion off on request', () => {
+    followsOsTheme(tokensCss);
+    expect(tokensCss).toMatch(/:root,\s*:host/);
+    expect(tokensCss).toMatch(/@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)/);
+    expect(pageCss).toContain("@import './tokens.css'");
     expect(pageCss).toMatch(/button:focus-visible,\s*select:focus-visible,\s*input:focus-visible,\s*a:focus-visible/);
-    expect(pageCss).toContain('--accent: #0f766e');
-    expect(pageCss).toContain('--accent: #2dd4bf');
-    expect(pageCss).toContain('--danger: #b42318');
-    expect(pageCss).toContain('--danger: #f87171');
+    expect(pageCss).not.toMatch(/#[0-9a-f]{6}/i);
   });
 
   it('keeps the shadow-root highlight copy identical to the page sheet, including dark mode', () => {
