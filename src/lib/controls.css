@@ -7,7 +7,8 @@ input[type='checkbox'] {
   height: 20px;
   margin: 0;
   border-radius: 999px;
-  background: var(--muted);
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--muted);
   cursor: pointer;
   transition: background var(--fade);
 }
@@ -19,9 +20,9 @@ input[type='checkbox']::after {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: var(--panel);
+  background: var(--muted);
   transition: transform var(--fade);
 }
-input[type='checkbox']:checked { background: var(--accent); }
+input[type='checkbox']:checked { background: var(--accent); box-shadow: none; }
 input[type='checkbox']:checked::after { transform: translateX(14px); background: var(--accent-text); }
 input[type='checkbox']:disabled { opacity: 0.5; cursor: default; }

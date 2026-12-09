@@ -106,6 +106,14 @@ describe('dark mode', () => {
     expect(pageCss).not.toMatch(/#[0-9a-f]{6}/i);
   });
 
+  it('uses the same switch on the popup and the full-page screens, with no colours of its own', () => {
+    const controls = readFileSync('src/lib/controls.css', 'utf8');
+    expect(pageCss).toContain("@import './controls.css'");
+    expect(popupCss).toContain("@import '../../lib/controls.css'");
+    expect(controls).not.toMatch(/#[0-9a-f]{3,6}\b/i);
+    expect(controls).toMatch(/input\[type='checkbox'\]:checked/);
+  });
+
   it('keeps the shadow-root highlight copy identical to the page sheet, including dark mode', () => {
     expect(WORD_CSS.trim()).toBe(highlightCss.trim());
     expect(highlightCss).toMatch(/@media\s*\(\s*prefers-color-scheme:\s*dark\s*\)/);
