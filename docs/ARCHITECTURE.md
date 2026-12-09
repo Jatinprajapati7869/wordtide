@@ -79,13 +79,12 @@ German nouns are stored bare and capitalised (`Haus`, not `das Haus`). Adjective
 | --- | --- |
 | `test/swap.test.ts` | The planner and `nextLevel`, with small fake packs |
 | `test/dom.test.ts` | Applying and restoring swaps in jsdom, which nodes are skipped, and shadow roots and frames |
-| `test/card.test.ts` | Card content, keyboard open and Escape, focus return, and words inside frames and shadow roots |
+| `test/card.test.ts` | The word card: content, marks, the pronounce button, keyboard open and Escape, focus return, and words inside frames and shadow roots |
 | `test/store.test.ts` | Settings, per-language levels, the 0.1.0 migration, word marks (with `browser.storage` mocked), and toggling on/off |
 | `test/activity.test.ts` | Daily unique words seen and marked known, week totals, pruning, per-language storage, and that activity stays out of the backup |
 | `test/sync.test.ts` | Which synced copy wins, the 8 KB and 100 KB limits, mark merge and chunking, that sync stays empty until it is turned on, and that flipping on/off is copied |
 | `test/sites.test.ts`, `test/backup.test.ts`, `test/store-data.test.ts` | Host names and subdomains, reading and refusing backup files, un-marking words, export then import |
 | `test/speech.test.ts` | Voice picking for each pack language, Spanish varieties, Japanese readings, and no matching voice |
-| `test/card.test.ts` | The word card: target, reading, marks, frames, and the pronounce button |
 | `test/welcome.test.ts` | The welcome demo has swaps at the starting levels of every pack |
 | `test/i18n.test.ts` | English catalog keys, `t()` substitutions, `applyI18n`, and that source keys exist in the catalog |
 | `test/options-words.test.ts` | Search on the settings page filters Known and Still learning, updates the counts, and still takes a mark back |

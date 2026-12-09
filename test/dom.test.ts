@@ -1,6 +1,9 @@
+// @ts-expect-error the extension tsconfig has no Node types; vitest runs this file in Node
+import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { applySwaps, readableTextNodes, restore, SWAP_CLASS, swapReadable, swapTarget } from '../src/lib/dom';
 import { PACKS } from '../src/lib/pack';
+import { styleShadowRoot, WORD_CSS } from '../src/entrypoints/content/word-css';
 import { DENSITY, createPlanner, type Swap } from '../src/lib/swap';
 
 function swapPage() {
@@ -345,7 +348,7 @@ describe('shadow roots and frames', () => {
     expect(found).toBe(word);
   });
 
-  it('does not swap the card, and keeps its stylesheet text equal to the page stylesheet', () => {
+  it('does not swap the card or text inside its shadow root', () => {
     const card = document.createElement('wordtide-card');
     document.body.append(card);
     const shadow = card.attachShadow({ mode: 'open' });
@@ -355,5 +358,30 @@ describe('shadow roots and frames', () => {
     frame.contentDocument!.body.innerHTML = '<p>The dog</p>';
     swapPage();
     expect(shadow.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+  });
+
+  it('keeps the shadow-root stylesheet equal to the page stylesheet', () => {
+    const pageCss = readFileSync('src/entrypoints/content/style.css', 'utf8') as string;
+    const normalize = (css: string) =>
+      css
+        .split('\n')
+        .map((line) => line.trimEnd())
+        .join('\n')
+        .trim();
+    expect(normalize(WORD_CSS)).toBe(normalize(pageCss));
+    expect(WORD_CSS).toContain('.wordtide-word ruby');
+    expect(WORD_CSS).toContain('.wordtide-word rt');
+  });
+
+  it('puts the furigana rules into an open shadow root', () => {
+    document.body.innerHTML = '<div id="host"></div>';
+    const shadow = document.getElementById('host')!.attachShadow({ mode: 'open' });
+    styleShadowRoot(shadow);
+    const sheet = shadow.adoptedStyleSheets?.[0];
+    const css = sheet
+      ? [...sheet.cssRules].map((rule) => rule.cssText).join('\n')
+      : (shadow.querySelector('style')?.textContent ?? '');
+    expect(css).toContain('.wordtide-word ruby');
+    expect(css).toContain('.wordtide-word rt');
   });
 });

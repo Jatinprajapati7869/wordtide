@@ -33,5 +33,6 @@ export function renderMarkedWords(root: ParentNode, progress: Progress, query: s
     if (!(count instanceof HTMLElement) || !(list instanceof HTMLElement)) throw new Error(`the ${state} list is missing from the settings page`);
     count.textContent = String(words.length);
     list.replaceChildren(...words.map((word) => wordChip(word, onTakeBack)));
+    list.toggleAttribute('data-searching', query.trim() !== '');
   }
 }

@@ -399,7 +399,7 @@ await options.waitForFunction(() => document.getElementById('learning').textCont
 await options.screenshot({ path: join(outDir, 'options-imported.png') });
 console.log('import replaced the word marks');
 
-// One search filters both lists. A miss shows the empty message; a hit leaves the take-back button.
+// One search filters both lists. A miss shows "No matches"; a hit leaves the take-back button.
 const query = options.locator('#word-query');
 const labelled = await query.evaluate((input) => input.labels?.[0]?.textContent === 'Search your words');
 if (!labelled) fail('the word search box has no label');
@@ -408,7 +408,7 @@ await options.keyboard.type('zzz');
 const listsEmpty = () => {
   const empty = (id) => {
     const list = document.getElementById(id);
-    return list.children.length === 0 && getComputedStyle(list, '::after').content.includes('None yet');
+    return list.children.length === 0 && getComputedStyle(list, '::after').content.includes('No matches');
   };
   return empty('known') && empty('learning')
     && document.getElementById('known-count').textContent === '0'

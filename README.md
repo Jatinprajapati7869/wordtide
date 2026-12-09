@@ -60,7 +60,7 @@ capitalised words mid-sentence, which are usually names.
 
 ## Install from source
 
-Needs Node 20+.
+Needs Node 22, the version CI uses. Node 20 or newer works.
 
 ```sh
 npm install

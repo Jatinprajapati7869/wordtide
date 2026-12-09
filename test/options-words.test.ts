@@ -1,3 +1,5 @@
+// @ts-expect-error the extension tsconfig has no Node types; vitest runs this file in Node
+import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { matchingWords, renderMarkedWords } from '../src/entrypoints/options/words';
 import type { Progress } from '../src/lib/swap';
@@ -57,6 +59,7 @@ describe('the word lists on the settings page', () => {
       const list = document.getElementById(id)!;
       expect(list.childElementCount).toBe(0);
       expect(list.matches(':empty')).toBe(true);
+      expect(list.hasAttribute('data-searching')).toBe(true);
       expect(count(id)).toBe('0');
     }
   });
@@ -71,5 +74,40 @@ describe('the word lists on the settings page', () => {
     expect(document.querySelector('#learning button')).toBeNull();
     button.click();
     expect(taken).toEqual(['house']);
+  });
+});
+
+describe('the empty message in the settings stylesheet', () => {
+  const emptyMessage = (id: string) => getComputedStyle(document.getElementById(id)!, '::after').content;
+
+  beforeEach(() => {
+    const css = readFileSync('src/entrypoints/options/style.css', 'utf8');
+    document.head.innerHTML = `<style>${css}</style>`;
+    document.body.innerHTML = `
+      <span id="known-count"></span>
+      <ul id="known" class="chips" aria-label="Known words"></ul>
+      <span id="learning-count"></span>
+      <ul id="learning" class="chips" aria-label="Words you are still learning"></ul>
+      <ul id="sites" class="chips" aria-label="Sites where wordtide is off"></ul>`;
+  });
+
+  it('says "No matches" on empty word lists while a search is active, and "None yet" on the sites list', () => {
+    renderMarkedWords(document, progress, 'zzz', () => {});
+    expect(emptyMessage('known')).toBe('"No matches"');
+    expect(emptyMessage('learning')).toBe('"No matches"');
+    expect(emptyMessage('sites')).toBe('"None yet"');
+  });
+
+  it('goes back to "None yet" on empty word lists once the search is cleared', () => {
+    renderMarkedWords(document, {}, '', () => {});
+    expect(emptyMessage('known')).toBe('"None yet"');
+    expect(emptyMessage('learning')).toBe('"None yet"');
+
+    renderMarkedWords(document, {}, 'zzz', () => {});
+    expect(emptyMessage('known')).toBe('"No matches"');
+
+    renderMarkedWords(document, {}, '  ', () => {});
+    expect(emptyMessage('known')).toBe('"None yet"');
+    expect(emptyMessage('learning')).toBe('"None yet"');
   });
 });

@@ -5,6 +5,7 @@ h3 { font-size: 14px; margin: 14px 0 6px; color: var(--muted); font-weight: 600;
 .count { background: var(--soft); border-radius: 999px; padding: 0 8px; margin-left: 4px; color: var(--text); font-size: 12px; }
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; max-height: 220px; overflow: auto; }
 .chips:empty::after { content: 'None yet'; color: var(--muted); font-size: 13px; }
+#known[data-searching]:empty::after, #learning[data-searching]:empty::after { content: 'No matches'; }
 .chips button { padding: 2px 10px; border-radius: 999px; font-size: 13px; }
 .chips button::after { content: ' ×'; color: var(--muted); }
 .inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
