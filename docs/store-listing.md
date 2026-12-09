@@ -92,6 +92,7 @@ What is stored in `browser.storage.local` (`src/lib/store.ts` and `src/lib/setti
 - `syncEnabled`: whether this browser copies settings. Off until you turn it on.
 - `syncMarksEnabled`: whether this browser also copies word marks. Off until you turn it on, and it only copies while settings sync is on.
 - `progress:en-es`, `progress:en-fr`, `progress:en-ja`, `progress:en-de`, and `progress:en-it`: the English word, and `known` or `learning`.
+- `review:<pack>`: for each word marked still learning, its review box (1 to 5) and the time it is next due. Copied with the word marks when mark sync is on, and written into a backup.
 - `progressMeta:<pack>`: stamps and tombstones used to merge marks. Only written when mark sync is on.
 - `activity:<pack>`: unique English words seen (swapped on a page) and marked known, grouped by local calendar day, for the popup's today and this-week counts. Kept for about a week. Not copied to `storage.sync` and not written into a backup.
 
