@@ -57,20 +57,6 @@ beforeEach(() => {
 });
 
 describe('dark mode', () => {
-  it('keeps popup text at WCAG AA in both schemes', () => {
-    const pairs: [string, string, string][] = [
-      ['light reading and heading', '#0f766e', '#ffffff'],
-      ['light muted', '#5b6475', '#ffffff'],
-      ['dark popup text', '#e8ecf3', '#11161f'],
-      ['dark heading', '#2dd4bf', '#11161f'],
-      ['dark muted on popup', '#9aa5b8', '#11161f'],
-      ['dark period on popup', '#9aa5b8', '#11161f'],
-    ];
-    for (const [name, fg, bg] of pairs) {
-      expect(contrast(fg, bg), name).toBeGreaterThanOrEqual(4.5);
-    }
-  });
-
   it('gives the card the shared tokens, in both schemes, and no hard-coded colours of its own', () => {
     const css = cardCss();
     followsOsTheme(css);
@@ -82,20 +68,21 @@ describe('dark mode', () => {
     expect(rules).not.toMatch(/#[0-9a-f]{3,6}\b/i);
   });
 
-  it('puts light and dark rules on the popup', () => {
-    followsOsTheme(popupCss);
-    expect(popupCss).toContain('#1d2433');
-    expect(popupCss).toContain('#11161f');
-    expect(popupCss).toContain('#e8ecf3');
-    expect(popupCss).toContain('#2dd4bf');
+  it('puts the popup on the shared tokens and keeps its activity counters', () => {
+    expect(popupCss).toContain("@import '../../lib/tokens.css'");
     expect(popupCss).toContain('.period');
+    expect(popupCss).not.toMatch(/#[0-9a-f]{3,6}\b/i);
+    expect(popupCss).toMatch(/button:focus-visible,\s*select:focus-visible,\s*input:focus-visible,\s*a:focus-visible\s*\{\s*outline:\s*2px\s+solid\s+var\(--accent\)/);
     expect(popupHtml).toContain('id="today-seen"');
     expect(popupHtml).toContain('id="today-known"');
     expect(popupHtml).toContain('id="week-seen"');
     expect(popupHtml).toContain('id="week-known"');
-    expect(popupCss).toMatch(/background:\s*#fff/);
-    expect(popupCss).toMatch(/button:focus-visible,\s*select:focus-visible,\s*input:focus-visible,\s*a:focus-visible\s*\{\s*outline:\s*2px\s+solid\s+#0f766e/);
-    expect(popupCss).toMatch(/outline-color:\s*#2dd4bf/);
+  });
+
+  it('offers the review button first in the popup', () => {
+    const doc = new DOMParser().parseFromString(popupHtml, 'text/html');
+    const firstControl = doc.querySelector('button, select, input');
+    expect(firstControl?.id).toBe('review');
   });
 
   it('keeps every token pair on the full-page screens at WCAG AA in both schemes', () => {
