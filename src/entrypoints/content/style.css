@@ -1,10 +1,12 @@
 .wordtide-word {
   color: inherit;
-  background: rgba(15, 118, 110, 0.12);
-  border-bottom: 1.5px dotted #0f766e;
-  border-radius: 3px;
-  padding: 0 2px;
+  border-bottom: 1.5px solid #0f766e;
+  border-radius: 2px 2px 0 0;
+  padding: 0 1px;
   cursor: pointer;
+}
+.wordtide-word:hover {
+  background: rgba(15, 118, 110, 0.12);
 }
 .wordtide-word[data-state='learning'] {
   background: rgba(217, 119, 6, 0.14);
@@ -24,8 +26,10 @@
 }
 @media (prefers-color-scheme: dark) {
   .wordtide-word {
-    background: rgba(45, 212, 191, 0.16);
     border-bottom-color: #2dd4bf;
+  }
+  .wordtide-word:hover {
+    background: rgba(45, 212, 191, 0.16);
   }
   .wordtide-word[data-state='learning'] {
     background: rgba(251, 191, 36, 0.18);

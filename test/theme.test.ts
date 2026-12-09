@@ -57,36 +57,29 @@ beforeEach(() => {
 });
 
 describe('dark mode', () => {
-  it('keeps card and popup text at WCAG AA in both schemes', () => {
+  it('keeps popup text at WCAG AA in both schemes', () => {
     const pairs: [string, string, string][] = [
-      ['light card text', '#1d2433', '#ffffff'],
       ['light reading and heading', '#0f766e', '#ffffff'],
       ['light muted', '#5b6475', '#ffffff'],
-      ['light known button', '#ffffff', '#0f766e'],
-      ['light card button', '#1d2433', '#f5f7fa'],
-      ['dark card text', '#e8ecf3', '#1a212d'],
       ['dark popup text', '#e8ecf3', '#11161f'],
-      ['dark reading', '#2dd4bf', '#1a212d'],
       ['dark heading', '#2dd4bf', '#11161f'],
-      ['dark muted on card', '#9aa5b8', '#1a212d'],
       ['dark muted on popup', '#9aa5b8', '#11161f'],
       ['dark period on popup', '#9aa5b8', '#11161f'],
-      ['dark known button', '#08201d', '#2dd4bf'],
-      ['dark card button', '#e8ecf3', '#11161f'],
     ];
     for (const [name, fg, bg] of pairs) {
       expect(contrast(fg, bg), name).toBeGreaterThanOrEqual(4.5);
     }
   });
 
-  it('puts light and dark rules on the card, which lives in a shadow root', () => {
+  it('gives the card the shared tokens, in both schemes, and no hard-coded colours of its own', () => {
     const css = cardCss();
     followsOsTheme(css);
-    expect(css).toContain('#fff');
-    expect(css).toContain('#1d2433');
-    expect(css).toContain('#1a212d');
-    expect(css).toContain('#e8ecf3');
-    expect(css).toContain('#2dd4bf');
+    expect(css).toContain(tokensCss.trim());
+    expect(css).toMatch(/:host\s*\{\s*all:\s*initial/);
+    const rules = css.replace(tokensCss, '');
+    expect(rules).toContain('var(--panel)');
+    expect(rules).toContain('var(--font-word)');
+    expect(rules).not.toMatch(/#[0-9a-f]{3,6}\b/i);
   });
 
   it('puts light and dark rules on the popup', () => {

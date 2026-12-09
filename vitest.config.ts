@@ -6,6 +6,8 @@ export default defineConfig({
   // suites that only run inside the skill repos they come from.
   test: {
     environment: 'jsdom',
+    // The word card reads tokens.css as text, so Vitest must not blank it.
+    css: true,
     exclude: [
       '**/node_modules/**',
       '**/dist/**',

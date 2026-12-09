@@ -349,4 +349,48 @@ describe('word card', () => {
     expect(event.defaultPrevented).toBe(true);
     expect(cardDialog(doc).hidden).toBe(false);
   });
+
+  describe('placement and state', () => {
+    function placeAt(word: HTMLElement, box: Partial<DOMRect>) {
+      word.getBoundingClientRect = () => ({ left: 0, right: 0, top: 0, bottom: 0, width: 0, height: 0, x: 0, y: 0, toJSON() {}, ...box }) as DOMRect;
+      const card = createCard(async () => {});
+      const dialog = () => cardDialog(document);
+      const proto = HTMLElement.prototype.getBoundingClientRect;
+      HTMLElement.prototype.getBoundingClientRect = function () {
+        return this.classList?.contains('card')
+          ? ({ left: 0, top: 0, right: 200, bottom: 100, width: 200, height: 100, x: 0, y: 0, toJSON() {} } as DOMRect)
+          : proto.call(this);
+      };
+      try {
+        card.show(word);
+        return dialog();
+      } finally {
+        HTMLElement.prototype.getBoundingClientRect = proto;
+      }
+    }
+
+    it('opens under the word and keeps the card inside the right edge', () => {
+      const word = swapSingleWord('en-es', 'house');
+      const dialog = placeAt(word, { left: 1000, top: 100, bottom: 120 });
+      expect(dialog.style.left).toBe(`${window.innerWidth - 200 - 8}px`);
+      expect(dialog.style.top).toBe('126px');
+    });
+
+    it('flips above the word when there is no room below', () => {
+      const word = swapSingleWord('en-es', 'house');
+      const dialog = placeAt(word, { left: 20, top: window.innerHeight - 30, bottom: window.innerHeight - 10 });
+      expect(dialog.style.top).toBe(`${window.innerHeight - 30 - 6 - 100}px`);
+    });
+
+    it('marks the learning button as pressed only for a word that is still being learned', () => {
+      const word = swapSingleWord('en-es', 'house');
+      const card = createCard(async () => {});
+      card.show(word);
+      const learning = cardRoot(document).querySelector('button.learning')!;
+      expect(learning.getAttribute('aria-pressed')).toBe('false');
+      word.dataset.state = 'learning';
+      card.show(word);
+      expect(learning.getAttribute('aria-pressed')).toBe('true');
+    });
+  });
 });

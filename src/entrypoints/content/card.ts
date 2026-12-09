@@ -1,34 +1,39 @@
 import { swapTarget } from '@/lib/dom';
 import { t } from '@/lib/i18n';
+import TOKENS from '@/lib/tokens.css?raw';
 import { pickSpeech } from '@/lib/speech';
 import type { WordState } from '@/lib/swap';
 
-const CSS = `
-  .card { position: absolute; z-index: 2147483647; font: 14px/1.4 system-ui, sans-serif; color: #1d2433;
-    background: #fff; border: 1px solid #d5dae3; border-radius: 10px; padding: 10px 12px; min-width: 180px;
-    box-shadow: 0 6px 24px rgba(20, 30, 60, .18); color-scheme: light dark; }
+const CARD_CSS = `
+  :host { all: initial; }
+  .card { position: absolute; z-index: 2147483647; box-sizing: border-box; min-width: 232px; max-width: min(320px, calc(100vw - 16px));
+    font: var(--text-sm)/1.4 var(--font-ui); color: var(--text); background: var(--panel); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: 0 10px 30px rgba(10, 30, 35, .18); overflow: hidden;
+    animation: wordtide-in var(--fade) ease-out; }
+  @keyframes wordtide-in { from { opacity: 0; } }
   .card[hidden] { display: none; }
-  .head { display: flex; align-items: center; gap: 6px; }
-  .target { font-weight: 600; font-size: 16px; }
-  .reading { color: #0f766e; font-size: 14px; }
-  .original { color: #5b6475; margin: 2px 0 8px; }
-  .row { display: flex; gap: 6px; }
-  button { font: inherit; border: 1px solid #d5dae3; background: #f5f7fa; border-radius: 6px; padding: 4px 8px; cursor: pointer; }
-  button.known { background: #0f766e; border-color: #0f766e; color: #fff; }
-  button.speak { padding: 2px 6px; line-height: 0; }
+  .top { padding: 12px 14px; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .target { font: 600 24px/1.15 var(--font-word); }
+  .reading { color: var(--accent); margin-top: 2px; }
+  .original { font-size: var(--text-md); margin-top: 6px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+  button { font: inherit; color: inherit; cursor: pointer; background: transparent; border: 0; }
+  .row button { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px; font-weight: 550; }
+  .row button + button { border-left: 1px solid var(--line); }
+  .row svg { width: 14px; height: 14px; flex: none; }
+  button.known { color: var(--accent); }
+  button.known:hover { background: var(--soft); }
+  button.learning { color: var(--learn); }
+  button.learning:hover, button.learning[aria-pressed='true'] { background: var(--learn-soft); }
+  button.speak { display: grid; place-items: center; width: 28px; height: 28px; flex: none; padding: 0; border: 1px solid var(--line); border-radius: 50%; }
   button.speak[hidden] { display: none; }
-  button.speak svg { width: 16px; height: 16px; display: block; }
-  button:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
-  @media (prefers-color-scheme: dark) {
-    .card { color: #e8ecf3; background: #1a212d; border-color: #2d3748;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, .45); }
-    .reading { color: #2dd4bf; }
-    .original { color: #9aa5b8; }
-    button { background: #11161f; border-color: #2d3748; color: inherit; }
-    button.known { background: #2dd4bf; border-color: #2dd4bf; color: #08201d; }
-    button:focus-visible { outline-color: #2dd4bf; }
-  }
+  button.speak:hover { background: var(--soft); }
+  button.speak svg { width: 15px; height: 15px; display: block; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row button:focus-visible { outline-offset: -3px; }
 `;
+const CSS = `${TOKENS}${CARD_CSS}`;
 
 function synthesis(view: Window): SpeechSynthesis | undefined {
   try {
@@ -101,6 +106,24 @@ function speakerIcon(doc: Document): SVGSVGElement {
   return svg;
 }
 
+function icon(doc: Document, ...paths: string[]): SVGSVGElement {
+  const svg = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 16 16');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.6');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  for (const d of paths) {
+    const path = doc.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', d);
+    svg.append(path);
+  }
+  return svg;
+}
+
 /** The small card under a swapped word: what it means, and buttons to mark it. One card per document, so a frame can position it. */
 export function createCard(onMark: (el: HTMLElement, state: WordState) => Promise<void>, doc: Document = document) {
   const win = doc.defaultView ?? window;
@@ -111,6 +134,7 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
   const style = doc.createElement('style');
   style.textContent = CSS;
   const card = el('div', 'card');
+  const top = el('div', 'top');
   const head = el('div', 'head');
   const target = el('div', 'target');
   const speakBtn = Object.assign(doc.createElement('button'), { className: 'speak', type: 'button' });
@@ -120,9 +144,12 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
   const original = el('div', 'original');
   const row = el('div', 'row');
   const buttons = { known: el('button', 'known', t('cardKnown')), learning: el('button', 'learning', t('cardLearning')) };
+  buttons.known.prepend(icon(doc, 'M3 8.5l3.2 3.2L13 4.8'));
+  buttons.learning.prepend(icon(doc, 'M13 7a5 5 0 10-1.3 4.6', 'M13 3v4H9'));
   head.append(target, speakBtn);
+  top.append(head, reading, original);
   row.append(buttons.known, buttons.learning);
-  card.append(head, reading, original, row);
+  card.append(top, row);
   card.hidden = true;
   card.setAttribute('role', 'dialog');
   card.setAttribute('aria-label', t('cardAria'));
@@ -173,6 +200,19 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
     hide(true);
   }, true);
 
+  /** Under the word, or above it when the bottom edge is too close; kept inside the viewport sideways. */
+  function place(box: DOMRect) {
+    const gap = 6;
+    const edge = 8;
+    const { width, height } = card.getBoundingClientRect();
+    const left = Math.max(edge, Math.min(box.left, win.innerWidth - width - edge));
+    const below = box.bottom + gap;
+    const above = box.top - gap - height;
+    const top = below + height > win.innerHeight - edge && above >= edge ? above : below;
+    card.style.left = `${left + win.scrollX}px`;
+    card.style.top = `${top + win.scrollY}px`;
+  }
+
   function show(word: HTMLElement) {
     stopSpeech(win);
     if (!host.isConnected) doc.documentElement.append(host);
@@ -186,10 +226,9 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
     syncSpeakButton();
     const name = [word.dataset.target, word.dataset.original].filter(Boolean).join(' = ');
     card.setAttribute('aria-label', name ? t('cardAriaNamed', name) : t('cardAria'));
-    const box = word.getBoundingClientRect();
-    card.style.left = `${box.left + win.scrollX}px`;
-    card.style.top = `${box.bottom + win.scrollY + 6}px`;
+    buttons.learning.setAttribute('aria-pressed', String(word.dataset.state === 'learning'));
     card.hidden = false;
+    place(word.getBoundingClientRect());
     buttons.known.focus();
   }
 
