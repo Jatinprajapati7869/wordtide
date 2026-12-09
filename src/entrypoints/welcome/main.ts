@@ -2,7 +2,7 @@ import { browser } from 'wxt/browser';
 import { bindCard, createCard } from '@/entrypoints/content/card';
 import { applySwaps, readableTextNodes, restore } from '@/lib/dom';
 import { applyDocumentI18n, packLabel } from '@/lib/i18n';
-import { PACKS, type Level, type PackId, type SpanishVariant } from '@/lib/pack';
+import { PACKS, type Level, type PackId, type Variant } from '@/lib/pack';
 import { PACK_IDS } from '@/lib/pack-ids';
 import { getSettings, setSettings } from '@/lib/store';
 import { createPlanner, type Progress } from '@/lib/swap';
@@ -19,7 +19,7 @@ pack.replaceChildren(...PACK_IDS.map((id) => new Option(packLabel(id), id)));
 
 /** The demo uses the real planner and DOM code, with the pack and level the person picked. */
 let demoMarks: Progress = {}; // marks made on the demo are for the demo only; nothing is saved
-let variant: SpanishVariant | undefined; // the saved variety, so the demo matches the pages they will read
+let variant: Variant | undefined; // the saved variety, so the demo matches the pages they will read
 function renderDemo() {
   restore(demo);
   demo.textContent = DEMO_TEXT;

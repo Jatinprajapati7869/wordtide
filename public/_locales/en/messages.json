@@ -27,6 +27,10 @@
     "message": "English → German",
     "description": "Language picker label."
   },
+  "pack_en_pt": {
+    "message": "English → Portuguese",
+    "description": "Language picker label."
+  },
   "learn": {
     "message": "Learn",
     "description": "Popup language picker label."
@@ -39,6 +43,14 @@
     "message": "Some everyday words differ. Your word marks stay either way.",
     "description": "Hint under the Spanish variety picker on the settings page."
   },
+  "portugueseFrom": {
+    "message": "Portuguese from",
+    "description": "Brazil / Portugal picker label."
+  },
+  "portugueseFromHint": {
+    "message": "Some everyday words differ. Your word marks stay either way.",
+    "description": "Hint under the Portuguese variety picker on the settings page."
+  },
   "variantList": {
     "message": "the word list",
     "description": "Spanish variety meaning: keep the list's own words."
@@ -50,6 +62,14 @@
   "variantLatam": {
     "message": "Latin America",
     "description": "Spanish variety: Latin America."
+  },
+  "variantBrazil": {
+    "message": "Brazil",
+    "description": "Portuguese variety: Brazil."
+  },
+  "variantPortugal": {
+    "message": "Portugal",
+    "description": "Portuguese variety: Portugal."
   },
   "on": {
     "message": "On",

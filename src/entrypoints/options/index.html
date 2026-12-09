@@ -17,12 +17,8 @@
         <h2 id="h-reading" data-i18n="optionsReading">Reading</h2>
         <label class="row"><span data-i18n="learn">Learn</span><select id="pack"></select></label>
         <label class="row" id="variantRow" hidden>
-          <span><span data-i18n="spanishFrom">Spanish from</span><p class="hint" data-i18n="spanishFromHint">Some everyday words differ. Your word marks stay either way.</p></span>
-          <select id="variant">
-            <option value="" data-i18n="variantList">the word list</option>
-            <option value="es" data-i18n="variantSpain">Spain</option>
-            <option value="latam" data-i18n="variantLatam">Latin America</option>
-          </select>
+          <span><span id="variantLabel" data-i18n="spanishFrom">Spanish from</span><p class="hint" id="variantHint" data-i18n="spanishFromHint">Some everyday words differ. Your word marks stay either way.</p></span>
+          <select id="variant"></select>
         </label>
         <label class="row"><span data-i18n="optionsEnabled">wordtide is on</span><input type="checkbox" id="enabled" /></label>
         <label class="row">

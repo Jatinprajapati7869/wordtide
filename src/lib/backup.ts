@@ -1,4 +1,4 @@
-import { isSpanishVariant, LEVELS, PACKS, type Level, type PackId } from './pack';
+import { isVariant, LEVELS, PACKS, type Level, type PackId } from './pack';
 import type { Stored } from './store';
 import type { Density, Progress, WordState } from './swap';
 import { normalizeHost } from './sites';
@@ -89,7 +89,7 @@ export function parseBackup(text: string): Backup {
     }
   }
 
-  const variant = isSpanishVariant(s.variant) ? s.variant : undefined;
+  const variant = isVariant(s.variant) ? s.variant : undefined;
   return {
     app: 'wordtide',
     version: 1,

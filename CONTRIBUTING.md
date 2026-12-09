@@ -53,12 +53,12 @@ Look for [good first issues](https://github.com/Jatinprajapati7869/wordtide/labe
 | `npm run verify` | Builds, loads the extension in headless Chromium and checks a sample article. Saves screenshots to `screenshots/` |
 | `npm run verify:firefox` | The same kind of check in real Firefox, via geckodriver |
 | `npm run record-demo` | Builds, records the sample page in Chromium, and writes `assets/demo.gif`. Needs ffmpeg |
-| `npm run build:pack` / `npm run build:pack:fr` / `npm run build:pack:ja` / `npm run build:pack:de` | Rebuild the Spanish, French, Japanese or German word list |
+| `npm run build:pack` / `npm run build:pack:fr` / `npm run build:pack:ja` / `npm run build:pack:de` / `npm run build:pack:pt` | Rebuild the Spanish, French, Japanese, German or Portuguese word list |
 | `npm run build:icons` | Renders `assets/icon.svg` to `public/icons/` |
 
 ## Rebuilding a word list
 
-The lists in `src/packs/` are generated. To change one, change the script, its `*-overrides.json`, or `scripts/en-es-variants.json` (Spain and Latin America) and rebuild. Review the diff, since it can be large. Run the commands from the repository root. The downloads are large, so keep them outside the repository.
+The lists in `src/packs/` are generated. To change one, change the script, its `*-overrides.json`, `scripts/en-es-variants.json` (Spain and Latin America) or `scripts/en-pt-variants.json` (Brazil and Portugal) and rebuild. Review the diff, since it can be large. Run the commands from the repository root. The downloads are large, so keep them outside the repository.
 
 ```sh
 mkdir -p ../wordtide-data && cd ../wordtide-data
@@ -73,6 +73,10 @@ curl -LO https://www.edrdg.org/pub/Nihongo/JMdict_e.gz && gunzip JMdict_e.gz
 curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/de/de_50k.txt
 curl -LO https://download.wikdict.com/dictionaries/sqlite/2/en-de.sqlite3
 curl -LO https://download.wikdict.com/dictionaries/sqlite/2/de-en.sqlite3
+curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/pt_br/pt_br_50k.txt
+curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/pt/pt_50k.txt
+curl -LO https://download.wikdict.com/dictionaries/sqlite/2/en-pt.sqlite3
+curl -LO https://download.wikdict.com/dictionaries/sqlite/2/pt-en.sqlite3
 cd ../wordtide
 
 npm run build:pack -- ../wordtide-data/en_50k.txt ../wordtide-data/en-es.sqlite3 ../wordtide-data/es-en.sqlite3 ../wordtide-data/es_50k.txt
@@ -80,9 +84,10 @@ npm run build:pack:fr -- ../wordtide-data/en_50k.txt ../wordtide-data/en-fr.sqli
 
 npm run build:pack:ja -- ../wordtide-data/JMdict_e   # reads src/packs/en-es.json, so build Spanish first
 npm run build:pack:de -- ../wordtide-data/en_50k.txt ../wordtide-data/en-de.sqlite3 ../wordtide-data/de-en.sqlite3 ../wordtide-data/de_50k.txt
+npm run build:pack:pt -- ../wordtide-data/en_50k.txt ../wordtide-data/en-pt.sqlite3 ../wordtide-data/pt-en.sqlite3 ../wordtide-data/pt_br_50k.txt ../wordtide-data/pt_50k.txt
 ```
 
-The scripts print how many entries they wrote. The tests in `test/pack.test.ts`, `test/french.test.ts`, `test/japanese.test.ts` and `test/german.test.ts` check the result. To fix one wrong word, add it to the matching overrides file. The script stops with an error if your fix is not a translation in the source data, and it does the same for a word in `scripts/en-es-variants.json`, so the lists never contain words nobody checked.
+The scripts print how many entries they wrote. The tests in `test/pack.test.ts`, `test/french.test.ts`, `test/japanese.test.ts`, `test/german.test.ts` and `test/portuguese.test.ts` check the result. To fix one wrong word, add it to the matching overrides file. The script stops with an error if your fix is not a translation in the source data, and it does the same for a word in `scripts/en-es-variants.json`, so the lists never contain words nobody checked.
 
 ## Layout
 
@@ -100,7 +105,7 @@ The scripts print how many entries they wrote. The tests in `test/pack.test.ts`,
 A pack is a word list plus a pattern that matches one word in the source language.
 
 1. Find openly licensed sources for word frequency and translations. Record them in `NOTICE` with their licenses. Do not invent data.
-2. Write a script in `scripts/` that generates `src/packs/<source>-<target>.json` as an array of `{ "source", "target", "level", "partOfSpeech" }`. Levels are 1 to 6. `partOfSpeech` is `noun` or `adjective` and describes the English source word. Add `reading` when the target needs one, such as kana. `scripts/build_pack.py` (Spanish), `scripts/build_pack_fr.py` (French), `scripts/build_pack_ja.py` (Japanese) and `scripts/build_pack_de.py` (German) are the examples. Keep hand-made fixes in an `*-overrides.json` next to the script, and make the script fail if a fix is not in the source data.
+2. Write a script in `scripts/` that generates `src/packs/<source>-<target>.json` as an array of `{ "source", "target", "level", "partOfSpeech" }`. Levels are 1 to 6. `partOfSpeech` is `noun` or `adjective` and describes the English source word. Add `reading` when the target needs one, such as kana. `scripts/build_pack.py` (Spanish), `scripts/build_pack_fr.py` (French), `scripts/build_pack_ja.py` (Japanese) `scripts/build_pack_de.py` (German) and `scripts/build_pack_pt.py` (Portuguese, with Brazil and Portugal variants) are the examples. Keep hand-made fixes in an `*-overrides.json` next to the script, and make the script fail if a fix is not in the source data.
 3. Register the pack in `src/lib/pack.ts` with `pack(id, label, targetLang, wordPattern, entries)`, and add its id to `PACK_IDS` in `src/lib/pack-ids.ts` (sync recognises a language from that list). Add `pack_<source>_<target>` to `public/_locales/en/messages.json` and a case in `packLabel` in `src/lib/i18n.ts`. The pattern must use the `g` flag. It then shows up in the popup's language picker.
 4. Add tests next to the existing ones in `test/`. Cover behavior a user would see, such as which words swap and how levels move.
 5. Update the README's data and license section.

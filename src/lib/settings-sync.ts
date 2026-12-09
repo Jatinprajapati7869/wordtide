@@ -1,5 +1,5 @@
 import { browser } from 'wxt/browser';
-import { isSpanishVariant, type Level, type PackId, type SpanishVariant } from './pack-ids';
+import { isVariant, type Level, type PackId, type Variant } from './pack-ids';
 import { decideSync, fitsSyncArea, nextTimestamp, readSyncLimits, readSyncPayload, SYNC_SETTINGS_KEY, toSyncable, withinSyncQuota, type SyncPayload, type SyncableSettings } from './sync';
 import type { Density } from './swap';
 
@@ -12,7 +12,7 @@ export interface Settings {
   density: Density;
   pack: PackId;
   /** Spain or Latin America. Missing means the word list's own `target`, which is what older saves did. */
-  variant?: SpanishVariant;
+  variant?: Variant;
   /** Show the reading above a swapped word that has one, such as kana over Japanese. */
   furigana: boolean;
 }
@@ -37,7 +37,7 @@ export async function getStored(): Promise<Stored> {
 
 export async function getSettings(): Promise<Settings> {
   const { level: legacy, levels, variant: saved, ...rest } = await getStored();
-  const variant = isSpanishVariant(saved) ? saved : undefined;
+  const variant = isVariant(saved) ? saved : undefined;
   return { ...rest, ...(variant ? { variant } : {}), level: levels[rest.pack] ?? (rest.pack === 'en-es' ? legacy : undefined) ?? 1 };
 }
 
@@ -222,7 +222,7 @@ export async function writeSettings(patch: Partial<Settings>): Promise<Settings>
   const next: Stored = { ...stored, ...rest };
   if (level !== undefined) next.levels = { ...stored.levels, [pack]: level };
   // A cleared or unknown variety is left unset, so the word list keeps its current targets.
-  if (!isSpanishVariant(next.variant)) delete next.variant;
+  if (!isVariant(next.variant)) delete next.variant;
   await browser.storage.local.set({ settings: next });
   if (await syncOn()) await copySettingsToSync(toSyncable(next));
   return getSettings();

@@ -1,11 +1,12 @@
 import { browser } from 'wxt/browser';
 import { getActivity, summarizeActivity } from '@/lib/activity';
 import { applyDocumentI18n, packLabel, t } from '@/lib/i18n';
-import { hasReadings, isSpanishVariant, PACKS, type Level, type PackId } from '@/lib/pack';
+import { hasReadings, PACKS, type Level, type PackId } from '@/lib/pack';
 import { PACK_IDS } from '@/lib/pack-ids';
 import { isSiteDisabled, siteToDisable, sitesWith, sitesWithout } from '@/lib/sites';
 import { getProgress, getSettings, setSettings, updateSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
+import { pickedVariant, showVariantPicker } from '@/lib/variant-picker';
 
 applyDocumentI18n();
 
@@ -29,8 +30,7 @@ async function show() {
   const progress = Object.values(marks);
   const summary = summarizeActivity(activity);
   pack.value = settings.pack;
-  variantRow.hidden = settings.pack !== 'en-es';
-  variant.value = settings.variant ?? '';
+  showVariantPicker(variantRow, variant, settings.pack, settings.variant);
   $('site').textContent = host ? siteToDisable(host) : t('thisPage');
   enabled.checked = settings.enabled;
   siteOff.disabled = host === null;
@@ -54,7 +54,7 @@ pack.onchange = async () => {
   await setSettings({ pack: pack.value as PackId });
   await show();
 };
-variant.onchange = () => setSettings({ variant: isSpanishVariant(variant.value) ? variant.value : undefined });
+variant.onchange = () => setSettings({ variant: pickedVariant(variant) });
 enabled.onchange = () => setSettings({ enabled: enabled.checked });
 level.onchange = () => setSettings({ level: Number(level.value) as Level });
 density.onchange = () => setSettings({ density: density.value as Density });

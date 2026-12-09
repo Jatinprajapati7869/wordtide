@@ -1,4 +1,4 @@
-import { isSpanishVariant, LEVELS, PACK_IDS, type Level, type PackId, type SpanishVariant } from './pack-ids';
+import { isVariant, LEVELS, PACK_IDS, type Level, type PackId, type Variant } from './pack-ids';
 import { normalizeHost } from './sites';
 import type { Stored } from './settings-sync';
 import type { Density, Progress, WordState } from './swap';
@@ -29,7 +29,7 @@ export interface SyncableSettings {
   pack: PackId;
   levels: Partial<Record<PackId, Level>>;
   /** Spain or Latin America. Absent keeps the list's own words. */
-  variant?: SpanishVariant;
+  variant?: Variant;
   furigana: boolean;
 }
 
@@ -121,7 +121,7 @@ export function toSyncable(stored: Stored): SyncableSettings {
     levels: { ...rest.levels },
     furigana: rest.furigana === true,
   };
-  if (isSpanishVariant(rest.variant)) settings.variant = rest.variant;
+  if (isVariant(rest.variant)) settings.variant = rest.variant;
   if (level !== undefined && settings.levels['en-es'] === undefined) settings.levels = { ...settings.levels, 'en-es': level };
   return settings;
 }
@@ -156,7 +156,7 @@ function readSettings(value: unknown): SyncableSettings | null {
     if (level !== undefined) levels[id] = level;
   }
 
-  const variant = isSpanishVariant(value.variant) ? value.variant : undefined;
+  const variant = isVariant(value.variant) ? value.variant : undefined;
   return { enabled: value.enabled, disabledSites, density, pack, levels, furigana: value.furigana === true, ...(variant ? { variant } : {}) };
 }
 

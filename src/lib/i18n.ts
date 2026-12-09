@@ -109,6 +109,8 @@ export function packLabel(id: PackId): string {
       return t('pack_en_ja');
     case 'en-de':
       return t('pack_en_de');
+    case 'en-pt':
+      return t('pack_en_pt');
     default: {
       const _never: never = id;
       return _never;

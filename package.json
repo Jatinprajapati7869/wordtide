@@ -18,6 +18,7 @@
     "bench": "npm run build && node scripts/bench.mjs",
     "build:pack": "python3 scripts/build_pack.py",
     "build:pack:fr": "python3 scripts/build_pack_fr.py",
+    "build:pack:pt": "python3 scripts/build_pack_pt.py",
     "build:icons": "node scripts/render_icons.mjs",
     "build:pack:ja": "python3 scripts/build_pack_ja.py",
     "build:pack:de": "python3 scripts/build_pack_de.py"

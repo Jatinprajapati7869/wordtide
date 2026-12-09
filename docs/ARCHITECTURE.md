@@ -23,7 +23,7 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 
 | File | Job | Touches the DOM? |
 | --- | --- | --- |
-| `src/lib/pack-ids.ts` | The language ids, the six levels, and the Spanish variety check, without the word lists. Sync uses it so the background page does not load the lists. A new language is added here and in `pack.ts`. | No |
+| `src/lib/pack-ids.ts` | The language ids, the six levels, and the regional variety check (Spain and Latin America for Spanish, Brazil and Portugal for Portuguese), without the word lists. Sync uses it so the background page does not load the lists. A new language is added here and in `pack.ts`. | No |
 | `src/lib/pack.ts` | The `Entry` and `LanguagePack` types and the bundled packs (`PACKS`). Add a language here and in `pack-ids.ts`. | No |
 | `src/lib/swap.ts` | Decides which words to swap. `createPlanner` returns a function that turns a text into `Swap`s, keeping the spacing (`DENSITY`) and the per-page cap across calls. `isEligible` says whether an entry shows at your level. `nextLevel` moves you up when you know most of the words you marked. Also keeps the page's capitalisation and skips capitalised mid-sentence words, which are usually names. For Spanish, a variety picks `entry.variants` and sets the language tag to `es-ES` or `es-419`. A regular noun plural uses the singular entry, so marking "houses" marks "house". | No |
 | `src/lib/dom.ts` | `readableTextNodes` finds prose and skips code, form fields, editors, scripts and anything marked `translate="no"` or `aria-hidden`. It also walks open shadow roots and same-origin frames. Closed shadow roots and cross-origin frames are skipped. `applySwaps` replaces ranges of a text node with `<span class="wordtide-word">`, and with furigana on wraps a word that has a reading in `<ruby>`. `restore` puts the page's own words back, including inside those trees. | Yes |
@@ -31,9 +31,10 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | `src/lib/settings-sync.ts` | Saves settings in `storage.local` and, when sync is on, copies them to `storage.sync`. The background page imports this and not the word lists. | No (storage only) |
 | `src/lib/progress-sync.ts` | Word marks in `storage.sync` when that switch is on: compact chunks, merge, and a local-only fallback when they do not fit. Also imported by the background page, without the word lists. | No (storage only) |
 | `src/lib/activity.ts` | Unique words seen and marked known, by local calendar day, in `storage.local` (`activity:<pack>`). Keeps about a week. Not synced and not in the backup file. | No (storage only) |
-| `src/lib/store.ts` | Word marks in `storage.local`, plus the settings functions above. Each pack has its own level (`levels`) and its own marks (`progress:<pack id>`). A level saved by 0.1.0 still applies to Spanish. `variant` is the Spanish variety; a save without it keeps the list's own words. Marking a word known also records it in `activity.ts`. | No (storage only) |
+| `src/lib/store.ts` | Word marks in `storage.local`, plus the settings functions above. Each pack has its own level (`levels`) and its own marks (`progress:<pack id>`). A level saved by 0.1.0 still applies to Spanish. `variant` is the regional variety (Spain or Latin America for Spanish, Brazil or Portugal for Portuguese); a save without it keeps the list's own words. Marking a word known also records it in `activity.ts`. | No (storage only) |
 | `src/lib/live.ts` | `createLive` keeps a page swapped while it changes. It gathers added nodes and text changes for 100 ms, scans them in short slices, and once the page has used its swaps it ignores further mutations until the address changes. It starts a new budget when the address changes (single-page apps), ignores its own edits, and stops after repeated errors so a bug never breaks the page. It also watches open shadow roots and same-origin frame documents, which a single observer cannot see, including frames that already finished loading. | No (watches it) |
 | `src/lib/speech.ts` | Picks a `speechSynthesis` voice for a swapped word. Returns null when none match. Japanese speaks the kana reading when the entry has one. | No |
+| `src/lib/variant-picker.ts` | Fills the popup's and the settings page's variety picker for the chosen language and hides it when the language has none. Spanish keeps "the word list"; Portuguese has only Brazil and Portugal, and shows Brazil until the reader picks. | Yes |
 | `src/entrypoints/content/index.ts` | The content script. Runs in every frame. The top frame plans and applies swaps for the page and its same-origin frames, restores the page, watches for new content, and gives each frame document a card. Other frames do nothing. | Yes |
 | `src/entrypoints/content/card.ts` | The small card under a clicked or focused word, in a shadow root so page styles do not leak in. Shows the target, its `reading` (kana for Japanese) and the original, and a speaker button when a voice exists. Focus moves to the first button; Escape closes it and puts focus back on the word. Follows the OS light or dark color scheme. | Yes |
 | `src/entrypoints/content/style.css` | How swapped words look on the page, including a brighter tint when the OS is in dark mode. | Yes |
@@ -42,12 +43,12 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | `src/lib/backup.ts` | The backup file: `createBackup`, and `parseBackup`, which refuses files that are not wordtide backups and drops what it does not recognise inside real ones. | No |
 | `src/lib/i18n.ts` | Chrome strings: `t()` and `applyI18n()`. Uses `browser.i18n` when it exists, otherwise the English catalog. | No |
 | `src/entrypoints/background.ts` | Opens the welcome page on a fresh install, applies settings and word marks that arrive through browser sync, and turns wordtide on or off from the keyboard shortcut. | No |
-| `src/entrypoints/options/` | The settings page: language, Spanish variety, level, density, sites where wordtide is off, your marked words (search them, click one to take the mark back), export, import, reset, and the sync switches. `words.ts` filters the two lists. | Yes |
+| `src/entrypoints/options/` | The settings page: language, regional variety, level, density, sites where wordtide is off, your marked words (search them, click one to take the mark back), export, import, reset, and the sync switches. `words.ts` filters the two lists. | Yes |
 | `src/entrypoints/welcome/` | The page shown once after install, with a live demo built from the real planner and DOM code. `demo.ts` holds the demo text, which `test/welcome.test.ts` checks swaps at the starting levels of every pack. | Yes |
-| `src/entrypoints/popup/` | The toolbar popup: language, Spanish variety, on/off, off on this site, level, words per page, known and learning counts, today's and this week's seen and known counts, and furigana when the pack has readings. Follows the OS light or dark color scheme. | Yes |
-| `src/packs/*.json` | Generated word lists: `{ source, target, level, partOfSpeech, reading?, variants? }`. English to Spanish, French, Japanese and German. Do not edit by hand. | No |
+| `src/entrypoints/popup/` | The toolbar popup: language, regional variety, on/off, off on this site, level, words per page, known and learning counts, today's and this week's seen and known counts, and furigana when the pack has readings. Follows the OS light or dark color scheme. | Yes |
+| `src/packs/*.json` | Generated word lists: `{ source, target, level, partOfSpeech, reading?, variants? }`. English to Spanish, French, Japanese, German and Portuguese. Do not edit by hand. | No |
 | `public/_locales/` | WebExtension locale files. English (`en`) is the default. Copy `en/messages.json` to add a UI language. | No |
-| `scripts/` | Python scripts that build the word lists, their reviewed `*-overrides.json` and `en-es-variants.json` files, and the Playwright check (`screenshot.mjs`). | No |
+| `scripts/` | Python scripts that build the word lists, their reviewed `*-overrides.json`, `en-es-variants.json` and `en-pt-variants.json` files, and the Playwright check (`screenshot.mjs`). | No |
 | `wxt.config.ts` | Manifest for Chrome and Firefox (MV3). Permissions are only `storage` and `activeTab`. A `toggle` command (Alt+Shift+W) turns swaps on or off. Name, description and the command text come from `_locales`. | No |
 
 ## Ideas worth keeping in mind
@@ -68,8 +69,11 @@ The files in `src/packs/` are generated. Their sources and the CC BY-SA 4.0 term
 | `en-fr` | `scripts/build_pack_fr.py` | FrequencyWords English and French, WikDict en-fr and fr-en |
 | `en-ja` | `scripts/build_pack_ja.py` | JMdict, using the English words of the Spanish list |
 | `en-de` | `scripts/build_pack_de.py` | FrequencyWords English and German, WikDict en-de and de-en |
+| `en-pt` | `scripts/build_pack_pt.py` | FrequencyWords English, Brazilian (`pt_br`) and Portugal (`pt`) Portuguese, WikDict en-pt and pt-en |
 
 French swaps are the bare dictionary word, with no article and no gender agreement. Hand-reviewed fixes are in `scripts/en-fr-overrides.json`, and the script refuses a fix WikDict does not list.
+
+Portuguese swaps are the bare dictionary word, in lowercase with its accents. The list word is the Brazilian one, and `variants` holds `{ br, pt }` for the words that differ between the countries (`scripts/en-pt-variants.json`). `build_pack_pt.py` stops unless both are WikDict translations and the Brazilian and Portugal frequency lists show each word at home at least twice as often as abroad. Hand-reviewed drops, fixes and additions are in `scripts/en-pt-overrides.json`; the script refuses a fix or addition WikDict does not list.
 
 German nouns are stored bare and capitalised (`Haus`, not `das Haus`). Adjectives stay lowercase. A compound is one unhyphenated word (`Handschuh`); phrases and hyphenated forms are left out. Verbs, including separable verbs, are left out. Hand-reviewed fixes are in `scripts/en-de-overrides.json`, and the script refuses a fix WikDict does not list.
 
@@ -89,7 +93,9 @@ German nouns are stored bare and capitalised (`Haus`, not `das Haus`). Adjective
 | `test/i18n.test.ts` | English catalog keys, `t()` substitutions, `applyI18n`, and that source keys exist in the catalog |
 | `test/options-words.test.ts` | Search on the settings page filters Known and Still learning, updates the counts, and still takes a mark back |
 | `test/theme.test.ts` | Card, popup and highlight CSS follow the OS color scheme, the shadow copy matches `style.css`, and named color pairs meet WCAG AA |
-| `test/pack.test.ts`, `test/french.test.ts`, `test/japanese.test.ts`, `test/german.test.ts` | Properties of the bundled word lists |
+| `test/pack.test.ts`, `test/french.test.ts`, `test/japanese.test.ts`, `test/german.test.ts`, `test/portuguese.test.ts` | Properties of the bundled word lists |
+| `test/portuguese-build.test.ts` | The Portuguese build script refuses a regional word the frequency lists do not back, a phrase, and an added word WikDict does not list |
+| `test/variant-picker.test.ts` | The settings page's variety picker for Spanish and Portuguese, and that it follows the language |
 | `test/live.test.ts` | Text set in place, bare text nodes, bursts, sliced flushes, the page budget, pausing after the cap, navigation, errors, shadow roots and frames |
 | `scripts/bench.mjs` | `npm run bench` (builds first): a 750,000-word page, a feed that keeps adding posts (including after the swap cap), a single-page app that navigates, text rewritten in place. Fails on a main-thread block over 250 ms and on the two dynamic-page bugs |
 | `scripts/screenshot.mjs` | Loads the built extension in headless Chromium, or real Firefox with `--firefox`, and checks a sample article. Run with `npm run verify` or `npm run verify:firefox` |

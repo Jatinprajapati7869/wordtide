@@ -1,11 +1,12 @@
 import { browser } from 'wxt/browser';
 import { BackupError, parseBackup } from '@/lib/backup';
 import { applyDocumentI18n, levelLabel, packLabel, t } from '@/lib/i18n';
-import { hasReadings, isSpanishVariant, LEVELS, PACKS, type Level, type PackId } from '@/lib/pack';
+import { hasReadings, LEVELS, PACKS, type Level, type PackId } from '@/lib/pack';
 import { PACK_IDS } from '@/lib/pack-ids';
 import { isSiteDisabled, normalizeHost, siteToDisable, sitesWith } from '@/lib/sites';
 import { clearWord, exportBackup, getProgress, getSettings, getSyncEnabled, getSyncMarksEnabled, importBackup, resetProgress, setSettings, setSyncEnabled, setSyncMarksEnabled, updateSettings, type BackupImportMode } from '@/lib/store';
 import type { Density } from '@/lib/swap';
+import { pickedVariant, showVariantPicker } from '@/lib/variant-picker';
 import { actionButton, renderMarkedWords } from './words';
 
 applyDocumentI18n();
@@ -61,8 +62,7 @@ async function show() {
   const [progress, syncing, syncingMarks] = await Promise.all([getProgress(settings.pack), getSyncEnabled(), getSyncMarksEnabled()]);
   if (mine !== latest) return;
   pack.value = settings.pack;
-  variantRow.hidden = settings.pack !== 'en-es';
-  variant.value = settings.variant ?? '';
+  showVariantPicker(variantRow, variant, settings.pack, settings.variant);
   $<HTMLInputElement>('enabled').checked = settings.enabled;
   $<HTMLInputElement>('sync').checked = syncing;
   const marksBox = $<HTMLInputElement>('sync-marks');
@@ -127,7 +127,7 @@ $<HTMLInputElement>('sync-marks').onchange = async (event) => {
 };
 
 pack.onchange = () => setSettings({ pack: pack.value as PackId });
-variant.onchange = () => setSettings({ variant: isSpanishVariant(variant.value) ? variant.value : undefined });
+variant.onchange = () => setSettings({ variant: pickedVariant(variant) });
 $<HTMLInputElement>('enabled').onchange = (e) => setSettings({ enabled: (e.target as HTMLInputElement).checked });
 level.onchange = () => setSettings({ level: Number(level.value) as Level });
 $<HTMLSelectElement>('density').onchange = (e) => setSettings({ density: (e.target as HTMLSelectElement).value as Density });

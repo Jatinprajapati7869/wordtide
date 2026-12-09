@@ -59,6 +59,8 @@ await context.addInitScript(() => {
   const voices = [
     { lang: 'es-ES', name: 'Spanish', voiceURI: 'es-ES', default: true, localService: true },
     { lang: 'es-MX', name: 'Spanish Mexico', voiceURI: 'es-MX', default: false, localService: true },
+    { lang: 'pt-BR', name: 'Portuguese Brazil', voiceURI: 'pt-BR', default: false, localService: true },
+    { lang: 'pt-PT', name: 'Portuguese Portugal', voiceURI: 'pt-PT', default: false, localService: true },
     { lang: 'ja-JP', name: 'Japanese', voiceURI: 'ja-JP', default: false, localService: true },
     { lang: 'de-DE', name: 'German', voiceURI: 'de-DE', default: false, localService: true },
     { lang: 'fr-FR', name: 'French', voiceURI: 'fr-FR', default: false, localService: true },
@@ -297,6 +299,29 @@ await page.waitForFunction(everyLang, 'es-419', { timeout: 5000 }).catch(() => f
 await ext.selectOption('#variant', '');
 await page.waitForFunction(everyLang, 'es', { timeout: 5000 }).catch(() => fail('clearing the variety did not restore lang es'));
 
+// Portuguese: Brazil is the default, Portugal is a choice, and the picker follows the language.
+await ext.selectOption('#pack', 'en-pt');
+await page.waitForFunction(everyLang, 'pt-BR', { timeout: 5000 }).catch(() => fail('page did not switch to Brazilian Portuguese'));
+const pt = await page.$$eval('.wordtide-word', (els) => els.map((el) => `${el.dataset.original}→${el.textContent}`));
+console.log(`portuguese swapped ${pt.length}: ${pt.join(', ')}`);
+if (pt.length < 3) fail('expected at least 3 Portuguese swaps');
+await ext.locator('#furigana-row').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('furigana switch still shown for Portuguese'));
+await ext.locator('#variantRow').waitFor({ state: 'visible', timeout: 5000 }).catch(() => fail('Portuguese variety hidden for Portuguese'));
+const ptChoices = await ext.$$eval('#variant option', (options) => options.map((option) => option.value).join());
+if (ptChoices !== 'br,pt') fail(`Portuguese variety offered "${ptChoices}"`);
+await ext.selectOption('#variant', 'pt');
+await page.waitForFunction(everyLang, 'pt-PT', { timeout: 5000 }).catch(() => fail('Portugal did not tag every swapped word pt-PT'));
+await ext.selectOption('#variant', 'br');
+await page.waitForFunction(everyLang, 'pt-BR', { timeout: 5000 }).catch(() => fail('Brazil did not tag every swapped word pt-BR'));
+await ext.setViewportSize({ width: 300, height: 460 });
+await ext.screenshot({ path: join(outDir, 'popup-portuguese.png') });
+await page.screenshot({ path: join(outDir, 'article-portuguese.png') });
+
+await ext.selectOption('#pack', 'en-es');
+await page.waitForFunction(everyLang, 'es', { timeout: 5000 }).catch(() => fail('page did not switch back to Spanish after Portuguese'));
+const esChoices = await ext.$$eval('#variant option', (options) => options.map((option) => option.value).join());
+if (esChoices !== ',es,latam') fail(`Spanish variety offered "${esChoices}"`);
+
 // Options page: sites, words, export and import.
 const options = await context.newPage();
 await options.setViewportSize({ width: 900, height: 1860 });
@@ -474,6 +499,12 @@ else {
   console.log(`welcome demo German: ${deDemo.join(', ')}`);
   if (deDemo.length < 3) fail('welcome demo has too few German swaps');
   await welcome.screenshot({ path: join(outDir, 'welcome-german.png') });
+  await welcome.selectOption('#pack', 'en-pt');
+  await welcome.waitForFunction(() => document.querySelector('#demo .wordtide-word')?.lang === 'pt-BR');
+  const ptDemo = await demoWords();
+  console.log(`welcome demo Portuguese: ${ptDemo.join(', ')}`);
+  if (ptDemo.length < 3) fail('welcome demo has too few Portuguese swaps');
+  await welcome.screenshot({ path: join(outDir, 'welcome-portuguese.png') });
   await welcome.selectOption('#pack', 'en-fr');
   await welcome.waitForFunction(() => document.querySelector('#demo .wordtide-word')?.lang === 'fr');
   const frDemo = await demoWords();

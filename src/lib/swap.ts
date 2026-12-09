@@ -1,4 +1,5 @@
-import type { Entry, LanguagePack, Level, SpanishVariant } from './pack';
+import type { Entry, LanguagePack, Level, Variant } from './pack';
+import { variantsFor } from './pack-ids';
 
 export type WordState = 'learning' | 'known';
 /** Per-pack word marks, keyed by `Entry.source`. */
@@ -33,20 +34,12 @@ export function isEligible(entry: Entry, level: Level, progress: Progress): bool
   return state === 'learning' || entry.level === level;
 }
 
-/** The word to show, and the BCP 47 tag for it. A variety only applies to Spanish; other packs ignore it. */
-export function regionalForm(pack: LanguagePack, entry: Entry, variant: SpanishVariant | undefined): { target: string; lang: string } {
-  const chosen = pack.id === 'en-es' ? variant : undefined;
-  if (chosen === undefined) return { target: entry.target, lang: pack.targetLang };
-  switch (chosen) {
-    case 'es':
-      return { target: entry.variants?.es ?? entry.target, lang: 'es-ES' };
-    case 'latam':
-      return { target: entry.variants?.latam ?? entry.target, lang: 'es-419' };
-    default: {
-      const exhaustive: never = chosen;
-      return exhaustive;
-    }
-  }
+const REGION_LANG: Record<Variant, string> = { es: 'es-ES', latam: 'es-419', br: 'pt-BR', pt: 'pt-PT' };
+
+/** The word to show, and the BCP 47 tag for it. A variety only applies to the pack it belongs to; other packs ignore it. */
+export function regionalForm(pack: LanguagePack, entry: Entry, variant: Variant | undefined): { target: string; lang: string } {
+  if (variant === undefined || !variantsFor(pack.id).includes(variant)) return { target: entry.target, lang: pack.targetLang };
+  return { target: entry.variants?.[variant] ?? entry.target, lang: REGION_LANG[variant] };
 }
 
 /**
@@ -55,7 +48,7 @@ export function regionalForm(pack: LanguagePack, entry: Entry, variant: SpanishV
  */
 export function createPlanner(
   pack: LanguagePack,
-  options: { level: Level; progress: Progress; density: Density; variant?: SpanishVariant },
+  options: { level: Level; progress: Progress; density: Density; variant?: Variant },
 ): (text: string) => Swap[] {
   const { gap, max } = DENSITY[options.density];
   let sinceLast = gap;

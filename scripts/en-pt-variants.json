@@ -1,0 +1,203 @@
+{
+  "_comment": "Brazil (br) and Portugal (pt) words merged by build_pack_pt.py. Both must already be WikDict translations of the English word, and the Brazilian word must be the list word. The build stops unless the pt_br frequency list shows the Brazilian word at least twice as often as the pt list does, and the pt list shows the Portuguese word at least twice as often as the pt_br list does. Single words only: pairs such as \"café da manhã\" / \"pequeno-almoço\" are left out. Spelling pairs kept are the ones that differ today, such as gênio / génio; pairs that the 1990 spelling agreement made equal are not listed. Not reviewed by a native speaker.",
+  "bus": {
+    "br": "ônibus",
+    "pt": "autocarro"
+  },
+  "train": {
+    "br": "trem",
+    "pt": "comboio"
+  },
+  "truck": {
+    "br": "caminhão",
+    "pt": "camião"
+  },
+  "juice": {
+    "br": "suco",
+    "pt": "sumo"
+  },
+  "sport": {
+    "br": "esporte",
+    "pt": "desporto"
+  },
+  "cancer": {
+    "br": "câncer",
+    "pt": "cancro"
+  },
+  "goal": {
+    "br": "gol",
+    "pt": "golo"
+  },
+  "refrigerator": {
+    "br": "geladeira",
+    "pt": "frigorífico"
+  },
+  "user": {
+    "br": "usuário",
+    "pt": "utilizador"
+  },
+  "plumber": {
+    "br": "encanador",
+    "pt": "canalizador"
+  },
+  "lawn": {
+    "br": "gramado",
+    "pt": "relvado"
+  },
+  "brake": {
+    "br": "freio",
+    "pt": "travão"
+  },
+  "team": {
+    "br": "equipe",
+    "pt": "equipa"
+  },
+  "fact": {
+    "br": "fato",
+    "pt": "facto"
+  },
+  "control": {
+    "br": "controle",
+    "pt": "controlo"
+  },
+  "percentage": {
+    "br": "porcentagem",
+    "pt": "percentagem"
+  },
+  "genius": {
+    "br": "gênio",
+    "pt": "génio"
+  },
+  "demon": {
+    "br": "demônio",
+    "pt": "demónio"
+  },
+  "ceremony": {
+    "br": "cerimônia",
+    "pt": "cerimónia"
+  },
+  "tennis": {
+    "br": "tênis",
+    "pt": "ténis"
+  },
+  "screen": {
+    "br": "tela",
+    "pt": "ecrã"
+  },
+  "cup": {
+    "br": "xícara",
+    "pt": "chávena"
+  },
+  "sandwich": {
+    "br": "sanduíche",
+    "pt": "sandes"
+  },
+  "dad": {
+    "br": "papai",
+    "pt": "papá"
+  },
+  "mum": {
+    "br": "mamãe",
+    "pt": "mamã"
+  },
+  "girl": {
+    "br": "garota",
+    "pt": "rapariga"
+  },
+  "cute": {
+    "br": "fofo",
+    "pt": "giro"
+  },
+  "hip": {
+    "br": "quadril",
+    "pt": "anca"
+  },
+  "freshman": {
+    "br": "calouro",
+    "pt": "caloiro"
+  },
+  "takeoff": {
+    "br": "decolagem",
+    "pt": "descolagem"
+  },
+  "showcase": {
+    "br": "vitrine",
+    "pt": "montra"
+  },
+  "magnet": {
+    "br": "ímã",
+    "pt": "íman"
+  },
+  "container": {
+    "br": "contêiner",
+    "pt": "contentor"
+  },
+  "shampoo": {
+    "br": "xampu",
+    "pt": "champô"
+  },
+  "gender": {
+    "br": "gênero",
+    "pt": "género"
+  },
+  "genre": {
+    "br": "gênero",
+    "pt": "género"
+  },
+  "moisture": {
+    "br": "umidade",
+    "pt": "humidade"
+  },
+  "humidity": {
+    "br": "umidade",
+    "pt": "humidade"
+  },
+  "oxygen": {
+    "br": "oxigênio",
+    "pt": "oxigénio"
+  },
+  "hydrogen": {
+    "br": "hidrogênio",
+    "pt": "hidrogénio"
+  },
+  "committee": {
+    "br": "comitê",
+    "pt": "comité"
+  },
+  "basketball": {
+    "br": "basquete",
+    "pt": "basquetebol"
+  },
+  "colony": {
+    "br": "colônia",
+    "pt": "colónia"
+  },
+  "bonus": {
+    "br": "bônus",
+    "pt": "bónus"
+  },
+  "thermometer": {
+    "br": "termômetro",
+    "pt": "termómetro"
+  },
+  "insomnia": {
+    "br": "insônia",
+    "pt": "insónia"
+  },
+  "nitrogen": {
+    "br": "nitrogênio",
+    "pt": "nitrogénio"
+  },
+  "baseball": {
+    "br": "beisebol",
+    "pt": "basebol"
+  },
+  "dog": {
+    "br": "cachorro",
+    "pt": "cão"
+  },
+  "subway": {
+    "br": "metrô",
+    "pt": "metro"
+  }
+}

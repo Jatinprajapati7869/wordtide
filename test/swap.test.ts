@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PACKS, type Entry, type LanguagePack, type SpanishVariant } from '../src/lib/pack';
+import { PACKS, type Entry, type LanguagePack, type Variant } from '../src/lib/pack';
 import { createPlanner, nextLevel, type Progress } from '../src/lib/swap';
 
 const entries: Entry[] = [
@@ -20,7 +20,7 @@ const entries: Entry[] = [
 const pack: LanguagePack = { ...PACKS['en-es'], entries: new Map(entries.map((e) => [e.source, e])) };
 
 const pad = ' and'.repeat(10);
-const swapped = (text: string, opts: { level?: 1 | 2 | 3; progress?: Progress; density?: 'low' | 'medium' | 'high'; variant?: SpanishVariant } = {}) =>
+const swapped = (text: string, opts: { level?: 1 | 2 | 3; progress?: Progress; density?: 'low' | 'medium' | 'high'; variant?: Variant } = {}) =>
   createPlanner(pack, { level: 1, progress: {}, density: 'high', ...opts })(text).map((s) => s.shown);
 
 describe('createPlanner', () => {
@@ -120,7 +120,7 @@ describe('createPlanner', () => {
       variants: { es: 'ordenador', latam: 'computadora' },
     };
     const regionalPack: LanguagePack = { ...pack, entries: new Map([['computer', regional], ['house', entries[0]!]]) };
-    const plan = (variant?: SpanishVariant) => createPlanner(regionalPack, { level: 1, progress: {}, density: 'high', variant });
+    const plan = (variant?: Variant) => createPlanner(regionalPack, { level: 1, progress: {}, density: 'high', variant });
     expect(plan()('the computer').map((s) => [s.shown, s.lang, s.entry.source])).toEqual([['computadora', 'es', 'computer']]);
     expect(plan('es')('the computer').map((s) => [s.shown, s.lang, s.entry.source])).toEqual([['ordenador', 'es-ES', 'computer']]);
     expect(plan('latam')('the computer').map((s) => [s.shown, s.lang, s.entry.source])).toEqual([['computadora', 'es-419', 'computer']]);
@@ -128,7 +128,7 @@ describe('createPlanner', () => {
     expect(plan('latam')('the house').map((s) => s.shown)).toEqual(['casa']);
     const noun = { ...regional, partOfSpeech: 'noun' as const };
     const pluralPack: LanguagePack = { ...pack, entries: new Map([[noun.source, noun]]) };
-    const plural = (variant?: SpanishVariant) =>
+    const plural = (variant?: Variant) =>
       createPlanner(pluralPack, { level: 1, progress: {}, density: 'high', variant })('computers').map((s) => [s.shown, s.lang, s.entry.source]);
     expect(plural('es')).toEqual([['ordenadores', 'es-ES', 'computer']]);
     expect(plural('latam')).toEqual([['computadoras', 'es-419', 'computer']]);
@@ -161,7 +161,7 @@ describe('createPlanner', () => {
   });
 
   it('swaps the bundled computer to the reviewed regional word', () => {
-    const plan = (variant?: SpanishVariant) =>
+    const plan = (variant?: Variant) =>
       createPlanner(PACKS['en-es'], { level: 1, progress: { computer: 'learning' }, density: 'high', variant })('computer');
     expect(plan().map((s) => [s.shown, s.lang, s.entry.source])).toEqual([['computadora', 'es', 'computer']]);
     expect(plan('es').map((s) => [s.shown, s.lang])).toEqual([['ordenador', 'es-ES']]);
