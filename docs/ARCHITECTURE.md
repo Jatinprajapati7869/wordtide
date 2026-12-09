@@ -89,7 +89,7 @@ German nouns are stored bare and capitalised (`Haus`, not `das Haus`). Adjective
 | `test/i18n.test.ts` | English catalog keys, `t()` substitutions, `applyI18n`, and that source keys exist in the catalog |
 | `test/options-words.test.ts` | Search on the settings page filters Known and Still learning, updates the counts, and still takes a mark back |
 | `test/theme.test.ts` | Card, popup and highlight CSS follow the OS color scheme, the shadow copy matches `style.css`, and named color pairs meet WCAG AA |
-| `test/pack.test.ts`, `test/french.test.ts`, `test/japanese.test.ts`, `test/german.test.ts` | Properties of the bundled word lists |
+| `test/pack.test.ts`, `test/pack-shape.test.ts`, `test/french.test.ts`, `test/japanese.test.ts`, `test/german.test.ts` | Properties of the bundled word lists; `pack-shape.test.ts` checks the shape of every file in `src/packs/` |
 | `test/live.test.ts` | Text set in place, bare text nodes, bursts, sliced flushes, the page budget, pausing after the cap, navigation, errors, shadow roots and frames |
 | `scripts/bench.mjs` | `npm run bench` (builds first): a 750,000-word page, a feed that keeps adding posts (including after the swap cap), a single-page app that navigates, text rewritten in place. Fails on a main-thread block over 250 ms and on the two dynamic-page bugs |
 | `scripts/screenshot.mjs` | Loads the built extension in headless Chromium, or real Firefox with `--firefox`, and checks a sample article. Run with `npm run verify` or `npm run verify:firefox` |
