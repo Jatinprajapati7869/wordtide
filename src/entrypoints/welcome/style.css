@@ -1,7 +1,20 @@
-.demo { font: var(--text-lg)/1.8 var(--font-word); margin: 0 0 8px; }
+h1 { font-size: 40px; line-height: 1.1; margin-bottom: 10px; }
+.lead { font-size: var(--text-lg); line-height: 1.45; max-width: 34em; }
+/* The demo sits in a small page frame, so it reads as "a page you are reading" and not as a form field. */
+.demo { font: var(--text-lg)/1.8 var(--font-word); margin: 0 0 10px; padding: 14px 20px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.demo::before { content: ''; display: block; width: 8px; height: 8px; margin-bottom: 12px; border-radius: 50%; background: var(--line); box-shadow: 14px 0 var(--line), 28px 0 var(--line); }
 fieldset { border: 0; margin: 0; padding: 8px 0; min-width: 0; border-top: 1px solid var(--line); }
-.choices { display: flex; gap: 16px; flex-wrap: wrap; }
+/* Two choices as one segmented control. The radios stay real and cover their label, so keys and clicks work as before. */
+.choices { display: inline-flex; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; }
+.choices label { position: relative; padding: 5px 14px; cursor: pointer; }
+.choices label + label { border-left: 1px solid var(--line); }
+.choices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choices label:has(input:checked) { background: var(--accent); color: var(--accent-text); font-weight: 600; }
+.choices label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-ol { margin: 0 0 12px; padding-left: 20px; }
-li + li { margin-top: 6px; }
-.actions { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
+ol { margin: 0 0 12px; padding: 0; list-style: none; counter-reset: step; }
+li { counter-increment: step; position: relative; padding: 10px 0 10px 2.4rem; }
+li + li { border-top: 1px solid var(--line); }
+li::before { content: counter(step); position: absolute; left: 0; top: 10px; font: 600 var(--text-xl)/1 var(--font-word); color: var(--accent); }
+.actions { display: flex; align-items: center; gap: 20px; margin-top: 12px; }
+.actions .primary { padding: 10px 22px; font-size: var(--text-md); }

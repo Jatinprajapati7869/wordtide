@@ -20,6 +20,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The welcome page shows the demo inside a small page frame, makes the choice of how much you know a two-part switch, and numbers the steps. Nothing about how it works has changed.
 - The settings page is laid out as a list of sections with the title on the left, switches instead of checkboxes, and your known and still-learning words shown as underlined words (teal for known, amber for still learning). The switch's off state is now an outline, so off and on are not told apart by darkness alone.
 - The review page is one sheet: a header row with the card count and five stage bars that show how far the word has come, the word in a large serif, a fixed spot for the answer so nothing jumps when it shows, and the buttons along the bottom. After the answer shows, press 1 for "Again" or 2 for "Got it".
 - The toolbar popup puts the review button first, uses switches for the on/off settings, shows the known and learning counts in large serif numerals, and follows the same palette as the other screens.
