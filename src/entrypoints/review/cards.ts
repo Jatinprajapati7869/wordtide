@@ -11,6 +11,8 @@ export interface ReviewCard {
   lang: string;
   /** How to read `target`, for scripts that need it (kana for Japanese). */
   reading?: string;
+  /** Leitner box the word is in, 0 when it has not been reviewed yet. */
+  box: number;
 }
 
 /** Every due word the pack still has, in review order. The regional variety picks the form shown, as on pages. */
@@ -19,6 +21,6 @@ export function reviewCards(pack: LanguagePack, progress: Progress, review: Revi
     const entry = pack.entries.get(word);
     if (!entry) return [];
     const form = regionalForm(pack, entry, variant);
-    return [{ word, target: form.target, lang: form.lang, ...(entry.reading ? { reading: entry.reading } : {}) }];
+    return [{ word, target: form.target, lang: form.lang, box: review[word]?.box ?? 0, ...(entry.reading ? { reading: entry.reading } : {}) }];
   });
 }

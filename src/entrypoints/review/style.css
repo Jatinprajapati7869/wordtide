@@ -1,12 +1,26 @@
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-#review { text-align: center; padding: 28px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
-.progress { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
-.target { font: 600 44px/1.5 var(--font-word); margin: 8px 0 20px; }
-.target rt { font-size: 16px; color: var(--accent); }
-.answer { font-size: 24px; margin: 0 0 20px; }
+#review { display: flex; flex-direction: column; min-height: 380px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 0; }
+.meta { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: var(--text-sm); }
+.progress { margin: 0; }
+.stage { display: flex; gap: 5px; }
+.stage i { width: 18px; height: 4px; border-radius: 2px; background: var(--line); }
+.stage i.on { background: var(--accent); }
+.body { flex: 1; padding: 36px 28px; }
+.target { font: 600 56px/1.2 var(--font-word); margin: 0 0 24px; }
+.target rt { font-size: var(--text-md); color: var(--accent); }
+.slot { min-height: 4.5rem; }
+.answer { font-size: 24px; margin: 0; padding-top: 14px; border-top: 1px solid var(--line); }
 .answer[hidden], .grades[hidden], button[hidden] { display: none; }
-.grades { display: flex; justify-content: center; gap: 12px; }
-.summary { font-size: 20px; margin: 8px 0 12px; }
+.bar { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line); }
+#review .bar button { border: 0; border-radius: 0; background: transparent; padding: 14px; font-weight: 600; min-width: 0; }
+#review .bar button.primary { background: var(--accent); color: var(--accent-text); }
+.grades { display: grid; grid-template-columns: 1fr 1fr; }
+.grades button + button { border-left: 1px solid var(--line); color: var(--accent); }
+.grades button::after { content: attr(data-key); margin-left: 8px; padding: 0 5px; font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; }
+.summary { font: 600 var(--text-xl)/1.2 var(--font-word); margin: 0; padding: 36px 28px 8px; }
 .summary:focus { outline: none; }
-#review button { min-width: 120px; padding: 10px 18px; }
+#review > .hint { padding: 0 28px; }
+#review > button { align-self: flex-start; margin: 20px 28px 36px; }
 button:disabled { opacity: 0.6; cursor: default; }
+#review .bar button:focus-visible { outline-offset: -4px; }
+#review .bar button.primary:focus-visible { outline-color: var(--accent-text); }

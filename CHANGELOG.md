@@ -20,6 +20,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The review page is one sheet: a header row with the card count and five stage bars that show how far the word has come, the word in a large serif, a fixed spot for the answer so nothing jumps when it shows, and the buttons along the bottom. After the answer shows, press 1 for "Again" or 2 for "Got it".
 - The toolbar popup puts the review button first, uses switches for the on/off settings, shows the known and learning counts in large serif numerals, and follows the same palette as the other screens.
 - The word card is redesigned: the word in a serif, its meaning below, and "I know it" and "Still learning" as a bar along the bottom. It now stays inside the window, opens above the word when there is no room below, and fades in over 120 ms (no fade when the system asks for reduced motion). Swapped words on a page have a thin solid underline instead of a dotted one and a tint only on hover or while still learning.
 - Shared look for the settings, review and welcome pages: a warm paper and deep-sea ink palette (light and dark), a serif for the headings and the demo text, hairline sections instead of boxed cards, and one `tokens.css` that the other screens will read. The brand teal and every behaviour stay the same.

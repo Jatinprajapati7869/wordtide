@@ -561,6 +561,18 @@
       "total": { "content": "$2", "example": "20" }
     }
   },
+  "reviewStage": {
+    "message": "Review stage $STAGE$ of $MAX$",
+    "description": "Review page, read aloud for the five dots that show how far a word has come. $STAGE$ and $MAX$ are numbers.",
+    "placeholders": {
+      "stage": { "content": "$1", "example": "2" },
+      "max": { "content": "$2", "example": "5" }
+    }
+  },
+  "reviewStageNew": {
+    "message": "New word, not reviewed yet",
+    "description": "Review page, read aloud for the five stage dots of a word that has not been reviewed yet."
+  },
   "reviewShow": {
     "message": "Show answer",
     "description": "Review page button that shows the English word."
