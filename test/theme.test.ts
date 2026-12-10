@@ -72,6 +72,8 @@ describe('dark mode', () => {
     expect(popupCss).toContain("@import '../../lib/tokens.css'");
     expect(popupCss).toContain('.period');
     expect(popupCss).not.toMatch(/#[0-9a-f]{3,6}\b/i);
+    // A fixed cap cut "1 · Most common words" short; the selects take the room the row leaves them.
+    expect(popupCss).not.toMatch(/(^|\n)select\s*\{[^}]*max-width:\s*\d+px/);
     expect(popupCss).toMatch(/button:focus-visible,\s*select:focus-visible,\s*input:focus-visible,\s*a:focus-visible\s*\{\s*outline:\s*2px\s+solid\s+var\(--accent\)/);
     expect(popupHtml).toContain('id="today-seen"');
     expect(popupHtml).toContain('id="today-known"');
