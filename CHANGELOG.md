@@ -6,6 +6,8 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-10
+
 ### Added
 
 - English to Portuguese word list of 4,000 nouns and adjectives in the same six frequency levels as Spanish, built from FrequencyWords and WikDict. The list is Brazilian by default, and the popup and settings page offer Brazil or Portugal: about 50 everyday words (bus is ônibus or autocarro, juice is suco or sumo) change. The swap is the bare word, without an article or gender agreement.
@@ -20,13 +22,8 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- A new look on every screen, with the same behaviour. The toolbar popup opens with a "Time to review" block (words due, the next few words, "Review now"), then large known, learning and seen-today counts with a 7-day bar chart, and buttons for level and words per page. The word card reads like a dictionary entry, with a large word, a speaker button and two filled actions; swapped words on a page have a tinted background and a thicker underline. The review page is a flashcard with a progress bar, stage chips, a very large word, the answer in its own box, and Again and Got it along the bottom. The settings page has a sidebar for its sections and shows your words as filterable rows tagged Known or Still learning. The welcome page has a headline beside a live demo window and three numbered setup steps. Words you are still learning are marked in yellow; the brand teal is kept for actions. The screens share one `tokens.css`. (#97 to #102)
 - The store screenshots are made again from the new look. The popup picture is cut to the popup's own height, and the Japanese picture waits for the card to finish fading in.
-- The welcome page shows the demo inside a small page frame, makes the choice of how much you know a two-part switch, and numbers the steps. Nothing about how it works has changed.
-- The settings page is laid out as a list of sections with the title on the left, switches instead of checkboxes, and your known and still-learning words shown as underlined words (teal for known, amber for still learning). The switch's off state is now an outline, so off and on are not told apart by darkness alone.
-- The review page is one sheet: a header row with the card count and five stage bars that show how far the word has come, the word in a large serif, a fixed spot for the answer so nothing jumps when it shows, and the buttons along the bottom. After the answer shows, press 1 for "Again" or 2 for "Got it".
-- The toolbar popup puts the review button first, uses switches for the on/off settings, shows the known and learning counts in large serif numerals, and follows the same palette as the other screens.
-- The word card is redesigned: the word in a serif, its meaning below, and "I know it" and "Still learning" as a bar along the bottom. It now stays inside the window, opens above the word when there is no room below, and fades in over 120 ms (no fade when the system asks for reduced motion). Swapped words on a page have a thin solid underline instead of a dotted one and a tint only on hover or while still learning.
-- Shared look for the settings, review and welcome pages: a warm paper and deep-sea ink palette (light and dark), a serif for the headings and the demo text, hairline sections instead of boxed cards, and one `tokens.css` that the other screens will read. The brand teal and every behaviour stay the same.
 - The store name and summary say what wordtide does. Chrome and Edge show "wordtide: learn Spanish, Japanese, French and German while you browse"; Firefox keeps "wordtide". The summary now starts with "Free, offline, no account."
 - New extension icon: a green rounded square with an open cream book and a teal wave. The 16, 32, 48 and 128 px icons and the README logo use it.
 
@@ -94,6 +91,7 @@ First test version. English to Spanish only.
 - Language pack interface so more languages can be added.
 - Extension icon.
 
-[Unreleased]: https://github.com/Jatinprajapati7869/wordtide/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/Jatinprajapati7869/wordtide/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Jatinprajapati7869/wordtide/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/Jatinprajapati7869/wordtide/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Jatinprajapati7869/wordtide/releases/tag/v0.1.0
