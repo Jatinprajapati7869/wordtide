@@ -182,14 +182,14 @@ export async function runFirefoxCheck({ outDir, extension, url }) {
       const pack = document.getElementById('pack');
       pack.value = 'en-es';
       pack.dispatchEvent(new Event('change'));
-      const level = document.getElementById('level');
-      level.value = '1';
-      level.dispatchEvent(new Event('change'));
-      const density = document.getElementById('density');
-      density.value = 'high';
-      density.dispatchEvent(new Event('change'));
     `);
-    await session.wait(`return document.getElementById('pack')?.value === 'en-es' && document.getElementById('level')?.value === '1'`);
+    // Changing the language redraws the popup, so pick the level and density after that has finished.
+    await session.wait(`return document.getElementById('pack-code')?.textContent === 'ES'`);
+    await session.eval(`
+      document.querySelector('input[name="level"][value="1"]').click();
+      document.querySelector('input[name="density"][value="high"]').click();
+    `);
+    await session.wait(`return document.querySelector('input[name="level"][value="1"]')?.checked && document.querySelector('input[name="density"][value="high"]')?.checked`);
     await session.switchToUrl(articlePage);
     await session.goto(`${new URL(url).origin}/embedded.html`);
     await session.wait(`return !!document.getElementById('open-host')?.shadowRoot?.querySelector('.wordtide-word')`);
