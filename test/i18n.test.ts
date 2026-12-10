@@ -62,9 +62,9 @@ describe('applyI18n()', () => {
   });
 
   it('fills data-i18n-html without touching neighbouring nodes', () => {
-    document.body.innerHTML = `<p data-i18n-html="welcomeHow2Html">old</p><p id="keep">stay</p>`;
+    document.body.innerHTML = `<p data-i18n-html="welcomeHeadlineHtml">old</p><p id="keep">stay</p>`;
     applyI18n(document.body);
-    expect(document.querySelector('p')!.innerHTML).toBe('Click a swapped word, then choose <b>I know it</b> or <b>Still learning</b>.');
+    expect(document.querySelector('p')!.innerHTML).toBe('Read what you already <em>read.</em>');
     expect(document.getElementById('keep')!.textContent).toBe('stay');
   });
 });
@@ -142,7 +142,7 @@ describe('English catalog', () => {
 
     const welcome = readFileSync('src/entrypoints/welcome/index.html', 'utf8');
     expect(welcome).toContain('data-i18n="welcomeTitle"');
-    expect(welcome).toContain('data-i18n-html="welcomeHow2Html"');
+    expect(welcome).toContain('data-i18n-html="welcomeHeadlineHtml"');
   });
 });
 

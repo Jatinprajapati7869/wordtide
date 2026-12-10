@@ -452,15 +452,11 @@
     "description": "Welcome page title."
   },
   "welcomeLead": {
-    "message": "Read what you already read. A few words at a time turn into the language you are learning.",
+    "message": "A few words at a time turn into the language you are learning.",
     "description": "Welcome page lead."
   },
-  "welcomeTry": {
-    "message": "Try it",
-    "description": "Welcome section heading."
-  },
   "welcomeTryHint": {
-    "message": "Click a highlighted word to see what it means and to mark it. Marks in this demo are not saved. Hover to see the original.",
+    "message": "Try it: click a highlighted word to see what it means and to mark it. Marks in this demo are not saved. Hover to see the original.",
     "description": "Hint under the welcome demo."
   },
   "welcomeSetup": {
@@ -486,26 +482,6 @@
   "welcomeSetupHint": {
     "message": "Level 1 uses the most common words. wordtide moves you up by itself as you mark words as known.",
     "description": "Hint under the welcome level choice."
-  },
-  "welcomeHow": {
-    "message": "How it works",
-    "description": "Welcome section heading."
-  },
-  "welcomeHow1": {
-    "message": "Open any page in English. A few words are swapped, spaced out so the text stays readable.",
-    "description": "Welcome how-it-works step 1."
-  },
-  "welcomeHow2Html": {
-    "message": "Click a swapped word, then choose <b>I know it</b> or <b>Still learning</b>.",
-    "description": "Welcome how-it-works step 2. Keep the <b> tags."
-  },
-  "welcomeHow3Html": {
-    "message": "Use the toolbar icon to turn wordtide off, or off on one site. More choices are in <a href=\"./options.html\">settings</a>.",
-    "description": "Welcome how-it-works step 3. Keep the settings link."
-  },
-  "welcomePrivacyHtml": {
-    "message": "<b>Private by design:</b> the word lists are inside the extension. Nothing you read leaves your browser. Settings and word marks stay here, unless you turn on sync in settings. That copies them through your browser account. Word marks have their own switch. wordtide has no server.",
-    "description": "Welcome privacy note. Keep the <b> tag."
   },
   "welcomeStart": {
     "message": "Start reading",
@@ -685,5 +661,61 @@
   "optionsSyncDetails": {
     "message": "What sync copies and how conflicts work",
     "description": "Settings page: summary of a collapsible block that explains sync."
+  },
+  "welcomeHeadlineHtml": {
+    "message": "Read what you already <em>read.</em>",
+    "description": "Welcome page: the big headline. The <em> part gets a highlight like a swapped word."
+  },
+  "welcomeDemoAria": {
+    "message": "Try it: a sample page with words swapped",
+    "description": "Welcome page: accessible name of the sample browser window that holds the demo."
+  },
+  "welcomeStepSet": {
+    "message": "✓ Set",
+    "description": "Welcome page: badge on a setup step that already has a value."
+  },
+  "welcomeStepNext": {
+    "message": "Next",
+    "description": "Welcome page: badge on the setup step still to do."
+  },
+  "welcomeStep3": {
+    "message": "Open any page in English",
+    "description": "Welcome page: title of the third setup step."
+  },
+  "welcomeStep3Html": {
+    "message": "A few words are swapped, spaced out so the text stays readable. Click one, then choose <b>I know it</b> or <b>Still learning</b>.",
+    "description": "Welcome page: text of the third setup step. Bold names match the card buttons."
+  },
+  "welcomeStep3Toolbar": {
+    "message": "Use the toolbar icon to turn wordtide off, or off on one site.",
+    "description": "Welcome page: small note in the third setup step."
+  },
+  "welcomePrivacyCaps": {
+    "message": "Private by design",
+    "description": "Welcome page: small caps label over the privacy summary."
+  },
+  "welcomeNoServer": {
+    "message": "wordtide has no server.",
+    "description": "Welcome page: privacy summary title."
+  },
+  "welcomeNoServerHint": {
+    "message": "Nothing you read leaves your browser.",
+    "description": "Welcome page: line under the privacy summary title."
+  },
+  "welcomeListsTitle": {
+    "message": "Word lists inside the extension",
+    "description": "Welcome page: privacy point title."
+  },
+  "welcomeListsHint": {
+    "message": "Swapping happens on this computer. Pages you read are never sent anywhere.",
+    "description": "Welcome page: privacy point text."
+  },
+  "welcomeMarksTitle": {
+    "message": "Settings and marks stay here",
+    "description": "Welcome page: privacy point title."
+  },
+  "welcomeMarksHint": {
+    "message": "Unless you turn on sync in settings. That copies them through your browser account. Word marks have their own switch.",
+    "description": "Welcome page: privacy point text."
   }
 }

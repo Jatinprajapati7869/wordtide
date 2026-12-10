@@ -1,12 +1,53 @@
-h1 { font-size: 40px; line-height: 1.1; margin-bottom: 10px; }
-.lead { font-size: var(--text-lg); line-height: 1.45; max-width: 34em; }
-/* The demo sits in a small page frame, so it reads as "a page you are reading" and not as a form field. */
-.demo { font: var(--text-lg)/1.8 var(--font-word); margin: 0 0 10px; padding: 14px 20px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm); }
-.demo::before { content: ''; display: block; width: 8px; height: 8px; margin-bottom: 12px; border-radius: 50%; background: var(--line); box-shadow: 14px 0 var(--line), 28px 0 var(--line); }
-fieldset { border: 0; margin: 0; padding: 8px 0; min-width: 0; border-top: 1px solid var(--line); }
-ol { margin: 0 0 12px; padding: 0; list-style: none; counter-reset: step; }
-li { counter-increment: step; position: relative; padding: 10px 0 10px 2.4rem; }
-li + li { border-top: 1px solid var(--line); }
-li::before { content: counter(step); position: absolute; left: 0; top: 10px; font: 600 var(--text-xl)/1 var(--font-word); color: var(--accent); }
-.actions { display: flex; align-items: center; gap: 20px; margin-top: 12px; }
-.actions .primary { padding: 10px 22px; font-size: var(--text-md); }
+@import '../../lib/page.css';
+/* Welcome: a hero with the live demo in a sample browser window, three numbered setup steps, then the privacy summary. */
+body { font-size: 15px; }
+body > main { max-width: 1120px; padding: 28px 40px 56px; }
+.caps { margin: 0; font: 700 11px/1 var(--font-ui); letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+
+.hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; margin-top: 28px; }
+h1 { font: 700 56px/1.02 var(--font-word); letter-spacing: -0.02em; margin: 18px 0 16px; }
+h1 em { font-style: normal; padding: 0 4px; border-radius: 4px 4px 0 0; background: var(--soft); box-shadow: inset 0 -4px 0 var(--accent); }
+.lead { font-size: 18px; line-height: 1.5; max-width: 30ch; margin: 0 0 26px; }
+.actions { display: flex; align-items: center; gap: 18px; }
+.actions .primary { padding: 16px 24px; border: 0; border-radius: 12px; font: 800 16px/1 var(--font-ui); box-shadow: 0 4px 0 var(--accent-deep); }
+.actions a { font-weight: 700; }
+
+/* The demo is a page you are reading, so it keeps the white page and dark text of a typical site in both themes. */
+.win { position: relative; overflow: hidden; background: #fff; color: #1d1d1d; border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: 0 20px 50px rgba(16, 38, 43, 0.16); }
+.chrome { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #ece9e1; border-bottom: 1px solid #ddd8cb; }
+.chrome i { width: 10px; height: 10px; border-radius: 50%; background: #cfc9b8; }
+.url { flex: 1; padding: 5px 10px; border-radius: 7px; background: #fff; color: #555; font-size: 12px; }
+.chrome img { width: 18px; height: 18px; border-radius: 4px; outline: 2px solid #0f766e; outline-offset: 2px; }
+.demo { margin: 0; padding: 20px 24px 24px; font: 17px/1.85 Georgia, 'Noto Serif', serif; }
+.hero .hint { margin-top: 10px; font-size: 13px; }
+
+h2 { margin: 64px 0 18px; font: 700 26px/1.2 var(--font-word); letter-spacing: 0; text-transform: none; color: var(--text); }
+section { border: 0; padding: 0; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.step { display: flex; flex-direction: column; gap: 12px; min-height: 190px; padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+.step.set { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.n { display: flex; justify-content: space-between; align-items: center; margin: 0; }
+.n b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--text); color: var(--bg); font: 800 15px/1 var(--font-ui); }
+.set .n b { background: var(--accent); color: var(--accent-text); }
+.n span { font: 700 12px/1 var(--font-ui); color: var(--muted); }
+.set .n span { color: var(--accent); }
+h3 { margin: 0; font: 700 17px/1.3 var(--font-ui); }
+.step p, .privacy p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.step p:not(.n) b { color: var(--text); }
+.step .small { font-size: 13px; }
+.ctl { margin-top: auto; }
+
+.privacy { display: grid; grid-template-columns: 1.1fr 1fr 1fr; margin-top: 16px; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+.privacy > div { padding: 20px 22px; }
+.privacy > div + div { border-left: 1px solid var(--line); }
+.privacy h3 { margin-bottom: 6px; font-size: 16px; }
+.privacy > div:first-child { background: var(--soft); }
+.privacy > div:first-child h3 { margin-top: 6px; font: 700 22px/1.2 var(--font-word); }
+
+@media (max-width: 860px) {
+  body > main { padding: 24px 20px 48px; }
+  .hero, .steps, .privacy { grid-template-columns: 1fr; gap: 24px; }
+  h1 { font-size: 44px; }
+  .steps { gap: 12px; }
+  .privacy > div + div { border-left: 0; border-top: 1px solid var(--line); }
+}
