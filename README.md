@@ -14,7 +14,7 @@ Swap a few words on the pages you already read into the language you're learning
 </p>
 
 > **Test version.** This is a one-week experiment to find out whether people keep it switched on.
-> It ships English → Spanish, English → French, English → Japanese, English → German, English → Italian and English → Portuguese, the word lists have rough edges, and nothing is on a store yet.
+> It ships English → Spanish, English → French, English → Japanese, English → German, English → Italian and English → Portuguese, the word lists have rough edges, and it is on Microsoft Edge Add-ons. Chrome and Firefox are not on a store yet.
 
 ## What it does
 
@@ -58,6 +58,10 @@ since learning words keep showing at any level. You can change the level in the 
 Swaps are spread out: about one every 40, 20 or 10 words ("A few", "Some", "Lots"),
 with at most 15, 30 or 60 per page. It skips code, form fields, editors, buttons, and
 capitalised words mid-sentence, which are usually names.
+
+## Install
+
+Install from [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/mjhndpnahdlgjkpinpminlnlekjeaboh). For Chrome or Firefox, load it from source below.
 
 ## Install from source
 
