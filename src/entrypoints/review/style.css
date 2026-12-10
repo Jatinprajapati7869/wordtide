@@ -1,25 +1,56 @@
-#review { display: flex; flex-direction: column; min-height: 380px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 0; }
-.meta { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: var(--text-sm); }
-.progress { margin: 0; }
-.stage { display: flex; gap: 5px; }
-.stage i { width: 18px; height: 4px; border-radius: 2px; background: var(--line); }
-.stage i.on { background: var(--accent); }
-.body { flex: 1; padding: 36px 28px; }
-.target { font: 600 56px/1.2 var(--font-word); margin: 0 0 24px; }
-.target rt { font-size: var(--text-md); color: var(--accent); }
-.slot { min-height: 4.5rem; }
-.answer { font-size: 24px; margin: 0; padding-top: 14px; border-top: 1px solid var(--line); }
-.answer[hidden], .grades[hidden], button[hidden] { display: none; }
-.bar { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line); }
-#review .bar button { border: 0; border-radius: 0; background: transparent; padding: 14px; font-weight: 600; min-width: 0; }
-#review .bar button.primary { background: var(--accent); color: var(--accent-text); }
-.grades { display: grid; grid-template-columns: 1fr 1fr; }
-.grades button + button { border-left: 1px solid var(--line); color: var(--accent); }
-.grades button::after { content: attr(data-key); margin-left: 8px; padding: 0 5px; font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; }
-.summary { font: 600 var(--text-xl)/1.2 var(--font-word); margin: 0; padding: 36px 28px 8px; }
-.summary:focus { outline: none; }
-#review > .hint { padding: 0 28px; }
-#review > button { align-self: flex-start; margin: 20px 28px 36px; }
+/* A flashcard page: progress across the top, the word in the middle, the answer buttons in a bar along the bottom. */
+body { min-height: 100vh; }
+body > .brand { position: absolute; top: 18px; left: 32px; }
+body > main { max-width: none; min-height: 100vh; margin: 0; padding: 0; }
+#review { display: flex; flex-direction: column; min-height: 100vh; padding: 0; border: 0; }
+.meta { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; padding: 22px 32px 18px 190px; }
+.segments { display: flex; gap: 4px; }
+.segments i { flex: 1; height: 10px; border-radius: 5px; background: var(--line); }
+.segments i.done { background: var(--accent); }
+.segments i.now { background: var(--sun); }
+.progress { margin: 0; font: 800 15px/1 var(--font-ui); }
+
+.body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 24px 0; text-align: center; }
+.stage { display: flex; align-items: center; gap: 6px; margin-bottom: 26px; }
+.stage i { padding: 7px 11px; border: 1px solid var(--line-strong); border-radius: 999px; font: normal 700 12px/1 var(--font-ui); color: var(--muted); }
+.stage i.on { border-color: transparent; background: var(--soft); color: var(--accent); }
+.stage i.now { border-color: var(--text); background: var(--text); color: var(--bg); }
+.speak { display: grid; place-items: center; width: 92px; height: 92px; padding: 0; border: 0; border-radius: 50%; background: var(--sun); color: var(--on-sun); box-shadow: 0 0 0 18px var(--learn-soft); }
+.speak:hover { background: var(--sun); filter: brightness(1.04); }
+.speak svg { width: 40px; height: 40px; }
+.speak[hidden] { display: none; }
+.target { margin: 52px 0 30px; font: 700 96px/1 var(--font-word); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.speak[hidden] + .target { margin-top: 8px; }
+.target rt { font-size: var(--text-lg); letter-spacing: 0; color: var(--accent); }
+.slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: min(420px, 100%); min-height: 96px; border: 2px dashed var(--line-strong); border-radius: 16px; color: var(--muted); font-size: 15px; }
+.slot.open { border: 1px solid var(--line); background: var(--panel); }
+.caps { font: 700 11px/1 var(--font-ui); letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.answer { margin: 0; font: 700 40px/1 var(--font-ui); color: var(--text); }
+.slot [hidden], .grades[hidden], button[hidden], #review .bar button[hidden] { display: none; }
+
+/* The bottom bar: chunky buttons with a pressed-key edge. */
+.bar { margin-top: 40px; padding: 18px 32px 22px; border-top: 1px solid var(--line); background: var(--panel); }
+.bar .in { display: flex; align-items: center; gap: 12px; max-width: 640px; margin: 0 auto; }
+.grades { display: flex; flex: 1; align-items: center; gap: 12px; }
+.ask { margin-right: auto; font: 700 15px/1.2 var(--font-ui); }
+#review .bar button { display: flex; align-items: center; justify-content: center; padding: 18px; border: 0; border-radius: 14px; font: 800 18px/1 var(--font-ui); }
+#review .bar button.show { flex: 1; background: var(--accent); color: var(--accent-text); box-shadow: 0 4px 0 var(--accent-deep); }
+#review .bar button.again { flex: 0 0 180px; background: transparent; border: 2px solid var(--line-strong); color: var(--text); }
+#review .bar button.got { flex: 0 0 260px; background: var(--sun); color: var(--on-sun); box-shadow: 0 4px 0 var(--sun-edge); }
+#review .bar button.primary:not(.show) { flex: 1; background: var(--accent); color: var(--accent-text); box-shadow: 0 4px 0 var(--accent-deep); }
+#review .bar button::after { content: attr(data-key); margin-left: 10px; padding: 2px 5px; border: 1px solid currentColor; border-radius: 4px; font: 600 11px/1 var(--font-ui); opacity: 0.75; }
+#review .bar button:not([data-key])::after { content: none; }
+#review .bar button:active { transform: translateY(2px); box-shadow: none; }
+#review .bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 button:disabled { opacity: 0.6; cursor: default; }
-#review .bar button:focus-visible { outline-offset: -4px; }
-#review .bar button.primary:focus-visible { outline-color: var(--accent-text); }
+
+.body.done { gap: 12px; }
+.summary { max-width: 28ch; margin: 0; font: 700 var(--text-xl)/1.25 var(--font-word); }
+.summary:focus { outline: none; }
+@media (max-width: 640px) {
+  body > .brand { position: static; padding: 18px 20px 0; }
+  .meta { padding: 12px 20px; }
+  .target { font-size: 64px; }
+  .bar .in, .grades { flex-wrap: wrap; }
+  #review .bar button.again, #review .bar button.got { flex: 1; }
+}

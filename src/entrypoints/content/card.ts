@@ -1,7 +1,7 @@
 import { swapTarget } from '@/lib/dom';
 import { languageName, t } from '@/lib/i18n';
 import TOKENS from '@/lib/tokens.css?raw';
-import { pickSpeech } from '@/lib/speech';
+import { canSpeak, onVoicesChanged, speak, stopSpeech, type Spoken } from '@/lib/speech';
 import type { WordState } from '@/lib/swap';
 
 const CARD_CSS = `
@@ -43,62 +43,6 @@ const CARD_CSS = `
   button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 `;
 const CSS = `${TOKENS}${CARD_CSS}`;
-
-function synthesis(view: Window): SpeechSynthesis | undefined {
-  try {
-    const speech = view.speechSynthesis;
-    if (speech && typeof speech.getVoices === 'function' && typeof speech.speak === 'function') return speech;
-  } catch {
-    // No engine, or the page blocked it. The button stays hidden.
-  }
-  return undefined;
-}
-
-function voicesOf(speech: SpeechSynthesis): SpeechSynthesisVoice[] {
-  try {
-    return [...speech.getVoices()];
-  } catch {
-    return [];
-  }
-}
-
-function stopSpeech(view: Window) {
-  try {
-    synthesis(view)?.cancel();
-  } catch {
-    // Closing the card must not throw if the engine is missing or busy.
-  }
-}
-
-function speakWord(view: Window, word: HTMLElement) {
-  const speech = synthesis(view);
-  if (!speech) return;
-  const plan = pickSpeech(
-    { text: word.dataset.target ?? '', lang: word.lang, reading: word.dataset.reading },
-    voicesOf(speech),
-  );
-  if (!plan) return;
-  const Utterance = Reflect.get(view, 'SpeechSynthesisUtterance') as typeof SpeechSynthesisUtterance | undefined;
-  if (typeof Utterance !== 'function') return;
-  let uttered: SpeechSynthesisUtterance;
-  try {
-    uttered = new Utterance(plan.text);
-  } catch {
-    return;
-  }
-  uttered.lang = plan.lang;
-  try {
-    uttered.voice = plan.voice;
-  } catch {
-    // lang still selects a voice when the object is not assignable.
-  }
-  stopSpeech(view);
-  try {
-    speech.speak(uttered);
-  } catch {
-    // Stay quiet: a missing voice or a blocked speak() is not a page error.
-  }
-}
 
 function speakerIcon(doc: Document): SVGSVGElement {
   const svg = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -169,29 +113,14 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
   root.append(style, card);
   let current: HTMLElement | null = null;
 
+  const spoken = (word: HTMLElement): Spoken => ({ text: word.dataset.target ?? '', lang: word.lang, reading: word.dataset.reading });
+
   function syncSpeakButton() {
     speakBtn.setAttribute('aria-label', current?.dataset.target ? t('cardPronounce', current.dataset.target) : t('cardPronounceBare'));
-    const speech = synthesis(win);
-    if (!speech || !current) {
-      speakBtn.hidden = true;
-      return;
-    }
-    speakBtn.hidden = pickSpeech(
-      { text: current.dataset.target ?? '', lang: current.lang, reading: current.dataset.reading },
-      voicesOf(speech),
-    ) === null;
+    speakBtn.hidden = !current || !canSpeak(win, spoken(current));
   }
 
-  const speech = synthesis(win);
-  if (speech) {
-    try {
-      speech.getVoices();
-      if (typeof speech.addEventListener === 'function') speech.addEventListener('voiceschanged', syncSpeakButton);
-      else speech.onvoiceschanged = syncSpeakButton;
-    } catch {
-      // getVoices can throw before the engine is ready; show() tries again.
-    }
-  }
+  onVoicesChanged(win, syncSpeakButton);
 
   for (const state of ['known', 'learning'] as const) {
     buttons[state].addEventListener('click', async () => {
@@ -203,7 +132,7 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
   }
 
   speakBtn.addEventListener('click', () => {
-    if (current) speakWord(win, current);
+    if (current) speak(win, spoken(current));
   });
 
   doc.addEventListener('keydown', (event) => {

@@ -531,10 +531,6 @@
     "message": "Review your words",
     "description": "Title and heading of the review page."
   },
-  "reviewLead": {
-    "message": "Words you marked as still learning come back here after a while. Say the English word to yourself, then check.",
-    "description": "Intro line on the review page."
-  },
   "reviewProgress": {
     "message": "$CURRENT$ of $TOTAL$",
     "description": "Review page, which card this is. $CURRENT$ and $TOTAL$ are numbers.",
@@ -619,5 +615,20 @@
   "popupLevelHint": {
     "message": "1 = most common",
     "description": "Popup: short hint under Level."
+  },
+  "reviewStageChip": {
+    "message": "Stage $STAGE$",
+    "description": "Review page: a chip for a stage the word has reached.",
+    "placeholders": {
+      "stage": { "content": "$1", "example": "2" }
+    }
+  },
+  "reviewAsk": {
+    "message": "Did you know it?",
+    "description": "Review page: question next to the Again and Got it buttons."
+  },
+  "reviewSlotHint": {
+    "message": "Say the English word to yourself, then check.",
+    "description": "Review page: shown where the answer will appear, before it is revealed."
   }
 }

@@ -60,3 +60,83 @@ export function pickSpeech<V extends VoiceLike>(
   const spoken = primary(lang) === 'ja' && word.reading?.trim() ? word.reading.trim() : text;
   return { text: spoken, lang, voice };
 }
+
+/** The word to say: what is shown, its BCP 47 language, and the kana reading for Japanese. */
+export interface Spoken {
+  text: string;
+  lang: string;
+  reading?: string;
+}
+
+function engine(view: Window): SpeechSynthesis | undefined {
+  try {
+    const speech = view.speechSynthesis;
+    if (speech && typeof speech.getVoices === 'function' && typeof speech.speak === 'function') return speech;
+  } catch {
+    // No engine, or the page blocked it. Callers hide their button.
+  }
+  return undefined;
+}
+
+function voicesOf(speech: SpeechSynthesis): SpeechSynthesisVoice[] {
+  try {
+    return [...speech.getVoices()];
+  } catch {
+    return [];
+  }
+}
+
+/** True when the browser has a voice for the word's language, so a speaker button is worth showing. */
+export function canSpeak(view: Window, word: Spoken): boolean {
+  const speech = engine(view);
+  return speech !== undefined && pickSpeech(word, voicesOf(speech)) !== null;
+}
+
+/** Calls `onChange` when the browser's voice list loads or changes, so a hidden speaker button can appear. */
+export function onVoicesChanged(view: Window, onChange: () => void): void {
+  const speech = engine(view);
+  if (!speech) return;
+  try {
+    speech.getVoices();
+    if (typeof speech.addEventListener === 'function') speech.addEventListener('voiceschanged', onChange);
+    else speech.onvoiceschanged = onChange;
+  } catch {
+    // getVoices can throw before the engine is ready; callers check again when they show a word.
+  }
+}
+
+export function stopSpeech(view: Window): void {
+  try {
+    engine(view)?.cancel();
+  } catch {
+    // Closing must not throw if the engine is missing or busy.
+  }
+}
+
+/** Says the word with the best voice for its language. Does nothing when there is none. */
+export function speak(view: Window, word: Spoken): void {
+  const speech = engine(view);
+  if (!speech) return;
+  const plan = pickSpeech(word, voicesOf(speech));
+  if (!plan) return;
+  const Utterance = Reflect.get(view, 'SpeechSynthesisUtterance') as typeof SpeechSynthesisUtterance | undefined;
+  if (typeof Utterance !== 'function') return;
+  let uttered: SpeechSynthesisUtterance;
+  try {
+    uttered = new Utterance(plan.text);
+  } catch {
+    return;
+  }
+  uttered.lang = plan.lang;
+  try {
+    uttered.voice = plan.voice;
+  } catch {
+    // lang still selects a voice when the object is not assignable.
+  }
+  stopSpeech(view);
+  try {
+    speech.speak(uttered);
+  } catch {
+    // Stay quiet: a missing voice or a blocked speak() is not a page error.
+  }
+}

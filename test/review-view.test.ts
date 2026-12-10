@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ReviewCard } from '../src/entrypoints/review/cards';
 import { startReview } from '../src/entrypoints/review/view';
 
@@ -113,5 +113,53 @@ describe('the review screen', () => {
     const field = document.body.appendChild(document.createElement('input'));
     field.dispatchEvent(new KeyboardEvent('keydown', { key: '2', bubbles: true, cancelable: true }));
     expect(answers).toEqual([]);
+  });
+
+  it('names the stages reached and marks the current one', () => {
+    startReview(root, [cards[1]!], 0, { onAnswer: async () => false, onMore: () => {} });
+    const chips = [...root.querySelectorAll('.stage i')];
+    expect(chips.map((chip) => chip.textContent)).toEqual(['Stage 1', 'Stage 2', 'Stage 3', '4', '5']);
+    expect(chips.map((chip) => chip.classList.contains('now'))).toEqual([false, false, true, false, false]);
+  });
+
+  it('marks this sitting\'s progress: done cards, the current card, and the rest', async () => {
+    startReview(root, cards, 0, { onAnswer: async () => false, onMore: () => {} });
+    const segments = () => [...root.querySelectorAll('.segments i')].map((i) => i.className);
+    expect(segments()).toEqual(['now', '']);
+    button('Show answer').click();
+    button('Got it').click();
+    await vi.waitFor(() => expect(segments()).toEqual(['done', 'now']));
+  });
+
+  it('asks the reader to say the word before the answer, then shows the English in the same slot', () => {
+    startReview(root, cards, 0, { onAnswer: async () => false, onMore: () => {} });
+    expect(visible('.slot-hint')?.textContent).toBe('Say the English word to yourself, then check.');
+    button('Show answer').click();
+    expect(visible('.slot-hint')).toBeNull();
+    expect(visible('.ask')?.textContent).toBe('Did you know it?');
+  });
+
+  describe('the speaker button', () => {
+    afterEach(() => {
+      delete (window as { speechSynthesis?: unknown }).speechSynthesis;
+    });
+
+    it('stays hidden when the browser has no voice for the language', () => {
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: () => [{ lang: 'fr-FR' }], speak: () => {}, cancel: () => {} } });
+      startReview(root, [cards[1]!], 0, { onAnswer: async () => false, onMore: () => {} });
+      expect(root.querySelector<HTMLButtonElement>('.speak')!.hidden).toBe(true);
+    });
+
+    it('shows with a voice for the language, and says the word', () => {
+      const said: string[] = [];
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: () => [{ lang: 'es-ES' }], speak: (u: { text: string }) => said.push(u.text), cancel: () => {} } });
+      (window as { SpeechSynthesisUtterance?: unknown }).SpeechSynthesisUtterance ??= class { lang = ''; voice: unknown = null; constructor(public text: string) {} };
+      startReview(root, [cards[1]!], 0, { onAnswer: async () => false, onMore: () => {} });
+      const speaker = root.querySelector<HTMLButtonElement>('.speak')!;
+      expect(speaker.hidden).toBe(false);
+      expect(speaker.getAttribute('aria-label')).toBe('Pronounce casa');
+      speaker.click();
+      expect(said).toEqual(['casa']);
+    });
   });
 });

@@ -1,5 +1,6 @@
-import { t } from '@/lib/i18n';
+import { languageName, t } from '@/lib/i18n';
 import { MAX_BOX } from '@/lib/review';
+import { canSpeak, onVoicesChanged, speak, stopSpeech } from '@/lib/speech';
 import type { ReviewCard } from './cards';
 
 export interface ReviewHandlers {
@@ -22,13 +23,43 @@ function front(card: ReviewCard): HTMLElement {
   return word;
 }
 
-/** Five small bars, one per Leitner box; the filled ones are the boxes this word has already passed. */
+/** Five chips, one per Leitner box: "Stage 1" up to the box this word is in, the current one filled, then plain numbers. */
 function stage(box: number): HTMLElement {
-  const dots = el('span', { className: 'stage' });
-  dots.setAttribute('role', 'img');
-  dots.setAttribute('aria-label', box > 0 ? t('reviewStage', [String(box), String(MAX_BOX)]) : t('reviewStageNew'));
-  for (let i = 1; i <= MAX_BOX; i++) dots.append(el('i', { className: i <= box ? 'on' : '' }));
-  return dots;
+  const chips = el('span', { className: 'stage' });
+  chips.setAttribute('role', 'img');
+  chips.setAttribute('aria-label', box > 0 ? t('reviewStage', [String(box), String(MAX_BOX)]) : t('reviewStageNew'));
+  for (let i = 1; i <= MAX_BOX; i++) {
+    const chip = el('i', { className: i < box ? 'on' : i === box ? 'on now' : '', textContent: i <= box ? t('reviewStageChip', String(i)) : String(i) });
+    chips.append(chip);
+  }
+  return chips;
+}
+
+/** One segment per card in this sitting: done ones teal, the current one yellow. */
+function progressBar(index: number, total: number): HTMLElement {
+  const bar = el('div', { className: 'segments' });
+  bar.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < total; i++) bar.append(el('i', { className: i < index ? 'done' : i === index ? 'now' : '' }));
+  return bar;
+}
+
+function speakerIcon(): SVGSVGElement {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  for (const [d, filled] of [['M3 9h4l6-5v16l-6-5H3z', true], ['M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12', false]] as const) {
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('fill', filled ? 'currentColor' : 'none');
+    if (!filled) {
+      path.setAttribute('stroke', 'currentColor');
+      path.setAttribute('stroke-width', '2');
+      path.setAttribute('stroke-linecap', 'round');
+    }
+    svg.append(path);
+  }
+  return svg;
 }
 
 /**
@@ -48,44 +79,65 @@ export function startReview(root: HTMLElement, cards: ReviewCard[], later: numbe
     onKey?.(event);
   });
 
+  const view = root.ownerDocument.defaultView ?? window;
+  let syncSpeaker: (() => void) | null = null;
+  onVoicesChanged(view, () => syncSpeaker?.());
+
   function finish(): void {
     const summary = el('p', { className: 'summary', tabIndex: -1, textContent: cards.length === 0 ? t('reviewEmpty') : t('reviewDone', String(reviewed)) });
     onKey = null;
-    root.replaceChildren(summary);
-    if (graduated > 0) root.append(el('p', { className: 'hint', textContent: t('reviewGraduated', String(graduated)) }));
+    syncSpeaker = null;
+    const body = el('div', { className: 'body done' }, summary);
+    if (graduated > 0) body.append(el('p', { className: 'hint', textContent: t('reviewGraduated', String(graduated)) }));
+    root.replaceChildren(body);
     if (later > 0) {
       const more = el('button', { type: 'button', className: 'primary', textContent: t('reviewMore', String(later)) });
       more.onclick = handlers.onMore;
-      root.append(more);
+      root.append(el('div', { className: 'bar' }, el('div', { className: 'in' }, more)));
     }
     summary.focus();
   }
 
   function show(): void {
     const card = cards[index];
+    stopSpeech(view);
     if (!card) return finish();
     const progress = el('p', { className: 'progress', textContent: t('reviewProgress', [String(index + 1), String(cards.length)]) });
     progress.setAttribute('role', 'status');
+    const speaker = el('button', { type: 'button', className: 'speak' }, speakerIcon());
+    speaker.setAttribute('aria-label', t('cardPronounce', card.target));
+    const spoken = { text: card.target, lang: card.lang, reading: card.reading };
+    syncSpeaker = () => { speaker.hidden = !canSpeak(view, spoken); };
+    syncSpeaker();
+    speaker.onclick = () => speak(view, spoken);
+    const slotHint = el('span', { className: 'slot-hint', textContent: t('reviewSlotHint') });
+    const answerLabel = el('span', { className: 'caps', textContent: languageName('en') });
     const answer = el('p', { className: 'answer', lang: 'en', textContent: card.word });
-    const reveal = el('button', { type: 'button', className: 'primary', textContent: t('reviewShow') });
-    const again = el('button', { type: 'button', textContent: t('reviewAgain') });
-    const got = el('button', { type: 'button', textContent: t('reviewGot') });
+    const reveal = el('button', { type: 'button', className: 'primary show', textContent: t('reviewShow') });
+    const again = el('button', { type: 'button', className: 'again', textContent: t('reviewAgain') });
+    const got = el('button', { type: 'button', className: 'got', textContent: t('reviewGot') });
+    reveal.dataset.key = 'Enter';
     again.dataset.key = '1';
     got.dataset.key = '2';
     again.setAttribute('aria-keyshortcuts', '1');
     got.setAttribute('aria-keyshortcuts', '2');
-    const grades = el('div', { className: 'grades' }, again, got);
+    const grades = el('div', { className: 'grades' }, el('span', { className: 'ask', textContent: t('reviewAsk') }), again, got);
+    const slot = el('div', { className: 'slot' }, slotHint, answerLabel, answer);
     answer.hidden = true;
+    answerLabel.hidden = true;
     grades.hidden = true;
     root.replaceChildren(
-      el('div', { className: 'meta' }, progress, stage(card.box)),
-      el('div', { className: 'body' }, front(card), el('div', { className: 'slot' }, answer)),
-      el('div', { className: 'bar' }, reveal, grades),
+      el('div', { className: 'meta' }, progressBar(index, cards.length), progress),
+      el('div', { className: 'body' }, stage(card.box), speaker, front(card), slot),
+      el('div', { className: 'bar' }, el('div', { className: 'in' }, reveal, grades)),
     );
 
     reveal.onclick = () => {
       reveal.hidden = true;
+      slotHint.hidden = true;
+      answerLabel.hidden = false;
       answer.hidden = false;
+      slot.classList.add('open');
       grades.hidden = false;
       got.focus();
     };
