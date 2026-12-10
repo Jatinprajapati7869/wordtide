@@ -4,7 +4,7 @@ import { applyDocumentI18n, packLabel, t } from '@/lib/i18n';
 import { hasReadings, PACKS, type Level, type PackId } from '@/lib/pack';
 import { PACK_IDS } from '@/lib/pack-ids';
 import { isSiteDisabled, normalizeHost, siteToDisable, sitesWith } from '@/lib/sites';
-import { clearWord, exportBackup, getProgress, getSettings, getSyncEnabled, getSyncMarksEnabled, importBackup, resetProgress, setSettings, setSyncEnabled, setSyncMarksEnabled, updateSettings, type BackupImportMode } from '@/lib/store';
+import { clearWord, exportBackup, getProgress, getSettings, getSyncEnabled, getSyncMarksEnabled, importBackup, markWord, resetProgress, setSettings, setSyncEnabled, setSyncMarksEnabled, updateSettings, type BackupImportMode } from '@/lib/store';
 import type { Density } from '@/lib/swap';
 import { pickedVariant, showVariantPicker } from '@/lib/variant-picker';
 import { actionButton, renderMarkedWords } from './words';
@@ -99,7 +99,7 @@ async function show() {
   $('reset-hint').textContent = t('optionsResetHint', packLabel(settings.pack));
   $('nav-sites').textContent = settings.disabledSites.length ? String(settings.disabledSites.length) : '';
   $('nav-words').textContent = Object.keys(progress).length ? String(Object.keys(progress).length) : '';
-  renderMarkedWords(document, progress, $<HTMLInputElement>('word-query').value, (word) => clearWord(settings.pack, word));
+  renderMarkedWords(document, progress, $<HTMLInputElement>('word-query').value, (word) => clearWord(settings.pack, word), (word) => markWord(word, 'known'));
 }
 
 $<HTMLInputElement>('sync').onchange = async (event) => {
