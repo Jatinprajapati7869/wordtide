@@ -7,6 +7,7 @@ import {
   parseActivity,
   pruneActivity,
   sameActivity,
+  seenByDay,
   summarizeActivity,
   trackPlannerSources,
   type Activity,
@@ -75,6 +76,23 @@ describe('today and this week', () => {
       weekSeen: 3,
       weekKnown: 3,
     });
+  });
+
+  it('gives the seen count of each of the last 7 days, oldest first, with empty days as 0', () => {
+    const saved = activity({
+      '2026-12-08': { seen: ['house', 'dog'], known: [] },
+      '2026-12-05': { seen: ['book'], known: ['book'] },
+      '2026-12-01': { seen: ['old'], known: [] },
+    });
+    expect(seenByDay(saved, today)).toEqual([
+      { day: '2026-12-02', seen: 0 },
+      { day: '2026-12-03', seen: 0 },
+      { day: '2026-12-04', seen: 0 },
+      { day: '2026-12-05', seen: 1 },
+      { day: '2026-12-06', seen: 0 },
+      { day: '2026-12-07', seen: 0 },
+      { day: '2026-12-08', seen: 2 },
+    ]);
   });
 
   it('drops days outside the keep window, including a future day', () => {

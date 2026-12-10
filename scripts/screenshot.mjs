@@ -169,17 +169,17 @@ else console.log(`marked "${source}" known; it stays unswapped after reload`);
 // Popup: raise the level, and check the article follows.
 const ext = await context.newPage();
 await ext.goto(`${origin}/popup.html`);
-await ext.setViewportSize({ width: 300, height: 460 });
+await ext.setViewportSize({ width: 340, height: 600 });
 await ext.waitForFunction(() => document.getElementById('known')?.textContent === '1');
 const todaySeen = await ext.evaluate(() => Number(document.getElementById('today-seen')?.textContent));
-const todayKnown = await ext.evaluate(() => document.getElementById('today-known')?.textContent);
 const weekSeen = await ext.evaluate(() => Number(document.getElementById('week-seen')?.textContent));
 const weekKnown = await ext.evaluate(() => document.getElementById('week-known')?.textContent);
-if (!(todaySeen >= 1) || todayKnown !== '1' || !(weekSeen >= todaySeen) || weekKnown !== '1') {
-  fail(`popup activity was today ${todaySeen} seen / ${todayKnown} known, week ${weekSeen} seen / ${weekKnown} known`);
-} else console.log(`popup activity today ${todaySeen} seen / ${todayKnown} known, week ${weekSeen} seen / ${weekKnown} known`);
+const todayBar = await ext.evaluate(() => document.querySelector('#bars .today i')?.getBoundingClientRect().height ?? 0);
+if (!(todaySeen >= 1) || !(weekSeen >= todaySeen) || weekKnown !== '1' || !(todayBar > 3)) {
+  fail(`popup activity was today ${todaySeen} seen, week ${weekSeen} seen / ${weekKnown} known, today's bar ${todayBar}px`);
+} else console.log(`popup activity today ${todaySeen} seen, week ${weekSeen} seen / ${weekKnown} known, today's bar ${todayBar}px`);
 const popupWidth = await ext.evaluate(() => parseFloat(getComputedStyle(document.documentElement).width));
-if (popupWidth < 279 || popupWidth > 281) fail(`popup html width is ${popupWidth}px, not 280px`);
+if (popupWidth < 339 || popupWidth > 341) fail(`popup html width is ${popupWidth}px, not 340px`);
 else console.log(`popup html width ${popupWidth}px`);
 const onName = await ext.locator('#enabled').getAttribute('aria-label');
 if (onName !== 'wordtide is on') fail(`popup On checkbox aria-label was "${onName}"`);
@@ -196,7 +196,7 @@ await ext.emulateMedia({ colorScheme: 'light' });
 console.log('popup keyboard focus ring and names');
 const commandNames = await ext.evaluate(async () => (await chrome.commands.getAll()).map((c) => c.name));
 if (!commandNames.includes('toggle')) fail(`toggle command missing; have ${commandNames.join(', ') || 'none'}`);
-await ext.selectOption('#level', '3');
+await ext.check('input[name="level"][value="3"]');
 await ext.screenshot({ path: join(outDir, 'popup.png') });
 await ext.emulateMedia({ colorScheme: 'dark' });
 await ext.screenshot({ path: join(outDir, 'popup-dark.png') });
@@ -214,7 +214,7 @@ if (ja.length < 3) fail('expected at least 3 Japanese swaps at level 1');
 await ext.locator('#furigana-row').waitFor({ state: 'visible', timeout: 5000 }).catch(() => fail('furigana switch hidden for Japanese'));
 await ext.locator('#variantRow').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('Spanish variety still shown for Japanese'));
 if (await page.locator('.wordtide-word ruby').count()) fail('ruby shown while furigana is off');
-await ext.setViewportSize({ width: 300, height: 460 });
+await ext.setViewportSize({ width: 340, height: 600 });
 await ext.screenshot({ path: join(outDir, 'popup-japanese.png') });
 await page.screenshot({ path: join(outDir, 'article-japanese.png') });
 const withReading = page.locator('.wordtide-word[data-reading]').first();
@@ -264,7 +264,7 @@ await ext.locator('#furigana-row').waitFor({ state: 'hidden', timeout: 5000 }).c
 await ext.locator('#variantRow').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('Spanish variety still shown for German'));
 await page.getByText('Sample article for testing wordtide').click();
 await page.locator('wordtide-card .card').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('a card from the previous language stayed open'));
-await ext.setViewportSize({ width: 300, height: 460 });
+await ext.setViewportSize({ width: 340, height: 600 });
 await ext.screenshot({ path: join(outDir, 'popup-german.png') });
 await page.screenshot({ path: join(outDir, 'article-german.png') });
 
@@ -282,7 +282,7 @@ if (await page.locator('wordtide-card .reading').isVisible()) fail('French card 
 const frenchTarget = await page.locator('wordtide-card .target').textContent();
 const frenchSource = await page.locator('.wordtide-word').first().getAttribute('data-target');
 if (frenchTarget !== frenchSource) fail(`French card showed "${frenchTarget}", wanted "${frenchSource}"`);
-await ext.setViewportSize({ width: 300, height: 460 });
+await ext.setViewportSize({ width: 340, height: 600 });
 await ext.screenshot({ path: join(outDir, 'popup-french.png') });
 await page.getByText('Sample article for testing wordtide').click();
 await page.locator('wordtide-card .card').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('French card stayed open'));
@@ -296,7 +296,7 @@ console.log(`italian swapped ${it.length}: ${it.join(', ')}`);
 if (it.length < 3) fail('expected at least 3 Italian swaps');
 await ext.locator('#furigana-row').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('furigana switch still shown for Italian'));
 await ext.locator('#variantRow').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('Spanish variety still shown for Italian'));
-await ext.setViewportSize({ width: 300, height: 460 });
+await ext.setViewportSize({ width: 340, height: 600 });
 await ext.screenshot({ path: join(outDir, 'popup-italian.png') });
 await page.screenshot({ path: join(outDir, 'article-italian.png') });
 
@@ -326,7 +326,7 @@ await ext.selectOption('#variant', 'pt');
 await page.waitForFunction(everyLang, 'pt-PT', { timeout: 5000 }).catch(() => fail('Portugal did not tag every swapped word pt-PT'));
 await ext.selectOption('#variant', 'br');
 await page.waitForFunction(everyLang, 'pt-BR', { timeout: 5000 }).catch(() => fail('Brazil did not tag every swapped word pt-BR'));
-await ext.setViewportSize({ width: 300, height: 460 });
+await ext.setViewportSize({ width: 340, height: 600 });
 await ext.screenshot({ path: join(outDir, 'popup-portuguese.png') });
 await page.screenshot({ path: join(outDir, 'article-portuguese.png') });
 
@@ -439,7 +439,7 @@ console.log('import replaced the word marks');
 
 // Review list: the popup counts due words, and the review page walks through them with the keyboard-reachable buttons.
 await ext.reload();
-await ext.waitForFunction(() => document.getElementById('review')?.textContent === 'Review 1 due', null, { timeout: 5000 }).catch(() => fail('popup did not offer "Review 1 due"'));
+await ext.waitForFunction(() => document.getElementById('due-count')?.textContent === '1' && !document.getElementById('review')?.hidden, null, { timeout: 5000 }).catch(() => fail('popup did not offer 1 word to review'));
 await ext.screenshot({ path: join(outDir, 'popup-review.png') });
 const review = await context.newPage();
 await review.setViewportSize({ width: 900, height: 520 });
@@ -462,7 +462,7 @@ await review.waitForSelector('#review .summary');
 const scheduled = await ext.evaluate(async () => (await chrome.storage.local.get('review:en-es'))['review:en-es']);
 if (scheduled?.dog?.box !== 1 || !(scheduled.dog.due > Date.now())) fail(`review did not schedule "dog": ${JSON.stringify(scheduled)}`);
 await ext.reload();
-await ext.waitForFunction(() => document.getElementById('review')?.disabled === true, null, { timeout: 5000 }).catch(() => fail('popup review button stayed on after the only word was reviewed'));
+await ext.waitForFunction(() => document.getElementById('review')?.hidden === true, null, { timeout: 5000 }).catch(() => fail('popup review button stayed on after the only word was reviewed'));
 await review.close();
 console.log('review list: popup count, reveal, "Got it" with the keyboard, schedule saved');
 
@@ -578,8 +578,8 @@ else {
 
 // A same-origin frame and an open shadow root get swaps. A closed shadow root and a cross-origin frame do not.
 await ext.selectOption('#pack', 'en-es');
-await ext.selectOption('#level', '1');
-await ext.selectOption('#density', 'high');
+await ext.check('input[name="level"][value="1"]');
+await ext.check('input[name="density"][value="high"]');
 await ext.waitForFunction(async () => {
   const settings = (await (globalThis.browser ?? globalThis.chrome).storage.local.get('settings')).settings;
   return settings.pack === 'en-es' && settings.levels['en-es'] === 1 && settings.density === 'high';

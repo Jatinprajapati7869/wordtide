@@ -137,6 +137,14 @@ export function summarizeActivity(activity: Activity, today = localDayKey()): Ac
   };
 }
 
+/** Unique words seen on each of the last seven local days, oldest first and ending today, for the popup's week strip. */
+export function seenByDay(activity: Activity, today = localDayKey()): { day: string; seen: number }[] {
+  return Array.from({ length: ACTIVITY_WEEK_DAYS }, (_, index) => {
+    const day = shiftDay(today, index - ACTIVITY_WEEK_DAYS + 1);
+    return { day, seen: activity.days[day]?.seen.length ?? 0 };
+  });
+}
+
 export async function getActivity(pack: PackId): Promise<Activity> {
   const key = activityLocalKey(pack);
   const stored = await browser.storage.local.get(key);

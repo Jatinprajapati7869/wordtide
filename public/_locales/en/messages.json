@@ -139,10 +139,6 @@
     "message": "learning",
     "description": "Popup stats: count of learning words."
   },
-  "popupToday": {
-    "message": "Today",
-    "description": "Popup activity: today's unique words."
-  },
   "popupThisWeek": {
     "message": "This week",
     "description": "Popup activity: this week's unique words."
@@ -527,13 +523,6 @@
     "message": "Open settings",
     "description": "Welcome link to settings."
   },
-  "popupReviewDue": {
-    "message": "Review $COUNT$ due",
-    "description": "Popup button that opens the review page. $COUNT$ is how many words are due.",
-    "placeholders": {
-      "count": { "content": "$1", "example": "12" }
-    }
-  },
   "popupReviewNone": {
     "message": "Nothing to review yet",
     "description": "Popup button text, disabled, when no learning word is due."
@@ -602,5 +591,33 @@
     "placeholders": {
       "count": { "content": "$1", "example": "30" }
     }
+  },
+  "popupReviewTitle": {
+    "message": "Time to review",
+    "description": "Popup: caption of the review tile when words are due."
+  },
+  "popupDueOne": {
+    "message": "word due",
+    "description": "Popup: after a big 1 in the review tile."
+  },
+  "popupDueMany": {
+    "message": "words due",
+    "description": "Popup: after a big number (2 or more) in the review tile."
+  },
+  "popupReviewNow": {
+    "message": "Review now",
+    "description": "Popup: button that opens the review page."
+  },
+  "popupReviewEmptyHtml": {
+    "message": "Mark a word <b>Still learning</b> on any page and it comes back here.",
+    "description": "Popup: review tile text when nothing is due. Keep the <b> tags."
+  },
+  "popupSeenToday": {
+    "message": "seen today",
+    "description": "Popup: label under the number of words seen today."
+  },
+  "popupLevelHint": {
+    "message": "1 = most common",
+    "description": "Popup: short hint under Level."
   }
 }

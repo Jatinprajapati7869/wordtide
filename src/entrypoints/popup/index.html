@@ -6,38 +6,58 @@
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <header><h1 data-i18n="extName">wordtide</h1></header>
-    <p class="review"><button type="button" id="review"></button></p>
-    <label class="row"><span data-i18n="learn">Learn</span><select id="pack"></select></label>
-    <label class="row" id="variantRow" hidden>
-      <span id="variantLabel" data-i18n="spanishFrom">Spanish from</span>
-      <select id="variant"></select>
-    </label>
-    <label class="row"><span data-i18n="on">On</span><input type="checkbox" id="enabled" aria-label="wordtide is on" data-i18n-aria-label="optionsEnabled" /></label>
-    <label class="row"><span><span data-i18n="popupOffOnPrefix">Off on</span> <b id="site" data-i18n="thisSite">this site</b></span><input type="checkbox" id="siteOff" /></label>
-    <label class="row"><span data-i18n="level">Level</span>
-      <select id="level">
-        <option value="1" data-i18n="levelMostCommon">1 · Most common words</option>
-        <option value="2">2</option>
-        <option value="3">3</option>
-        <option value="4">4</option>
-        <option value="5">5</option>
-        <option value="6" data-i18n="levelRarest">6 · Rarest words</option>
-      </select>
-    </label>
-    <label class="row"><span data-i18n="wordsPerPage">Words per page</span>
-      <select id="density">
-        <option value="low" data-i18n="densityLow">A few</option>
-        <option value="medium" data-i18n="densityMedium">Some</option>
-        <option value="high" data-i18n="densityHigh">Lots</option>
-      </select>
-    </label>
-    <label class="row" id="furigana-row" hidden><span data-i18n="furigana">Furigana</span><input type="checkbox" id="furigana" /></label>
-    <p class="stats" role="status"><b id="known">0</b> <span data-i18n="popupKnown">known</span> · <b id="learning">0</b> <span data-i18n="popupLearning">learning</span></p>
-    <p class="period"><span data-i18n="popupToday">Today</span> · <b id="today-seen">0</b> <span data-i18n="popupSeen">seen</span> · <b id="today-known">0</b> <span data-i18n="popupKnown">known</span></p>
-    <p class="period"><span data-i18n="popupThisWeek">This week</span> · <b id="week-seen">0</b> <span data-i18n="popupSeen">seen</span> · <b id="week-known">0</b> <span data-i18n="popupKnown">known</span></p>
-    <p class="more"><a href="#" id="settings" data-i18n="popupSettings">Settings, your words and backup</a></p>
-    <p class="sources" data-i18n-html="popupSourcesHtml">Word lists from <a href="https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE" target="_blank" rel="noreferrer">JMdict, WikDict and FrequencyWords</a> (CC BY-SA 4.0).</p>
+    <header>
+      <h1 class="brand"><img src="/icons/48.png" alt="" /><span data-i18n="extName">wordtide</span></h1>
+      <div class="head-controls">
+        <label class="pill"><b id="pack-code" aria-hidden="true"></b><span class="visually-hidden" data-i18n="learn">Learn</span><select id="pack"></select></label>
+        <label class="on"><span data-i18n="on">On</span><input type="checkbox" id="enabled" aria-label="wordtide is on" data-i18n-aria-label="optionsEnabled" /></label>
+      </div>
+    </header>
+
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="rings" aria-hidden="true"></div>
+      <h2 class="caps" id="hero-title" data-i18n="popupReviewTitle">Time to review</h2>
+      <p class="due" id="due"><strong id="due-count">0</strong> <span id="due-label" data-i18n="popupDueMany">words due</span></p>
+      <p class="empty-hint" data-i18n-html="popupReviewEmptyHtml">Mark a word <b>Still learning</b> on any page and it comes back here.</p>
+      <p class="peek" id="peek"></p>
+      <button type="button" id="review"><span data-i18n="popupReviewNow">Review now</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" /></svg></button>
+    </section>
+
+    <div class="stats" role="status">
+      <p class="stat known"><b id="known">0</b> <span data-i18n="popupKnown">known</span></p>
+      <p class="stat learning"><b id="learning">0</b> <span data-i18n="popupLearning">learning</span></p>
+      <p class="stat"><b id="today-seen">0</b> <span data-i18n="popupSeenToday">seen today</span></p>
+    </div>
+    <div class="week">
+      <div class="bars" id="bars" aria-hidden="true"></div>
+      <p class="wk"><span data-i18n="popupThisWeek">This week</span><br /><b id="week-seen">0</b> <span data-i18n="popupSeen">seen</span> · <b id="week-known">0</b> <span data-i18n="popupKnown">known</span></p>
+    </div>
+
+    <form class="group" id="controls" aria-labelledby="h-reading">
+      <h2 class="visually-hidden" id="h-reading" data-i18n="optionsReading">Reading</h2>
+      <label class="row" id="variantRow" hidden>
+        <span id="variantLabel" data-i18n="spanishFrom">Spanish from</span>
+        <select id="variant"></select>
+      </label>
+      <div class="row">
+        <span id="level-label"><span data-i18n="level">Level</span><small data-i18n="popupLevelHint">1 = most common</small></span>
+        <span class="seg level" role="radiogroup" aria-labelledby="level-label">
+          <label><input type="radio" name="level" value="1" />1</label><label><input type="radio" name="level" value="2" />2</label><label><input type="radio" name="level" value="3" />3</label><label><input type="radio" name="level" value="4" />4</label><label><input type="radio" name="level" value="5" />5</label><label><input type="radio" name="level" value="6" />6</label>
+        </span>
+      </div>
+      <div class="row">
+        <span id="density-label" data-i18n="wordsPerPage">Words per page</span>
+        <span class="seg" role="radiogroup" aria-labelledby="density-label">
+          <label><input type="radio" name="density" value="low" /><span data-i18n="densityLow">A few</span></label><label><input type="radio" name="density" value="medium" /><span data-i18n="densityMedium">Some</span></label><label><input type="radio" name="density" value="high" /><span data-i18n="densityHigh">Lots</span></label>
+        </span>
+      </div>
+      <label class="row" id="furigana-row" hidden><span data-i18n="furigana">Furigana</span><input type="checkbox" id="furigana" /></label>
+      <label class="row"><span><span data-i18n="popupOffOnPrefix">Off on</span> <b id="site" data-i18n="thisSite">this site</b></span><input type="checkbox" id="siteOff" /></label>
+    </form>
+    <footer>
+      <p class="more"><a href="#" id="settings"><span data-i18n="popupSettings">Settings, your words and backup</span> →</a></p>
+      <p class="sources" data-i18n-html="popupSourcesHtml">Word lists from <a href="https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE" target="_blank" rel="noreferrer">JMdict, WikDict and FrequencyWords</a> (CC BY-SA 4.0).</p>
+    </footer>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>

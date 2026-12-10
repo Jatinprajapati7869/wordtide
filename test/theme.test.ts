@@ -70,21 +70,17 @@ describe('dark mode', () => {
 
   it('puts the popup on the shared tokens and keeps its activity counters', () => {
     expect(popupCss).toContain("@import '../../lib/tokens.css'");
-    expect(popupCss).toContain('.period');
     expect(popupCss).not.toMatch(/#[0-9a-f]{3,6}\b/i);
     // A fixed cap cut "1 · Most common words" short; the selects take the room the row leaves them.
     expect(popupCss).not.toMatch(/(^|\n)select\s*\{[^}]*max-width:\s*\d+px/);
     expect(popupCss).toMatch(/button:focus-visible,\s*select:focus-visible,\s*input:focus-visible,\s*a:focus-visible\s*\{\s*outline:\s*2px\s+solid\s+var\(--accent\)/);
-    expect(popupHtml).toContain('id="today-seen"');
-    expect(popupHtml).toContain('id="today-known"');
-    expect(popupHtml).toContain('id="week-seen"');
-    expect(popupHtml).toContain('id="week-known"');
+    for (const id of ['known', 'learning', 'today-seen', 'week-seen', 'week-known', 'bars']) expect(popupHtml).toContain(`id="${id}"`);
   });
 
-  it('offers the review button first in the popup', () => {
+  it('puts the review tile before the counts and the reading controls in the popup', () => {
     const doc = new DOMParser().parseFromString(popupHtml, 'text/html');
-    const firstControl = doc.querySelector('button, select, input');
-    expect(firstControl?.id).toBe('review');
+    const order = [...doc.body.querySelectorAll('#review, .stats, #controls')].map((el) => el.id || el.className);
+    expect(order).toEqual(['review', 'stats', 'controls']);
   });
 
   it('keeps every token pair on the full-page screens at WCAG AA in both schemes', () => {

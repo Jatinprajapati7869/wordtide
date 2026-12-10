@@ -91,24 +91,21 @@ export async function runFirefoxCheck({ outDir, extension, url }) {
     await session.openExtension('/popup.html');
     await session.wait(`return document.getElementById('known')?.textContent === '1'`);
     const todaySeen = await session.eval(`return Number(document.getElementById('today-seen')?.textContent)`);
-    const todayKnown = await session.eval(`return document.getElementById('today-known')?.textContent`);
     const weekSeen = await session.eval(`return Number(document.getElementById('week-seen')?.textContent)`);
     const weekKnown = await session.eval(`return document.getElementById('week-known')?.textContent`);
-    if (!(todaySeen >= 1) || todayKnown !== '1' || !(weekSeen >= todaySeen) || weekKnown !== '1') {
-      fail(`popup activity was today ${todaySeen} seen / ${todayKnown} known, week ${weekSeen} seen / ${weekKnown} known`);
-    } else console.log(`popup activity today ${todaySeen} seen / ${todayKnown} known, week ${weekSeen} seen / ${weekKnown} known`);
+    if (!(todaySeen >= 1) || !(weekSeen >= todaySeen) || weekKnown !== '1') {
+      fail(`popup activity was today ${todaySeen} seen, week ${weekSeen} seen / ${weekKnown} known`);
+    } else console.log(`popup activity today ${todaySeen} seen, week ${weekSeen} seen / ${weekKnown} known`);
     const onName = await session.eval(`return document.getElementById('enabled')?.getAttribute('aria-label')`);
     if (onName !== 'wordtide is on') fail(`popup On checkbox aria-label was "${onName}"`);
     const statsRole = await session.eval(`return document.querySelector('.stats')?.getAttribute('role')`);
     if (statsRole !== 'status') fail(`popup stats role was "${statsRole}"`);
     const popupWidth = await session.eval(`return parseFloat(getComputedStyle(document.documentElement).width)`);
-    if (popupWidth < 279 || popupWidth > 281) fail(`popup html width is ${popupWidth}px, not 280px`);
+    if (popupWidth < 339 || popupWidth > 341) fail(`popup html width is ${popupWidth}px, not 340px`);
     else console.log(`popup html width ${popupWidth}px`);
-    if (!await session.eval(`return document.getElementById('review')?.disabled`)) fail('popup review button is on with no word to review');
+    if (!await session.eval(`return document.getElementById('review')?.hidden`)) fail('popup review button is on with no word to review');
     await session.eval(`
-      const el = document.getElementById('level');
-      el.value = '3';
-      el.dispatchEvent(new Event('change'));
+      document.querySelector('input[name="level"][value="3"]').click();
     `);
     await shot('popup.png');
     await session.openExtension('/review.html');

@@ -70,13 +70,13 @@ await mark(1, 'learning');
 await mark(1, 'learning');
 
 const popup = await context.newPage();
-await popup.setViewportSize({ width: 300, height: 700 });
+await popup.setViewportSize({ width: 340, height: 700 });
 await popup.goto(`${origin}/popup.html`);
 await popup.waitForFunction(() => document.getElementById('known')?.textContent !== '0');
-await popup.selectOption('#level', '2');
+await popup.check('input[name="level"][value="2"]');
 await popup.waitForTimeout(300);
 // Cut the picture to the popup's own height, so the store image has no empty strip under it.
-await popup.setViewportSize({ width: 300, height: await popup.evaluate(() => Math.ceil(document.body.getBoundingClientRect().height)) });
+await popup.setViewportSize({ width: 340, height: await popup.evaluate(() => Math.ceil(document.body.getBoundingClientRect().height)) });
 shots.popup = await popup.screenshot();
 
 const options = await context.newPage();
@@ -92,7 +92,7 @@ const span = await options.evaluate(() => {
 shots.options = await options.screenshot({ fullPage: true, clip: { x: 0, y: span.top - 12, width: 640, height: span.bottom - span.top + 24 } });
 
 // 3. Japanese with the reading above each word.
-await popup.selectOption('#level', '1');
+await popup.check('input[name="level"][value="1"]');
 await popup.selectOption('#pack', 'en-ja');
 await page.waitForFunction(() => document.querySelector('.wordtide-word')?.lang === 'ja', null, { timeout: 5000 });
 await popup.check('#furigana');

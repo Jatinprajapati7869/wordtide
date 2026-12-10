@@ -110,9 +110,9 @@ await popup.addStyleTag({ content: `
   html { height: 100%; background: #e8edf3; display: flex; align-items: center; justify-content: center; }
   body { box-shadow: 0 12px 40px rgba(20, 30, 60, .2); border-radius: 12px; }
 ` });
-await popup.waitForSelector('#level');
+await popup.waitForSelector('input[name="level"]');
 await sleep(1400);
-await popup.selectOption('#level', '3');
+await popup.check('input[name="level"][value="3"]');
 await sleep(2000);
 await popup.close();
 const popupWebm = await popupVideo.path();
