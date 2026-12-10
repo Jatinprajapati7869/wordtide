@@ -1,24 +1,36 @@
 /**
  * Highlight for a swapped word. The same text lives in `style.css`, which the
  * browser injects into each frame. Open shadow roots do not receive that sheet.
- * Keep this string identical to that file, including the dark-mode rules.
+ * Keep this string identical to that file. The colours are fixed mid-tones, not
+ * tied to the browser's scheme, because the page underneath can be light or dark
+ * whatever the browser uses.
  */
 export const WORD_CSS = `.wordtide-word {
   color: inherit;
-  border-bottom: 1.5px solid #0f766e;
-  border-radius: 2px 2px 0 0;
-  padding: 0 1px;
+  background: rgba(20, 184, 166, 0.16);
+  box-shadow: inset 0 -2px 0 #14a394;
+  border-radius: 3px 3px 0 0;
+  padding: 0 2px;
   cursor: pointer;
 }
 .wordtide-word:hover {
-  background: rgba(15, 118, 110, 0.12);
+  background: rgba(20, 184, 166, 0.3);
 }
 .wordtide-word[data-state='learning'] {
-  background: rgba(217, 119, 6, 0.14);
-  border-bottom-color: #d97706;
+  background: rgba(245, 180, 40, 0.24);
+  box-shadow: inset 0 -2px 0 #d48a06;
+}
+.wordtide-word[data-state='learning']:hover {
+  background: rgba(245, 180, 40, 0.38);
+}
+.wordtide-word[aria-expanded='true'] {
+  background: rgba(20, 184, 166, 0.3);
+  box-shadow: none;
+  outline: 2px solid #14a394;
+  outline-offset: 1px;
 }
 .wordtide-word:focus-visible {
-  outline: 2px solid #0f766e;
+  outline: 2px solid #14a394;
   outline-offset: 2px;
 }
 .wordtide-word ruby {
@@ -27,25 +39,7 @@ export const WORD_CSS = `.wordtide-word {
 .wordtide-word rt {
   font-size: 0.55em;
   line-height: 1;
-  color: #0f766e;
-}
-@media (prefers-color-scheme: dark) {
-  .wordtide-word {
-    border-bottom-color: #2dd4bf;
-  }
-  .wordtide-word:hover {
-    background: rgba(45, 212, 191, 0.16);
-  }
-  .wordtide-word[data-state='learning'] {
-    background: rgba(251, 191, 36, 0.18);
-    border-bottom-color: #fbbf24;
-  }
-  .wordtide-word:focus-visible {
-    outline-color: #2dd4bf;
-  }
-  .wordtide-word rt {
-    color: #2dd4bf;
-  }
+  color: inherit;
 }
 `;
 

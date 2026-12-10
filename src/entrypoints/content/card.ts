@@ -1,37 +1,46 @@
 import { swapTarget } from '@/lib/dom';
-import { t } from '@/lib/i18n';
+import { languageName, t } from '@/lib/i18n';
 import TOKENS from '@/lib/tokens.css?raw';
 import { pickSpeech } from '@/lib/speech';
 import type { WordState } from '@/lib/swap';
 
 const CARD_CSS = `
   :host { all: initial; }
-  .card { position: absolute; z-index: 2147483647; box-sizing: border-box; min-width: 232px; max-width: min(320px, calc(100vw - 16px));
-    font: var(--text-sm)/1.4 var(--font-ui); color: var(--text); background: var(--panel); border: 1px solid var(--line);
-    border-radius: var(--radius); box-shadow: 0 10px 30px rgba(10, 30, 35, .18); overflow: hidden;
+  .card { position: absolute; z-index: 2147483647; box-sizing: border-box; width: 300px; max-width: calc(100vw - 16px);
+    font: var(--text-sm)/1.4 var(--font-ui); color: var(--text); background: var(--panel); border: 1px solid var(--line-strong);
+    border-radius: var(--radius); box-shadow: 0 14px 34px rgba(16, 38, 43, .22), 0 2px 6px rgba(16, 38, 43, .1);
     animation: wordtide-in var(--fade) ease-out; }
   @keyframes wordtide-in { from { opacity: 0; } }
   .card[hidden] { display: none; }
-  .top { padding: 12px 14px; }
-  .head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .target { font: 600 24px/1.15 var(--font-word); }
-  .reading { color: var(--accent); margin-top: 2px; }
-  .original { font-size: var(--text-md); margin-top: 6px; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+  .card::before { content: ''; position: absolute; left: var(--arrow, 30px); top: -7px; width: 12px; height: 12px; margin-left: -6px;
+    background: var(--accent); transform: rotate(45deg); }
+  .card.above::before { top: auto; bottom: -7px; background: var(--panel); border: solid var(--line-strong); border-width: 0 1px 1px 0; }
+  .hd { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px 7px 14px;
+    border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; background: var(--accent); color: var(--accent-text); }
+  .lang { font: 700 10.5px/1 var(--font-ui); letter-spacing: .09em; text-transform: uppercase; }
+  .brand { font: 600 11px/1 var(--font-ui); opacity: .9; }
+  .entry { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; padding: 14px 16px 12px; }
+  .target { font: 700 34px/1.05 var(--font-word); letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .reading { grid-column: 1; color: var(--accent); font-size: var(--text-md); }
+  .reading[hidden] { display: none; }
+  .mean { display: flex; align-items: baseline; gap: 10px; margin: 0 16px; padding: 10px 0 14px; border-top: 1px dashed var(--line-strong); }
+  .mean .lang { font-size: 10px; color: var(--muted); }
+  .original { font: 600 19px/1.2 var(--font-ui); overflow-wrap: anywhere; }
   button { font: inherit; color: inherit; cursor: pointer; background: transparent; border: 0; }
-  .row button { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px; font-weight: 550; }
-  .row button + button { border-left: 1px solid var(--line); }
-  .row svg { width: 14px; height: 14px; flex: none; }
-  button.known { color: var(--accent); }
-  button.known:hover { background: var(--soft); }
-  button.learning { color: var(--learn); }
-  button.learning:hover, button.learning[aria-pressed='true'] { background: var(--learn-soft); }
-  button.speak { display: grid; place-items: center; width: 28px; height: 28px; flex: none; padding: 0; border: 1px solid var(--line); border-radius: 50%; }
+  .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 12px 12px; }
+  .acts button { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 8px; border-radius: 10px;
+    font-weight: 700; font-size: var(--text-sm); border: 1.5px solid transparent; }
+  .acts svg { width: 15px; height: 15px; flex: none; }
+  button.known { background: var(--accent); color: var(--accent-text); }
+  button.known:hover { background: var(--accent-deep); color: var(--knob); }
+  button.learning { background: var(--learn-soft); color: var(--learn); }
+  button.learning:hover, button.learning[aria-pressed='true'] { border-color: var(--learn); }
+  button.speak { grid-column: 2; grid-row: 1 / span 2; display: grid; place-items: center; width: 40px; height: 40px; flex: none; padding: 0;
+    border-radius: 50%; background: var(--sun); color: var(--on-sun); }
   button.speak[hidden] { display: none; }
-  button.speak:hover { background: var(--soft); }
-  button.speak svg { width: 15px; height: 15px; display: block; }
+  button.speak:hover { box-shadow: 0 0 0 4px var(--learn-soft); }
+  button.speak svg { width: 20px; height: 20px; display: block; }
   button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .row button:focus-visible { outline-offset: -3px; }
 `;
 const CSS = `${TOKENS}${CARD_CSS}`;
 
@@ -111,7 +120,7 @@ function icon(doc: Document, ...paths: string[]): SVGSVGElement {
   svg.setAttribute('viewBox', '0 0 16 16');
   svg.setAttribute('fill', 'none');
   svg.setAttribute('stroke', 'currentColor');
-  svg.setAttribute('stroke-width', '1.6');
+  svg.setAttribute('stroke-width', '2.2');
   svg.setAttribute('stroke-linecap', 'round');
   svg.setAttribute('stroke-linejoin', 'round');
   svg.setAttribute('aria-hidden', 'true');
@@ -134,22 +143,26 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
   const style = doc.createElement('style');
   style.textContent = CSS;
   const card = el('div', 'card');
-  const top = el('div', 'top');
-  const head = el('div', 'head');
+  const header = el('div', 'hd');
+  const lang = el('span', 'lang');
+  header.append(lang, el('span', 'brand', t('extName')));
+  const entry = el('div', 'entry');
   const target = el('div', 'target');
   const speakBtn = Object.assign(doc.createElement('button'), { className: 'speak', type: 'button' });
   speakBtn.hidden = true;
   speakBtn.append(speakerIcon(doc));
   const reading = el('div', 'reading');
-  const original = el('div', 'original');
-  const row = el('div', 'row');
+  const mean = el('div', 'mean');
+  const original = el('span', 'original');
+  original.lang = 'en';
+  mean.append(el('span', 'lang', languageName('en')), original);
+  const acts = el('div', 'acts');
   const buttons = { known: el('button', 'known', t('cardKnown')), learning: el('button', 'learning', t('cardLearning')) };
-  buttons.known.prepend(icon(doc, 'M3 8.5l3.2 3.2L13 4.8'));
-  buttons.learning.prepend(icon(doc, 'M13 7a5 5 0 10-1.3 4.6', 'M13 3v4H9'));
-  head.append(target, speakBtn);
-  top.append(head, reading, original);
-  row.append(buttons.known, buttons.learning);
-  card.append(top, row);
+  buttons.known.prepend(icon(doc, 'M3 8.5l3 3 7-7'));
+  buttons.learning.prepend(icon(doc, 'M13 8a5 5 0 11-1.6-3.7', 'M13 2.5v3h-3'));
+  entry.append(target, speakBtn, reading);
+  acts.append(buttons.known, buttons.learning);
+  card.append(header, entry, mean, acts);
   card.hidden = true;
   card.setAttribute('role', 'dialog');
   card.setAttribute('aria-label', t('cardAria'));
@@ -200,29 +213,39 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
     hide(true);
   }, true);
 
-  /** Under the word, or above it when the bottom edge is too close; kept inside the viewport sideways. */
+  /** Under the word, or above it when the bottom edge is too close; kept inside the viewport sideways. The arrow points at the word. */
   function place(box: DOMRect) {
-    const gap = 6;
+    const gap = 10;
     const edge = 8;
     const { width, height } = card.getBoundingClientRect();
-    const left = Math.max(edge, Math.min(box.left, win.innerWidth - width - edge));
+    const left = Math.max(edge, Math.min(box.left - 18, win.innerWidth - width - edge));
     const below = box.bottom + gap;
     const above = box.top - gap - height;
-    const top = below + height > win.innerHeight - edge && above >= edge ? above : below;
+    const flip = below + height > win.innerHeight - edge && above >= edge;
+    const arrow = Math.max(18, Math.min(box.left + box.width / 2 - left, width - 18));
+    card.classList.toggle('above', flip);
+    card.style.setProperty('--arrow', `${arrow}px`);
     card.style.left = `${left + win.scrollX}px`;
-    card.style.top = `${top + win.scrollY}px`;
+    card.style.top = `${(flip ? above : below) + win.scrollY}px`;
+  }
+
+  function release(word: HTMLElement | null) {
+    word?.removeAttribute('aria-expanded');
   }
 
   function show(word: HTMLElement) {
     stopSpeech(win);
     if (!host.isConnected) doc.documentElement.append(host);
+    if (current !== word) release(current);
     current = word;
+    word.setAttribute('aria-expanded', 'true');
+    lang.textContent = languageName(word.lang);
     target.textContent = word.dataset.target ?? '';
     target.lang = word.lang;
     reading.textContent = word.dataset.reading ?? '';
     reading.hidden = !word.dataset.reading;
     reading.lang = word.lang;
-    original.textContent = t('originalEquals', word.dataset.original ?? '');
+    original.textContent = word.dataset.original ?? '';
     syncSpeakButton();
     const name = [word.dataset.target, word.dataset.original].filter(Boolean).join(' = ');
     card.setAttribute('aria-label', name ? t('cardAriaNamed', name) : t('cardAria'));
@@ -237,6 +260,7 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
     const word = current;
     card.hidden = true;
     current = null;
+    release(word);
     if (restoreFocus && word?.isConnected) word.focus();
   }
 

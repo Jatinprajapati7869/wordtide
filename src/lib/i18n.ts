@@ -94,6 +94,16 @@ export function uiLanguage(): string {
   return 'en';
 }
 
+/** The name of a language in the browser's own language, from a BCP 47 tag ("es-419" gives "Spanish"). */
+export function languageName(lang: string): string {
+  const code = lang.split('-')[0] || lang;
+  try {
+    return new Intl.DisplayNames([uiLanguage()], { type: 'language' }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
 export function applyDocumentI18n(doc: Document = document): void {
   doc.documentElement.lang = uiLanguage();
   applyI18n(doc);

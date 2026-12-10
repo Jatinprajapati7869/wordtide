@@ -85,7 +85,8 @@ describe('word card', () => {
     const host = document.querySelector('wordtide-card')!;
     const root = host.shadowRoot!;
     expect(root.querySelector('.target')!.textContent).toBe(jaWord.textContent);
-    expect(root.querySelector('.original')!.textContent).toBe('= time');
+    expect(root.querySelector('.original')!.textContent).toBe('time');
+    expect(root.querySelector('.hd .lang')!.textContent).toBe('Japanese');
     const readingEl = root.querySelector<HTMLElement>('.reading')!;
     expect(readingEl.textContent).toBe('じかん');
     expect(readingEl.hidden).toBe(false);
@@ -94,7 +95,8 @@ describe('word card', () => {
     card.show(esWord);
 
     expect(root.querySelector('.target')!.textContent).toBe('casa');
-    expect(root.querySelector('.original')!.textContent).toBe('= house');
+    expect(root.querySelector('.original')!.textContent).toBe('house');
+    expect(root.querySelector('.hd .lang')!.textContent).toBe('Spanish');
     expect(readingEl.hidden).toBe(true);
     expect(readingEl.textContent).toBe('');
   });
@@ -373,13 +375,27 @@ describe('word card', () => {
       const word = swapSingleWord('en-es', 'house');
       const dialog = placeAt(word, { left: 1000, top: 100, bottom: 120 });
       expect(dialog.style.left).toBe(`${window.innerWidth - 200 - 8}px`);
-      expect(dialog.style.top).toBe('126px');
+      expect(dialog.style.top).toBe('130px');
     });
 
     it('flips above the word when there is no room below', () => {
       const word = swapSingleWord('en-es', 'house');
       const dialog = placeAt(word, { left: 20, top: window.innerHeight - 30, bottom: window.innerHeight - 10 });
-      expect(dialog.style.top).toBe(`${window.innerHeight - 30 - 6 - 100}px`);
+      expect(dialog.style.top).toBe(`${window.innerHeight - 30 - 10 - 100}px`);
+      expect(dialog.classList.contains('above')).toBe(true);
+    });
+
+    it('marks only the open word as expanded, and clears it when the card closes or moves on', () => {
+      const first = swapSingleWord('en-es', 'house');
+      const card = createCard(async () => {});
+      card.show(first);
+      expect(first.getAttribute('aria-expanded')).toBe('true');
+      const second = swapSingleWord('en-es', 'water');
+      card.show(second);
+      expect(first.hasAttribute('aria-expanded')).toBe(false);
+      expect(second.getAttribute('aria-expanded')).toBe('true');
+      card.hide();
+      expect(second.hasAttribute('aria-expanded')).toBe(false);
     });
 
     it('marks the learning button as pressed only for a word that is still being learned', () => {

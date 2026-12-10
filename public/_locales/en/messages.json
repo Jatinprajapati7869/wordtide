@@ -189,13 +189,6 @@
       "name": { "content": "$1", "example": "casa = house" }
     }
   },
-  "originalEquals": {
-    "message": "= $WORD$",
-    "description": "Word card line showing the original English.",
-    "placeholders": {
-      "word": { "content": "$1", "example": "house" }
-    }
-  },
   "optionsTitle": {
     "message": "wordtide settings",
     "description": "Settings page title."

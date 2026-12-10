@@ -118,13 +118,13 @@ describe('dark mode', () => {
     expect(controls).toMatch(/input\[type='checkbox'\]:checked/);
   });
 
-  it('keeps the shadow-root highlight copy identical to the page sheet, including dark mode', () => {
+  it('keeps the shadow-root highlight copy identical to the page sheet, with fixed colours that work on light and dark pages', () => {
     expect(WORD_CSS.trim()).toBe(highlightCss.trim());
-    expect(highlightCss).toMatch(/@media\s*\(\s*prefers-color-scheme:\s*dark\s*\)/);
-    expect(highlightCss).toContain('rgba(15, 118, 110, 0.12)');
-    expect(highlightCss).toContain('rgba(45, 212, 191, 0.16)');
-    expect(highlightCss).toContain('#2dd4bf');
-    expect(highlightCss).toContain('#fbbf24');
+    // The page under a swapped word can be light or dark whatever the browser scheme is, so the highlight does not follow it.
+    expect(highlightCss).not.toMatch(/prefers-color-scheme/);
+    expect(highlightCss).toContain('#14a394');
+    expect(highlightCss).toContain('#d48a06');
+    expect(highlightCss).toMatch(/\[aria-expanded='true'\]/);
   });
 
   it('injects those highlight rules into an open shadow root once', () => {
@@ -139,7 +139,7 @@ describe('dark mode', () => {
       .join('\n');
     const injected = fromTag || fromSheets;
     expect(injected).toContain('.wordtide-word');
-    expect(injected).toMatch(/prefers-color-scheme:\s*dark/);
+    expect(injected).toContain('aria-expanded');
     const copies = (root.querySelectorAll('style').length) + (root.adoptedStyleSheets?.length ?? 0);
     expect(copies).toBe(1);
   });
