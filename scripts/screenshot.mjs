@@ -381,10 +381,10 @@ await options.click('#sites button');
 await page.waitForSelector('.wordtide-word', { timeout: 5000 }).catch(() => fail('page did not swap again after removing the site'));
 console.log('site removed in options: swaps are back');
 
-const knownBefore = await options.$$eval('#known button', (b) => b.map((x) => x.textContent.replace(' ×', '')));
+const knownBefore = await options.$$eval('#known li strong', (b) => b.map((x) => x.textContent));
 if (!knownBefore.includes(source)) fail(`"${source}" missing from the known list`);
-await options.locator('#known button', { hasText: source }).first().click();
-await options.waitForFunction((w) => ![...document.querySelectorAll('#known button')].some((b) => b.textContent.includes(w)), source, { timeout: 5000 }).catch(() => fail('word mark was not taken back'));
+await options.locator('#known li', { hasText: source }).first().getByRole('button').click();
+await options.waitForFunction((w) => ![...document.querySelectorAll('#known li strong')].some((b) => b.textContent === w), source, { timeout: 5000 }).catch(() => fail('word mark was not taken back'));
 console.log(`"${source}" taken back in options`);
 await options.locator('#known button').first().waitFor({ state: 'detached', timeout: 1000 }).catch(() => {});
 
@@ -398,7 +398,7 @@ await page.locator('wordtide-card button.known').click();
 await page.waitForTimeout(500);
 const after = await page.$$eval('.wordtide-word', (els) => els.map((el) => el.dataset.source));
 if (after.join() !== before.filter((w) => w !== w2).join()) fail(`marking "${w2}" changed other swaps: ${before.join()} -> ${after.join()}`);
-await options.locator('#known button', { hasText: w2 }).first().click();
+await options.locator('#known li', { hasText: w2 }).first().getByRole('button').click();
 await page.waitForSelector(`.wordtide-word[data-source="${w2}"]`, { timeout: 5000 }).catch(() => fail(`"${w2}" did not come back on the open page after taking its mark back`));
 console.log(`"${w2}" taken back in options: the open page swapped it again`);
 
@@ -406,7 +406,7 @@ console.log(`"${w2}" taken back in options: the open page swapped it again`);
 await options.evaluate(() => {
   const set = (id, value) => { const el = document.getElementById(id); el.value = value; el.dispatchEvent(new Event('change')); };
   set('pack', 'en-ja');
-  set('level', '4');
+  document.querySelector('input[name="level"][value="4"]').click();
 });
 await options.waitForTimeout(500);
 const quick = await ext.evaluate(async () => (await (globalThis.browser ?? globalThis.chrome).storage.local.get('settings')).settings);
@@ -477,7 +477,8 @@ const listsEmpty = () => {
     const list = document.getElementById(id);
     return list.children.length === 0 && getComputedStyle(list, '::after').content.includes('No matches');
   };
-  return empty('known') && empty('learning')
+  // Showing all, the two lists share one message, under the second list.
+  return document.getElementById('known').children.length === 0 && empty('learning')
     && document.getElementById('known-count').textContent === '0'
     && document.getElementById('learning-count').textContent === '0';
 };
@@ -485,9 +486,9 @@ await options.waitForFunction(listsEmpty, null, { timeout: 5000 }).catch(() => f
 for (let i = 0; i < 3; i++) await options.keyboard.press('Backspace');
 await options.keyboard.type('do');
 await options.waitForFunction(() => {
-  const learning = [...document.querySelectorAll('#learning button')].map((b) => b.textContent);
+  const learning = [...document.querySelectorAll('#learning li strong')].map((b) => b.textContent);
   return learning.join() === 'dog'
-    && document.querySelectorAll('#known button').length === 0
+    && document.querySelectorAll('#known li').length === 0
     && document.getElementById('known-count').textContent === '0'
     && document.getElementById('learning-count').textContent === '1';
 }, null, { timeout: 5000 }).catch(() => fail('search did not narrow both word lists'));
@@ -495,14 +496,22 @@ await options.screenshot({ path: join(outDir, 'options-search.png') });
 await options.emulateMedia({ colorScheme: 'dark' });
 await options.screenshot({ path: join(outDir, 'options-search-dark.png') });
 await options.emulateMedia({ colorScheme: 'light' });
-await options.locator('#learning button', { hasText: 'dog' }).click();
-await options.waitForFunction(() => document.querySelectorAll('#learning button').length === 0, null, { timeout: 5000 }).catch(() => fail('take-back did not work while the list was filtered'));
+await options.locator('#learning li', { hasText: 'dog' }).getByRole('button').click();
+await options.waitForFunction(() => document.querySelectorAll('#learning li').length === 0, null, { timeout: 5000 }).catch(() => fail('take-back did not work while the list was filtered'));
 await query.fill('');
 await options.waitForFunction(() => {
-  const known = [...document.querySelectorAll('#known button')].map((b) => b.textContent);
-  return known.includes('house') && document.querySelectorAll('#learning button').length === 0;
+  const known = [...document.querySelectorAll('#known li strong')].map((b) => b.textContent);
+  return known.includes('house') && document.querySelectorAll('#learning li').length === 0;
 }, null, { timeout: 5000 }).catch(() => fail('clearing the search did not bring the remaining words back'));
 console.log('word search filters both lists');
+const shown = () => options.evaluate(() => ['known', 'learning'].filter((id) => getComputedStyle(document.getElementById(id)).display !== 'none').join());
+await options.check('input[name="show"][value="learning"]');
+if (await shown() !== 'learning') fail(`the Still learning filter showed ${await shown()}`);
+await options.check('input[name="show"][value="known"]');
+if (await shown() !== 'known') fail(`the Known filter showed ${await shown()}`);
+await options.check('input[name="show"][value="all"]');
+if (await shown() !== 'known,learning') fail(`All showed ${await shown()}`);
+console.log('filter chips switch between the word lists');
 
 await options.click('#reset');
 await options.waitForFunction(() => document.getElementById('known-count').textContent === '0', null, { timeout: 5000 }).catch(() => fail('reset did not clear the words'));

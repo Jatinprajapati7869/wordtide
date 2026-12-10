@@ -12,7 +12,7 @@ const progress: Progress = {
   apple: 'known',
 };
 
-const buttons = (id: string) => [...document.querySelectorAll(`#${id} button`)].map((button) => button.textContent);
+const words = (id: string) => [...document.querySelectorAll(`#${id} li strong`)].map((word) => word.textContent);
 const count = (id: string) => document.getElementById(`${id}-count`)!.textContent;
 
 describe('which words a search shows', () => {
@@ -33,24 +33,25 @@ describe('which words a search shows', () => {
 describe('the word lists on the settings page', () => {
   beforeEach(() => {
     document.body.innerHTML = `
-      <h3>Known <span class="count" id="known-count">0</span></h3>
+      <em id="all-count">0</em><em id="known-count">0</em><em id="learning-count">0</em>
       <ul id="known" class="chips" aria-label="Known words"></ul>
-      <h3>Still learning <span class="count" id="learning-count">0</span></h3>
       <ul id="learning" class="chips" aria-label="Words you are still learning"></ul>`;
   });
 
   it('narrows both lists, updates the counts, and brings everything back when the box is cleared', () => {
     renderMarkedWords(document, progress, 'do', () => {});
-    expect(buttons('known')).toEqual([]);
-    expect(buttons('learning')).toEqual(['dog', 'door']);
+    expect(words('known')).toEqual([]);
+    expect(words('learning')).toEqual(['dog', 'door']);
     expect(count('known')).toBe('0');
     expect(count('learning')).toBe('2');
+    expect(count('all')).toBe('2');
 
     renderMarkedWords(document, progress, '', () => {});
-    expect(buttons('known')).toEqual(['apple', 'horse', 'house']);
-    expect(buttons('learning')).toEqual(['dog', 'door']);
+    expect(words('known')).toEqual(['apple', 'horse', 'house']);
+    expect(words('learning')).toEqual(['dog', 'door']);
     expect(count('known')).toBe('3');
     expect(count('learning')).toBe('2');
+    expect(count('all')).toBe('5');
   });
 
   it('leaves a list empty when nothing matches, which is what shows the empty message', () => {
@@ -67,13 +68,20 @@ describe('the word lists on the settings page', () => {
   it('still takes a mark back from a word the search left on screen', () => {
     const taken: string[] = [];
     renderMarkedWords(document, progress, 'hou', (word) => taken.push(word));
-    const button = document.querySelector('#known button') as HTMLButtonElement;
-    expect(button.textContent).toBe('house');
-    expect(button.title).toBe('Take back the mark on “house”');
+    const row = document.querySelector('#known li')!;
+    expect(row.querySelector('strong')!.textContent).toBe('house');
+    expect(row.querySelector('.tag')!.textContent).toBe('Known');
+    const button = row.querySelector('button')!;
+    expect(button.textContent).toBe('Take back');
     expect(button.getAttribute('aria-label')).toBe('Take back the mark on “house”');
-    expect(document.querySelector('#learning button')).toBeNull();
+    expect(document.querySelector('#learning li')).toBeNull();
     button.click();
     expect(taken).toEqual(['house']);
+  });
+
+  it('tags each word with its list', () => {
+    renderMarkedWords(document, progress, 'do', () => {});
+    expect([...document.querySelectorAll('#learning .tag')].map((tag) => tag.textContent)).toEqual(['Still learning', 'Still learning']);
   });
 });
 

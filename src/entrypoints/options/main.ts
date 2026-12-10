@@ -1,7 +1,7 @@
 import { browser } from 'wxt/browser';
 import { BackupError, parseBackup } from '@/lib/backup';
-import { applyDocumentI18n, levelLabel, packLabel, t } from '@/lib/i18n';
-import { hasReadings, LEVELS, PACKS, type Level, type PackId } from '@/lib/pack';
+import { applyDocumentI18n, packLabel, t } from '@/lib/i18n';
+import { hasReadings, PACKS, type Level, type PackId } from '@/lib/pack';
 import { PACK_IDS } from '@/lib/pack-ids';
 import { isSiteDisabled, normalizeHost, siteToDisable, sitesWith } from '@/lib/sites';
 import { clearWord, exportBackup, getProgress, getSettings, getSyncEnabled, getSyncMarksEnabled, importBackup, resetProgress, setSettings, setSyncEnabled, setSyncMarksEnabled, updateSettings, type BackupImportMode } from '@/lib/store';
@@ -15,11 +15,12 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 const pack = $<HTMLSelectElement>('pack');
 const variantRow = $<HTMLLabelElement>('variantRow');
 const variant = $<HTMLSelectElement>('variant');
-const level = $<HTMLSelectElement>('level');
+const reading = $<HTMLFormElement>('reading');
+const level = reading.elements.namedItem('level') as RadioNodeList;
+const density = reading.elements.namedItem('density') as RadioNodeList;
 
 pack.replaceChildren(...PACK_IDS.map((id) => new Option(packLabel(id), id)));
-level.replaceChildren(...LEVELS.map((l) => new Option(levelLabel(l), String(l))));
-$('version').textContent = `v${browser.runtime.getManifest().version}`;
+for (const el of document.querySelectorAll('.version')) el.textContent = `v${browser.runtime.getManifest().version}`;
 
 function setStatus(id: string, text: string, error = false) {
   const el = $(id);
@@ -47,13 +48,24 @@ function importPrompt(mode: BackupImportMode, words: number): { confirm: string;
   }
 }
 
-function chip(label: string, onClick: () => void, title: string) {
+/** A turned-off site's row: its name, and a button that turns wordtide back on there. */
+function siteRow(site: string, onClick: () => void) {
   const li = document.createElement('li');
-  const button = actionButton(label, title);
+  const button = actionButton(t('optionsTurnBackOn'), t('siteTurnBackOn', site));
   button.onclick = onClick;
-  li.append(button);
+  li.append(Object.assign(document.createElement('span'), { textContent: site }), button);
   return li;
 }
+
+/** Marks the side link of the section in view. */
+function markSection(hash: string) {
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.side a')];
+  const current = links.find((a) => a.hash === hash) ?? links[0];
+  for (const a of links) a.toggleAttribute('aria-current', a === current);
+  current?.setAttribute('aria-current', 'true');
+}
+markSection(location.hash);
+window.addEventListener('hashchange', () => markSection(location.hash));
 
 let latest = 0; // the newest refresh, so a slower older one does not paint over it
 async function show() {
@@ -70,20 +82,23 @@ async function show() {
   marksBox.disabled = !syncing;
   $('sync-marks-hint').textContent = syncing ? t('optionsSyncMarksHintOn') : t('optionsSyncMarksHintOff');
   level.value = String(settings.level);
-  $<HTMLSelectElement>('density').value = settings.density;
+  density.value = settings.density;
   $<HTMLInputElement>('furigana').checked = settings.furigana;
   $('furigana-row').hidden = !hasReadings(PACKS[settings.pack]);
 
   $('sites').replaceChildren(
     ...settings.disabledSites.map((site) =>
-      chip(site, async () => {
+      siteRow(site, async () => {
         await updateSettings((now) => ({ disabledSites: now.disabledSites.filter((s) => s !== site) }));
         setStatus('site-status', t('siteBackOn', site));
-      }, t('siteTurnBackOn', site)),
+      }),
     ),
   );
 
   $('words-pack').textContent = packLabel(settings.pack);
+  $('reset-hint').textContent = t('optionsResetHint', packLabel(settings.pack));
+  $('nav-sites').textContent = settings.disabledSites.length ? String(settings.disabledSites.length) : '';
+  $('nav-words').textContent = Object.keys(progress).length ? String(Object.keys(progress).length) : '';
   renderMarkedWords(document, progress, $<HTMLInputElement>('word-query').value, (word) => clearWord(settings.pack, word));
 }
 
@@ -129,8 +144,9 @@ $<HTMLInputElement>('sync-marks').onchange = async (event) => {
 pack.onchange = () => setSettings({ pack: pack.value as PackId });
 variant.onchange = () => setSettings({ variant: pickedVariant(variant) });
 $<HTMLInputElement>('enabled').onchange = (e) => setSettings({ enabled: (e.target as HTMLInputElement).checked });
-level.onchange = () => setSettings({ level: Number(level.value) as Level });
-$<HTMLSelectElement>('density').onchange = (e) => setSettings({ density: (e.target as HTMLSelectElement).value as Density });
+reading.onsubmit = (event) => event.preventDefault();
+for (const radio of level) (radio as HTMLInputElement).onchange = () => setSettings({ level: Number(level.value) as Level });
+for (const radio of density) (radio as HTMLInputElement).onchange = () => setSettings({ density: density.value as Density });
 $<HTMLInputElement>('furigana').onchange = (e) => setSettings({ furigana: (e.target as HTMLInputElement).checked });
 $<HTMLInputElement>('word-query').oninput = () => void show();
 

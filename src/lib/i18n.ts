@@ -1,4 +1,4 @@
-import type { Level, PackId } from './pack-ids';
+import type { PackId } from './pack-ids';
 import en from '../../public/_locales/en/messages.json';
 
 interface Placeholder {
@@ -125,24 +125,6 @@ export function packLabel(id: PackId): string {
       return t('pack_en_pt');
     default: {
       const _never: never = id;
-      return _never;
-    }
-  }
-}
-
-export function levelLabel(level: Level): string {
-  switch (level) {
-    case 1:
-      return t('levelMostCommon');
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-      return String(level);
-    case 6:
-      return t('levelRarest');
-    default: {
-      const _never: never = level;
       return _never;
     }
   }

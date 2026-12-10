@@ -11,28 +11,35 @@ export function matchingWords(progress: Progress, state: WordState, query: strin
     .sort();
 }
 
-/** A chip whose visible name is `label` and whose accessible name states the action. */
+/** A button whose visible name is `label` and whose accessible name states the full action. */
 export function actionButton(label: string, title: string): HTMLButtonElement {
   return Object.assign(document.createElement('button'), { type: 'button', textContent: label, title, ariaLabel: title });
 }
 
-function wordChip(word: string, onTakeBack: (word: string) => void): HTMLLIElement {
+/** One row: the word, its Known or Still learning tag, and a button that takes the mark back. */
+function wordRow(word: string, state: WordState, onTakeBack: (word: string) => void): HTMLLIElement {
   const li = document.createElement('li');
-  const button = actionButton(word, t('takeBackMark', word));
+  const name = Object.assign(document.createElement('strong'), { textContent: word, lang: 'en' });
+  const tag = Object.assign(document.createElement('span'), { className: 'tag', textContent: t(state === 'known' ? 'optionsKnown' : 'optionsLearning') });
+  const button = actionButton(t('optionsTakeBack'), t('takeBackMark', word));
   button.onclick = () => onTakeBack(word);
-  li.append(button);
+  li.append(name, tag, button);
   return li;
 }
 
-/** Repaint Known and Still learning so each count and list is only the words the search is showing. */
+/** Repaint Known and Still learning so each count and list is only the words the search is showing. "All" counts both. */
 export function renderMarkedWords(root: ParentNode, progress: Progress, query: string, onTakeBack: (word: string) => void): void {
+  let all = 0;
   for (const state of ['known', 'learning'] as const) {
     const words = matchingWords(progress, state, query);
     const count = root.querySelector(`#${state}-count`);
     const list = root.querySelector(`#${state}`);
     if (!(count instanceof HTMLElement) || !(list instanceof HTMLElement)) throw new Error(`the ${state} list is missing from the settings page`);
     count.textContent = String(words.length);
-    list.replaceChildren(...words.map((word) => wordChip(word, onTakeBack)));
+    all += words.length;
+    list.replaceChildren(...words.map((word) => wordRow(word, state, onTakeBack)));
     list.toggleAttribute('data-searching', query.trim() !== '');
   }
+  const allCount = root.querySelector('#all-count');
+  if (allCount) allCount.textContent = String(all);
 }

@@ -99,14 +99,6 @@
     "message": "Level",
     "description": "Level picker label on the popup and settings page."
   },
-  "levelMostCommon": {
-    "message": "1 · Most common words",
-    "description": "Level 1 option."
-  },
-  "levelRarest": {
-    "message": "6 · Rarest words",
-    "description": "Level 6 option."
-  },
   "wordsPerPage": {
     "message": "Words per page",
     "description": "Density picker label."
@@ -238,7 +230,7 @@
     "description": "Fallback language name on the Your words hint."
   },
   "optionsWordsHintAfter": {
-    "message": ". Click one to take the mark back, so it can show up again.",
+    "message": ". Take a mark back and the word can show up again.",
     "description": "After the language name on the Your words hint."
   },
   "optionsSearchLabel": {
@@ -270,7 +262,7 @@
     "description": "Settings section heading."
   },
   "optionsDataHint": {
-    "message": "A backup holds your settings and every word you marked, in every language. Importing replaces what is here now. Adding marks from a file keeps your settings and the words already marked here; if both marked the same word, the file's mark is kept.",
+    "message": "A backup holds your settings and every word you marked, in every language.",
     "description": "Hint under Your data."
   },
   "optionsExport": {
@@ -290,15 +282,15 @@
     "description": "Reset word marks button."
   },
   "optionsPrivacy": {
-    "message": "Privacy",
+    "message": "Privacy and sync",
     "description": "Settings section heading."
   },
   "optionsPrivacy1": {
-    "message": "wordtide has no server. Pages you read stay in this browser. Nothing is copied unless you turn sync on.",
+    "message": "Pages you read stay in this browser. Nothing is copied unless you turn sync on.",
     "description": "First privacy paragraph."
   },
   "optionsPrivacy2": {
-    "message": "Sync uses the browser's own account (Google or Firefox), not a wordtide account. It copies your language, level, words per page, whether wordtide is on, and the sites you turned off. Turn it on here and on the other browser, and a change shows up there without a reload. If both change at once, the later save wins. Word marks stay on this browser until you turn that on too. If two browsers mark the same word, the later mark wins. If the marks do not fit, they stay on this browser.",
+    "message": "Sync copies your language, level, words per page, whether wordtide is on, and the sites you turned off. Turn it on here and on the other browser, and a change shows up there without a reload. If both change at once, the later save wins. Word marks stay on this browser until you turn that on too. If two browsers mark the same word, the later mark wins. If the marks do not fit, they stay on this browser.",
     "description": "Second privacy paragraph."
   },
   "optionsSyncSettings": {
@@ -630,5 +622,68 @@
   "reviewSlotHint": {
     "message": "Say the English word to yourself, then check.",
     "description": "Review page: shown where the answer will appear, before it is revealed."
+  },
+  "optionsHeading": {
+    "message": "Settings",
+    "description": "Settings page: the main heading. The tab title stays optionsTitle."
+  },
+  "optionsNavAria": {
+    "message": "Settings sections",
+    "description": "Settings page: accessible name of the side navigation."
+  },
+  "optionsReadingHint": {
+    "message": "What gets swapped while you read.",
+    "description": "Settings page: hint under the Reading heading."
+  },
+  "optionsSitesNav": {
+    "message": "Sites turned off",
+    "description": "Settings page: short side-navigation name for the sites section."
+  },
+  "optionsTurnBackOn": {
+    "message": "Turn back on",
+    "description": "Settings page: button on a turned-off site's row."
+  },
+  "optionsAll": {
+    "message": "All",
+    "description": "Settings page: filter chip that shows known and still-learning words together."
+  },
+  "optionsTakeBack": {
+    "message": "Take back",
+    "description": "Settings page: button on a marked word's row that removes the mark."
+  },
+  "optionsExportHint": {
+    "message": "Download a backup file.",
+    "description": "Settings page: hint next to Export my data."
+  },
+  "optionsImportHint": {
+    "message": "Importing replaces what is here now.",
+    "description": "Settings page: hint next to Import from a file."
+  },
+  "optionsImportMergeHint": {
+    "message": "Keeps your settings and the words already marked here; if both marked the same word, the file's mark is kept.",
+    "description": "Settings page: hint next to Add marks from a file."
+  },
+  "optionsResetHint": {
+    "message": "Clears every mark in $PACK$. This cannot be undone without a backup.",
+    "description": "Settings page: hint next to the forget button.",
+    "placeholders": {
+      "pack": { "content": "$1", "example": "English → Spanish" }
+    }
+  },
+  "optionsResetButton": {
+    "message": "Forget my words",
+    "description": "Settings page: the button that clears the marks in this language."
+  },
+  "optionsNoServer": {
+    "message": "wordtide has no server.",
+    "description": "Settings page: bold first line of the privacy callout."
+  },
+  "optionsSyncHint": {
+    "message": "Uses the browser's own account (Google or Firefox), not a wordtide account.",
+    "description": "Settings page: hint under Sync settings."
+  },
+  "optionsSyncDetails": {
+    "message": "What sync copies and how conflicts work",
+    "description": "Settings page: summary of a collapsible block that explains sync."
   }
 }

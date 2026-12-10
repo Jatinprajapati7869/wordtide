@@ -146,22 +146,22 @@ export async function runFirefoxCheck({ outDir, extension, url }) {
     console.log('site removed in options: swaps are back');
 
     await session.switchToUrl('/options.html');
-    const known = await session.eval(`return [...document.querySelectorAll('#known button')].map((b) => b.textContent.replace(' ×', ''))`);
+    const known = await session.eval(`return [...document.querySelectorAll('#known li strong')].map((b) => b.textContent)`);
     if (!known.includes(source)) fail(`"${source}" missing from the known list`);
     await session.eval(`
       const query = document.getElementById('word-query');
       query.value = arguments[0];
       query.dispatchEvent(new Event('input'));
     `, source);
-    await session.wait(`return [...document.querySelectorAll('#known button')].some((b) => b.textContent.includes(arguments[0]))`, 5_000, source);
+    await session.wait(`return [...document.querySelectorAll('#known li strong')].some((b) => b.textContent === arguments[0])`, 5_000, source);
     await shot('options-search.png');
-    await session.eval(`[...document.querySelectorAll('#known button')].find((b) => b.textContent.includes(arguments[0])).click()`, source);
+    await session.eval(`[...document.querySelectorAll('#known li')].find((li) => li.querySelector('strong').textContent === arguments[0]).querySelector('button').click()`, source);
     await session.eval(`
       const query = document.getElementById('word-query');
       query.value = '';
       query.dispatchEvent(new Event('input'));
     `);
-    await session.wait(`return ![...document.querySelectorAll('#known button')].some((b) => b.textContent.includes(arguments[0]))`, 5_000, source);
+    await session.wait(`return ![...document.querySelectorAll('#known li strong')].some((b) => b.textContent === arguments[0])`, 5_000, source);
     console.log(`"${source}" taken back in options`);
 
     await session.switchToUrl('/popup.html');
