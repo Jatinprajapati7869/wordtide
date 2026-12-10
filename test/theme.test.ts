@@ -94,7 +94,9 @@ describe('dark mode', () => {
         ['--text', '--bg'], ['--text', '--panel'], ['--muted', '--bg'], ['--muted', '--panel'],
         ['--accent', '--bg'], ['--accent', '--panel'], ['--accent-text', '--accent'],
         ['--learn', '--bg'], ['--learn', '--panel'], ['--danger', '--panel'],
+        ['--text', '--sunk'], ['--muted', '--sunk'], ['--on-sun', '--sun'],
       ];
+      if (scheme === 'light') pairs.push(['--learn', '--learn-soft'], ['--accent', '--soft']);
       for (const [fg, bg] of pairs) expect(contrast(t[fg]!, t[bg]!), `${scheme} ${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
     }
   });

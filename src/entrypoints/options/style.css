@@ -25,4 +25,3 @@ h3 { font-size: var(--text-sm); margin: 18px 0 8px; color: var(--muted); font-we
 .chips button::after { content: ' ×'; color: var(--muted); font-family: var(--font-ui); }
 .inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
 .inline input[type='text'] { flex: 1; min-width: 180px; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

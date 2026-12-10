@@ -4,14 +4,6 @@ h1 { font-size: 40px; line-height: 1.1; margin-bottom: 10px; }
 .demo { font: var(--text-lg)/1.8 var(--font-word); margin: 0 0 10px; padding: 14px 20px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm); }
 .demo::before { content: ''; display: block; width: 8px; height: 8px; margin-bottom: 12px; border-radius: 50%; background: var(--line); box-shadow: 14px 0 var(--line), 28px 0 var(--line); }
 fieldset { border: 0; margin: 0; padding: 8px 0; min-width: 0; border-top: 1px solid var(--line); }
-/* Two choices as one segmented control. The radios stay real and cover their label, so keys and clicks work as before. */
-.choices { display: inline-flex; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; }
-.choices label { position: relative; padding: 5px 14px; cursor: pointer; }
-.choices label + label { border-left: 1px solid var(--line); }
-.choices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.choices label:has(input:checked) { background: var(--accent); color: var(--accent-text); font-weight: 600; }
-.choices label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 ol { margin: 0 0 12px; padding: 0; list-style: none; counter-reset: step; }
 li { counter-increment: step; position: relative; padding: 10px 0 10px 2.4rem; }
 li + li { border-top: 1px solid var(--line); }

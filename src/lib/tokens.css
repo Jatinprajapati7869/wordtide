@@ -1,4 +1,5 @@
-/* Design tokens for every wordtide screen. `:host` lets the word card, which lives in a shadow root, read the same values. */
+/* Design tokens for every wordtide screen. `:host` lets the word card, which lives in a shadow root, read the same values.
+   Teal is the brand, known words and the main actions. Sun yellow always means words you are still learning. */
 :root, :host {
   --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
   --font-word: ui-serif, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Noto Serif', serif;
@@ -8,34 +9,48 @@
   --text-lg: 20px;
   --text-xl: 28px;
   --text-display: 48px;
-  --radius: 8px;
-  --radius-sm: 6px;
-  --bg: #f1efe8;
-  --panel: #fbfaf6;
-  --text: #14262b;
-  --muted: #52636a;
-  --line: #d8d4c6;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --bg: #f4f1e8;
+  --panel: #fffdf8;
+  --sunk: #ebe6d7;
+  --text: #10262b;
+  --muted: #4d5f65;
+  --line: #dcd5c3;
+  --line-strong: #c4bca6;
   --accent: #0f766e;
+  --accent-deep: #0b4f4a;
   --accent-text: #ffffff;
-  --soft: rgba(15, 118, 110, 0.12);
-  --learn: #a35200;
-  --learn-soft: rgba(217, 119, 6, 0.14);
+  --soft: #d9eee8;
+  --learn: #8f4700;
+  --learn-soft: #fbeec6;
+  --sun: #f5c94d;
+  --sun-edge: #c99a1c;
+  --on-sun: #231c04;
+  --knob: #ffffff;
   --danger: #b42318;
   --fade: 120ms;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root, :host {
-    --bg: #0b1417;
-    --panel: #111d22;
-    --text: #e4edee;
-    --muted: #93a7ad;
-    --line: #243a40;
+    --bg: #0a1a1d;
+    --panel: #11262a;
+    --sunk: #0d1f23;
+    --text: #e7efef;
+    --muted: #9db2b6;
+    --line: #23393e;
+    --line-strong: #33525a;
     --accent: #2dd4bf;
-    --accent-text: #06201d;
-    --soft: rgba(45, 212, 191, 0.16);
-    --learn: #fbbf24;
-    --learn-soft: rgba(251, 191, 36, 0.18);
+    --accent-deep: #138f80;
+    --accent-text: #04211e;
+    --soft: rgba(45, 212, 191, 0.15);
+    --learn: #fbc94a;
+    --learn-soft: rgba(242, 193, 75, 0.16);
+    --sun: #f2c14b;
+    --sun-edge: #a77d12;
+    --on-sun: #211a03;
+    --knob: #e7efef;
     --danger: #f87171;
   }
 }
