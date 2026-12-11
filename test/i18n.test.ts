@@ -146,6 +146,73 @@ describe('English catalog', () => {
   });
 });
 
+type CatalogEntry = {
+  message: string;
+  description?: string;
+  placeholders?: Record<string, { content: string }>;
+};
+
+const STORE_LIMITS: ReadonlyArray<[key: string, max: number]> = [
+  ['extName', 50],
+  ['extStoreName', 75],
+  ['extDescription', 132],
+];
+
+function placeholderNames(message: string): string[] {
+  return [...new Set([...message.matchAll(/\$([A-Z][A-Z0-9_]*)\$/g)].map((m) => m[1]!))].sort();
+}
+
+function htmlTags(message: string): string[] {
+  return [...(message.match(/<[^>]+>/g) ?? [])].sort();
+}
+
+function readTranslatedCatalogs(): Array<{ locale: string; entries: Record<string, CatalogEntry> }> {
+  type DirEntry = { name: string; isDirectory: () => boolean };
+  const dirs = (readdirSync('public/_locales', { withFileTypes: true }) as DirEntry[])
+    .filter((entry: DirEntry) => entry.isDirectory() && entry.name !== 'en')
+    .sort((a: DirEntry, b: DirEntry) => a.name.localeCompare(b.name));
+
+  return dirs.map((entry: DirEntry) => ({
+    locale: entry.name,
+    entries: JSON.parse(readFileSync(`public/_locales/${entry.name}/messages.json`, 'utf8')) as Record<
+      string,
+      CatalogEntry
+    >,
+  }));
+}
+
+describe('Translated catalogs', () => {
+  it('matches English keys, placeholders, HTML tags, and store limits for every non-English locale', () => {
+    for (const { locale, entries } of readTranslatedCatalogs()) {
+      for (const [key, entry] of Object.entries(entries)) {
+        const english = catalog[key];
+        expect(english, `${locale} has unknown key "${key}"`).toBeDefined();
+        expect(typeof entry.message, `${locale} "${key}" message must be a string`).toBe('string');
+        expect(entry.message.length, `${locale} "${key}" message must not be empty`).toBeGreaterThan(0);
+
+        if (!english) continue;
+
+        expect(
+          placeholderNames(entry.message),
+          `${locale} "${key}" placeholders must match English`,
+        ).toEqual(placeholderNames(english.message));
+
+        expect(
+          htmlTags(entry.message),
+          `${locale} "${key}" HTML tags and attributes must match English`,
+        ).toEqual(htmlTags(english.message));
+      }
+
+      for (const [key, max] of STORE_LIMITS) {
+        const value = entries[key]?.message;
+        if (value !== undefined) {
+          expect(value.length, `${locale} "${key}" exceeds ${max} characters`).toBeLessThanOrEqual(max);
+        }
+      }
+    }
+  });
+});
+
 function usedKeys(dir: string): Set<string> {
   const keys = new Set<string>();
   const skip = new Set(['node_modules', 'output', '.git', '.wxt', 'screenshots']);
