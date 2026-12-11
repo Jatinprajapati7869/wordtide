@@ -32,7 +32,7 @@ export interface LanguagePack {
   entries: ReadonlyMap<string, Entry>;
 }
 
-const ENGLISH_WORD = /[A-Za-z]+(?:'[A-Za-z]+)?/g;
+const ENGLISH_WORD = /[A-Za-z]+(?:['\u2019\u02BC][A-Za-z]+)?/g;
 
 function pack(id: string, label: string, targetLang: string, wordPattern: RegExp, entries: Entry[]): LanguagePack {
   return { id, label, targetLang, wordPattern, entries: new Map(entries.map((e) => [e.source, e])) };

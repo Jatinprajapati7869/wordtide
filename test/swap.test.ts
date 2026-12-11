@@ -167,6 +167,22 @@ describe('createPlanner', () => {
     expect(plan('es').map((s) => [s.shown, s.lang])).toEqual([['ordenador', 'es-ES']]);
     expect(plan('latam').map((s) => [s.shown, s.lang])).toEqual([['computadora', 'es-419']]);
   });
+
+  it('treats curly-apostrophe possessives the same as straight-apostrophe ones', () => {
+    const straight = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' })("I met my friend's mother.");
+    const curly = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' })('I met my friend\u2019s mother.');
+    const modifier = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' })('I met my friend\u02BCs mother.');
+    expect(straight.map((s) => s.original)).toEqual(curly.map((s) => s.original));
+    expect(curly.map((s) => s.original)).not.toContain('friend');
+    expect(modifier.map((s) => s.original)).not.toContain('friend');
+
+    const paddedPlan = (text: string) =>
+      createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' })(text).map((s) => s.shown);
+    expect(paddedPlan("we don't")).toEqual(paddedPlan('we don\u2019t'));
+
+    const quoted = createPlanner(pack, { level: 1, progress: {}, density: 'high' })('say \u2018friend\u2019');
+    expect(quoted.map((s) => s.shown)).toEqual(['amigo']);
+  });
 });
 
 describe('nextLevel', () => {
