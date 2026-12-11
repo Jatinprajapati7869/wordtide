@@ -101,6 +101,50 @@ describe('word card', () => {
     expect(readingEl.textContent).toBe('');
   });
 
+  it.each([
+    ['en-es', 'house', 'casa'],
+    ['en-ja', 'time', '時間'],
+  ] as const)('links to a prefilled wrong-swap report for %s', (packId, english, shown) => {
+    const card = createCard(async () => {});
+    card.show(swapSingleWord(packId, english));
+
+    const root = cardRoot(document);
+    const link = root.querySelector<HTMLAnchorElement>('.report-swap')!;
+    const url = new URL(link.href);
+    expect(link.textContent).toBe('Wrong swap?');
+    expect(link.target).toBe('_blank');
+    expect(link.rel).toBe('noopener noreferrer');
+    expect(url.origin + url.pathname).toBe('https://github.com/Jatinprajapati7869/wordtide/issues/new');
+    expect(Object.fromEntries(url.searchParams)).toEqual({ template: 'wrong_translation.yml', word: english, shown });
+  });
+
+  it('encodes the two words without adding query parameters', () => {
+    const card = createCard(async () => {});
+    const word = swapSingleWord('en-es', 'house');
+    word.dataset.original = 'house & garden';
+    word.dataset.target = 'hogar&sentence=private';
+    card.show(word);
+    const link = cardRoot(document).querySelector<HTMLAnchorElement>('.report-swap')!;
+    expect(Object.fromEntries(new URL(link.href).searchParams)).toEqual({
+      template: 'wrong_translation.yml', word: 'house & garden', shown: 'hogar&sentence=private',
+    });
+  });
+
+  it('places the wrong-swap link after both mark buttons; Escape still returns focus', () => {
+    const doc = frameDoc();
+    const card = createCard(async () => {}, doc);
+    const word = swapHtml(doc.body, '<p>the house</p>');
+    card.show(word);
+    const root = cardRoot(doc);
+    const link = root.querySelector<HTMLAnchorElement>('.report-swap')!;
+    expect(link.previousElementSibling).toBe(root.querySelector('.acts'));
+    link.focus();
+    expect(root.activeElement).toBe(link);
+    expect(press(link, 'Escape')).toBe(false);
+    expect(cardDialog(doc).hidden).toBe(true);
+    expect(doc.activeElement).toBe(word);
+  });
+
   it('shows the target word when furigana is part of the swapped text', () => {
     document.body.innerHTML = '<p>time</p>';
     const plan = createPlanner(PACKS['en-ja'], { level: 1, progress: {}, density: 'high' });
@@ -321,6 +365,8 @@ describe('word card', () => {
     press(word, 'Enter');
     expect(cardDialog(document).hidden).toBe(false);
     expect(cardRoot(document).activeElement?.className).toBe('known');
+    const link = cardRoot(document).querySelector<HTMLAnchorElement>('.report-swap')!;
+    expect(new URL(link.href).searchParams.get('word')).toBe('house');
   });
 
   it('opens a word inside a same-origin frame from the keyboard and Escape returns focus there', () => {
