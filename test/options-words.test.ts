@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { matchingWords, renderMarkedWords } from '../src/entrypoints/options/words';
+import { PACKS } from '../src/lib/pack';
 import type { Progress } from '../src/lib/swap';
 
 const progress: Progress = {
@@ -82,6 +83,57 @@ describe('the word lists on the settings page', () => {
   it('tags each word with its list', () => {
     renderMarkedWords(document, progress, 'do', () => {});
     expect([...document.querySelectorAll('#learning .tag')].map((tag) => tag.textContent)).toEqual(['Still learning', 'Still learning']);
+  });
+
+  it('shows the swapped Spanish word next to the English word and searches by it', () => {
+    renderMarkedWords(document, { house: 'known' }, '', () => {}, PACKS['en-es']);
+    const row = document.querySelector('#known li')!;
+    expect(row.querySelector('strong')!.textContent).toBe('house');
+    expect(row.querySelector('strong')!.getAttribute('lang')).toBe('en');
+    const shown = row.querySelector('.word-target')!;
+    expect(shown.textContent).toBe('casa');
+    expect(shown.getAttribute('lang')).toBe('es');
+    expect(row.querySelector('.word-reading')).toBeNull();
+    expect(row.querySelector('button')!.getAttribute('aria-label')).toBe('Take back the mark on “house”');
+
+    renderMarkedWords(document, { house: 'known', dog: 'learning' }, 'cas', () => {}, PACKS['en-es']);
+    expect(words('known')).toEqual(['house']);
+    expect(words('learning')).toEqual([]);
+  });
+
+  it('follows Spain versus Latin America variants for Spanish rows', () => {
+    renderMarkedWords(document, { car: 'known' }, '', () => {}, PACKS['en-es'], 'es');
+    let shown = document.querySelector('#known li .word-target')!;
+    expect(shown.textContent).toBe('coche');
+    expect(shown.getAttribute('lang')).toBe('es-ES');
+
+    renderMarkedWords(document, { car: 'known' }, '', () => {}, PACKS['en-es'], 'latam');
+    shown = document.querySelector('#known li .word-target')!;
+    expect(shown.textContent).toBe('carro');
+    expect(shown.getAttribute('lang')).toBe('es-419');
+  });
+
+  it('shows the Japanese word and kana reading with Japanese language tags', () => {
+    renderMarkedWords(document, { house: 'learning' }, '', () => {}, PACKS['en-ja']);
+    const row = document.querySelector('#learning li')!;
+    expect(row.querySelector('strong')!.textContent).toBe('house');
+    const shown = row.querySelector('.word-target')!;
+    expect(shown.textContent).toBe('家');
+    expect(shown.getAttribute('lang')).toBe('ja');
+    const reading = row.querySelector('.word-reading')!;
+    expect(reading.textContent).toBe('いえ');
+    expect(reading.getAttribute('lang')).toBe('ja');
+  });
+
+  it('shows only the English word when a marked word is no longer in the pack', () => {
+    const taken: string[] = [];
+    renderMarkedWords(document, { obsoleteword: 'known' }, '', (word) => taken.push(word), PACKS['en-es']);
+    const row = document.querySelector('#known li')!;
+    expect(row.querySelector('strong')!.textContent).toBe('obsoleteword');
+    expect(row.querySelector('.word-target')).toBeNull();
+    expect(row.querySelector('.word-reading')).toBeNull();
+    row.querySelector('button')!.click();
+    expect(taken).toEqual(['obsoleteword']);
   });
 });
 

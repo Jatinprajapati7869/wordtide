@@ -99,7 +99,7 @@ async function show() {
   $('reset-hint').textContent = t('optionsResetHint', packLabel(settings.pack));
   $('nav-sites').textContent = settings.disabledSites.length ? String(settings.disabledSites.length) : '';
   $('nav-words').textContent = Object.keys(progress).length ? String(Object.keys(progress).length) : '';
-  renderMarkedWords(document, progress, $<HTMLInputElement>('word-query').value, (word) => clearWord(settings.pack, word));
+  renderMarkedWords(document, progress, $<HTMLInputElement>('word-query').value, (word) => clearWord(settings.pack, word), PACKS[settings.pack], settings.variant);
 }
 
 $<HTMLInputElement>('sync').onchange = async (event) => {
