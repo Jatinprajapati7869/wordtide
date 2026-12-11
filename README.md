@@ -143,9 +143,8 @@ Listing text, permission justifications, the privacy statement and a submission 
 
 ## Roadmap
 
-1. Better grammar fit: plurals, word forms, and articles that match the Spanish noun's gender.
-2. Levels aligned with CEFR, and with JLPT for Japanese.
-3. More languages, chosen by whoever turns up to help. See [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-language-pack).
+Next up: Chrome and Firefox store listings, a way to report a wrong swap from the word card, and a one-time rate and share prompt.
+See the [full roadmap](docs/ROADMAP.md) for what has shipped and what comes next, or the [roadmap issue](https://github.com/Jatinprajapati7869/wordtide/issues/22) for ways to help.
 
 ## Contributing
 
