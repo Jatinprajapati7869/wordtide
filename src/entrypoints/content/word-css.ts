@@ -41,7 +41,23 @@ export const WORD_CSS = `.wordtide-word {
   line-height: 1;
   color: inherit;
 }
-`;
+
+@media (forced-colors: active) {
+  .wordtide-word {
+    background: transparent;
+    box-shadow: none;
+    text-decoration: underline;
+    text-decoration-color: LinkText;
+  }
+  .wordtide-word[data-state='learning'] {
+    text-decoration-style: dashed;
+  }
+  .wordtide-word[aria-expanded='true'] {
+    background: Highlight;
+    color: HighlightText;
+    text-decoration: none;
+  }
+}`;
 
 const styled = new WeakSet<ShadowRoot>();
 
