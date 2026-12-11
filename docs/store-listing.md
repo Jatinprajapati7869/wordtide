@@ -124,7 +124,7 @@ The popup links to `NOTICE`. A modified word list has to stay under CC BY-SA 4.0
 
 ## Release zips
 
-`npm run build` writes the Chrome zip, the Firefox zip and the Firefox sources zip to `output/`. `npm run zip:edge` writes the Edge zip. The zips are not committed; build them from the commit you submit.
+`npm run build` writes the Chrome zip, the Firefox zip and the Firefox sources zip to `output/`. `npm run zip:edge` writes the Edge zip. Tagging a release (`v*`) builds and attaches all four zips to the GitHub release. The zips are not committed; build them from the commit you submit.
 
 | Store | File | Notes |
 | --- | --- | --- |

@@ -73,7 +73,7 @@ npm run build        # writes output/wordtide-<version>-chrome.zip and -firefox.
 npm run zip:edge     # writes output/wordtide-<version>-edge.zip
 ```
 
-Prefer a prebuilt zip? Download it from [Releases](https://github.com/Jatinprajapati7869/wordtide/releases/latest) and load it the same way (unzip it first for Chrome).
+Prefer a prebuilt zip? Download it from [Releases](https://github.com/Jatinprajapati7869/wordtide/releases/latest) and load it the same way (unzip it first for Chrome or Edge).
 
 - **Chrome / Edge**: open `chrome://extensions`, turn on Developer mode, click **Load unpacked**, pick `output/chrome-mv3`.
 - **Firefox**: open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, pick `output/firefox-mv3/manifest.json`.
