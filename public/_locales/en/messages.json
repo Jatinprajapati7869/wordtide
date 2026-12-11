@@ -429,6 +429,26 @@
     "message": "That file is too big to be a wordtide backup.",
     "description": "Error when the chosen backup file is huge."
   },
+  "backupInvalidJson": {
+    "message": "This is not a wordtide backup: the file is not valid JSON.",
+    "description": "Error when an imported backup file cannot be parsed as JSON."
+  },
+  "backupNotWordtide": {
+    "message": "This is not a wordtide backup.",
+    "description": "Error when an imported JSON file is not a wordtide backup."
+  },
+  "backupWrongVersion": {
+    "message": "This backup was made by a different version of wordtide and cannot be read.",
+    "description": "Error when an imported backup has an unsupported version number."
+  },
+  "backupNoSettings": {
+    "message": "The backup has no settings.",
+    "description": "Error when an imported backup is missing its settings object."
+  },
+  "backupUnknownPack": {
+    "message": "The backup is for a language this version does not have.",
+    "description": "Error when an imported backup specifies a language pack not available in this version."
+  },
   "resetConfirm": {
     "message": "Forget every word you marked in $PACK$? Your level and settings stay.",
     "description": "Confirm before clearing marks for one language.",

@@ -1,3 +1,4 @@
+import { t } from './i18n';
 import { LEVELS, PACKS, type Level, type PackId } from './pack';
 import { readVariants } from './pack-ids';
 import { pruneReview, readSchedule, type ReviewMap, type Schedule } from './review';
@@ -64,15 +65,15 @@ export function parseBackup(text: string): Backup {
   try {
     raw = JSON.parse(text);
   } catch {
-    throw new BackupError('This is not a wordtide backup: the file is not valid JSON.');
+    throw new BackupError(t('backupInvalidJson'));
   }
-  if (!isRecord(raw) || raw.app !== 'wordtide') throw new BackupError('This is not a wordtide backup.');
-  if (raw.version !== 1) throw new BackupError('This backup was made by a different version of wordtide and cannot be read.');
+  if (!isRecord(raw) || raw.app !== 'wordtide') throw new BackupError(t('backupNotWordtide'));
+  if (raw.version !== 1) throw new BackupError(t('backupWrongVersion'));
   const s = raw.settings;
-  if (!isRecord(s)) throw new BackupError('The backup has no settings.');
+  if (!isRecord(s)) throw new BackupError(t('backupNoSettings'));
 
   const pack = packIds.find((id) => id === s.pack);
-  if (!pack) throw new BackupError('The backup is for a language this version does not have.');
+  if (!pack) throw new BackupError(t('backupUnknownPack'));
   const density = DENSITIES.find((d) => d === s.density) ?? 'medium';
   const sites = Array.isArray(s.disabledSites) ? s.disabledSites.slice(0, MAX_SITES) : [];
   const disabledSites = [...new Set(sites.map((site) => (typeof site === 'string' ? normalizeHost(site) : null)).filter((h): h is string => h !== null))];
