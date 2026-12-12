@@ -389,6 +389,14 @@
     "message": "Off. Word marks stay on this browser.",
     "description": "Status after turning mark sync off."
   },
+  "ankiExportSaved": {
+    "message": "Anki export saved.",
+    "description": "Status after downloading the Anki export."
+  },
+  "ankiExportEmpty": {
+    "message": "No words marked Still learning to export in this language.",
+    "description": "Status when there are no Anki cards to export for the current language."
+  },
   "backupSaved": {
     "message": "Backup saved to your downloads.",
     "description": "Status after export."
@@ -646,6 +654,14 @@
   "optionsTakeBack": {
     "message": "Take back",
     "description": "Settings page: button on a marked word's row that removes the mark."
+  },
+  "optionsExportAnki": {
+    "message": "Export words for Anki",
+    "description": "Label and button for downloading the current language's learning words in Anki text format."
+  },
+  "optionsExportAnkiHint": {
+    "message": "Download the words marked Still learning in your current language.",
+    "description": "Hint under the Anki export label."
   },
   "optionsExportHint": {
     "message": "Download a backup file.",
