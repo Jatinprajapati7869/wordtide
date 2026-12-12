@@ -1,0 +1,2 @@
+# The theme tests compare checked-out CSS with TypeScript string literals.
+*.css text eol=lf
