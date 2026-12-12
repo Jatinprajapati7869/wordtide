@@ -284,8 +284,9 @@ const frenchSource = await page.locator('.wordtide-word').first().getAttribute('
 if (frenchTarget !== frenchSource) fail(`French card showed "${frenchTarget}", wanted "${frenchSource}"`);
 await ext.setViewportSize({ width: 340, height: 600 });
 await ext.screenshot({ path: join(outDir, 'popup-french.png') });
-await page.getByText('Sample article for testing wordtide').click();
-await page.locator('wordtide-card .card').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('French card stayed open'));
+// A French plural can open the card near the top of the article, over the byline.
+await page.keyboard.press('Escape');
+await page.locator('wordtide-card .card').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('French card stayed open after Escape'));
 await page.screenshot({ path: join(outDir, 'article-french.png') });
 
 // Italian: the bare dictionary word, like French. No reading and no Spanish variety.
