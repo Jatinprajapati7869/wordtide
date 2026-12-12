@@ -1,4 +1,5 @@
 import { browser } from 'wxt/browser';
+import { ankiTextFor } from '@/lib/anki';
 import { BackupError, parseBackup } from '@/lib/backup';
 import { applyDocumentI18n, packLabel, t } from '@/lib/i18n';
 import { hasReadings, PACKS, type Level, type PackId } from '@/lib/pack';
@@ -163,15 +164,29 @@ $<HTMLFormElement>('add-site').onsubmit = async (event) => {
   setStatus('site-status', t('siteNowOff', added));
 };
 
-$('export').onclick = async () => {
-  const backup = await exportBackup();
-  const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }));
-  const link = Object.assign(document.createElement('a'), { href: url, download: `wordtide-backup-${backup.exportedAt.slice(0, 10)}.json`, hidden: true });
+function downloadFile(contents: string, type: string, name: string) {
+  const url = URL.createObjectURL(new Blob([contents], { type }));
+  const link = Object.assign(document.createElement('a'), { href: url, download: name, hidden: true });
   document.body.append(link);
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10_000); // Firefox starts the download after the click returns
+}
+
+$('export').onclick = async () => {
+  const backup = await exportBackup();
+  downloadFile(JSON.stringify(backup, null, 2), 'application/json', `wordtide-backup-${backup.exportedAt.slice(0, 10)}.json`);
   setStatus('data-status', t('backupSaved'));
+};
+
+$('export-anki').onclick = async () => {
+  const settings = await getSettings();
+  const progress = await getProgress(settings.pack);
+  const contents = ankiTextFor(PACKS[settings.pack], progress, settings.variant);
+  if (!contents) return setStatus('data-status', t('ankiExportEmpty'));
+  const date = new Date().toISOString().slice(0, 10);
+  downloadFile(contents, 'text/plain;charset=utf-8', `wordtide-anki-${settings.pack}-${date}.txt`);
+  setStatus('data-status', t('ankiExportSaved'));
 };
 
 const file = $<HTMLInputElement>('import-file');
