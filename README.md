@@ -57,7 +57,8 @@ since learning words keep showing at any level. You can change the level in the 
 
 Swaps are spread out: about one every 40, 20 or 10 words ("A few", "Some", "Lots"),
 with at most 15, 30 or 60 per page. It skips code, form fields, editors, buttons, and
-capitalised words mid-sentence, which are usually names.
+capitalised words mid-sentence, which are usually names. It also leaves text alone when
+the page or a nearer element labels it as a language other than English.
 
 ## Install
 
