@@ -158,6 +158,6 @@ print("ok")
 `;
 
   it('rejects a regional word WikDict does not list, and one whose English word is not in the pack', () => {
-    expect(python(script)).toBe('ok\n');
+    expect(python(script).replace(/\r\n/g, '\n')).toBe('ok\n');
   });
 });
