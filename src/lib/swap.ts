@@ -61,6 +61,10 @@ export function createPlanner(
       if (used >= max || sinceLast < gap) continue;
       const word = match[0];
       const start = match.index;
+      // Count each part towards the gap, but never translate just part of a compound.
+      const end = start + word.length;
+      if (/\p{L}[-\u2010\u2011]$/u.test(text.slice(Math.max(0, start - 3), start)) ||
+          /^[-\u2010\u2011]\p{L}/u.test(text.slice(end, end + 3))) continue;
       const resolved = resolveEntry(pack, word);
       const entry = resolved?.entry;
       if (!entry || !isEligible(entry, options.level, options.progress)) continue;

@@ -24,6 +24,27 @@ const swapped = (text: string, opts: { level?: 1 | 2 | 3; progress?: Progress; d
   createPlanner(pack, { level: 1, progress: {}, density: 'high', ...opts })(text).map((s) => s.shown);
 
 describe('createPlanner', () => {
+  const originals = (text: string) =>
+    createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' })(text).map((s) => s.original);
+
+  it.each(['father-in-law', 'well-known', 'brother-in-law', 'house‐dog', 'dog‑house', 'a-house-b'])(
+    'leaves every part of %s alone',
+    (compound) => {
+      expect(originals(compound)).toEqual([]);
+    },
+  );
+
+  it('still swaps beside spaced hyphens, dashes and numeric ranges', () => {
+    expect(originals('house - the')).toEqual(['house']);
+    expect(originals('time—and')).toEqual(['time']);
+    expect(originals('and–house')).toEqual(['house']);
+    expect(originals('3-4 houses')).toEqual(['houses']);
+  });
+
+  it('counts compound parts towards the gap between swaps', () => {
+    expect(originals('house father-in-law father-in-law father-in-law house')).toEqual(['house', 'house']);
+  });
+
   it('swaps words at your level and leaves easier and harder words alone', () => {
     expect(swapped('the house in the city by the mountain', { level: 2 })).toEqual(['ciudad']);
   });
