@@ -467,6 +467,13 @@
       "word": { "content": "$1", "example": "house" }
     }
   },
+  "markKnownTitle": {
+    "message": "Mark “$WORD$” as known",
+    "description": "Accessible name for the button that marks a still-learning word as known.",
+    "placeholders": {
+      "word": { "content": "$1", "example": "house" }
+    }
+  },
   "welcomeTitle": {
     "message": "Welcome to wordtide",
     "description": "Welcome page title."

@@ -496,7 +496,7 @@ await options.screenshot({ path: join(outDir, 'options-search.png') });
 await options.emulateMedia({ colorScheme: 'dark' });
 await options.screenshot({ path: join(outDir, 'options-search-dark.png') });
 await options.emulateMedia({ colorScheme: 'light' });
-await options.locator('#learning li', { hasText: 'dog' }).getByRole('button').click();
+await options.locator('#learning li', { hasText: 'dog' }).locator('button.take-back').click();
 await options.waitForFunction(() => document.querySelectorAll('#learning li').length === 0, null, { timeout: 5000 }).catch(() => fail('take-back did not work while the list was filtered'));
 await query.fill('');
 await options.waitForFunction(() => {

@@ -35,7 +35,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .words .chips li strong { font: 600 18px/1.2 var(--font-word); }
 .chips button { padding: 4px 6px; border: 0; background: transparent; color: var(--muted); font-weight: 650; }
 .chips button:hover { background: transparent; color: var(--text); }
-.words .chips button::after { content: ' ×'; }
+.words .chips button.take-back::after { content: ' ×'; }
 .tag { padding: 5px 8px; border-radius: 6px; font: 700 11px/1 var(--font-ui); }
 #known .tag { background: var(--soft); color: var(--accent); }
 #learning .tag { background: var(--learn-soft); color: var(--learn); }
