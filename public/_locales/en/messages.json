@@ -155,6 +155,10 @@
     "message": "Still learning",
     "description": "Word card button: mark still learning."
   },
+  "cardWrongSwap": {
+    "message": "Wrong swap?",
+    "description": "Link on the word card to report an incorrect translation."
+  },
   "cardPronounce": {
     "message": "Pronounce $WORD$",
     "description": "Word card speaker button name.",

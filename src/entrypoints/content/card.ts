@@ -40,7 +40,10 @@ const CARD_CSS = `
   button.speak[hidden] { display: none; }
   button.speak:hover { box-shadow: 0 0 0 4px var(--learn-soft); }
   button.speak svg { width: 20px; height: 20px; display: block; }
-  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .report-swap { display: block; width: fit-content; margin: 0 12px 12px; color: var(--muted);
+    font-size: var(--text-sm); text-decoration: underline; text-underline-offset: 2px; }
+  .report-swap[hidden] { display: none; }
+  button:focus-visible, .report-swap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 `;
 const CSS = `${TOKENS}${CARD_CSS}`;
 
@@ -106,7 +109,13 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
   buttons.learning.prepend(icon(doc, 'M13 8a5 5 0 11-1.6-3.7', 'M13 2.5v3h-3'));
   entry.append(target, speakBtn, reading);
   acts.append(buttons.known, buttons.learning);
-  card.append(header, entry, mean, acts);
+  const report = doc.createElement('a');
+  report.className = 'report-swap';
+  report.textContent = t('cardWrongSwap');
+  report.target = '_blank';
+  report.rel = 'noopener noreferrer';
+  report.hidden = true;
+  card.append(header, entry, mean, acts, report);
   card.hidden = true;
   card.setAttribute('role', 'dialog');
   card.setAttribute('aria-label', t('cardAria'));
@@ -174,7 +183,16 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
     reading.textContent = word.dataset.reading ?? '';
     reading.hidden = !word.dataset.reading;
     reading.lang = word.lang;
-    original.textContent = word.dataset.original ?? '';
+    const { original: english, target: shown } = word.dataset;
+    original.textContent = english ?? '';
+    report.hidden = !english || !shown;
+    if (english && shown) {
+      // Only include the word pair, never the surrounding sentence or page URL.
+      const params = new URLSearchParams({ template: 'wrong_translation.yml', word: english, shown });
+      report.href = `https://github.com/Jatinprajapati7869/wordtide/issues/new?${params}`;
+    } else {
+      report.removeAttribute('href');
+    }
     syncSpeakButton();
     const name = [word.dataset.target, word.dataset.original].filter(Boolean).join(' = ');
     card.setAttribute('aria-label', name ? t('cardAriaNamed', name) : t('cardAria'));
@@ -188,6 +206,7 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
     stopSpeech(win);
     const word = current;
     card.hidden = true;
+    report.removeAttribute('href');
     current = null;
     release(word);
     if (restoreFocus && word?.isConnected) word.focus();
