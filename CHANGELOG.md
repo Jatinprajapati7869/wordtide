@@ -8,9 +8,12 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- A "Wrong swap?" link on the word card opens the GitHub report form with the two words filled in. It does not include the sentence or page address. (#105)
 - Export the current language’s Still learning words as Anki cards from the settings page.
 
 ### Fixed
+
+- Leave prose labelled with a non-English language unchanged, including quotes inside English pages. (#137)
 
 - Possessives and contractions written with a curly apostrophe (`’`, U+2019) or modifier apostrophe (`ʼ`, U+02BC), such as `friend’s`, stay as one token so the base word is no longer swapped separately. (#106)
 

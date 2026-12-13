@@ -59,6 +59,6 @@ print("ok")
 `;
 
   it('refuses a regional word the frequency lists do not back, a phrase, and an added word WikDict does not list', () => {
-    expect(python(script)).toBe('ok\n');
+    expect(python(script).replace(/\r\n/g, '\n')).toBe('ok\n');
   });
 });

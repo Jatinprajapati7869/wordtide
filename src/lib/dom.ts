@@ -41,6 +41,7 @@ function elementParent(node: Node): Element | null {
 }
 
 function isSkipped(start: Element | null): boolean {
+  let languageFound = false;
   for (let node = start; node; node = elementParent(node)) {
     if (node.tagName === CARD_TAG || SKIP_TAGS.has(node.tagName)) return true;
     if (node.classList.contains(SWAP_CLASS)) return true;
@@ -48,6 +49,19 @@ function isSkipped(start: Element | null): boolean {
     const editable = node.getAttribute('contenteditable');
     if (editable !== null && editable !== 'false') return true;
     if (node.getAttribute('translate') === 'no' || node.getAttribute('aria-hidden') === 'true') return true;
+    // The nearest declaration wins, even if it explicitly leaves the language unknown.
+    // Keep walking for the existing skip rules when the language allows a swap.
+    if (!languageFound) {
+      const language = node.getAttribute('lang');
+      if (language !== null) {
+        languageFound = true;
+        const tag = language.trim().toLowerCase();
+        if (/^[a-z]{2,8}(?:-[a-z0-9]{1,8})*$/.test(tag)) {
+          const primary = tag.split('-', 1)[0];
+          if (primary !== 'en' && primary !== 'und') return true;
+        }
+      }
+    }
   }
   return false;
 }

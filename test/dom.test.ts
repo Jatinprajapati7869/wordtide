@@ -13,6 +13,7 @@ function swapPage() {
 const shown = () => [...document.querySelectorAll(`.${SWAP_CLASS}`)].map((el) => el.textContent);
 
 beforeEach(() => {
+  document.documentElement.removeAttribute('lang');
   document.body.innerHTML = '';
 });
 
@@ -159,6 +160,58 @@ describe('swapping a page', () => {
     const [prose, code] = [document.querySelector('p')!.firstChild!, document.querySelector('code')!.firstChild!];
     expect(readableTextNodes(prose)).toEqual([prose]);
     expect(readableTextNodes(code)).toEqual([]);
+  });
+});
+
+describe('declared text language', () => {
+  it.each(['de', 'fr-CA', 'ja'])('leaves a page marked %s unchanged', (lang) => {
+    document.documentElement.lang = lang;
+    document.body.innerHTML = '<p>The house.</p>';
+    swapPage();
+    expect(shown()).toEqual([]);
+  });
+
+  it.each([null, 'en', 'en-GB', 'EN-us', '', 'und', 'not_a_tag'])(
+    'continues to swap when the language is %s', (lang) => {
+      if (lang !== null) document.documentElement.lang = lang;
+      document.body.innerHTML = '<p>The house.</p>';
+      swapPage();
+      expect(shown()).toEqual(['casa']);
+    },
+  );
+
+  it('uses the nearest declaration and still obeys other skip rules', () => {
+    document.documentElement.lang = 'en';
+    document.body.innerHTML = `
+      <p>The house.</p>
+      <span lang="fr">foreign <b>quote</b>
+        <span lang="en-GB">English again</span>
+        <span lang="">unknown here</span>
+        <span lang="und">unspecified here</span>
+        <code lang="en">code</code>
+      </span>`;
+    expect(readableTextNodes(document.body).map((text) => text.data.trim())).toEqual([
+      'The house.', 'English again', 'unknown here', 'unspecified here',
+    ]);
+  });
+
+  it('uses the host language in open shadow roots unless a nearer tag overrides it', () => {
+    document.body.innerHTML = '<div id="host" lang="fr"></div>';
+    const root = document.getElementById('host')!.attachShadow({ mode: 'open' });
+    root.innerHTML = '<p>foreign prose</p><p lang="en">English prose</p>';
+    expect(readableTextNodes(document.body).map((text) => text.data)).toEqual(['English prose']);
+  });
+
+  it('uses the same-origin frame language independently of the outer document', () => {
+    document.documentElement.lang = 'de';
+    document.body.innerHTML = '<p>outer prose</p><iframe></iframe>';
+    const doc = document.querySelector('iframe')!.contentDocument!;
+    doc.documentElement.lang = 'en';
+    doc.body.innerHTML = '<p>English frame</p><p lang="ja">foreign quote</p>';
+    expect(readableTextNodes(document.body).map((text) => text.data)).toEqual(['English frame']);
+    document.documentElement.lang = 'en';
+    doc.documentElement.lang = 'ja';
+    expect(readableTextNodes(document.body).map((text) => text.data)).toEqual(['outer prose']);
   });
 });
 
