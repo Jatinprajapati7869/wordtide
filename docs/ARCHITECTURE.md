@@ -48,7 +48,7 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | `src/entrypoints/welcome/` | The page shown once after install, with a live demo built from the real planner and DOM code. `demo.ts` holds the demo text, which `test/welcome.test.ts` checks swaps at the starting levels of every pack. | Yes |
 | `src/entrypoints/popup/` | The toolbar popup: language, regional variety, on/off, off on this site, level, words per page, known and learning counts, today's and this week's seen and known counts, the "Review N due" button, and furigana when the pack has readings. Follows the OS light or dark color scheme. | Yes |
 | `src/entrypoints/review/` | The review page (`review.html`, opened from the popup). `cards.ts` turns the due words into cards, using the regional variety like a page does. `view.ts` shows one card at a time: word (with its reading for Japanese), Show answer, then Got it or Again. `main.ts` saves each answer with `reviewWord` in `store.ts`, which also marks a graduated word known, so the level can go up as it does after "I know it". At most 20 words per sitting. | Yes |
-| `src/packs/*.json` | Generated word lists: `{ source, target, level, partOfSpeech, reading?, variants? }`. English to Spanish, French, Japanese, German, Italian and Portuguese. Do not edit by hand. | No |
+| `src/packs/*.json` | Generated word lists: `{ source, target, level, partOfSpeech, reading?, variants? }`. English to Spanish, French, Japanese, German, Italian, Portuguese and Dutch. Do not edit by hand. | No |
 | `public/_locales/` | WebExtension locale files. English (`en`) is the default. Copy `en/messages.json` to add a UI language. | No |
 | `scripts/` | Python scripts that build the word lists, their reviewed `*-overrides.json`, `en-es-variants.json` and `en-pt-variants.json` files, and the Playwright check (`screenshot.mjs`). | No |
 | `wxt.config.ts` | Manifest for Chrome and Firefox (MV3). Permissions are only `storage` and `activeTab`. A `toggle` command (Alt+Shift+W) turns swaps on or off. Name, description and the command text come from `_locales`. | No |
@@ -72,6 +72,7 @@ The files in `src/packs/` are generated. Their sources and the CC BY-SA 4.0 term
 | `en-ja` | `scripts/build_pack_ja.py` | JMdict, using the English words of the Spanish list |
 | `en-de` | `scripts/build_pack_de.py` | FrequencyWords English and German, WikDict en-de and de-en |
 | `en-it` | `scripts/build_pack_it.py` | FrequencyWords English and Italian, WikDict en-it and it-en |
+| `en-nl` | `scripts/build_pack_nl.py` | FrequencyWords English and Dutch, WikDict en-nl and nl-en |
 | `en-pt` | `scripts/build_pack_pt.py` | FrequencyWords English, Brazilian (`pt_br`) and Portugal (`pt`) Portuguese, WikDict en-pt and pt-en |
 
 French swaps are the bare dictionary word, with no article and no gender agreement. Hand-reviewed fixes are in `scripts/en-fr-overrides.json`, and the script refuses a fix WikDict does not list.

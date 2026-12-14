@@ -59,7 +59,7 @@ No code to write? You can still help by reviewing a word list in a language you 
 | `npm run verify` | Builds, loads the extension in headless Chromium and checks a sample article. Saves screenshots to `screenshots/` |
 | `npm run verify:firefox` | The same kind of check in real Firefox, via geckodriver |
 | `npm run record-demo` | Builds, records the sample page in Chromium, and writes `assets/demo.gif`. Needs ffmpeg |
-| `npm run build:pack` / `npm run build:pack:fr` / `npm run build:pack:ja` / `npm run build:pack:de` / `npm run build:pack:it` / `npm run build:pack:pt` | Rebuild the Spanish, French, Japanese, German, Italian or Portuguese word list |
+| `npm run build:pack` / `npm run build:pack:fr` / `npm run build:pack:ja` / `npm run build:pack:de` / `npm run build:pack:it` / `npm run build:pack:pt` / `npm run build:pack:nl` | Rebuild the Spanish, French, Japanese, German, Italian, Portuguese or Dutch word list |
 | `npm run build:icons` | Renders `assets/icon.svg` to `public/icons/` |
 
 ## How word lists are built
@@ -67,7 +67,7 @@ No code to write? You can still help by reviewing a word list in a language you 
 The lists in `src/packs/` are generated, not written by hand. Each one goes through the same steps:
 
 1. **Frequency list.** [FrequencyWords](https://github.com/hermitdave/FrequencyWords) gives the English words, ordered by how often they appear in film subtitles, and how common each target word is.
-2. **Dictionary.** [WikDict](https://www.wikdict.com/) (Spanish, French, German, Italian, Portuguese) or [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project) (Japanese) gives the translations.
+2. **Dictionary.** [WikDict](https://www.wikdict.com/) (Spanish, French, German, Italian, Portuguese, Dutch) or [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project) (Japanese) gives the translations.
 3. **Build script.** `scripts/build_pack*.py` keeps English nouns and adjectives whose translation fits most of the word's senses, drops names, adult words and words whose meaning depends on the sentence, and splits the result into six levels. The Japanese script takes its English words from the Spanish list.
 4. **Overrides JSON.** Reviewed fixes sit next to each script in `scripts/<source>-<target>-overrides.json`: `fix` picks a better word, `drop` removes a word.
 5. **Native review.** Speakers go through the list level by level and add what they find to the overrides file. See the open [language pack](https://github.com/Jatinprajapati7869/wordtide/labels/language%20pack) issues.
@@ -109,6 +109,29 @@ npm run build:pack:pt -- ../wordtide-data/en_50k.txt ../wordtide-data/en-pt.sqli
 ```
 
 The scripts print how many entries they wrote. The tests in `test/pack.test.ts`, `test/french.test.ts`, `test/japanese.test.ts`, `test/german.test.ts`, `test/italian.test.ts` and `test/portuguese.test.ts` check the result. To fix one wrong word, add it to the matching overrides file. The script stops with an error if your fix is not a translation in the source data, and it does the same for a word in `scripts/en-es-variants.json`, so the lists never contain words nobody checked.
+
+### Rebuild the Dutch word list
+
+Run from the repository root. Start with fresh inputs; the generator adds a lookup index to each SQLite file.
+Use the pinned dictionaries and frequency files for a byte-for-byte rebuild:
+
+```sh
+mkdir -p ../wordtide-nl-data
+base=https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018
+curl -fsSL "$base/en/en_50k.txt" -o ../wordtide-nl-data/en_50k.txt
+curl -fsSL "$base/nl/nl_50k.txt" -o ../wordtide-nl-data/nl_50k.txt
+base=https://download.wikdict.com/dictionaries/sqlite/2_2026-11
+curl -fsSL "$base/en-nl.sqlite3" -o ../wordtide-nl-data/en-nl.sqlite3
+curl -fsSL "$base/nl-en.sqlite3" -o ../wordtide-nl-data/nl-en.sqlite3
+(cd ../wordtide-nl-data && sha256sum -c <<'HASHES'
+bdb88a6026aa17069850e3fc08ed9a09bf81c0ecd47a620dae109fb2d74c88b7  en-nl.sqlite3
+182abdf0b5f6ef5a1dd285bbb8e8612e0a40740eb331e00af1ca1c79cad9108b  nl-en.sqlite3
+099bd0c27b514d54284360ad9ce2b4ef7b6903b22e848b67ab10f6aa2adb4baa  nl_50k.txt
+5351ff405b1126ef555791dd4d9798a48e3e9a501a9fc481a9da957752cfb458  en_50k.txt
+HASHES
+)
+npm run build:pack:nl -- ../wordtide-nl-data/en_50k.txt ../wordtide-nl-data/en-nl.sqlite3 ../wordtide-nl-data/nl-en.sqlite3 ../wordtide-nl-data/nl_50k.txt
+```
 
 ## Layout
 

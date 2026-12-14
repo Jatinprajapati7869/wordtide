@@ -8,6 +8,8 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add a Dutch language pack with six levels of nouns and adjectives. (#143)
+
 - A "Wrong swap?" link on the word card opens the GitHub report form with the two words filled in. It does not include the sentence or page address. (#105)
 
 ### Fixed
