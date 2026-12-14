@@ -91,74 +91,95 @@ export function frameDocument(frame: HTMLIFrameElement): Document | null {
   }
 }
 
-function embedsContent(root: Node): boolean {
-  if (isIframeElement(root)) return true;
-  if (isElementNode(root) && root.tagName !== CARD_TAG && root.shadowRoot) return true;
-  if (!isQueryRoot(root)) return false;
-  if (root.querySelector('iframe')) return true;
-  for (const el of root.querySelectorAll('*')) {
-    if (el.tagName === CARD_TAG) continue;
-    if (el.shadowRoot) return true;
-  }
-  return false;
+function isBlockedElement(el: Element): boolean {
+  if (el.tagName === CARD_TAG) return true;
+  if (el.tagName !== 'IFRAME' && SKIP_TAGS.has(el.tagName)) return true;
+  if (el.classList.contains(SWAP_CLASS)) return true;
+  if ('isContentEditable' in el && el.isContentEditable) return true;
+  const editable = el.getAttribute('contenteditable');
+  if (editable !== null && editable !== 'false') return true;
+  return el.getAttribute('translate') === 'no' || el.getAttribute('aria-hidden') === 'true';
 }
 
-function collectLight(root: Node, nodes: Text[]): void {
-  const walker = ownerDoc(root).createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-    acceptNode: (node) => (isReadable(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
-  });
-  while (walker.nextNode()) nodes.push(walker.currentNode as Text);
+function acceptEmbedHost(node: Node): number {
+  const el = node as Element;
+  if (el.tagName === CARD_TAG) return NodeFilter.FILTER_REJECT;
+  if (SKIP_TAGS.has(el.tagName) && el.tagName !== 'IFRAME') return NodeFilter.FILTER_REJECT;
+  if (el.shadowRoot || el.tagName === 'IFRAME') return NodeFilter.FILTER_ACCEPT;
+  return NodeFilter.FILTER_SKIP;
 }
 
-function collectFrame(frame: HTMLIFrameElement, nodes: Text[], seenDocs: Set<Document>): void {
-  const doc = frameDocument(frame);
-  if (!doc || seenDocs.has(doc)) return;
-  seenDocs.add(doc);
-  const start = doc.body ?? doc.documentElement;
-  if (start) collectDeep(start, nodes, seenDocs);
+function acceptReadable(node: Node): number {
+  if (node.nodeType === Node.TEXT_NODE) return isReadable(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+  const el = node as Element;
+  if (isBlockedElement(el) && el.tagName !== 'IFRAME') return NodeFilter.FILTER_REJECT;
+  if (el.shadowRoot || el.tagName === 'IFRAME') return NodeFilter.FILTER_ACCEPT;
+  return NodeFilter.FILTER_SKIP;
 }
 
-/** Tree order, descending into open shadow roots and same-origin frames. */
-function collectDeep(root: Node, nodes: Text[], seenDocs: Set<Document>): void {
+/** Open shadow hosts and iframe elements at or under `root`, in tree order. */
+export function visitEmbedHosts(root: Node, visit: (el: Element) => void): void {
+  if (isElementNode(root) && (root.shadowRoot || root.tagName === 'IFRAME') && root.tagName !== CARD_TAG) visit(root);
+  if (!isQueryRoot(root)) return;
+  if (isElementNode(root) && !root.firstElementChild) return;
+  const walker = ownerDoc(root).createTreeWalker(root, NodeFilter.SHOW_ELEMENT, { acceptNode: acceptEmbedHost });
+  for (let current = walker.nextNode(); current; current = walker.nextNode()) visit(current as Element);
+}
+
+/**
+ * Calls `visit` for every readable text node at or under `root`, in document order,
+ * including open shadow roots and same-origin frames. Return `false` to stop.
+ * Stops without walking the rest of the tree, so a long page with a small cap stays cheap.
+ */
+function forEachReadableText(
+  root: Node,
+  visit: (node: Text) => boolean | void,
+  options?: { onShadow?: (root: ShadowRoot) => void; onFrame?: (doc: Document) => void },
+  seenDocs = new Set<Document>(),
+): boolean {
+  const enterShadow = (shadow: ShadowRoot): boolean => {
+    options?.onShadow?.(shadow);
+    return forEachReadableText(shadow, visit, options, seenDocs);
+  };
+  const enterFrame = (frame: HTMLIFrameElement): boolean => {
+    const doc = frameDocument(frame);
+    if (!doc || seenDocs.has(doc)) return true;
+    seenDocs.add(doc);
+    options?.onFrame?.(doc);
+    const start = doc.body ?? doc.documentElement;
+    return start ? forEachReadableText(start, visit, options, seenDocs) : true;
+  };
+
   if (root.nodeType === Node.TEXT_NODE) {
-    if (isReadable(root)) nodes.push(root as Text);
-    return;
+    if (isReadable(root) && visit(root as Text) === false) return false;
+    return true;
   }
-  if (isElementNode(root) && root.tagName === CARD_TAG) return;
-  if (isIframeElement(root)) {
-    collectFrame(root, nodes, seenDocs);
-    return;
-  }
-  if (isElementNode(root) && root.shadowRoot) collectDeep(root.shadowRoot, nodes, seenDocs);
+  if (isElementNode(root) && root.tagName === CARD_TAG) return true;
+  if (isIframeElement(root)) return enterFrame(root);
+  if (isElementNode(root) && root.shadowRoot && !enterShadow(root.shadowRoot)) return false;
+  if (!isQueryRoot(root)) return true;
 
   const walker = ownerDoc(root).createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
-    acceptNode(node) {
-      if (node.nodeType === Node.TEXT_NODE) return isReadable(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
-      const el = node as Element;
-      if (el.tagName === CARD_TAG) return NodeFilter.FILTER_REJECT;
-      if (el.shadowRoot || el.tagName === 'IFRAME') return NodeFilter.FILTER_ACCEPT;
-      return NodeFilter.FILTER_SKIP;
-    },
+    acceptNode: acceptReadable,
   });
   for (let current = walker.nextNode(); current; current = walker.nextNode()) {
-    if (current.nodeType === Node.TEXT_NODE) nodes.push(current as Text);
-    else {
-      const el = current as Element;
-      if (el.shadowRoot) collectDeep(el.shadowRoot, nodes, seenDocs);
-      if (el.tagName === 'IFRAME') collectFrame(el as HTMLIFrameElement, nodes, seenDocs);
+    if (current.nodeType === Node.TEXT_NODE) {
+      if (visit(current as Text) === false) return false;
+      continue;
     }
+    const el = current as Element;
+    if (el.shadowRoot && !enterShadow(el.shadowRoot)) return false;
+    if (el.tagName === 'IFRAME' && !enterFrame(el as HTMLIFrameElement)) return false;
   }
+  return true;
 }
 
 /** Text nodes at or under `root` a reader would see as prose, in document order. */
 export function readableTextNodes(root: Node): Text[] {
-  if (isElementNode(root) && root.tagName === CARD_TAG) return [];
-  if (root.nodeType === Node.TEXT_NODE) return isReadable(root) ? [root as Text] : [];
   const nodes: Text[] = [];
-  // Pages with neither are the common case, including the long-page benchmark.
-  // TreeWalker does not enter a shadow root or a frame, so those take a slower walk.
-  if (embedsContent(root)) collectDeep(root, nodes, new Set());
-  else collectLight(root, nodes);
+  forEachReadableText(root, (node) => {
+    nodes.push(node);
+  });
   return nodes;
 }
 
@@ -166,20 +187,29 @@ export function readableTextNodes(root: Node): Text[] {
  * Swaps readable text under `root`. `budget` carries the page cap across calls,
  * including later edits and text inside frames, so several frames still share one page.
  * `options.furigana` draws a reading above a word that has one.
+ * Stops walking once the cap is filled, so a long article does not pay for the unread rest.
  */
 export function swapReadable(
   root: Node,
   plan: (text: string) => Swap[],
   budget: { swapped: number; cap: number },
-  options?: { furigana?: boolean },
+  options?: { furigana?: boolean; onShadow?: (root: ShadowRoot) => void; onFrame?: (doc: Document) => void },
 ): number {
   let count = 0;
-  for (const node of readableTextNodes(root)) {
-    if (budget.swapped + count >= budget.cap) break;
-    const swaps = plan(node.data);
-    applySwaps(node, swaps, options);
-    count += swaps.length;
-  }
+  const jobs: { node: Text; swaps: Swap[] }[] = [];
+  // Plan first, then replace. Applying while the walker is live skips the rest of the tree.
+  forEachReadableText(
+    root,
+    (node) => {
+      if (budget.swapped + count >= budget.cap) return false;
+      const swaps = plan(node.data);
+      if (swaps.length > 0) jobs.push({ node, swaps });
+      count += swaps.length;
+      return budget.swapped + count < budget.cap;
+    },
+    options,
+  );
+  for (const { node, swaps } of jobs) applySwaps(node, swaps, options);
   budget.swapped += count;
   return count;
 }
@@ -215,14 +245,10 @@ export function visitEmbedded(root: Node, visit: (node: Document | ShadowRoot) =
     if (doc.documentElement) walk(doc.documentElement);
   };
   const walk = (node: Node) => {
-    if (isIframeElement(node)) enterFrame(node);
-    if (isElementNode(node) && node.tagName !== CARD_TAG && node.shadowRoot) enterShadow(node.shadowRoot);
-    if (!isQueryRoot(node)) return;
-    for (const el of node.querySelectorAll('*')) {
-      if (el.tagName === CARD_TAG) continue;
+    visitEmbedHosts(node, (el) => {
       if (el.shadowRoot) enterShadow(el.shadowRoot);
       if (isIframeElement(el)) enterFrame(el);
-    }
+    });
   };
   walk(root);
 }
@@ -295,6 +321,16 @@ export function applySwaps(node: Text, swaps: Swap[], options?: { furigana?: boo
   }
   parts.append(text.slice(cursor));
   node.replaceWith(parts);
+}
+
+/** True when this tree already holds swapped words, including leftovers from a previous content script. */
+export function hasSwappedWords(root: ParentNode): boolean {
+  return root.querySelector(`.${SWAP_CLASS}`) !== null;
+}
+
+/** A first visit skips restore unless a previous script left swapped words on the page. */
+export function restoreIfNeeded(painted: boolean, root: ParentNode): void {
+  if (painted || hasSwappedWords(root)) restore(root);
 }
 
 /** Puts the page's own words back, for every swapped word or only those with `source`. */

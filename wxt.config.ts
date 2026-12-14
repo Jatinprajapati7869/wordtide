@@ -12,7 +12,15 @@ export default defineConfig({
     description: '__MSG_extDescription__',
     default_locale: 'en',
     icons: { 16: 'icons/16.png', 32: 'icons/32.png', 48: 'icons/48.png', 128: 'icons/128.png' },
+    // storage: settings and word marks (local, and sync when the user turns that on).
+    // activeTab: the popup reads this tab's host for "Off on this site".
+    // No host_permissions: the content script match injects on pages. Nothing calls permissions.request.
     permissions: ['storage', 'activeTab'],
+    // Extension pages ship their own scripts. They do not eval or load plugins.
+    // connect-src 'self' keeps packaged files (runtime.getURL) fetchable; 'none' would block that.
+    content_security_policy: {
+      extension_pages: "script-src 'self'; object-src 'none'; connect-src 'self'",
+    },
     // Alt+Shift+W is not a Chrome, Edge or Firefox built-in (Ctrl+Shift+W closes the window).
     commands: {
       toggle: {
@@ -22,7 +30,12 @@ export default defineConfig({
     },
     ...(browser === 'firefox' && {
       browser_specific_settings: {
-        gecko: { id: 'wordtide@jatinprajapati', data_collection_permissions: { required: ['none'] } },
+        gecko: {
+          id: 'wordtide@jatinprajapati',
+          // data_collection_permissions is only read from Firefox 140. A lower floor makes addons-linter warn and ignores the key.
+          strict_min_version: '140.0',
+          data_collection_permissions: { required: ['none'] },
+        },
       },
     }),
   }),
