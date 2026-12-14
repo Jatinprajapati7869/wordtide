@@ -13,6 +13,8 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Pronunciation waits for the browser’s voices to finish loading, prefers a local voice that matches the word’s language, and cancels speech already in progress before starting the next word. When the engine is present but has no voices (Firefox on some Linux setups) the speaker button stays hidden.
+
 - Leave prose labelled with a non-English language unchanged, including quotes inside English pages. (#137)
 
 - Possessives and contractions written with a curly apostrophe (`’`, U+2019) or modifier apostrophe (`ʼ`, U+02BC), such as `friend’s`, stay as one token so the base word is no longer swapped separately. (#106)
