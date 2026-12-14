@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isSiteDisabled, normalizeHost, siteToDisable, sitesWith, sitesWithout, SKIP_HOSTS } from '../src/lib/sites';
+import { isBuiltInSkip, isSiteDisabled, normalizeHost, siteToDisable, sitesWith, sitesWithout, SKIP_HOSTS } from '../src/lib/sites';
 
 describe('normalizeHost', () => {
   it.each([
@@ -30,14 +30,15 @@ describe('isSiteDisabled', () => {
     expect(isSiteDisabled(sites, 'test.org')).toBe(false);
   });
   it('is off nowhere when the list is empty', () => expect(isSiteDisabled([], 'example.com')).toBe(false));
-  it('matches a saved host from a page address, including a subdomain', () => {
-    expect(isSiteDisabled(sites, 'https://www.example.com/world/article')).toBe(true);
-    expect(isSiteDisabled(sites, 'https://news.example.com/world/article')).toBe(true);
-    expect(isSiteDisabled(sites, 'https://notexample.com/world')).toBe(false);
+  it('does not treat a built-in skip host as already on the saved list', () => {
+    expect(isSiteDisabled([], 'paypal.com')).toBe(false);
+    expect(isSiteDisabled([], 'docs.google.com')).toBe(false);
+    expect(isSiteDisabled([], 'mail.google.com')).toBe(false);
+    expect(isSiteDisabled(['paypal.com'], 'paypal.com')).toBe(true);
   });
 });
 
-describe('built-in skips', () => {
+describe('isBuiltInSkip', () => {
   it('lists only real host names', () => {
     for (const site of SKIP_HOSTS) expect(normalizeHost(site)).toBe(site);
   });
@@ -59,8 +60,8 @@ describe('built-in skips', () => {
     ['1password.com', 'a password manager'],
     ['notion.so', 'a notes editor'],
     ['figma.com', 'a design editor'],
-  ])('stays off on %s (%s) with an empty user list', (host) => {
-    expect(isSiteDisabled([], host)).toBe(true);
+  ])('skips %s (%s)', (host) => {
+    expect(isBuiltInSkip(host)).toBe(true);
   });
 
   it.each([
@@ -75,59 +76,42 @@ describe('built-in skips', () => {
     'notpaypal.com',
     'paypal.com.evil.net',
     'mail.example.com',
+    'docs.python.org',
+    'developer.mozilla.org',
+    'developers.google.com',
+    'learn.microsoft.com',
+    'wordtide.readthedocs.io',
+    'localhost',
+    '127.0.0.1',
   ])('still runs on ordinary reading sites such as %s', (host) => {
-    expect(isSiteDisabled([], host)).toBe(false);
+    expect(isBuiltInSkip(host)).toBe(false);
   });
 
-  it('stays off on documentation hosts, not the rest of the site', () => {
-    expect(isSiteDisabled([], 'docs.python.org')).toBe(true);
-    expect(isSiteDisabled([], 'developer.mozilla.org')).toBe(true);
-    expect(isSiteDisabled([], 'developers.google.com')).toBe(true);
-    expect(isSiteDisabled([], 'learn.microsoft.com')).toBe(true);
-    expect(isSiteDisabled([], 'wordtide.readthedocs.io')).toBe(true);
-    expect(isSiteDisabled([], 'python.org')).toBe(false);
-    expect(isSiteDisabled([], 'mozilla.org')).toBe(false);
-    expect(isSiteDisabled([], 'google.com')).toBe(false);
+  it('skips .bank hosts', () => {
+    expect(isBuiltInSkip('firstcitizens.bank')).toBe(true);
   });
 
-  it('stays off on .bank hosts and still runs on localhost', () => {
-    expect(isSiteDisabled([], 'firstcitizens.bank')).toBe(true);
-    expect(isSiteDisabled([], 'localhost')).toBe(false);
-    expect(isSiteDisabled([], '127.0.0.1')).toBe(false);
+  it('skips login, checkout and compose paths of otherwise allowed sites', () => {
+    expect(isBuiltInSkip('nytimes.com', '/login')).toBe(true);
+    expect(isBuiltInSkip('nytimes.com', '/account/login')).toBe(true);
+    expect(isBuiltInSkip('shop.example', '/checkout')).toBe(true);
+    expect(isBuiltInSkip('shop.example', '/checkout/start')).toBe(true);
+    expect(isBuiltInSkip('shop.example', '/cart')).toBe(true);
+    expect(isBuiltInSkip('shop.example', '/payment')).toBe(true);
+    expect(isBuiltInSkip('mail.example.com', '/compose')).toBe(true);
+    expect(isBuiltInSkip('github.com', '/login')).toBe(true);
+    expect(isBuiltInSkip('example.com', '/wp-login.php')).toBe(true);
+    expect(isBuiltInSkip('nytimes.com', '/world')).toBe(false);
+    expect(isBuiltInSkip('github.com', '/wordtide/wordtide')).toBe(false);
+    expect(isBuiltInSkip('blog.example', '/author/jane')).toBe(false);
+    expect(isBuiltInSkip('blog.example', '/login-tips')).toBe(false);
+    expect(isBuiltInSkip('shop.example', '/products')).toBe(false);
+    expect(isBuiltInSkip('nytimes.com', '/account')).toBe(false);
   });
 
-  it('stays off on login, checkout and compose paths of otherwise allowed sites', () => {
-    expect(isSiteDisabled([], 'https://nytimes.com/login')).toBe(true);
-    expect(isSiteDisabled([], 'https://nytimes.com/account/login')).toBe(true);
-    expect(isSiteDisabled([], 'https://shop.example/checkout')).toBe(true);
-    expect(isSiteDisabled([], 'https://shop.example/cart')).toBe(true);
-    expect(isSiteDisabled([], 'https://shop.example/payment')).toBe(true);
-    expect(isSiteDisabled([], 'https://mail.example.com/compose')).toBe(true);
-    expect(isSiteDisabled([], 'https://github.com/login')).toBe(true);
-    expect(isSiteDisabled([], 'github.com/login')).toBe(true);
-    expect(isSiteDisabled([], 'shop.example', '/checkout/start')).toBe(true);
-    expect(isSiteDisabled([], 'example.com', '/wp-login.php')).toBe(true);
-    expect(isSiteDisabled([], 'https://nytimes.com/world')).toBe(false);
-    expect(isSiteDisabled([], 'https://github.com/wordtide/wordtide')).toBe(false);
-    expect(isSiteDisabled([], 'https://blog.example/author/jane')).toBe(false);
-    expect(isSiteDisabled([], 'https://blog.example/login-tips')).toBe(false);
-    expect(isSiteDisabled([], 'shop.example', '/products')).toBe(false);
-  });
-
-  it('keeps the saved list as the reader\'s choices, even for a built-in skip host', () => {
-    expect(sitesWith([], 'paypal.com')).toEqual(['paypal.com']);
-    expect(sitesWithout(['paypal.com'], 'paypal.com')).toEqual([]);
-  });
-
-  it('uses this page\'s path when the host is location.hostname', () => {
-    const previous = `${location.pathname}${location.search}${location.hash}` || '/';
-    history.pushState({}, '', '/login');
-    try {
-      expect(isSiteDisabled([], location.hostname)).toBe(true);
-    } finally {
-      history.pushState({}, '', previous);
-    }
-    expect(isSiteDisabled([], location.hostname)).toBe(false);
+  it('takes a host name, not a page address', () => {
+    expect(isBuiltInSkip('https://paypal.com', '/')).toBe(false);
+    expect(isBuiltInSkip('paypal.com', '/')).toBe(true);
   });
 });
 

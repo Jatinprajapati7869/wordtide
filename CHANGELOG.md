@@ -8,7 +8,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
-- Skip swapping on a built-in list of editors, webmail, banking and login or checkout pages, where changing the text would get in the way.
+- Skip swapping on a built-in list of editors, webmail, banking and login or checkout pages, where changing the text would get in the way. Documentation sites stay on. The per-site switch still follows only the sites you turned off.
 - A "Wrong swap?" link on the word card opens the GitHub report form with the two words filled in. It does not include the sentence or page address. (#105)
 - Export the current language’s Still learning words as Anki cards from the settings page.
 
