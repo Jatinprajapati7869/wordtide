@@ -8,6 +8,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- The welcome page puts language and starting level beside the live demo, and shows one swapped word as English → the translation, so a first run can set up without scrolling.
 - A "Wrong swap?" link on the word card opens the GitHub report form with the two words filled in. It does not include the sentence or page address. (#105)
 - Export the current language’s Still learning words as Anki cards from the settings page.
 
