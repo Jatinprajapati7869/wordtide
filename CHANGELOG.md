@@ -13,6 +13,8 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Skip a malformed word-list row when a pack loads, instead of taking the content script down. A repeated English word keeps the first row; empty targets, levels outside 1–6, and readings on non-Japanese lists are dropped.
+
 - Leave prose labelled with a non-English language unchanged, including quotes inside English pages. (#137)
 
 - Possessives and contractions written with a curly apostrophe (`’`, U+2019) or modifier apostrophe (`ʼ`, U+02BC), such as `friend’s`, stay as one token so the base word is no longer swapped separately. (#106)

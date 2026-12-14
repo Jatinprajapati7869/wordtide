@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LEVELS, PACKS } from '../src/lib/pack';
+import { LEVELS, loadEntries, PACKS } from '../src/lib/pack';
 import { createPlanner } from '../src/lib/swap';
 import variantFile from '../scripts/en-es-variants.json';
 
@@ -22,6 +22,51 @@ const swap = (text: string) =>
   createPlanner(pack, { level: 1, progress: { staff: 'learning', feel: 'learning', nut: 'learning' }, density: 'high' })(text).map((s) => s.shown);
 
 const BUNDLED_POS = ['noun', 'adjective'] as const;
+
+const row = (over: Record<string, unknown> = {}) => ({
+  source: 'house',
+  target: 'casa',
+  level: 1,
+  partOfSpeech: 'noun',
+  ...over,
+});
+
+describe('loadEntries', () => {
+  it('skips a malformed or incomplete row instead of throwing', () => {
+    const rows = [null, { source: 'dog' }, row({ source: 'House' }), row({ partOfSpeech: 'adverb' }), row()];
+    expect(() => loadEntries(rows)).not.toThrow();
+    expect([...loadEntries(rows).keys()]).toEqual(['house']);
+  });
+
+  it('keeps the first row when the same English word appears twice', () => {
+    const entries = loadEntries([row(), row({ target: 'hogar', level: 2 })]);
+    expect(entries.size).toBe(1);
+    expect(entries.get('house')).toMatchObject({ target: 'casa', level: 1 });
+  });
+
+  it('skips a row whose target is empty', () => {
+    const entries = loadEntries([row({ target: '' }), row({ source: 'dog', target: 'perro' })]);
+    expect(entries.has('house')).toBe(false);
+    expect(entries.get('dog')?.target).toBe('perro');
+  });
+
+  it('skips a row whose level is not a whole number from 1 to 6', () => {
+    const rows = [
+      row({ source: 'zero', level: 0 }),
+      row({ source: 'seven', level: 7 }),
+      row({ source: 'half', level: 1.5 }),
+      row({ source: 'text', level: '1' }),
+      row(),
+    ];
+    expect([...loadEntries(rows).keys()]).toEqual(['house']);
+  });
+
+  it('drops a reading unless the pack asked to keep them', () => {
+    const withReading = row({ target: '家', reading: 'いえ' });
+    expect(loadEntries([withReading]).get('house')?.reading).toBeUndefined();
+    expect(loadEntries([withReading], { readings: true }).get('house')?.reading).toBe('いえ');
+  });
+});
 
 describe('bundled word lists', () => {
   it('gives every entry a noun or adjective tag', () => {
