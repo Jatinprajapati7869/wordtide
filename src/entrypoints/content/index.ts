@@ -2,7 +2,7 @@ import './style.css';
 import { browser } from 'wxt/browser';
 import { defineContentScript } from 'wxt/utils/define-content-script';
 import { rememberSeen, trackPlannerSources } from '@/lib/activity';
-import { isShadowRootNode, restore, swapElements, swapReadable, visitEmbedded } from '@/lib/dom';
+import { isShadowRootNode, restore, restoreIfNeeded, swapElements, swapReadable } from '@/lib/dom';
 import { createLive } from '@/lib/live';
 import { PACKS, type PackId } from '@/lib/pack';
 import { isBuiltInSkip, isSiteDisabled } from '@/lib/sites';
@@ -30,14 +30,17 @@ export default defineContentScript({
     let latest = 0; // the newest render, so a slower older one does not paint over it
     const bound = new Set<Document>();
     const cards = new Map<Document, WordCard>();
+    let painted = false;
 
     function swapIn(root: Node): number {
       if (!plan) return 0;
-      visitEmbedded(root, (node) => {
-        if (isShadowRootNode(node)) styleShadowRoot(node);
-      });
+      if (isShadowRootNode(root)) styleShadowRoot(root);
       const sources = new Set<string>();
-      const added = swapReadable(root, trackPlannerSources(plan, sources), budget, { furigana });
+      const added = swapReadable(root, trackPlannerSources(plan, sources), budget, {
+        furigana,
+        onShadow: styleShadowRoot,
+        onFrame: bindDocument,
+      });
       if (added > 0) void rememberSeen(pack, [...sources]);
       return added;
     }
@@ -71,7 +74,9 @@ export default defineContentScript({
     async function render() {
       const mine = ++latest;
       live.stop();
-      restore(document.documentElement);
+      // Skip restore on a first visit unless a previous script left swapped words on the page.
+      restoreIfNeeded(painted, document.documentElement);
+      painted = false;
       plan = makePlan = null;
       const settings = await getSettings();
       if (!settings.enabled || isSiteDisabled(settings.disabledSites, location.hostname)) return;
@@ -86,15 +91,13 @@ export default defineContentScript({
       budget.swapped = 0;
       const page = document.body ?? document.documentElement;
       bindDocument(document);
-      visitEmbedded(page, (node) => {
-        if (node.nodeType === Node.DOCUMENT_NODE) bindDocument(node as Document);
-      });
       if (isBuiltInSkip(location.hostname, location.pathname)) {
         live.start();
         return;
       }
       plan = makePlan();
       swapIn(page);
+      painted = true;
       live.start();
     }
 

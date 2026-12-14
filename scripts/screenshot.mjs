@@ -1,8 +1,10 @@
 // Loads the built extension in headless Chromium (or Firefox with --firefox),
 // opens a sample article, and checks that words are swapped, the card opens from a click and from the
 // keyboard, "I know it" works, and the settings page can search the word lists.
+// Also runs axe-core (WCAG 2.1 A/AA) on the popup, options, review, welcome and word card.
 // Run after `npm run build`: node scripts/screenshot.mjs [--firefox] [outDir]
 import { chromium } from 'playwright';
+import { checkPlaywrightA11y, logAxeTiming } from './axe-check.mjs';
 import { createServer } from 'node:http';
 import { readFileSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -140,6 +142,7 @@ await page.emulateMedia({ colorScheme: 'dark' });
 await page.screenshot({ path: join(outDir, 'word-card-dark.png') });
 await page.emulateMedia({ colorScheme: 'light' });
 if (!(await page.locator('wordtide-card .card').isVisible())) fail('card did not open on click');
+await checkPlaywrightA11y(page, 'word-card', fail, { include: 'wordtide-card' });
 const speakBtn = page.locator('wordtide-card button.speak');
 if (await speakBtn.isVisible()) {
   const speakLabel = await speakBtn.getAttribute('aria-label');
@@ -194,6 +197,7 @@ const popupFocusDark = await ext.locator('#pack').evaluate((el) => getComputedSt
 if (popupFocusDark !== 'rgb(45, 212, 191)') fail(`popup dark focus outline was ${popupFocusDark}, wanted teal`);
 await ext.emulateMedia({ colorScheme: 'light' });
 console.log('popup keyboard focus ring and names');
+await checkPlaywrightA11y(ext, 'popup', fail);
 const commandNames = await ext.evaluate(async () => (await chrome.commands.getAll()).map((c) => c.name));
 if (!commandNames.includes('toggle')) fail(`toggle command missing; have ${commandNames.join(', ') || 'none'}`);
 await ext.check('input[name="level"][value="3"]');
@@ -350,6 +354,7 @@ else console.log('sync starts off');
 if (!(await options.locator('#sync-marks').isDisabled())) fail('marks sync is enabled before settings sync');
 if (await options.locator('#sync-marks').isChecked()) fail('marks sync starts on');
 else console.log('marks sync starts off and disabled');
+await checkPlaywrightA11y(options, 'options', fail);
 await options.screenshot({ path: join(outDir, 'options.png') });
 await options.emulateMedia({ colorScheme: 'dark' });
 await options.screenshot({ path: join(outDir, 'options-dark.png') });
@@ -448,6 +453,7 @@ await review.waitForSelector('#review .target');
 const reviewLang = await review.locator('#review .target').getAttribute('lang');
 if (reviewLang !== 'es') fail(`review word lang was "${reviewLang}", not es`);
 if (await review.locator('#review .answer').isVisible()) fail('review showed the English before "Show answer"');
+await checkPlaywrightA11y(review, 'review', fail);
 await review.screenshot({ path: join(outDir, 'review-front.png') });
 await review.locator('#review button', { hasText: 'Show answer' }).click();
 if ((await review.locator('#review .answer').textContent()) !== 'dog') fail('review answer was not "dog"');
@@ -524,6 +530,7 @@ else {
   await welcome.setViewportSize({ width: 900, height: 1000 });
   await welcome.bringToFront();
   await welcome.waitForSelector('#demo .wordtide-word');
+  await checkPlaywrightA11y(welcome, 'welcome', fail);
   const demoWords = () => welcome.$$eval('#demo .wordtide-word', (els) => els.map((el) => el.textContent));
   const level1 = await demoWords();
   await welcome.screenshot({ path: join(outDir, 'welcome.png') });
@@ -685,6 +692,7 @@ const frameLeft = sameFrame ? await sameFrame.$$eval('.wordtide-word', (els) => 
 if (leftOn || frameLeft) fail('words still swapped after turning off');
 else console.log('turning off restores the page');
 
+logAxeTiming();
 await context.close();
 server.close();
 crossServer.close();

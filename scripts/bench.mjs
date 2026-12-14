@@ -91,7 +91,8 @@ for (const n of [3000, 15000]) {
   await settle(p);
   await p.evaluate(() => (window.__long.length = 0));
   // A feed that adds 1,500 posts, one at a time, as fast as the page can.
-  await p.evaluate(async () => {
+  const append1500 = await p.evaluate(async () => {
+    const started = performance.now();
     const feed = document.getElementById('feed');
     for (let i = 0; i < 1500; i++) {
       const el = document.createElement('p');
@@ -99,9 +100,10 @@ for (const n of [3000, 15000]) {
       feed.append(el);
       if (i % 25 === 0) await new Promise((r) => setTimeout(r, 0));
     }
+    return Math.round(performance.now() - started);
   });
   await p.waitForTimeout(1500);
-  results['feed adding 1500 posts'] = { swaps: await swaps(p), ...(await blocking(p)) };
+  results['feed adding 1500 posts'] = { swaps: await swaps(p), appendMs: append1500, ...(await blocking(p)) };
   await p.close();
 }
 
@@ -112,7 +114,8 @@ for (const n of [3000, 15000]) {
   await settle(p);
   await p.evaluate(() => (window.__long.length = 0));
   // The page cap is already spent. Keep appending, the way infinite scroll does.
-  await p.evaluate(async () => {
+  const append4000 = await p.evaluate(async () => {
+    const started = performance.now();
     const feed = document.getElementById('feed');
     for (let i = 0; i < 4000; i++) {
       const el = document.createElement('p');
@@ -120,9 +123,10 @@ for (const n of [3000, 15000]) {
       feed.append(el);
       if (i % 25 === 0) await new Promise((r) => setTimeout(r, 0));
     }
+    return Math.round(performance.now() - started);
   });
   await p.waitForTimeout(1500);
-  results['feed adding 4000 posts after cap'] = { swaps: await swaps(p), ...(await blocking(p)) };
+  results['feed adding 4000 posts after cap'] = { swaps: await swaps(p), appendMs: append4000, ...(await blocking(p)) };
   await p.close();
 }
 
