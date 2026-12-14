@@ -12,6 +12,7 @@
     "zip:edge": "wxt zip -b edge",
     "typecheck": "wxt prepare && tsc --noEmit",
     "test": "vitest run",
+    "lint:words": "node scripts/lint-wordlists.mjs",
     "postinstall": "wxt prepare",
     "verify": "npm run build && node scripts/screenshot.mjs",
     "verify:firefox": "npm run build && node scripts/screenshot.mjs --firefox",
