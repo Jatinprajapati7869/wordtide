@@ -2,39 +2,98 @@ name: Bug report
 description: Something in wordtide is broken.
 labels: [bug, needs triage]
 body:
-  - type: textarea
-    id: what
+  - type: markdown
     attributes:
-      label: What happened
-      description: What did you expect, and what did you see instead?
+      value: |
+        Thanks for reporting. Search existing issues first if you can.
+
+        Issues are public. Do not paste passwords, cookies, personal messages, or other private data.
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Chrome
+        - Firefox
+        - Edge
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: browser_version
+    attributes:
+      label: Browser version
+      description: For example 131. Chrome and Edge, Help → About. Firefox, about:support.
+      placeholder: "131"
+    validations:
+      required: true
+  - type: input
+    id: extension_version
+    attributes:
+      label: wordtide version
+      description: Shown on the toolbar popup, and at chrome://extensions or about:addons.
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: language_pack
+    attributes:
+      label: Language pack
+      description: The language selected in the popup when it broke.
+      options:
+        - English → Spanish
+        - English → French
+        - English → Japanese
+        - English → German
+        - English → Italian
+        - English → Portuguese
+        - Not sure / does not apply
+    validations:
+      required: true
+  - type: dropdown
+    id: page_url_type
+    attributes:
+      label: Page URL type
+      description: What kind of page you were on. A public URL in the steps below helps. Skip mail, bank, intranet, or any other private page.
+      options:
+        - Public article or news
+        - Wikipedia or encyclopedia
+        - Documentation
+        - Blog
+        - file:// (local HTML)
+        - Other
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
       label: Steps to reproduce
-      description: A page URL helps most.
+      description: Include a public page URL if it helps. Do not paste private URLs.
       placeholder: |
         1. Open ...
         2. Click ...
-    validations:
-      required: true
-  - type: dropdown
-    id: browser
-    attributes:
-      label: Browser
-      options: [Chrome, Edge, Firefox, Brave, Other Chromium, Other]
-    validations:
-      required: true
-  - type: input
-    id: versions
-    attributes:
-      label: Browser and wordtide versions
-      placeholder: "Chrome 150, wordtide 0.1.0"
+        3. See ...
     validations:
       required: true
   - type: textarea
-    id: extra
+    id: expected
     attributes:
-      label: Anything else
-      description: Screenshots, console errors, settings (level, density).
+      label: Expected
+      description: What should have happened.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual
+      description: What happened instead. Screenshots and console errors help.
+    validations:
+      required: true
+  - type: checkboxes
+    id: no_personal_data
+    attributes:
+      label: Personal data
+      description: Confirm this report does not include anything that identifies you or someone else.
+      options:
+        - label: I have not pasted passwords, cookies, personal messages, or other private data.
+          required: true
