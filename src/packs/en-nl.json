@@ -6150,12 +6150,6 @@
 "partOfSpeech": "noun"
 },
 {
-"source": "dime",
-"target": "dubbeltje",
-"level": 3,
-"partOfSpeech": "noun"
-},
-{
 "source": "orbit",
 "target": "baan",
 "level": 3,
@@ -6516,12 +6510,6 @@
 "partOfSpeech": "noun"
 },
 {
-"source": "lunatic",
-"target": "gekkin",
-"level": 3,
-"partOfSpeech": "noun"
-},
-{
 "source": "colony",
 "target": "kolonie",
 "level": 3,
@@ -6576,12 +6564,6 @@
 "partOfSpeech": "noun"
 },
 {
-"source": "willy",
-"target": "piemel",
-"level": 3,
-"partOfSpeech": "noun"
-},
-{
 "source": "countess",
 "target": "gravin",
 "level": 3,
@@ -6602,19 +6584,19 @@
 {
 "source": "umbrella",
 "target": "paraplu",
-"level": 4,
+"level": 3,
 "partOfSpeech": "noun"
 },
 {
 "source": "logical",
 "target": "logisch",
-"level": 4,
+"level": 3,
 "partOfSpeech": "adjective"
 },
 {
 "source": "carbon",
 "target": "koolstof",
-"level": 4,
+"level": 3,
 "partOfSpeech": "noun"
 },
 {
@@ -9906,12 +9888,6 @@
 "partOfSpeech": "noun"
 },
 {
-"source": "erotic",
-"target": "erotisch",
-"level": 4,
-"partOfSpeech": "adjective"
-},
-{
 "source": "obstacle",
 "target": "obstakel",
 "level": 4,
@@ -10802,25 +10778,25 @@
 {
 "source": "mare",
 "target": "merrie",
-"level": 5,
+"level": 4,
 "partOfSpeech": "noun"
 },
 {
 "source": "cynical",
 "target": "cynisch",
-"level": 5,
+"level": 4,
 "partOfSpeech": "adjective"
 },
 {
 "source": "pineapple",
 "target": "ananas",
-"level": 5,
+"level": 4,
 "partOfSpeech": "noun"
 },
 {
 "source": "fireman",
 "target": "brandweerman",
-"level": 5,
+"level": 4,
 "partOfSpeech": "noun"
 },
 {
@@ -15792,12 +15768,6 @@
 "partOfSpeech": "noun"
 },
 {
-"source": "vaginal",
-"target": "vaginaal",
-"level": 5,
-"partOfSpeech": "adjective"
-},
-{
 "source": "ditto",
 "target": "dito",
 "level": 5,
@@ -16202,31 +16172,31 @@
 {
 "source": "pheasant",
 "target": "fazant",
-"level": 6,
+"level": 5,
 "partOfSpeech": "noun"
 },
 {
 "source": "prejudiced",
 "target": "vooringenomen",
-"level": 6,
+"level": 5,
 "partOfSpeech": "adjective"
 },
 {
 "source": "maggot",
 "target": "made",
-"level": 6,
+"level": 5,
 "partOfSpeech": "noun"
 },
 {
 "source": "nationality",
 "target": "nationaliteit",
-"level": 6,
+"level": 5,
 "partOfSpeech": "noun"
 },
 {
 "source": "keel",
 "target": "kiel",
-"level": 6,
+"level": 5,
 "partOfSpeech": "noun"
 },
 {

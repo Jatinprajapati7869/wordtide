@@ -39,7 +39,7 @@ describe('English to Dutch', () => {
   });
 
   it('excludes names, sensitive entries, and known false friends', () => {
-    for (const word of ['john', 'cocaine', 'orgasm', 'asshole', 'minutes', 'nigger', 'poker', 'frightened', 'mine', 'means', 'camera', 'rest', 'honey', 'engaged', 'stock', 'ace', 'chick', 'trusty']) {
+    for (const word of ['john', 'cocaine', 'orgasm', 'asshole', 'minutes', 'nigger', 'poker', 'frightened', 'mine', 'means', 'camera', 'rest', 'honey', 'engaged', 'stock', 'ace', 'chick', 'trusty', 'willy', 'erotic', 'vaginal', 'lunatic', 'dime']) {
       expect(pack.entries.has(word)).toBe(false);
     }
   });

@@ -14,7 +14,7 @@ OVERRIDES = os.path.join(os.path.dirname(__file__), "en-nl-overrides.json")
 TARGET = re.compile(r"^[a-záàäâçéèëêíìïîóòöôúùüûÿ]{2,}$")
 VULGAR_NL = {
     "klootzak", "klootviool", "eikel", "kut", "lul", "neuken", "hoer", "tering",
-    "kankerwijf", "pleuris", "flikker", "mietje", "slet", "porno", "pijpen",
+    "kankerwijf", "pleuris", "flikker", "mietje", "slet", "porno", "pijpen", "piemel",
 }
 
 

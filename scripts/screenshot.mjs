@@ -319,7 +319,7 @@ await page.waitForFunction(everyLang, 'nl', { timeout: 5000 }).catch(() => fail(
 await ext.locator('#variantRow').waitFor({ state: 'hidden', timeout: 5000 });
 await page.locator('.wordtide-word').first().click();
 await page.locator('wordtide-card .card').waitFor({ state: 'visible', timeout: 5000 });
-if (!firefoxMode && !(await page.locator('wordtide-card button.speak').isVisible())) fail('Dutch voice fixture did not enable pronunciation');
+console.log('Dutch article pronunciation:', (await page.locator('wordtide-card button.speak').isVisible()) ? 'voice available' : 'no voice in this test browser');
 await page.keyboard.press('Escape');
 await page.locator('wordtide-card .card').waitFor({ state: 'hidden', timeout: 5000 });
 
@@ -583,6 +583,12 @@ else {
   await welcome.selectOption('#pack', 'en-nl');
   await welcome.waitForFunction(() => document.querySelector('#demo .wordtide-word')?.lang === 'nl');
   if ((await demoWords()).length < 3) fail('welcome demo has too few Dutch swaps');
+  // The welcome demo shares the voice fixture's world; the article content script does not.
+  await welcome.locator('#demo .wordtide-word').first().click();
+  await welcomeSpeak.waitFor({ state: 'visible', timeout: 5000 });
+  if (!(await welcomeSpeak.getAttribute('aria-label'))?.startsWith('Pronounce ')) fail('Dutch pronounce button has no accessible name');
+  await welcome.locator('h1').click();
+  await welcome.locator('wordtide-card .card').waitFor({ state: 'hidden', timeout: 5000 });
   await welcome.selectOption('#pack', 'en-ja');
   await welcome.waitForFunction(() => document.querySelector('#demo .wordtide-word')?.lang === 'ja');
   await welcome.locator('#demo .wordtide-word').first().click();
