@@ -6,7 +6,7 @@ import { hasReadings, PACKS, type Level, type PackId } from '@/lib/pack';
 import { PACK_IDS } from '@/lib/pack-ids';
 import { isSiteDisabled, normalizeHost, siteToDisable, sitesWith } from '@/lib/sites';
 import { clearWord, exportBackup, getProgress, getSettings, getSyncEnabled, getSyncMarksEnabled, importBackup, resetProgress, setSettings, setSyncEnabled, setSyncMarksEnabled, updateSettings, type BackupImportMode } from '@/lib/store';
-import type { Density } from '@/lib/swap';
+import { DENSITY, type Density } from '@/lib/swap';
 import { pickedVariant, showVariantPicker } from '@/lib/variant-picker';
 import { actionButton, renderMarkedWords } from './words';
 
@@ -22,6 +22,12 @@ const density = reading.elements.namedItem('density') as RadioNodeList;
 
 pack.replaceChildren(...PACK_IDS.map((id) => new Option(packLabel(id), id)));
 for (const el of document.querySelectorAll('.version')) el.textContent = `v${browser.runtime.getManifest().version}`;
+for (const key of Object.keys(DENSITY) as Density[]) $(`density-${key}-n`).textContent = String(DENSITY[key].max);
+
+function densityDetail(value: Density) {
+  const { gap, max } = DENSITY[value];
+  return t('optionsDensityDetail', [String(max), String(gap)]);
+}
 
 function setStatus(id: string, text: string, error = false) {
   const el = $(id);
@@ -84,6 +90,7 @@ async function show() {
   $('sync-marks-hint').textContent = syncing ? t('optionsSyncMarksHintOn') : t('optionsSyncMarksHintOff');
   level.value = String(settings.level);
   density.value = settings.density;
+  $('density-hint').textContent = densityDetail(settings.density);
   $<HTMLInputElement>('furigana').checked = settings.furigana;
   $('furigana-row').hidden = !hasReadings(PACKS[settings.pack]);
 
@@ -147,7 +154,13 @@ variant.onchange = () => setSettings({ variant: pickedVariant(variant) });
 $<HTMLInputElement>('enabled').onchange = (e) => setSettings({ enabled: (e.target as HTMLInputElement).checked });
 reading.onsubmit = (event) => event.preventDefault();
 for (const radio of level) (radio as HTMLInputElement).onchange = () => setSettings({ level: Number(level.value) as Level });
-for (const radio of density) (radio as HTMLInputElement).onchange = () => setSettings({ density: density.value as Density });
+for (const radio of density) {
+  (radio as HTMLInputElement).onchange = () => {
+    const value = density.value as Density;
+    $('density-hint').textContent = densityDetail(value);
+    void setSettings({ density: value });
+  };
+}
 $<HTMLInputElement>('furigana').onchange = (e) => setSettings({ furigana: (e.target as HTMLInputElement).checked });
 $<HTMLInputElement>('word-query').oninput = () => void show();
 

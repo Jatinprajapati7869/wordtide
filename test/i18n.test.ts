@@ -24,6 +24,7 @@ describe('t()', () => {
     expect(t('importConfirm', '12')).toBe('Replace your settings and word marks with this backup (12 marked words)?');
     expect(t('importMergeConfirm', '12')).toBe('Add 12 marked words from this backup to the ones already here? Your settings stay as they are.');
     expect(t('importMergeDone', '12')).toBe('Added 12 marked words from the file.');
+    expect(t('optionsDensityDetail', ['30', '20'])).toBe('At most 30 on a page, about one every 20 words.');
   });
 
   it('returns the key when the catalog has no such message', () => {
