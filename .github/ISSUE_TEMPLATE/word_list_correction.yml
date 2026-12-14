@@ -1,0 +1,53 @@
+name: Word list correction
+description: Suggest a better translation, or drop a word that should not be swapped.
+labels: [wrong translation, language pack, data, needs triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this when an entry in a language pack is wrong or should not be swapped. For a swap that only fails in one sentence, use the [Wrong translation](https://github.com/Jatinprajapati7869/wordtide/issues/new?template=wrong_translation.yml) form instead.
+
+        The word lists in `src/packs/` are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). By suggesting a correction you license your contribution the same way.
+  - type: dropdown
+    id: language_pack
+    attributes:
+      label: Language pack
+      options:
+        - English → Spanish
+        - English → French
+        - English → Japanese
+        - English → German
+        - English → Italian
+        - English → Portuguese
+    validations:
+      required: true
+  - type: input
+    id: english_word
+    attributes:
+      label: English word
+      placeholder: staff
+    validations:
+      required: true
+  - type: input
+    id: current_translation
+    attributes:
+      label: Current translation
+      description: What the list (or the page) shows today.
+      placeholder: pentagrama
+    validations:
+      required: true
+  - type: input
+    id: suggested_translation
+    attributes:
+      label: Suggested translation
+      description: A better single word. Write "drop" if no one word fits and the English word should stop swapping.
+      placeholder: personal
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source or reasoning
+      description: Why this is better. A dictionary link, or a short note about meaning, region (Spain vs Latin America, Brazil vs Portugal), or form, is enough. Please do not use machine-translation output as the only source.
+    validations:
+      required: true
