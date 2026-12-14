@@ -8,7 +8,6 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
-- The review page can show English first so you recall the word you are learning, and it remembers which way you last chose.
 - The settings page’s Words per page choices show the page cap (15, 30 or 60) and how far apart swaps sit.
 - A "Wrong swap?" link on the word card opens the GitHub report form with the two words filled in. It does not include the sentence or page address. (#105)
 - Export the current language’s Still learning words as Anki cards from the settings page. Each note has a stable id so importing again updates it, tags for the language and Still learning, and a separate reading field when the pack has one (kana for Japanese).
@@ -16,8 +15,6 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - Long articles and infinite-scroll feeds stay lighter: the page scan stops once the word cap is used, and the live watcher detaches until the address changes.
-
-- Extension pages now ship a strict content security policy (`script-src 'self'`, no plugins, connect only to the extension itself), and the Firefox add-on names Gecko 140 as its minimum so `data_collection_permissions` is understood. Permissions stay `storage` and `activeTab`.
 
 ### Fixed
 
@@ -27,6 +24,9 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Possessives and contractions written with a curly apostrophe (`’`, U+2019) or modifier apostrophe (`ʼ`, U+02BC), such as `friend’s`, stay as one token so the base word is no longer swapped separately. (#106)
 
+### Changed
+
+- Extension pages now ship a strict content security policy (`script-src 'self'`, no plugins, connect only to the extension itself), and the Firefox add-on names Gecko 140 as its minimum so `data_collection_permissions` is understood. Permissions stay `storage` and `activeTab`.
 
 ## [0.2.0] - 2026-12-10
 
