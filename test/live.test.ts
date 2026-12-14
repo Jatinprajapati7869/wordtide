@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SWAP_CLASS, applySwaps, readableTextNodes, swapReadable } from '../src/lib/dom';
+import { SWAP_CLASS, applySwaps, readableTextNodes, restore, swapReadable } from '../src/lib/dom';
 import { createLive, HREF_POLL, type Live } from '../src/lib/live';
 import { PACKS } from '../src/lib/pack';
+import { isBuiltInSkip } from '../src/lib/sites';
 import { DENSITY, createPlanner } from '../src/lib/swap';
 
 /** A page wired the way the content script wires it, with the real planner and DOM code. */
@@ -371,6 +372,56 @@ describe('page budget', () => {
     await later();
     expect(observe).not.toHaveBeenCalled();
     expect(inner.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+  });
+
+  it('stops swapping on a login path and resumes on an article path', async () => {
+    let href = 'https://news.example/article';
+    const cap = DENSITY.high.max;
+    const state: { plan: ReturnType<typeof createPlanner> | null; swapped: number } = {
+      plan: createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' }),
+      swapped: 0,
+    };
+    const place = () => {
+      const url = new URL(href);
+      return { host: url.hostname, path: url.pathname };
+    };
+    live = createLive({
+      root: document.body,
+      scan: (root) => {
+        if (!state.plan) return 0;
+        const budget = { swapped: state.swapped, cap };
+        const count = swapReadable(root, state.plan, budget);
+        state.swapped = budget.swapped;
+        return count;
+      },
+      href: () => href,
+      onNavigate: () => {
+        const { host, path } = place();
+        if (isBuiltInSkip(host, path)) {
+          restore(document.documentElement);
+          state.plan = null;
+          return;
+        }
+        state.plan = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
+        state.swapped = 0;
+      },
+      left: () => (state.plan ? cap - state.swapped : 0),
+      delay: 50,
+    });
+    live.start();
+    document.body.innerHTML = '<p>The house was quiet</p>';
+    await later();
+    expect(shown()).toEqual(['casa']);
+
+    href = 'https://news.example/login';
+    document.body.innerHTML = '<p>The house was quiet</p>';
+    await later();
+    expect(shown()).toEqual([]);
+
+    href = 'https://news.example/article';
+    document.body.innerHTML = '<p>The house was quiet</p>';
+    await afterHref();
+    expect(shown()).toEqual(['casa']);
   });
 });
 

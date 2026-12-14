@@ -8,6 +8,9 @@ const SKIP_TAGS = new Set([
   'CODE', 'PRE', 'KBD', 'SAMP', 'VAR', 'SVG', 'MATH', 'CANVAS', 'IFRAME', 'TITLE', 'HEAD',
 ]);
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const MATHML_NS = 'http://www.w3.org/1998/Math/MathML';
+
 /** Our card. Its shadow root holds buttons, which are not part of the page. */
 const CARD_TAG = 'WORDTIDE-CARD';
 
@@ -43,7 +46,8 @@ function elementParent(node: Node): Element | null {
 function isSkipped(start: Element | null): boolean {
   let languageFound = false;
   for (let node = start; node; node = elementParent(node)) {
-    if (node.tagName === CARD_TAG || SKIP_TAGS.has(node.tagName)) return true;
+    if (node.tagName === CARD_TAG || SKIP_TAGS.has(node.tagName.toUpperCase())) return true;
+    if (node.namespaceURI === SVG_NS || node.namespaceURI === MATHML_NS) return true;
     if (node.classList.contains(SWAP_CLASS)) return true;
     if ('isContentEditable' in node && node.isContentEditable) return true;
     const editable = node.getAttribute('contenteditable');

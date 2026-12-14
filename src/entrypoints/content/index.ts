@@ -5,7 +5,7 @@ import { rememberSeen, trackPlannerSources } from '@/lib/activity';
 import { isShadowRootNode, restore, restoreIfNeeded, swapElements, swapReadable } from '@/lib/dom';
 import { createLive } from '@/lib/live';
 import { PACKS, type PackId } from '@/lib/pack';
-import { isSiteDisabled } from '@/lib/sites';
+import { isBuiltInSkip, isSiteDisabled } from '@/lib/sites';
 import { changesAffectPage, getProgress, getSettings, markWord } from '@/lib/store';
 import { DENSITY, createPlanner, type Progress, type Swap, type WordState } from '@/lib/swap';
 import { bindCard, createCard, type WordCard } from './card';
@@ -59,6 +59,11 @@ export default defineContentScript({
       href: () => location.href,
       // A single-page app replaced its content: give the new view its own share of swaps.
       onNavigate: () => {
+        if (isBuiltInSkip(location.hostname, location.pathname)) {
+          restore(document.documentElement);
+          plan = null;
+          return;
+        }
         if (makePlan) plan = makePlan();
         budget.swapped = 0;
       },
@@ -82,11 +87,15 @@ export default defineContentScript({
       furigana = settings.furigana;
       // A new view of a single-page app is planned from the marks as they are now, not as they were when the page loaded.
       makePlan = () => createPlanner(PACKS[settings.pack], { ...settings, progress: shown });
-      plan = makePlan();
       budget.cap = DENSITY[settings.density].max;
       budget.swapped = 0;
       const page = document.body ?? document.documentElement;
       bindDocument(document);
+      if (isBuiltInSkip(location.hostname, location.pathname)) {
+        live.start();
+        return;
+      }
+      plan = makePlan();
       swapIn(page);
       painted = true;
       live.start();

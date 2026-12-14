@@ -155,7 +155,7 @@ npm run build:pack:pt -- en_50k.txt en-pt.sqlite3 pt-en.sqlite3 pt_br_50k.txt pt
 ## Store listing
 
 The privacy policy for Chrome Web Store, Firefox Add-ons and Edge Add-ons is [PRIVACY.md](PRIVACY.md).
-Listing text, permission justifications, the privacy statement and a submission checklist for the Chrome Web Store, Firefox Add-ons and Edge Add-ons are in [docs/store-listing.md](docs/store-listing.md). `npm run store-assets` rebuilds the store screenshots and promo images in `docs/store-assets/`.
+Listing text, permission justifications, the privacy statement and a submission checklist for the Chrome Web Store, Firefox Add-ons and Edge Add-ons are in [docs/store-listing.md](docs/store-listing.md). `npm run store-assets` rebuilds the store screenshots and promo images in `docs/store-assets/`. Chrome and Firefox store zips are built with `npm run package`; the steps are in [docs/releasing.md](docs/releasing.md).
 
 ## Roadmap
 

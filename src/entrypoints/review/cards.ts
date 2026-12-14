@@ -2,7 +2,7 @@ import { dueWords, type ReviewMap } from '@/lib/review';
 import { regionalForm, type Progress } from '@/lib/swap';
 import type { LanguagePack, Variant } from '@/lib/pack';
 
-/** One word to review: what is shown first, and the English word that is the answer. */
+/** One word to review. Which side is shown first is the sitting's direction, not a property of the card. */
 export interface ReviewCard {
   /** The English word, which is also the key of the mark. */
   word: string;

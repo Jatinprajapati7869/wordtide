@@ -4,8 +4,8 @@ export default defineConfig({
   srcDir: 'src',
   outDir: 'output',
   manifestVersion: 3,
-  // The store screenshots are not source; keep them out of the zip that Firefox reviewers read.
-  zip: { excludeSources: ['docs/store-assets/**'] },
+  // Store screenshots, local verify captures, and packaged zips are not source.
+  zip: { excludeSources: ['docs/store-assets/**', 'screenshots/**', 'release/**', '**/__pycache__/**'] },
   manifest: ({ browser }) => ({
     // Chrome and Edge take the store name from the manifest, so it says what the extension does. Firefox's name field is 50 characters.
     name: browser === 'firefox' ? '__MSG_extName__' : '__MSG_extStoreName__',
