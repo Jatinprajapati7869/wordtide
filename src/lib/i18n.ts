@@ -48,20 +48,21 @@ function fromBrowser(key: string, substitutions?: string | string[]): string | u
     const getMessage = i18nApi()?.getMessage;
     if (typeof getMessage !== 'function') return undefined;
     const msg = getMessage(key, substitutions);
-    if (typeof msg === 'string' && msg.length > 0) return msg;
+    if (typeof msg === 'string' && msg.trim().length > 0) return msg;
   } catch {
     // jsdom, or the API threw. Fall through to English.
   }
   return undefined;
 }
 
-/** Translate a chrome string. Uses the browser locale when present, else English. */
+/** Translate a chrome string. Uses the browser locale when present, else English, else the key. */
 export function t(key: string, substitutions?: string | string[]): string {
   const fromApi = fromBrowser(key, substitutions);
   if (fromApi !== undefined) return fromApi;
   const entry = catalog[key];
-  if (!entry) return key;
-  return formatMessage(entry, substitutions);
+  if (!entry?.message?.trim()) return key;
+  const text = formatMessage(entry, substitutions);
+  return text.trim().length > 0 ? text : key;
 }
 
 const TEXT_ATTRS = ['placeholder', 'title', 'aria-label'] as const;
