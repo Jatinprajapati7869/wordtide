@@ -110,6 +110,29 @@ npm run build:pack:pt -- ../wordtide-data/en_50k.txt ../wordtide-data/en-pt.sqli
 
 The scripts print how many entries they wrote. The tests in `test/pack.test.ts`, `test/french.test.ts`, `test/japanese.test.ts`, `test/german.test.ts`, `test/italian.test.ts` and `test/portuguese.test.ts` check the result. To fix one wrong word, add it to the matching overrides file. The script stops with an error if your fix is not a translation in the source data, and it does the same for a word in `scripts/en-es-variants.json`, so the lists never contain words nobody checked.
 
+### Rebuild the Dutch word list
+
+Run from the repository root. Start with fresh inputs; the generator adds a lookup index to each SQLite file.
+Use the pinned dictionaries and frequency files for a byte-for-byte rebuild:
+
+```sh
+mkdir -p ../wordtide-nl-data
+base=https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018
+curl -fsSL "$base/en/en_50k.txt" -o ../wordtide-nl-data/en_50k.txt
+curl -fsSL "$base/nl/nl_50k.txt" -o ../wordtide-nl-data/nl_50k.txt
+base=https://download.wikdict.com/dictionaries/sqlite/2_2026-11
+curl -fsSL "$base/en-nl.sqlite3" -o ../wordtide-nl-data/en-nl.sqlite3
+curl -fsSL "$base/nl-en.sqlite3" -o ../wordtide-nl-data/nl-en.sqlite3
+(cd ../wordtide-nl-data && sha256sum -c <<'HASHES'
+bdb88a6026aa17069850e3fc08ed9a09bf81c0ecd47a620dae109fb2d74c88b7  en-nl.sqlite3
+182abdf0b5f6ef5a1dd285bbb8e8612e0a40740eb331e00af1ca1c79cad9108b  nl-en.sqlite3
+099bd0c27b514d54284360ad9ce2b4ef7b6903b22e848b67ab10f6aa2adb4baa  nl_50k.txt
+5351ff405b1126ef555791dd4d9798a48e3e9a501a9fc481a9da957752cfb458  en_50k.txt
+HASHES
+)
+npm run build:pack:nl -- ../wordtide-nl-data/en_50k.txt ../wordtide-nl-data/en-nl.sqlite3 ../wordtide-nl-data/nl-en.sqlite3 ../wordtide-nl-data/nl_50k.txt
+```
+
 ## Layout
 
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) has the longer version.
@@ -164,26 +187,3 @@ To fix one yourself:
   - [ ] Behavior changes have a test
   - [ ] User-facing changes are in `CHANGELOG.md` under Unreleased
   - [ ] Any new data has its license in `NOTICE`
-
-### Rebuild the Dutch word list
-
-Run from the repository root. Start with fresh inputs; the generator adds a lookup index to each SQLite file.
-Use the pinned dictionaries and frequency files for a byte-for-byte rebuild:
-
-```sh
-mkdir -p wordtide-nl-data
-base=https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018
-curl -fsSL "$base/en/en_50k.txt" -o wordtide-nl-data/en_50k.txt
-curl -fsSL "$base/nl/nl_50k.txt" -o wordtide-nl-data/nl_50k.txt
-base=https://download.wikdict.com/dictionaries/sqlite/2_2026-11
-curl -fsSL "$base/en-nl.sqlite3" -o wordtide-nl-data/en-nl.sqlite3
-curl -fsSL "$base/nl-en.sqlite3" -o wordtide-nl-data/nl-en.sqlite3
-(cd wordtide-nl-data && sha256sum -c <<'HASHES'
-bdb88a6026aa17069850e3fc08ed9a09bf81c0ecd47a620dae109fb2d74c88b7  en-nl.sqlite3
-182abdf0b5f6ef5a1dd285bbb8e8612e0a40740eb331e00af1ca1c79cad9108b  nl-en.sqlite3
-099bd0c27b514d54284360ad9ce2b4ef7b6903b22e848b67ab10f6aa2adb4baa  nl_50k.txt
-5351ff405b1126ef555791dd4d9798a48e3e9a501a9fc481a9da957752cfb458  en_50k.txt
-HASHES
-)
-npm run build:pack:nl -- wordtide-nl-data/en_50k.txt wordtide-nl-data/en-nl.sqlite3 wordtide-nl-data/nl-en.sqlite3 wordtide-nl-data/nl_50k.txt
-```
