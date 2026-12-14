@@ -14,7 +14,7 @@ Swap a few words on the pages you already read into the language you're learning
 </p>
 
 > **Test version.** This is a one-week experiment to find out whether people keep it switched on.
-> It ships English → Spanish, English → French, English → Japanese, English → German, English → Italian and English → Portuguese, the word lists have rough edges, and it is on Microsoft Edge Add-ons. Chrome and Firefox are not on a store yet.
+> It ships English → Spanish, English → French, English → Japanese, English → German, English → Italian, English → Portuguese and English → Dutch, the word lists have rough edges, and it is on Microsoft Edge Add-ons. Chrome and Firefox are not on a store yet.
 
 ## What it does
 
@@ -37,7 +37,7 @@ Manage Extension Shortcuts.
 
 ## How the levels work
 
-The Spanish list has about 3,800 words, grouped into six levels by how common they are in English. The French, German, Italian and Portuguese lists each have 4,000 nouns and adjectives in those same bands. The Japanese list has about 1,900 of the Spanish list's words, grouped the same way, in the same proportions. The examples are for Spanish:
+The Spanish list has about 3,800 words, grouped into six levels by how common they are in English. The French, German, Italian and Portuguese lists each have 4,000 nouns and adjectives in those same bands. The Dutch list has about 3,800 nouns and adjectives in the same frequency bands. The Japanese list has about 1,900 of the Spanish list's words, grouped the same way, in the same proportions. The examples are for Spanish:
 
 | Level | Words | Examples |
 | --- | --- | --- |
@@ -98,7 +98,7 @@ is built by `scripts/build_pack.py` from [FrequencyWords](https://github.com/her
 (OpenSubtitles frequencies, English and Spanish) and [WikDict](https://www.wikdict.com/) (Wiktionary translations).
 The French list is built by `scripts/build_pack_fr.py` from the same projects (English and French
 frequencies, and WikDict en-fr / fr-en). The German list is built by `scripts/build_pack_de.py` from the same FrequencyWords project (English and German)
-and WikDict (English to German). The Italian list is built by `scripts/build_pack_it.py` from the same projects (English and Italian frequencies, and WikDict en-it / it-en). The Portuguese list is built by `scripts/build_pack_pt.py` from the same projects (English, Brazilian Portuguese and Portugal Portuguese frequencies, and WikDict en-pt / pt-en). The Japanese list is built by `scripts/build_pack_ja.py` from [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project)
+and WikDict (English to German). The Italian list is built by `scripts/build_pack_it.py` from the same projects (English and Italian frequencies, and WikDict en-it / it-en). The Portuguese list is built by `scripts/build_pack_pt.py` from the same projects (English, Brazilian Portuguese and Portugal Portuguese frequencies, and WikDict en-pt / pt-en). The Dutch list is built by `scripts/build_pack_nl.py` from English and Dutch FrequencyWords lists and WikDict en-nl / nl-en. The Japanese list is built by `scripts/build_pack_ja.py` from [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project)
 (© the Electronic Dictionary Research and Development Group, CC BY-SA 4.0).
 See `NOTICE` for attribution and what was changed. To rebuild them:
 

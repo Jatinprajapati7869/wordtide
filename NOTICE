@@ -2,7 +2,7 @@ wordtide
 Copyright (c) 2026 Jatin Prajapati. Code licensed under the MIT License (see LICENSE).
 
 The word lists in src/packs/en-es.json, src/packs/en-fr.json, src/packs/en-ja.json, src/packs/en-de.json,
-src/packs/en-it.json and src/packs/en-pt.json are NOT
+src/packs/en-it.json, src/packs/en-pt.json and src/packs/en-nl.json are NOT
 covered by the MIT License. They are derived works licensed under the Creative Commons
 Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0):
 https://creativecommons.org/licenses/by-sa/4.0/
@@ -19,7 +19,7 @@ and scripts/build_pack_pt.py (English to Portuguese).
    (http://opus.nlpl.eu/OpenSubtitles2018.php).
 
 2. WikDict by Karl Bartel (English to Spanish, French, German, Italian and Portuguese), dictionaries
-   en-es, es-en, en-fr, fr-en, en-de, de-en, en-it, it-en, en-pt and pt-en (sqlite, version 2)
+   en-es, es-en, en-fr, fr-en, en-de, de-en, en-it, it-en, en-pt, pt-en, en-nl and nl-en (sqlite, version 2)
    https://www.wikdict.com/  https://download.wikdict.com/dictionaries/sqlite/2/
    Data from Wiktionary (https://www.wiktionary.org/) via DBnary
    (http://kaiko.getalp.org/about-dbnary/), licensed under CC BY-SA 4.0.
@@ -93,3 +93,11 @@ the best JMdict frequency band, and narrower senses ranked lower. Entries tagged
 slang, vulgar, rude, dated or abbreviated were skipped, a small hand-reviewed set of
 fixes and drops is in scripts/en-ja-overrides.json, and the result was grouped into six
 levels in the same proportions as the Spanish list.
+
+Dutch list (src/packs/en-nl.json): selected nouns and adjectives in six English
+frequency bands from FrequencyWords (content/2018/en/en_50k.txt and
+content/2018/nl/nl_50k.txt) and WikDict 2_2026-11 en-nl / nl-en (Wiktionary via
+DBnary), CC BY-SA 4.0. Swaps are bare, single Dutch headwords. The generator
+checks sense coverage, English back-translation and Dutch frequency, and
+applies the exclusions and corrections in scripts/en-nl-overrides.json.
+Redistributed modified word lists must stay under CC BY-SA 4.0.

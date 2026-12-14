@@ -65,6 +65,7 @@ await context.addInitScript(() => {
     { lang: 'de-DE', name: 'German', voiceURI: 'de-DE', default: false, localService: true },
     { lang: 'fr-FR', name: 'French', voiceURI: 'fr-FR', default: false, localService: true },
     { lang: 'it-IT', name: 'Italian', voiceURI: 'it-IT', default: false, localService: true },
+    { lang: 'nl-NL', name: 'Dutch', voiceURI: 'nl-NL', default: false, localService: true },
   ];
   const patch = () => {
     try {
@@ -312,6 +313,16 @@ await page.waitForFunction(everyLang, 'es-419', { timeout: 5000 }).catch(() => f
 await ext.selectOption('#variant', '');
 await page.waitForFunction(everyLang, 'es', { timeout: 5000 }).catch(() => fail('clearing the variety did not restore lang es'));
 
+// Dutch: use the popup to switch languages and check the article and card.
+await ext.selectOption('#pack', 'en-nl');
+await page.waitForFunction(everyLang, 'nl', { timeout: 5000 }).catch(() => fail('page did not switch to Dutch'));
+await ext.locator('#variantRow').waitFor({ state: 'hidden', timeout: 5000 });
+await page.locator('.wordtide-word').first().click();
+await page.locator('wordtide-card .card').waitFor({ state: 'visible', timeout: 5000 });
+if (!firefoxMode && !(await page.locator('wordtide-card button.speak').isVisible())) fail('Dutch voice fixture did not enable pronunciation');
+await page.keyboard.press('Escape');
+await page.locator('wordtide-card .card').waitFor({ state: 'hidden', timeout: 5000 });
+
 // Portuguese: Brazil is the default, Portugal is a choice, and the picker follows the language.
 await ext.selectOption('#pack', 'en-pt');
 await page.waitForFunction(everyLang, 'pt-BR', { timeout: 5000 }).catch(() => fail('page did not switch to Brazilian Portuguese'));
@@ -340,6 +351,7 @@ const options = await context.newPage();
 await options.setViewportSize({ width: 900, height: 1860 });
 await options.goto(`${origin}/options.html`);
 await options.waitForSelector('#known button');
+if (!(await options.locator('#pack option[value=en-nl]').count())) fail('Dutch missing from settings');
 const siteDescribed = await options.locator('#site-input').getAttribute('aria-describedby');
 if (siteDescribed !== 'sites-hint') fail(`site field aria-describedby was "${siteDescribed}"`);
 const knownName = await options.locator('#known button').first().getAttribute('aria-label');
@@ -568,6 +580,9 @@ else {
   console.log(`welcome demo Italian: ${itDemo.join(', ')}`);
   if (itDemo.length < 3) fail('welcome demo has too few Italian swaps');
   await welcome.screenshot({ path: join(outDir, 'welcome-italian.png') });
+  await welcome.selectOption('#pack', 'en-nl');
+  await welcome.waitForFunction(() => document.querySelector('#demo .wordtide-word')?.lang === 'nl');
+  if ((await demoWords()).length < 3) fail('welcome demo has too few Dutch swaps');
   await welcome.selectOption('#pack', 'en-ja');
   await welcome.waitForFunction(() => document.querySelector('#demo .wordtide-word')?.lang === 'ja');
   await welcome.locator('#demo .wordtide-word').first().click();

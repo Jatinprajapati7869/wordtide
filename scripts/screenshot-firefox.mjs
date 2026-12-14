@@ -180,6 +180,25 @@ export async function runFirefoxCheck({ outDir, extension, url }) {
     await session.switchToUrl('/popup.html');
     await session.eval(`
       const pack = document.getElementById('pack');
+      pack.value = 'en-nl';
+      pack.dispatchEvent(new Event('change'));
+    `);
+    await session.wait(`return document.getElementById('pack-code')?.textContent === 'NL'`);
+    await session.switchToUrl(articlePage);
+    await session.wait(`
+      const words = [...document.querySelectorAll('.wordtide-word')];
+      return words.length > 0 && words.every((word) => word.lang === 'nl');
+    `);
+    await session.eval(`document.querySelector('.wordtide-word').click()`);
+    await session.wait(`
+      const card = document.querySelector('wordtide-card')?.shadowRoot?.querySelector('.card');
+      return card && !card.hidden;
+    `);
+    await shot('article-dutch.png');
+
+    await session.switchToUrl('/popup.html');
+    await session.eval(`
+      const pack = document.getElementById('pack');
       pack.value = 'en-es';
       pack.dispatchEvent(new Event('change'));
     `);
