@@ -133,7 +133,9 @@ describe('English catalog', () => {
     expect(popup).toContain('data-i18n="popupSettings"');
     expect(popup).toContain('data-i18n="popupSeenToday"');
     expect(popup).toContain('data-i18n="popupThisWeek"');
+    expect(popup).toContain('data-i18n="popupStreak"');
     expect(popup).toContain('id="today-seen"');
+    expect(popup).toContain('id="streak"');
 
     const options = readFileSync('src/entrypoints/options/index.html', 'utf8');
     expect(options).toContain('data-i18n="optionsTitle"');
