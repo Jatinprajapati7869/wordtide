@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { applySwaps, readableTextNodes, SWAP_CLASS } from '../src/lib/dom';
+import { pluralizeFrench } from '../src/lib/plurals';
 import { LEVELS, PACKS } from '../src/lib/pack';
 import { createPlanner } from '../src/lib/swap';
 
@@ -78,5 +79,34 @@ describe('swapping into French', () => {
     expect(el.lang).toBe('fr');
     expect(el.dataset.reading).toBeUndefined();
     expect(el.title).toBe('house');
+  });
+});
+
+describe('French noun plurals', () => {
+  const plan = (word: string, level: 1 | 2 = 1) =>
+    createPlanner(pack, { level, progress: {}, density: 'high' })(word);
+
+  it('uses the singular entry and keeps invariant nouns unchanged', () => {
+    expect(plan('houses').map((item) => [item.shown, item.entry.source])).toEqual([['maisons', 'house']]);
+    expect(plan('noses').map((item) => item.shown)).toEqual(['nez']);
+    expect(plan('months').map((item) => item.shown)).toEqual(['mois']);
+    expect(pluralizeFrench('prix')).toBe('prix');
+  });
+
+  it('renders the plural on the page and keeps the singular learning key', () => {
+    document.body.innerHTML = '<p>These houses are quiet.</p>';
+    for (const node of readableTextNodes(document.body)) applySwaps(node, plan(node.data));
+    const el = document.querySelector<HTMLElement>(`.${SWAP_CLASS}`)!;
+    expect(el.textContent).toBe('maisons');
+    expect(el.lang).toBe('fr');
+    expect(el.title).toBe('houses');
+  });
+
+  it('does not guess at exceptional endings or irregular stems', () => {
+    expect(plan('castles', 2)).toEqual([]);
+    expect(plan('skies')).toEqual([]);
+    for (const word of ['journal', 'travail', 'tuyau', 'jeu', 'bijou', 'monsieur', 'œil']) {
+      expect(pluralizeFrench(word)).toBeNull();
+    }
   });
 });

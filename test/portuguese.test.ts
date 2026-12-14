@@ -3,6 +3,7 @@ import { applySwaps, readableTextNodes, SWAP_CLASS } from '../src/lib/dom';
 import { packLabel } from '../src/lib/i18n';
 import { isVariant, LEVELS, PACKS, variantsFor, type Variant } from '../src/lib/pack';
 import { pickSpeech } from '../src/lib/speech';
+import { pluralizePortuguese } from '../src/lib/plurals';
 import { createPlanner } from '../src/lib/swap';
 import variantFile from '../scripts/en-pt-variants.json';
 
@@ -78,8 +79,26 @@ describe('en-pt word list', () => {
     expect(el.title).toBe('house');
   });
 
-  it('does not apply the Spanish plural rules', () => {
-    expect(createPlanner(pack, { level: 1, progress: {}, density: 'high' })('houses')).toEqual([]);
+  it('forms regular Portuguese plurals and keeps known invariant forms', () => {
+    const plan = (word: string, level: 1 | 2 | 4 = 1) =>
+      createPlanner(pack, { level, progress: {}, density: 'high' })(word).map((item) => item.shown);
+    expect(plan('houses')).toEqual(['casas']);
+    expect(plan('places')).toEqual(['lugares']);
+    expect(plan('noses', 2)).toEqual(['narizes']);
+    expect(plan('pencils', 4)).toEqual(['lápis']);
+    expect(pluralizePortuguese('homem')).toBe('homens');
+  });
+
+  it('skips uncertain forms and inflects the selected regional translation', () => {
+    const plan = (variant: 'br' | 'pt') => createPlanner(pack, { level: 2, progress: {}, density: 'high', variant });
+    expect(plan('br')('buses').map((item) => [item.shown, item.lang, item.entry.source]))
+      .toEqual([['ônibus', 'pt-BR', 'bus']]);
+    expect(plan('pt')('buses').map((item) => [item.shown, item.lang, item.entry.source]))
+      .toEqual([['autocarros', 'pt-PT', 'bus']]);
+    expect(createPlanner(pack, { level: 1, progress: {}, density: 'high' })('hearts')).toEqual([]);
+    for (const word of ['papel', 'farol', 'azul', 'animal', 'mês', 'raiz', 'caráter']) {
+      expect(pluralizePortuguese(word)).toBeNull();
+    }
   });
 
   it('is named in the language picker', () => {

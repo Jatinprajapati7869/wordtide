@@ -134,8 +134,8 @@ describe('createPlanner', () => {
     expect(plural('latam')).toEqual([['computadoras', 'es-419', 'computer']]);
   });
 
-  it('does not apply Spanish plural rules to the other languages', () => {
-    expect(createPlanner(PACKS['en-fr'], { level: 1, progress: {}, density: 'high' })('houses')).toEqual([]);
+  it('does not attempt plurals in packs without plural rules', () => {
+    expect(createPlanner(PACKS['en-it'], { level: 1, progress: {}, density: 'high' })('houses')).toEqual([]);
     expect(createPlanner(PACKS['en-de'], { level: 1, progress: {}, density: 'high' })('houses')).toEqual([]);
     expect(createPlanner(PACKS['en-ja'], { level: 1, progress: {}, density: 'high' })('houses')).toEqual([]);
   });

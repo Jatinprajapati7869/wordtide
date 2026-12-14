@@ -65,7 +65,8 @@ export function createPlanner(
       const entry = resolved?.entry;
       if (!entry || !isEligible(entry, options.level, options.progress)) continue;
       const form = regionalForm(pack, entry, options.variant);
-      const target = resolved.plural ? pluralizeSpanish(form.target) : form.target;
+      const target = resolved.plural ? pack.plural?.(form.target) : form.target;
+      if (target == null) continue;
       const shown = matchCase(word, target, isSentenceStart(text, start));
       if (shown === null) continue;
       const learning = options.progress[entry.source] === 'learning';
@@ -85,7 +86,7 @@ function resolveEntry(
   const lower = word.toLowerCase();
   const exact = pack.entries.get(lower);
   if (exact) return { entry: exact, plural: false };
-  if (pack.targetLang !== 'es') return undefined;
+  if (!pack.plural) return undefined;
 
   const singulars: string[] = [];
   if (lower.endsWith('ies') && lower.length > 3) singulars.push(`${lower.slice(0, -3)}y`);
@@ -97,30 +98,6 @@ function resolveEntry(
     if (entry?.partOfSpeech === 'noun') return { entry, plural: true };
   }
   return undefined;
-}
-
-const ACCENTS: Record<string, string> = {
-  á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u',
-  Á: 'A', É: 'E', Í: 'I', Ó: 'O', Ú: 'U',
-};
-
-function removeWrittenAccents(word: string): string {
-  return word.replace(/[áéíóúÁÉÍÓÚ]/g, (letter) => ACCENTS[letter]!);
-}
-
-/** Inflect a Spanish noun using conservative regular plural rules. */
-function pluralizeSpanish(word: string): string {
-  if (/z$/i.test(word)) return `${word.slice(0, -1)}ces`;
-  if (/[aeiouáéíóú]$/i.test(word)) return `${word}s`;
-  if (/[áéóú]s$/i.test(word)) return `${removeWrittenAccents(word)}es`;
-  // Final-stressed -ís nouns retain the accent when -es is added (país → países).
-  if (/ís$/i.test(word)) return `${word}es`;
-  if (/[sx]$/i.test(word)) {
-    // Monosyllables take -es (mes → meses); multi-syllable words such as lunes/crisis are invariant.
-    const vowelCount = (word.match(/[aeiouáéíóúü]/gi) ?? []).length;
-    return vowelCount === 1 ? `${word}es` : word;
-  }
-  return `${removeWrittenAccents(word)}es`;
 }
 
 function isSentenceStart(text: string, index: number): boolean {
