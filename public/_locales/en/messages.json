@@ -777,6 +777,14 @@
     "message": "1 word due for review",
     "description": "Toolbar icon tooltip when one word is due for review."
   },
+  "popupStreak": {
+    "message": "day streak",
+    "description": "Popup: label after the current consecutive-day count."
+  },
+  "popupBestStreak": {
+    "message": "best",
+    "description": "Popup: label before the longest streak."
+  },
   "reviewSeeEnglish": {
     "message": "See English",
     "description": "Review page: show the English word first, then recall the word in the language being learned."
