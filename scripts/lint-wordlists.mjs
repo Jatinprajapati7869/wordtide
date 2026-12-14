@@ -12,8 +12,11 @@ import { fileURLToPath } from 'node:url';
 export const PARTS_OF_SPEECH = ['noun', 'verb', 'adjective', 'other'];
 export const MIN_LEVEL = 1;
 export const MAX_LEVEL = 6;
+/** Regional keys on `variants`: Spain, Latin America, Brazil, Portugal. */
+export const VARIANTS = ['es', 'latam', 'br', 'pt'];
 
 const POS = new Set(PARTS_OF_SPEECH);
+const VARIANT_NAMES = new Set(VARIANTS);
 
 function isRecord(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -28,7 +31,7 @@ function push(findings, finding) {
  * @param {unknown} rows
  * @returns {Array<{
  *   severity: 'error' | 'warning',
- *   code: 'empty' | 'whitespace' | 'not-lowercase' | 'same-as-source' | 'level' | 'part-of-speech' | 'duplicate-source' | 'duplicate-target',
+ *   code: 'empty' | 'whitespace' | 'not-lowercase' | 'same-as-source' | 'level' | 'part-of-speech' | 'variant' | 'duplicate-source' | 'duplicate-target',
  *   index?: number,
  *   field?: string,
  *   source?: string,
@@ -142,6 +145,9 @@ function checkVariants(findings, index, variants) {
     return;
   }
   for (const [name, text] of Object.entries(variants)) {
+    if (!VARIANT_NAMES.has(name)) {
+      push(findings, { severity: 'error', code: 'variant', index, field: `variants.${name}`, value: name });
+    }
     checkTextField(findings, index, `variants.${name}`, text, { required: true });
   }
 }

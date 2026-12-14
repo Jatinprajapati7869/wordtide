@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import type { Entry } from '../src/lib/pack';
+import { LEVELS } from '../src/lib/pack-ids';
 // @ts-expect-error scripts are plain JS; vitest loads them in Node
-import { lintRows } from '../scripts/lint-wordlists.mjs';
+import { lintRows, MAX_LEVEL, MIN_LEVEL, PARTS_OF_SPEECH } from '../scripts/lint-wordlists.mjs';
 
 const ok = {
   source: 'house',
@@ -111,6 +113,13 @@ describe('lintRows', () => {
     }
   });
 
+  it('reports a variants key that is not a known regional name', () => {
+    expect(lintRows([{ ...ok, variants: { 'pt-br': 'casa' } }])).toEqual([
+      expect.objectContaining({ severity: 'error', code: 'variant', field: 'variants.pt-br', value: 'pt-br', index: 0 }),
+    ]);
+    expect(lintRows([{ ...ok, variants: { es: 'casa', latam: 'casa' } }])).toEqual([]);
+  });
+
   it('keeps duplicate targets as warnings so they do not fail the run', () => {
     const findings = lintRows([
       { ...ok, source: 'time', target: 'tiempo' },
@@ -119,5 +128,20 @@ describe('lintRows', () => {
     ]);
     expect(findings.every((finding: { severity: string }) => finding.severity === 'warning')).toBe(true);
     expect(findings.map((finding: { code: string }) => finding.code).sort()).toEqual(['duplicate-target', 'same-as-source']);
+  });
+});
+
+describe('linter constants', () => {
+  it('match Entry partOfSpeech and LEVELS, so a drift fails CI', () => {
+    const parts = {
+      noun: true,
+      verb: true,
+      adjective: true,
+      other: true,
+    } satisfies Record<Entry['partOfSpeech'], true>;
+    expect([...PARTS_OF_SPEECH].sort()).toEqual(Object.keys(parts).sort());
+    expect(MIN_LEVEL).toBe(LEVELS[0]);
+    expect(MAX_LEVEL).toBe(LEVELS[LEVELS.length - 1]);
+    expect([...LEVELS]).toEqual(Array.from({ length: MAX_LEVEL - MIN_LEVEL + 1 }, (_, i) => MIN_LEVEL + i));
   });
 });
