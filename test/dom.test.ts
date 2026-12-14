@@ -1,7 +1,7 @@
 // @ts-expect-error the extension tsconfig has no Node types; vitest runs this file in Node
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { applySwaps, readableTextNodes, restore, SWAP_CLASS, swapReadable, swapTarget } from '../src/lib/dom';
+import { applySwaps, hasSwappedWords, readableTextNodes, restore, restoreIfNeeded, SWAP_CLASS, swapReadable, swapTarget } from '../src/lib/dom';
 import { PACKS } from '../src/lib/pack';
 import { styleShadowRoot, WORD_CSS } from '../src/entrypoints/content/word-css';
 import { DENSITY, createPlanner, type Swap } from '../src/lib/swap';
@@ -113,6 +113,22 @@ describe('swapping a page', () => {
     expect(document.querySelector('p')!.childNodes).toHaveLength(1);
   });
 
+  it('puts leftover swapped words back on a first visit after an extension update', () => {
+    document.body.innerHTML = `<p>The <span class="${SWAP_CLASS}" data-original="house">casa</span> was quiet.</p>`;
+    expect(hasSwappedWords(document.body)).toBe(true);
+    restoreIfNeeded(false, document.body);
+    expect(hasSwappedWords(document.body)).toBe(false);
+    expect(document.body.textContent).toBe('The house was quiet.');
+  });
+
+  it('does not restore on a first visit when the page has no leftover swaps', () => {
+    const html = '<p>The house was quiet.</p>';
+    document.body.innerHTML = html;
+    restoreIfNeeded(false, document.body);
+    expect(hasSwappedWords(document.body)).toBe(false);
+    expect(document.body.innerHTML).toBe(html);
+  });
+
   it('shows furigana as ruby text, and restores the original with it on or off', () => {
     const html = '<p>The family sat.</p>';
     const swap: Swap = {
@@ -160,6 +176,32 @@ describe('swapping a page', () => {
     const [prose, code] = [document.querySelector('p')!.firstChild!, document.querySelector('code')!.firstChild!];
     expect(readableTextNodes(prose)).toEqual([prose]);
     expect(readableTextNodes(code)).toEqual([]);
+  });
+
+  it('stops walking a long page once the cap is filled', () => {
+    const para = '<p>The house was quiet and the family sat by the river.</p>';
+    document.body.innerHTML = `${para.repeat(30)}<p id="late">The father waited by the water.</p>${para.repeat(200)}`;
+    const late = document.getElementById('late')!.firstChild as Text;
+    let reads = 0;
+    const watch = (target: Text, prop: 'data' | 'nodeValue') => {
+      const desc =
+        Object.getOwnPropertyDescriptor(CharacterData.prototype, prop) ??
+        Object.getOwnPropertyDescriptor(Node.prototype, prop);
+      if (!desc?.get) return;
+      Object.defineProperty(target, prop, {
+        configurable: true,
+        get() {
+          reads++;
+          return desc.get!.call(this);
+        },
+      });
+    };
+    watch(late, 'data');
+    watch(late, 'nodeValue');
+    const plan = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
+    swapReadable(document.body, plan, { swapped: 0, cap: 2 });
+    expect(document.querySelectorAll(`.${SWAP_CLASS}`)).toHaveLength(2);
+    expect(reads).toBe(0);
   });
 });
 

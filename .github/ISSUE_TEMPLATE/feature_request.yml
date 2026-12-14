@@ -2,20 +2,28 @@ name: Feature request
 description: Suggest an improvement.
 labels: [enhancement, needs triage]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem first. Small, focused changes are the easiest to review.
+
+        For a question rather than a change, use [Discussions](https://github.com/Jatinprajapati7869/wordtide/discussions).
   - type: textarea
     id: problem
     attributes:
-      label: What are you trying to do
-      description: Describe the problem, not just the solution.
+      label: Problem
+      description: What are you trying to do, and what gets in the way? Describe the problem, not just the solution.
     validations:
       required: true
   - type: textarea
-    id: idea
+    id: proposal
     attributes:
-      label: What would you like to happen
+      label: Proposal
+      description: What would you like to happen.
     validations:
       required: true
   - type: textarea
     id: alternatives
     attributes:
-      label: Alternatives you considered
+      label: Alternatives
+      description: Other approaches you considered, or existing issues this overlaps with.
