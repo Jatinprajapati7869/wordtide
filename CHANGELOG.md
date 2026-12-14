@@ -8,6 +8,11 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- The review page can show English first so you recall the word you are learning, and it remembers which way you last chose.
+- Current and best daily streaks in the toolbar popup, per language. A day counts when a word was seen or marked known. Streaks stay in this browser with activity and are not copied by sync or backup.
+- The toolbar icon shows how many words are due for review in the current language, and hides the badge when none are due or when wordtide is off. (#152)
+- The welcome page puts language and starting level beside the live demo, and shows one swapped word as English → the translation, so a first run can set up without scrolling.
+- Skip swapping on a built-in list of editors, webmail, banking and login or checkout pages, where changing the text would get in the way. Documentation sites stay on. The per-site switch still follows only the sites you turned off.
 - The settings page’s Words per page choices show the page cap (15, 30 or 60) and how far apart swaps sit.
 - A "Wrong swap?" link on the word card opens the GitHub report form with the two words filled in. It does not include the sentence or page address. (#105)
 - Export the current language’s Still learning words as Anki cards from the settings page. Each note has a stable id so importing again updates it, tags for the language and Still learning, and a separate reading field when the pack has one (kana for Japanese).
@@ -15,18 +20,20 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - Long articles and infinite-scroll feeds stay lighter: the page scan stops once the word cap is used, and the live watcher detaches until the address changes.
+- Extension pages now ship a strict content security policy (`script-src 'self'`, no plugins, connect only to the extension itself), and the Firefox add-on names Gecko 140 as its minimum so `data_collection_permissions` is understood. Permissions stay `storage` and `activeTab`.
 
 ### Fixed
 
+- Tab stays on the open word card and cycles its actions, so a keyboard or screen reader can pronounce or mark a word without falling into the page. The card is a modal dialog; Escape still returns focus to the word.
+- Importing a backup while word-mark sync is on no longer loses the imported marks to a later copy on another browser. (#159)
+- Pronunciation waits for the browser’s voices to finish loading, prefers a local voice that matches the word’s language, and cancels speech already in progress before starting the next word. When the engine is present but has no voices (Firefox on some Linux setups) the speaker button stays hidden.
+- Skip a malformed word-list row when a pack loads, instead of taking the content script down. A repeated English word keeps the first row; empty targets, levels outside 1–6, readings on non-Japanese lists, and regional varieties the pack does not offer are dropped.
+- Text inside SVG and MathML is left alone, including nested `text` and `tspan`. Those elements keep lowercase tag names, so they used to miss the skip list and HTML spans landed in diagrams and formulas.
 - Missing or empty UI translations fall back to English, then to the message key.
 
 - Leave prose labelled with a non-English language unchanged, including quotes inside English pages. (#137)
 
 - Possessives and contractions written with a curly apostrophe (`’`, U+2019) or modifier apostrophe (`ʼ`, U+02BC), such as `friend’s`, stay as one token so the base word is no longer swapped separately. (#106)
-
-### Changed
-
-- Extension pages now ship a strict content security policy (`script-src 'self'`, no plugins, connect only to the extension itself), and the Firefox add-on names Gecko 140 as its minimum so `data_collection_permissions` is understood. Permissions stay `storage` and `activeTab`.
 
 ## [0.2.0] - 2026-12-10
 
