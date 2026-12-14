@@ -38,7 +38,9 @@ export const ALLOWLIST = {
 };
 
 export function targetKey(target) {
-  return Array.isArray(target) ? target.join(' >> ') : String(target);
+  if (!Array.isArray(target)) return String(target);
+  // axe reports shadow-DOM nodes as nested arrays, e.g. [['wordtide-card', 'button.known']].
+  return target.flat(1).join(' >> ');
 }
 
 /** Serious/critical nodes that are not allowlisted for this page. */

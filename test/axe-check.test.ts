@@ -8,7 +8,7 @@ describe('axe allowlist', () => {
   });
 
   it('joins shadow targets the way axe prints them', () => {
-    expect(targetKey(['wordtide-card', 'button.known'])).toBe('wordtide-card >> button.known');
+    expect(targetKey([['wordtide-card', 'button.known']])).toBe('wordtide-card >> button.known');
   });
 
   it('fails a new serious finding and ignores moderate ones', () => {
