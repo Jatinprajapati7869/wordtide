@@ -45,7 +45,12 @@ describe('settings page words-per-page control', () => {
     const group = doc.querySelector('.seg.pace')!;
     expect(group.getAttribute('role')).toBe('radiogroup');
     expect(group.getAttribute('aria-labelledby')).toBe('density-label');
-    expect(doc.getElementById('density-label')?.querySelector('#density-hint')).toBeTruthy();
+    expect(group.getAttribute('aria-describedby')).toBe('density-hint');
+    const label = doc.getElementById('density-label')!;
+    const hintEl = doc.getElementById('density-hint')!;
+    expect(label.textContent?.trim()).toBe('Words per page');
+    expect(label.contains(hintEl)).toBe(false);
+    expect(hintEl.textContent).toBe(detail('medium'));
     for (const key of Object.keys(DENSITY) as Density[]) {
       const radio = doc.querySelector(`input[name="density"][value="${key}"]`) as HTMLInputElement;
       expect(radio).toBeTruthy();

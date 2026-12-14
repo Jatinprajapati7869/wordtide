@@ -39,8 +39,11 @@
             </span>
           </div>
           <div class="row">
-            <span id="density-label"><b data-i18n="wordsPerPage">Words per page</b><small id="density-hint" data-i18n="optionsDensityHint">How many words are swapped while you read. They stay spaced out so the page stays readable.</small></span>
-            <span class="seg pace" role="radiogroup" aria-labelledby="density-label">
+            <span>
+              <b id="density-label" data-i18n="wordsPerPage">Words per page</b>
+              <small id="density-hint">At most 30 on a page, about one every 20 words.</small>
+            </span>
+            <span class="seg pace" role="radiogroup" aria-labelledby="density-label" aria-describedby="density-hint">
               <label><input type="radio" name="density" value="low" /><span data-i18n="densityLow">A few</span><small id="density-low-n">15</small></label><label><input type="radio" name="density" value="medium" /><span data-i18n="densityMedium">Some</span><small id="density-medium-n">30</small></label><label><input type="radio" name="density" value="high" /><span data-i18n="densityHigh">Lots</span><small id="density-high-n">60</small></label>
             </span>
           </div>
