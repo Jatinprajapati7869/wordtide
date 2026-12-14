@@ -757,5 +757,12 @@
   "welcomeMarksHint": {
     "message": "Unless you turn on sync in settings. That copies them through your browser account. Word marks have their own switch.",
     "description": "Welcome page: privacy point text."
+  },
+  "badgeDue": {
+    "message": "Review $COUNT$ due",
+    "description": "Toolbar icon tooltip when words are due for review. $COUNT$ is the number.",
+    "placeholders": {
+      "count": { "content": "$1", "example": "3" }
+    }
   }
 }
