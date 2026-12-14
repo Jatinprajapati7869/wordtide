@@ -201,6 +201,14 @@
     "message": "Level 1 is the most common words. It goes up by itself as you mark words as known.",
     "description": "Hint under the level picker on the settings page."
   },
+  "optionsDensityDetail": {
+    "message": "At most $MAX$ on a page, about one every $GAP$ words.",
+    "description": "Live detail for the selected words-per-page choice. $MAX$ is the page cap and $GAP$ is the spacing.",
+    "placeholders": {
+      "max": { "content": "$1", "example": "30" },
+      "gap": { "content": "$2", "example": "20" }
+    }
+  },
   "optionsSites": {
     "message": "Sites where wordtide is off",
     "description": "Settings section heading."

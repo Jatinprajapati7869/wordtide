@@ -3,6 +3,9 @@ contact_links:
   - name: Questions and ideas
     url: https://github.com/Jatinprajapati7869/wordtide/discussions
     about: Ask a question or share an idea in Discussions.
+  - name: README
+    url: https://github.com/Jatinprajapati7869/wordtide#readme
+    about: Install from source, how the levels work, and the data licenses.
   - name: Report a security problem
     url: https://github.com/Jatinprajapati7869/wordtide/security/advisories/new
     about: Use private vulnerability reporting. Do not open a public issue.
