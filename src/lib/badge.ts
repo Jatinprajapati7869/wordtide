@@ -30,7 +30,7 @@ export function badgeFromDue(enabled: boolean, due: number): Badge {
     text: due > BADGE_MAX ? `${BADGE_MAX}+` : String(due),
     background: BADGE_BACKGROUND,
     textColor: BADGE_TEXT_COLOR,
-    title: t('badgeDue', String(due)),
+    title: due === 1 ? t('badgeDueOne') : t('badgeDue', String(due)),
   };
 }
 

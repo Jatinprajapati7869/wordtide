@@ -102,14 +102,14 @@ describe('badgeFromDue', () => {
       text: '1',
       background: BADGE_BACKGROUND,
       textColor: BADGE_TEXT_COLOR,
-      title: 'Review 1 due',
+      title: '1 word due for review',
     });
     expect(badgeFromDue(true, 12).text).toBe('12');
-    expect(badgeFromDue(true, 12).title).toBe('Review 12 due');
+    expect(badgeFromDue(true, 12).title).toBe('12 words due for review');
   });
 
   it('caps a four-digit backlog so the badge still fits', () => {
-    expect(badgeFromDue(true, 1000)).toMatchObject({ text: '999+', title: 'Review 1000 due' });
+    expect(badgeFromDue(true, 1000)).toMatchObject({ text: '999+', title: '1000 words due for review' });
   });
 
   it('uses the light-scheme sun tokens, which stay readable together', () => {
@@ -134,7 +134,7 @@ describe('refreshBadge', () => {
       text: '1',
       background: BADGE_BACKGROUND,
       textColor: BADGE_TEXT_COLOR,
-      title: 'Review 1 due',
+      title: '1 word due for review',
     });
   });
 
@@ -161,7 +161,7 @@ describe('refreshBadge', () => {
     });
     await refreshBadge(NOW);
     expect(painted.text).toBe('1');
-    expect(painted.title).toBe('Review 1 due');
+    expect(painted.title).toBe('1 word due for review');
   });
 
   it('picks up a word that has become due since the last paint', async () => {
@@ -187,7 +187,7 @@ describe('refreshBadge', () => {
   it('shows two due words as 2', async () => {
     seed({ progress: { house: 'learning', dog: 'learning' } });
     await refreshBadge(NOW);
-    expect(painted).toMatchObject({ text: '2', title: 'Review 2 due' });
+    expect(painted).toMatchObject({ text: '2', title: '2 words due for review' });
   });
 });
 
