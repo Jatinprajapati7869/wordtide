@@ -8,6 +8,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- The review page can show English first so you recall the word you are learning, and it remembers which way you last chose.
 - A "Wrong swap?" link on the word card opens the GitHub report form with the two words filled in. It does not include the sentence or page address. (#105)
 - Export the current language’s Still learning words as Anki cards from the settings page.
 

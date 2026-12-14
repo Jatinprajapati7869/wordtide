@@ -55,3 +55,14 @@ export function sameReview(left: ReviewMap, right: ReviewMap): boolean {
   const words = Object.keys(left);
   return words.length === Object.keys(right).length && words.every((word) => right[word]?.box === left[word]!.box && right[word]?.due === left[word]!.due);
 }
+
+/**
+ * Which side of the card is shown first. `recognize` is the page default (target word, recall English).
+ * `produce` shows English and asks for the target, which is the harder direction once a word is familiar.
+ */
+export type ReviewDirection = 'recognize' | 'produce';
+
+/** A stored direction, or `recognize` when the value is missing or not one we know. */
+export function readReviewDirection(value: unknown): ReviewDirection {
+  return value === 'produce' ? 'produce' : 'recognize';
+}

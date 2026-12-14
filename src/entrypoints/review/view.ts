@@ -1,5 +1,5 @@
 import { languageName, t } from '@/lib/i18n';
-import { MAX_BOX } from '@/lib/review';
+import { MAX_BOX, type ReviewDirection } from '@/lib/review';
 import { canSpeak, onVoicesChanged, speak, stopSpeech } from '@/lib/speech';
 import type { ReviewCard } from './cards';
 
@@ -8,6 +8,8 @@ export interface ReviewHandlers {
   onAnswer: (word: string, gotIt: boolean) => Promise<boolean>;
   /** Called from the "Review more" button, shown when words are still due after this sitting. */
   onMore: () => void;
+  /** Called when the learner picks a direction, so the next sitting can open the same way. */
+  onDirection?: (direction: ReviewDirection) => void;
 }
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> = {}, ...children: Array<Node | string>): HTMLElementTagNameMap[K] {
@@ -16,11 +18,33 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLEl
   return node;
 }
 
-function front(card: ReviewCard): HTMLElement {
-  const word = el('p', { className: 'target', lang: card.lang });
-  if (card.reading) word.append(el('ruby', {}, card.target, el('rt', { textContent: card.reading })));
-  else word.textContent = card.target;
+/** The big prompt, or the revealed answer: target with its reading, or the English word. */
+function wordView(className: string, text: string, lang: string, reading?: string): HTMLParagraphElement {
+  const word = el('p', { className, lang });
+  if (reading) word.append(el('ruby', {}, text, el('rt', { textContent: reading })));
+  else word.textContent = text;
   return word;
+}
+
+function promptView(card: ReviewCard, direction: ReviewDirection): HTMLParagraphElement {
+  return direction === 'produce' ? wordView('target', card.word, 'en') : wordView('target', card.target, card.lang, card.reading);
+}
+
+function answerView(card: ReviewCard, direction: ReviewDirection): HTMLParagraphElement {
+  return direction === 'produce' ? wordView('answer', card.target, card.lang, card.reading) : wordView('answer', card.word, 'en');
+}
+
+function slotHintText(card: ReviewCard, direction: ReviewDirection): string {
+  return direction === 'produce' ? t('reviewSlotHintProduce', languageName(card.lang)) : t('reviewSlotHint');
+}
+
+/** 1 and 2 must still grade while the direction radios are focused; they stay off in a real text field. */
+function inTypingField(target: EventTarget | null): boolean {
+  if (!(target instanceof Element)) return false;
+  const field = target.closest('input, textarea, select');
+  if (!field) return false;
+  if (field instanceof HTMLInputElement && (field.type === 'radio' || field.type === 'checkbox' || field.type === 'button')) return false;
+  return true;
 }
 
 /** Five chips, one per Leitner box: "Stage 1" up to the box this word is in, the current one filled, then plain numbers. */
@@ -62,20 +86,37 @@ function speakerIcon(): SVGSVGElement {
   return svg;
 }
 
+function directionControl(card: ReviewCard, direction: ReviewDirection, onPick: (next: ReviewDirection) => void): HTMLElement {
+  const group = el('span', { className: 'seg direction' });
+  group.setAttribute('role', 'radiogroup');
+  group.setAttribute('aria-label', t('reviewDirectionAria'));
+  const lang = languageName(card.lang);
+  for (const [value, label] of [['recognize', t('reviewSeeTarget', lang)], ['produce', t('reviewSeeEnglish')]] as const) {
+    const input = el('input', { type: 'radio', name: 'review-direction', value, checked: value === direction });
+    input.onchange = () => {
+      if (input.checked) onPick(value);
+    };
+    group.append(el('label', {}, input, label));
+  }
+  return group;
+}
+
 /**
  * Shows the cards one at a time: the word first, then "Show answer", then "Got it" or "Again".
  * `later` is how many more words are due beyond this sitting. Focus follows the step so the keyboard never has to hunt.
  * After the answer is shown, 1 means "Again" and 2 means "Got it".
+ * `direction` is which side is shown first; the learner can change it on the page, and `onDirection` remembers that.
  */
-export function startReview(root: HTMLElement, cards: ReviewCard[], later: number, handlers: ReviewHandlers): void {
+export function startReview(root: HTMLElement, cards: ReviewCard[], later: number, handlers: ReviewHandlers, direction: ReviewDirection = 'recognize'): void {
   let index = 0;
   let reviewed = 0;
   let graduated = 0;
+  let currentDirection = direction;
   let onKey: ((event: KeyboardEvent) => void) | null = null;
   // One listener for the whole sitting. A root that has left the page belongs to an earlier sitting.
   root.ownerDocument.addEventListener('keydown', (event) => {
     if (!root.isConnected || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
-    if (event.target instanceof Element && event.target.closest('input, textarea, select')) return;
+    if (inTypingField(event.target)) return;
     onKey?.(event);
   });
 
@@ -110,9 +151,10 @@ export function startReview(root: HTMLElement, cards: ReviewCard[], later: numbe
     syncSpeaker = () => { speaker.hidden = !canSpeak(view, spoken); };
     syncSpeaker();
     speaker.onclick = () => speak(view, spoken);
-    const slotHint = el('span', { className: 'slot-hint', textContent: t('reviewSlotHint') });
-    const answerLabel = el('span', { className: 'caps', textContent: languageName('en') });
-    const answer = el('p', { className: 'answer', lang: 'en', textContent: card.word });
+    const slotHint = el('span', { className: 'slot-hint', textContent: slotHintText(card, currentDirection) });
+    const answerLabel = el('span', { className: 'caps', textContent: languageName(currentDirection === 'produce' ? card.lang : 'en') });
+    let prompt = promptView(card, currentDirection);
+    let answer = answerView(card, currentDirection);
     const reveal = el('button', { type: 'button', className: 'primary show', textContent: t('reviewShow') });
     const again = el('button', { type: 'button', className: 'again', textContent: t('reviewAgain') });
     const got = el('button', { type: 'button', className: 'got', textContent: t('reviewGot') });
@@ -126,9 +168,24 @@ export function startReview(root: HTMLElement, cards: ReviewCard[], later: numbe
     answer.hidden = true;
     answerLabel.hidden = true;
     grades.hidden = true;
+    const pickDirection = (next: ReviewDirection) => {
+      if (next === currentDirection) return;
+      currentDirection = next;
+      handlers.onDirection?.(next);
+      const hidden = answer.hidden;
+      const nextPrompt = promptView(card, currentDirection);
+      const nextAnswer = answerView(card, currentDirection);
+      nextAnswer.hidden = hidden;
+      prompt.replaceWith(nextPrompt);
+      answer.replaceWith(nextAnswer);
+      prompt = nextPrompt;
+      answer = nextAnswer;
+      slotHint.textContent = slotHintText(card, currentDirection);
+      answerLabel.textContent = languageName(currentDirection === 'produce' ? card.lang : 'en');
+    };
     root.replaceChildren(
       el('div', { className: 'meta' }, progressBar(index, cards.length), progress),
-      el('div', { className: 'body' }, stage(card.box), speaker, front(card), slot),
+      el('div', { className: 'body' }, stage(card.box), directionControl(card, currentDirection, pickDirection), speaker, prompt, slot),
       el('div', { className: 'bar' }, el('div', { className: 'in' }, reveal, grades)),
     );
 
