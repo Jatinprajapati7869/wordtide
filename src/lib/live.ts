@@ -1,10 +1,12 @@
-import { frameDocument, isElementNode, isShadowRootNode } from './dom';
+import { frameDocument, isShadowRootNode, visitEmbedHosts } from './dom';
 
 /**
  * Keeps a page swapped while it changes: text added later, text changed in place, and single-page
  * apps that replace their content when you navigate. Changes are gathered and handled together
  * shortly after, so a page that updates constantly costs one pass, not one per update.
  * Open shadow roots and same-origin frames are separate trees, so each one is watched on its own.
+ * Once the page has used its swaps, the observer detaches until the address changes, so a feed
+ * that keeps appending does not keep delivering records.
  */
 export interface LiveOptions {
   /** The subtree to watch. */
@@ -72,6 +74,7 @@ export function createLive(options: LiveOptions): Live {
   const slice = Math.max(1, options.slice ?? FLUSH_SLICE);
   const pending = new Set<Node>();
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let hrefTimer: ReturnType<typeof setInterval> | undefined;
   let lastHref = options.href();
   let failures = 0;
   let observed = new Set<Node>();
@@ -79,13 +82,13 @@ export function createLive(options: LiveOptions): Live {
   const frameListeners = new Map<HTMLIFrameElement, () => void>();
   let flushing = false;
   let waitingForHref = false;
+  let paused = false;
 
   const observer = new MutationObserver((records) => {
-    // The page has used its swaps: ignore the records so a feed that keeps appending
-    // does not queue nodes or walk them for frames. A later flush still notices a new address.
+    // The page has used its swaps: drop the observer so a feed that keeps appending
+    // does not queue records. A poll still notices a new address.
     if (options.left() <= 0 && options.href() === lastHref) {
-      waitingForHref = true;
-      schedule();
+      pause();
       return;
     }
     for (const record of records) {
@@ -103,8 +106,43 @@ export function createLive(options: LiveOptions): Live {
 
   function finish(more: boolean) {
     flushing = false;
-    observer.takeRecords(); // our own edits are not new page content
+    if (!paused) observer.takeRecords(); // our own edits are not new page content
     if (more) schedule(true);
+  }
+
+  function startHrefWatch() {
+    if (hrefTimer !== undefined) return;
+    hrefTimer = setInterval(() => {
+      if (options.href() === lastHref) return;
+      waitingForHref = true;
+      schedule(true);
+    }, delay);
+  }
+
+  function stopHrefWatch() {
+    if (hrefTimer === undefined) return;
+    clearInterval(hrefTimer);
+    hrefTimer = undefined;
+  }
+
+  function pause() {
+    if (paused) return;
+    paused = true;
+    waitingForHref = true;
+    observer.disconnect();
+    pending.clear();
+    startHrefWatch();
+  }
+
+  function resume() {
+    if (!paused) return;
+    paused = false;
+    waitingForHref = false;
+    stopHrefWatch();
+    observed = new Set();
+    seenDocs = new WeakSet();
+    clearFrames();
+    observeRoot(root);
   }
 
   function flush() {
@@ -117,9 +155,11 @@ export function createLive(options: LiveOptions): Live {
       options.onNavigate();
       // Mutations during the spent-cap window were dropped. Scan the tree, not only a later sibling.
       pending.add(root);
+      resume();
     }
     if (options.left() <= 0) {
       pending.clear();
+      pause();
       finish(false);
       return;
     }
@@ -156,23 +196,15 @@ export function createLive(options: LiveOptions): Live {
       console.warn('[wordtide] stopped on this page after repeated errors', failed);
       return;
     }
+    if (options.left() <= 0) pause();
     finish(pending.size > 0);
   }
 
   function watchEmbedded(node: Node) {
-    if (isElementNode(node)) {
-      if (node.tagName !== 'WORDTIDE-CARD' && node.shadowRoot) watchShadow(node.shadowRoot);
-      if (node.tagName === 'IFRAME') watchFrame(node as HTMLIFrameElement);
-    }
-    const type = node.nodeType;
-    if (type !== Node.ELEMENT_NODE && type !== Node.DOCUMENT_NODE && type !== Node.DOCUMENT_FRAGMENT_NODE) return;
-    // A leaf element has no iframe or shadow root further down; skip the full walk.
-    if (isElementNode(node) && !node.firstElementChild) return;
-    for (const el of (node as ParentNode).querySelectorAll('*')) {
-      if (el.tagName === 'WORDTIDE-CARD') continue;
+    visitEmbedHosts(node, (el) => {
       if (el.shadowRoot) watchShadow(el.shadowRoot);
       if (el.tagName === 'IFRAME') watchFrame(el as HTMLIFrameElement);
-    }
+    });
   }
 
   function watchShadow(shadow: ShadowRoot) {
@@ -219,7 +251,13 @@ export function createLive(options: LiveOptions): Live {
     observed = new Set();
     seenDocs = new WeakSet();
     waitingForHref = false;
+    paused = false;
     clearFrames();
+    stopHrefWatch();
+    if (options.left() <= 0) {
+      pause();
+      return;
+    }
     observeRoot(root);
   }
 
@@ -232,9 +270,11 @@ export function createLive(options: LiveOptions): Live {
     observer.disconnect();
     clearTimeout(timer);
     timer = undefined;
+    stopHrefWatch();
     pending.clear();
     waitingForHref = false;
     flushing = false;
+    paused = false;
     clearFrames();
     observed = new Set();
   }

@@ -208,6 +208,46 @@ describe('page budget', () => {
     expect(seen).toEqual(['one']);
   });
 
+  it('disconnects the observer once the page has had its swaps', async () => {
+    const disconnect = vi.spyOn(MutationObserver.prototype, 'disconnect');
+    const { live: l } = wire({ cap: 1 });
+    live = l;
+    live.start();
+    document.body.innerHTML = '<p>The house</p>';
+    await later();
+    expect(shown()).toEqual(['casa']);
+    expect(disconnect).toHaveBeenCalled();
+    const observe = vi.spyOn(MutationObserver.prototype, 'observe');
+    const observed = observe.mock.calls.length;
+    document.body.append(Object.assign(document.createElement('p'), { textContent: 'the father' }));
+    await later();
+    expect(shown()).toEqual(['casa']);
+    expect(observe.mock.calls.length).toBe(observed);
+  });
+
+  it('scans a new view when the address changes with no further mutations', async () => {
+    let href = 'https://example.com/a';
+    let left = 0;
+    const scan = vi.fn((_node: Node) => {
+      left = 5;
+      return 0;
+    });
+    live = createLive({
+      root: document.body,
+      scan,
+      href: () => href,
+      onNavigate: () => {
+        left = 5;
+      },
+      left: () => left,
+      delay: 50,
+    });
+    live.start();
+    href = 'https://example.com/b';
+    await later();
+    expect(scan).toHaveBeenCalled();
+  });
+
   it('does not walk new nodes after the page has had its swaps', async () => {
     const scan = vi.fn((_node: Node) => 0);
     const { live: l } = wire({ cap: 0, scan });

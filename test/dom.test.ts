@@ -161,6 +161,32 @@ describe('swapping a page', () => {
     expect(readableTextNodes(prose)).toEqual([prose]);
     expect(readableTextNodes(code)).toEqual([]);
   });
+
+  it('stops walking a long page once the cap is filled', () => {
+    const para = '<p>The house was quiet and the family sat by the river.</p>';
+    document.body.innerHTML = `${para.repeat(30)}<p id="late">The father waited by the water.</p>${para.repeat(200)}`;
+    const late = document.getElementById('late')!.firstChild as Text;
+    let reads = 0;
+    const watch = (target: Text, prop: 'data' | 'nodeValue') => {
+      const desc =
+        Object.getOwnPropertyDescriptor(CharacterData.prototype, prop) ??
+        Object.getOwnPropertyDescriptor(Node.prototype, prop);
+      if (!desc?.get) return;
+      Object.defineProperty(target, prop, {
+        configurable: true,
+        get() {
+          reads++;
+          return desc.get!.call(this);
+        },
+      });
+    };
+    watch(late, 'data');
+    watch(late, 'nodeValue');
+    const plan = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
+    swapReadable(document.body, plan, { swapped: 0, cap: 2 });
+    expect(document.querySelectorAll(`.${SWAP_CLASS}`)).toHaveLength(2);
+    expect(reads).toBe(0);
+  });
 });
 
 describe('declared text language', () => {
