@@ -18,7 +18,6 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
-- Skip a malformed word-list row when a pack loads, instead of taking the content script down. A repeated English word keeps the first row; empty targets, levels outside 1–6, readings on non-Japanese lists, and regional varieties the pack does not offer are dropped.
 - Missing or empty UI translations fall back to English, then to the message key.
 
 - Leave prose labelled with a non-English language unchanged, including quotes inside English pages. (#137)
