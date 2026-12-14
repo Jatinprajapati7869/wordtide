@@ -8,7 +8,6 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
-- The toolbar icon shows how many words are due for review in the current language, and hides the badge when none are due or when wordtide is off. (#152)
 - The settings page’s Words per page choices show the page cap (15, 30 or 60) and how far apart swaps sit.
 - A "Wrong swap?" link on the word card opens the GitHub report form with the two words filled in. It does not include the sentence or page address. (#105)
 - Export the current language’s Still learning words as Anki cards from the settings page. Each note has a stable id so importing again updates it, tags for the language and Still learning, and a separate reading field when the pack has one (kana for Japanese).
