@@ -230,12 +230,33 @@ describe('the review screen', () => {
       expect(said).toEqual(['casa']);
     });
 
-    it('still says the target word, including its reading, when English is on the front', () => {
+    it('hides the speaker when switching to English first before the answer', () => {
+      const said: string[] = [];
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: () => [{ lang: 'es-ES' }], speak: (u: { text: string }) => said.push(u.text), cancel: () => {} } });
+      (window as { SpeechSynthesisUtterance?: unknown }).SpeechSynthesisUtterance ??= class { lang = ''; voice: unknown = null; constructor(public text: string) {} };
+      startReview(root, [cards[1]!], 0, { onAnswer: async () => false, onMore: () => {} });
+      const speaker = root.querySelector<HTMLButtonElement>('.speak')!;
+      expect(speaker.hidden).toBe(false);
+      expect(speaker.getAttribute('aria-label')).toBe('Pronounce casa');
+      [...root.querySelectorAll<HTMLInputElement>('input[name="review-direction"]')].find((input) => input.value === 'produce')!.click();
+      expect(speaker.hidden).toBe(true);
+      expect(speaker.getAttribute('aria-label') ?? '').not.toContain('casa');
+      speaker.click();
+      expect(said).toEqual([]);
+    });
+
+    it('does not name or speak the target until the answer is shown, when English is on the front', () => {
       const said: string[] = [];
       Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: () => [{ lang: 'ja-JP' }], speak: (u: { text: string }) => said.push(u.text), cancel: () => {} } });
       (window as { SpeechSynthesisUtterance?: unknown }).SpeechSynthesisUtterance ??= class { lang = ''; voice: unknown = null; constructor(public text: string) {} };
       startReview(root, [cards[0]!], 0, { onAnswer: async () => false, onMore: () => {} }, 'produce');
       const speaker = root.querySelector<HTMLButtonElement>('.speak')!;
+      expect(speaker.hidden).toBe(true);
+      expect(speaker.getAttribute('aria-label') ?? '').not.toContain('本');
+      expect(speaker.getAttribute('aria-label') ?? '').not.toContain('ほん');
+      speaker.click();
+      expect(said).toEqual([]);
+      button('Show answer').click();
       expect(speaker.hidden).toBe(false);
       expect(speaker.getAttribute('aria-label')).toBe('Pronounce 本');
       speaker.click();

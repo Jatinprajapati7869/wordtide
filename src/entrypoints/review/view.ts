@@ -146,11 +146,21 @@ export function startReview(root: HTMLElement, cards: ReviewCard[], later: numbe
     const progress = el('p', { className: 'progress', textContent: t('reviewProgress', [String(index + 1), String(cards.length)]) });
     progress.setAttribute('role', 'status');
     const speaker = el('button', { type: 'button', className: 'speak' }, speakerIcon());
-    speaker.setAttribute('aria-label', t('cardPronounce', card.target));
     const spoken = { text: card.target, lang: card.lang, reading: card.reading };
-    syncSpeaker = () => { speaker.hidden = !canSpeak(view, spoken); };
+    let revealed = false;
+    // In produce, the speaker names and says the target, so it stays off until the answer is shown.
+    const speakerAllowed = () => currentDirection !== 'produce' || revealed;
+    syncSpeaker = () => {
+      const show = speakerAllowed() && canSpeak(view, spoken);
+      speaker.hidden = !show;
+      if (show) speaker.setAttribute('aria-label', t('cardPronounce', card.target));
+      else speaker.removeAttribute('aria-label');
+    };
     syncSpeaker();
-    speaker.onclick = () => speak(view, spoken);
+    speaker.onclick = () => {
+      if (!speakerAllowed()) return;
+      speak(view, spoken);
+    };
     const slotHint = el('span', { className: 'slot-hint', textContent: slotHintText(card, currentDirection) });
     const answerLabel = el('span', { className: 'caps', textContent: languageName(currentDirection === 'produce' ? card.lang : 'en') });
     let prompt = promptView(card, currentDirection);
@@ -182,6 +192,8 @@ export function startReview(root: HTMLElement, cards: ReviewCard[], later: numbe
       answer = nextAnswer;
       slotHint.textContent = slotHintText(card, currentDirection);
       answerLabel.textContent = languageName(currentDirection === 'produce' ? card.lang : 'en');
+      if (!speakerAllowed()) stopSpeech(view);
+      syncSpeaker?.();
     };
     root.replaceChildren(
       el('div', { className: 'meta' }, progressBar(index, cards.length), progress),
@@ -190,12 +202,14 @@ export function startReview(root: HTMLElement, cards: ReviewCard[], later: numbe
     );
 
     reveal.onclick = () => {
+      revealed = true;
       reveal.hidden = true;
       slotHint.hidden = true;
       answerLabel.hidden = false;
       answer.hidden = false;
       slot.classList.add('open');
       grades.hidden = false;
+      syncSpeaker?.();
       got.focus();
     };
     const answerWith = (gotIt: boolean) => async () => {
