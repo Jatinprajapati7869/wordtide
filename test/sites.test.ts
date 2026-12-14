@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isSiteDisabled, normalizeHost, siteToDisable, sitesWith, sitesWithout } from '../src/lib/sites';
+import { isBuiltInSkip, isSiteDisabled, normalizeHost, siteToDisable, sitesWith, sitesWithout, SKIP_HOSTS } from '../src/lib/sites';
 
 describe('normalizeHost', () => {
   it.each([
@@ -30,6 +30,89 @@ describe('isSiteDisabled', () => {
     expect(isSiteDisabled(sites, 'test.org')).toBe(false);
   });
   it('is off nowhere when the list is empty', () => expect(isSiteDisabled([], 'example.com')).toBe(false));
+  it('does not treat a built-in skip host as already on the saved list', () => {
+    expect(isSiteDisabled([], 'paypal.com')).toBe(false);
+    expect(isSiteDisabled([], 'docs.google.com')).toBe(false);
+    expect(isSiteDisabled([], 'mail.google.com')).toBe(false);
+    expect(isSiteDisabled(['paypal.com'], 'paypal.com')).toBe(true);
+  });
+});
+
+describe('isBuiltInSkip', () => {
+  it('lists only real host names', () => {
+    for (const site of SKIP_HOSTS) expect(normalizeHost(site)).toBe(site);
+  });
+
+  it.each([
+    ['docs.google.com', 'a document editor'],
+    ['sheets.google.com', 'a spreadsheet editor'],
+    ['vscode.dev', 'a web IDE'],
+    ['insiders.vscode.dev', 'a web IDE subdomain'],
+    ['codesandbox.io', 'a code playground'],
+    ['mail.google.com', 'webmail'],
+    ['outlook.live.com', 'webmail'],
+    ['accounts.google.com', 'a sign-in host'],
+    ['login.microsoftonline.com', 'a sign-in host'],
+    ['paypal.com', 'payments'],
+    ['www.paypal.com', 'a payment subdomain'],
+    ['chase.com', 'a bank'],
+    ['secure.chase.com', 'a bank subdomain'],
+    ['1password.com', 'a password manager'],
+    ['notion.so', 'a notes editor'],
+    ['figma.com', 'a design editor'],
+  ])('skips %s (%s)', (host) => {
+    expect(isBuiltInSkip(host)).toBe(true);
+  });
+
+  it.each([
+    'nytimes.com',
+    'www.bbc.co.uk',
+    'github.com',
+    'wikipedia.org',
+    'en.wikipedia.org',
+    'stackoverflow.com',
+    'google.com',
+    'microsoft.com',
+    'notpaypal.com',
+    'paypal.com.evil.net',
+    'mail.example.com',
+    'docs.python.org',
+    'developer.mozilla.org',
+    'developers.google.com',
+    'learn.microsoft.com',
+    'wordtide.readthedocs.io',
+    'localhost',
+    '127.0.0.1',
+  ])('still runs on ordinary reading sites such as %s', (host) => {
+    expect(isBuiltInSkip(host)).toBe(false);
+  });
+
+  it('skips .bank hosts', () => {
+    expect(isBuiltInSkip('firstcitizens.bank')).toBe(true);
+  });
+
+  it('skips login, checkout and compose paths of otherwise allowed sites', () => {
+    expect(isBuiltInSkip('nytimes.com', '/login')).toBe(true);
+    expect(isBuiltInSkip('nytimes.com', '/account/login')).toBe(true);
+    expect(isBuiltInSkip('shop.example', '/checkout')).toBe(true);
+    expect(isBuiltInSkip('shop.example', '/checkout/start')).toBe(true);
+    expect(isBuiltInSkip('shop.example', '/cart')).toBe(true);
+    expect(isBuiltInSkip('shop.example', '/payment')).toBe(true);
+    expect(isBuiltInSkip('mail.example.com', '/compose')).toBe(true);
+    expect(isBuiltInSkip('github.com', '/login')).toBe(true);
+    expect(isBuiltInSkip('example.com', '/wp-login.php')).toBe(true);
+    expect(isBuiltInSkip('nytimes.com', '/world')).toBe(false);
+    expect(isBuiltInSkip('github.com', '/wordtide/wordtide')).toBe(false);
+    expect(isBuiltInSkip('blog.example', '/author/jane')).toBe(false);
+    expect(isBuiltInSkip('blog.example', '/login-tips')).toBe(false);
+    expect(isBuiltInSkip('shop.example', '/products')).toBe(false);
+    expect(isBuiltInSkip('nytimes.com', '/account')).toBe(false);
+  });
+
+  it('takes a host name, not a page address', () => {
+    expect(isBuiltInSkip('https://paypal.com', '/')).toBe(false);
+    expect(isBuiltInSkip('paypal.com', '/')).toBe(true);
+  });
 });
 
 describe('a trailing dot and capitals in the address', () => {
