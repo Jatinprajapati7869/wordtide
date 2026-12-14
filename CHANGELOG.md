@@ -10,6 +10,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - A "Wrong swap?" link on the word card opens the GitHub report form with the two words filled in. It does not include the sentence or page address. (#105)
 - Swap regular French and Portuguese noun plurals, leaving uncertain forms alone.
+- Export the current language’s Still learning words as Anki cards from the settings page.
 
 ### Fixed
 
