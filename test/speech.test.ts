@@ -178,6 +178,15 @@ describe('speak', () => {
     expect(spoken.map((part) => part.text)).toEqual(['perro']);
   });
 
+  it('does not speak a waiting word after a later click once voices have already loaded', () => {
+    const { view, spoken, setVoices, fire } = fakeSpeech([]);
+    speak(view, casa);
+    setVoices([es]);
+    speak(view, { text: 'perro', lang: 'es' });
+    fire('voiceschanged');
+    expect(spoken.map((part) => part.text)).toEqual(['perro']);
+  });
+
   it('does not speak after stopSpeech while voices are still loading', () => {
     const { view, spoken, setVoices, fire } = fakeSpeech([]);
     speak(view, casa);

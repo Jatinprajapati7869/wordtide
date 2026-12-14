@@ -191,6 +191,7 @@ function waitForVoices(view: Window, speech: SpeechSynthesis, then: () => void):
 export function speak(view: Window, word: Spoken): void {
   const speech = engine(view);
   if (!speech) return;
+  dropWait(view);
   if (voicesOf(speech).length === 0) {
     waitForVoices(view, speech, () => utter(view, speech, word));
     return;
