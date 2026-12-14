@@ -17,6 +17,10 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Possessives and contractions written with a curly apostrophe (`’`, U+2019) or modifier apostrophe (`ʼ`, U+02BC), such as `friend’s`, stay as one token so the base word is no longer swapped separately. (#106)
 
+### Changed
+
+- Extension pages now ship a strict content security policy (`script-src 'self'`, no plugins, no network), and the Firefox add-on names Gecko 109 as its Manifest V3 minimum. Permissions stay `storage` and `activeTab`.
+
 ## [0.2.0] - 2026-12-10
 
 ### Added

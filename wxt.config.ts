@@ -12,7 +12,14 @@ export default defineConfig({
     description: '__MSG_extDescription__',
     default_locale: 'en',
     icons: { 16: 'icons/16.png', 32: 'icons/32.png', 48: 'icons/48.png', 128: 'icons/128.png' },
+    // storage: settings and word marks (local, and sync when the user turns that on).
+    // activeTab: the popup reads this tab's host for "Off on this site".
+    // No host_permissions: the content script match injects on pages. Nothing calls permissions.request.
     permissions: ['storage', 'activeTab'],
+    // Extension pages ship their own scripts. They do not eval, load plugins, or make network calls.
+    content_security_policy: {
+      extension_pages: "script-src 'self'; object-src 'none'; connect-src 'none'",
+    },
     // Alt+Shift+W is not a Chrome, Edge or Firefox built-in (Ctrl+Shift+W closes the window).
     commands: {
       toggle: {
@@ -22,7 +29,12 @@ export default defineConfig({
     },
     ...(browser === 'firefox' && {
       browser_specific_settings: {
-        gecko: { id: 'wordtide@jatinprajapati', data_collection_permissions: { required: ['none'] } },
+        gecko: {
+          id: 'wordtide@jatinprajapati',
+          // Firefox 109 is the Manifest V3 floor. The background is an event page (`scripts`), so 121 (service workers) is not required.
+          strict_min_version: '109.0',
+          data_collection_permissions: { required: ['none'] },
+        },
       },
     }),
   }),
