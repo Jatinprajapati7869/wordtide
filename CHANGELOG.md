@@ -18,7 +18,6 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
-- Text inside SVG and MathML is left alone, including nested `text` and `tspan`. Those elements keep lowercase tag names, so they used to miss the skip list and HTML spans landed in diagrams and formulas.
 - Missing or empty UI translations fall back to English, then to the message key.
 
 - Leave prose labelled with a non-English language unchanged, including quotes inside English pages. (#137)
