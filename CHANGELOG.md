@@ -19,7 +19,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- Extension pages now ship a strict content security policy (`script-src 'self'`, no plugins, no network), and the Firefox add-on names Gecko 109 as its Manifest V3 minimum. Permissions stay `storage` and `activeTab`.
+- Extension pages now ship a strict content security policy (`script-src 'self'`, no plugins, connect only to the extension itself), and the Firefox add-on names Gecko 140 as its minimum so `data_collection_permissions` is understood. Permissions stay `storage` and `activeTab`.
 
 ## [0.2.0] - 2026-12-10
 

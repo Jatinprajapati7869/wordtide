@@ -1,4 +1,6 @@
 // @ts-expect-error the extension tsconfig has no Node types; vitest runs this file in Node
+import { execFileSync } from 'node:child_process';
+// @ts-expect-error the extension tsconfig has no Node types; vitest runs this file in Node
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 
@@ -18,32 +20,12 @@ type Manifest = {
 };
 
 const PERMISSIONS = ['storage', 'activeTab'] as const;
-const EXTENSION_PAGES_CSP = "script-src 'self'; object-src 'none'; connect-src 'none'";
+const EXTENSION_PAGES_CSP = "script-src 'self'; object-src 'none'; connect-src 'self'";
 const GECKO_ID = 'wordtide@jatinprajapati';
-const GECKO_MIN = '109.0';
-
-function execFileSync(file: string, args: readonly string[]): void {
-  const node = globalThis as {
-    process?: {
-      getBuiltinModule?: (id: string) => {
-        execFileSync: (file: string, args: readonly string[], options: { encoding: 'utf-8' }) => string;
-      };
-      execPath?: string;
-    };
-  };
-  const run = node.process?.getBuiltinModule?.('child_process')?.execFileSync;
-  if (!run) throw new Error('The manifest check runs under Node.');
-  run(file, args, { encoding: 'utf-8' });
-}
-
-function execPath(): string {
-  const path = (globalThis as { process?: { execPath?: string } }).process?.execPath;
-  if (!path) throw new Error('The manifest check runs under Node.');
-  return path;
-}
+const GECKO_MIN = '140.0';
 
 function build(browser: 'chrome' | 'firefox'): Manifest {
-  execFileSync(execPath(), ['node_modules/wxt/bin/wxt.mjs', 'build', '-b', browser]);
+  execFileSync('npx', ['wxt', 'build', '-b', browser], { encoding: 'utf-8', shell: true });
   const file = browser === 'firefox' ? 'output/firefox-mv3/manifest.json' : 'output/chrome-mv3/manifest.json';
   return JSON.parse(readFileSync(file, 'utf8')) as Manifest;
 }
@@ -70,7 +52,7 @@ describe('built manifest', () => {
     expect(chrome.browser_specific_settings).toBeUndefined();
   });
 
-  it('asks Firefox only for storage and activeTab, with a Gecko id and MV3 min version', () => {
+  it('asks Firefox only for storage and activeTab, with a Gecko id and min version 140', () => {
     expectPermissionSet(firefox, 'firefox');
     expect(firefox.browser_specific_settings?.gecko).toEqual({
       id: GECKO_ID,
