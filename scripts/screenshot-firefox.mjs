@@ -92,7 +92,8 @@ export async function runFirefoxCheck({ outDir, extension, url }) {
     await shot('welcome.png');
 
     await session.openExtension('/popup.html');
-    await session.wait(`return document.getElementById('known')?.textContent === '1'`);
+    // known (marks) can paint before recordKnown finishes writing activity.
+    await session.wait(`return document.getElementById('known')?.textContent === '1' && document.getElementById('week-known')?.textContent === '1'`);
     const todaySeen = await session.eval(`return Number(document.getElementById('today-seen')?.textContent)`);
     const weekSeen = await session.eval(`return Number(document.getElementById('week-seen')?.textContent)`);
     const weekKnown = await session.eval(`return document.getElementById('week-known')?.textContent`);

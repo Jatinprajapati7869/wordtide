@@ -173,7 +173,8 @@ else console.log(`marked "${source}" known; it stays unswapped after reload`);
 const ext = await context.newPage();
 await ext.goto(`${origin}/popup.html`);
 await ext.setViewportSize({ width: 340, height: 600 });
-await ext.waitForFunction(() => document.getElementById('known')?.textContent === '1');
+// known (marks) can paint before recordKnown finishes writing activity.
+await ext.waitForFunction(() => document.getElementById('known')?.textContent === '1' && document.getElementById('week-known')?.textContent === '1');
 const todaySeen = await ext.evaluate(() => Number(document.getElementById('today-seen')?.textContent));
 const weekSeen = await ext.evaluate(() => Number(document.getElementById('week-seen')?.textContent));
 const weekKnown = await ext.evaluate(() => document.getElementById('week-known')?.textContent);
