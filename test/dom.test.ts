@@ -1,7 +1,7 @@
 // @ts-expect-error the extension tsconfig has no Node types; vitest runs this file in Node
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { applySwaps, readableTextNodes, restore, SWAP_CLASS, swapReadable, swapTarget } from '../src/lib/dom';
+import { applySwaps, hasSwappedWords, readableTextNodes, restore, restoreIfNeeded, SWAP_CLASS, swapReadable, swapTarget } from '../src/lib/dom';
 import { PACKS } from '../src/lib/pack';
 import { styleShadowRoot, WORD_CSS } from '../src/entrypoints/content/word-css';
 import { DENSITY, createPlanner, type Swap } from '../src/lib/swap';
@@ -111,6 +111,22 @@ describe('swapping a page', () => {
     restore(document.body);
     expect(document.body.innerHTML).toBe(html);
     expect(document.querySelector('p')!.childNodes).toHaveLength(1);
+  });
+
+  it('puts leftover swapped words back on a first visit after an extension update', () => {
+    document.body.innerHTML = `<p>The <span class="${SWAP_CLASS}" data-original="house">casa</span> was quiet.</p>`;
+    expect(hasSwappedWords(document.body)).toBe(true);
+    restoreIfNeeded(false, document.body);
+    expect(hasSwappedWords(document.body)).toBe(false);
+    expect(document.body.textContent).toBe('The house was quiet.');
+  });
+
+  it('does not restore on a first visit when the page has no leftover swaps', () => {
+    const html = '<p>The house was quiet.</p>';
+    document.body.innerHTML = html;
+    restoreIfNeeded(false, document.body);
+    expect(hasSwappedWords(document.body)).toBe(false);
+    expect(document.body.innerHTML).toBe(html);
   });
 
   it('shows furigana as ruby text, and restores the original with it on or off', () => {

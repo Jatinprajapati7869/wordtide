@@ -2,7 +2,7 @@ import './style.css';
 import { browser } from 'wxt/browser';
 import { defineContentScript } from 'wxt/utils/define-content-script';
 import { rememberSeen, trackPlannerSources } from '@/lib/activity';
-import { isShadowRootNode, restore, swapElements, swapReadable } from '@/lib/dom';
+import { isShadowRootNode, restore, restoreIfNeeded, swapElements, swapReadable } from '@/lib/dom';
 import { createLive } from '@/lib/live';
 import { PACKS, type PackId } from '@/lib/pack';
 import { isSiteDisabled } from '@/lib/sites';
@@ -69,8 +69,8 @@ export default defineContentScript({
     async function render() {
       const mine = ++latest;
       live.stop();
-      // A first visit has nothing to put back; walking a long article for embeds is wasted work.
-      if (painted) restore(document.documentElement);
+      // Skip restore on a first visit unless a previous script left swapped words on the page.
+      restoreIfNeeded(painted, document.documentElement);
       painted = false;
       plan = makePlan = null;
       const settings = await getSettings();

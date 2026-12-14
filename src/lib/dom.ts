@@ -323,6 +323,16 @@ export function applySwaps(node: Text, swaps: Swap[], options?: { furigana?: boo
   node.replaceWith(parts);
 }
 
+/** True when this tree already holds swapped words, including leftovers from a previous content script. */
+export function hasSwappedWords(root: ParentNode): boolean {
+  return root.querySelector(`.${SWAP_CLASS}`) !== null;
+}
+
+/** A first visit skips restore unless a previous script left swapped words on the page. */
+export function restoreIfNeeded(painted: boolean, root: ParentNode): void {
+  if (painted || hasSwappedWords(root)) restore(root);
+}
+
 /** Puts the page's own words back, for every swapped word or only those with `source`. */
 export function restore(root: ParentNode, source?: string): void {
   eachScope(root, (scope) => {

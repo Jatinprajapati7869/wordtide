@@ -38,6 +38,9 @@ const MAX_FAILURES = 3;
 /** Scans in one flush before yielding. A feed burst then costs several short turns, not one long one. */
 export const FLUSH_SLICE = 32;
 
+/** How often to check the address once the observer is detached. */
+export const HREF_POLL = 500;
+
 const OBSERVE = { childList: true, subtree: true, characterData: true } as const;
 
 /**
@@ -116,7 +119,7 @@ export function createLive(options: LiveOptions): Live {
       if (options.href() === lastHref) return;
       waitingForHref = true;
       schedule(true);
-    }, delay);
+    }, HREF_POLL);
   }
 
   function stopHrefWatch() {
@@ -131,6 +134,7 @@ export function createLive(options: LiveOptions): Live {
     waitingForHref = true;
     observer.disconnect();
     pending.clear();
+    clearFrames();
     startHrefWatch();
   }
 
@@ -225,6 +229,7 @@ export function createLive(options: LiveOptions): Live {
   }
 
   function noteFrame(frame: HTMLIFrameElement, fromLoad: boolean) {
+    if (paused) return;
     const doc = frameDocument(frame);
     const target = doc?.documentElement;
     if (!doc || !target) return;
