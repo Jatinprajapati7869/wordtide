@@ -18,7 +18,6 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
-- Pronunciation waits for the browser’s voices to finish loading, prefers a local voice that matches the word’s language, and cancels speech already in progress before starting the next word. When the engine is present but has no voices (Firefox on some Linux setups) the speaker button stays hidden.
 - Missing or empty UI translations fall back to English, then to the message key.
 
 - Leave prose labelled with a non-English language unchanged, including quotes inside English pages. (#137)
