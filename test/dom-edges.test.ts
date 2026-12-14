@@ -137,18 +137,17 @@ describe('what a click and a walk see', () => {
     expect(shown()).toEqual(['perro']);
   });
 
-  // SVG and MathML elements keep lowercase tag names (svg, math). The skip list
-  // only has the HTML-style uppercase names, so their text is swapped.
-  it.fails('leaves SVG and MathML text alone', () => {
+  it('leaves SVG and MathML text alone, including nested text and tspan', () => {
     document.body.innerHTML = `
-      <svg><text>The house</text></svg>
+      <svg><text>The house</text><text><tspan>The house</tspan></text></svg>
       <math><mi>house</mi></math>
       <p>The dog</p>`;
     const plan = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
     swapReadable(document.body, plan, { swapped: 0, cap: DENSITY.high.max });
     expect(document.querySelector('svg')!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
-    expect(document.querySelector('svg')!.textContent).toBe('The house');
+    expect(document.querySelector('svg')!.textContent).toBe('The houseThe house');
     expect(document.querySelector('math')!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(document.querySelector('math')!.textContent).toBe('house');
     expect(shown()).toEqual(['perro']);
   });
 
