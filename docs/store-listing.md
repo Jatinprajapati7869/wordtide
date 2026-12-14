@@ -124,14 +124,16 @@ The popup links to `NOTICE`. A modified word list has to stay under CC BY-SA 4.0
 
 ## Release zips
 
-`npm run build` writes the Chrome zip, the Firefox zip and the Firefox sources zip to `output/`. `npm run zip:edge` writes the Edge zip. The zips are not committed; build them from the commit you submit.
+`npm run package` writes the Chrome zip, the Firefox zip, the Firefox sources zip and `SHA256SUMS` to `release/`. Use that command before you upload. The steps are in [releasing.md](releasing.md).
+
+`npm run build` still writes the same zips (without checksums) to `output/`. `npm run zip:edge` writes the Edge zip there. The zips are not committed; build them from the commit you submit.
 
 | Store | File | Notes |
 | --- | --- | --- |
-| Chrome | `output/wordtide-<version>-chrome.zip` | upload as is |
-| Edge | `output/wordtide-<version>-edge.zip` | same files as the Chrome zip |
-| Firefox | `output/wordtide-<version>-firefox.zip` | the add-on |
-| Firefox | `output/wordtide-<version>-sources.zip` | AMO asks for it because the add-on is bundled. It leaves out the store screenshots |
+| Chrome | `release/wordtide-<version>-chrome.zip` | upload as is |
+| Edge | `output/wordtide-<version>-edge.zip` | same files as the Chrome zip; `npm run zip:edge` |
+| Firefox | `release/wordtide-<version>-firefox.zip` | the add-on |
+| Firefox | `release/wordtide-<version>-sources.zip` | AMO asks for it because the add-on is bundled. It leaves out the store screenshots |
 
 Every upload needs a version higher than the one before it. Bump `version` in `package.json` and update `CHANGELOG.md` before the next submission.
 

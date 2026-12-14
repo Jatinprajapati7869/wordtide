@@ -59,6 +59,7 @@ No code to write? You can still help by reviewing a word list in a language you 
 | `npm test` | Unit tests (vitest) |
 | `npm run typecheck` | Strict TypeScript check |
 | `npm run build` | Builds `output/chrome-mv3`, `output/firefox-mv3` and both zips |
+| `npm run package` | Builds Chrome and Firefox store zips (and the Firefox sources zip) into `release/`, with SHA256SUMS. See [docs/releasing.md](docs/releasing.md) |
 | `npm run verify` | Builds, loads the extension in headless Chromium and checks a sample article. Saves screenshots to `screenshots/` |
 | `npm run verify:firefox` | The same kind of check in real Firefox, via geckodriver |
 | `npm run record-demo` | Builds, records the sample page in Chromium, and writes `assets/demo.gif`. Needs ffmpeg |
