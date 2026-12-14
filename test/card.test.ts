@@ -308,12 +308,69 @@ describe('word card', () => {
     const root = cardRoot(document);
     const dialog = cardDialog(document);
     expect(dialog.getAttribute('role')).toBe('dialog');
+    expect(dialog.getAttribute('aria-modal')).toBe('true');
     expect(dialog.getAttribute('aria-label')).toBe('Wordtide: casa = house');
+    expect(dialog.hasAttribute('aria-describedby')).toBe(false);
+    expect(root.querySelector('.target')!.tagName).toBe('H2');
     expect(root.activeElement).toBe(root.querySelector('button.known'));
+    expect(root.querySelector('button.known')!.getAttribute('type')).toBe('button');
+    expect(root.querySelector('button.learning')!.getAttribute('type')).toBe('button');
 
     expect(press(root.activeElement!, 'Escape')).toBe(false);
     expect(dialog.hidden).toBe(true);
     expect(document.activeElement).toBe(wordEl);
+  });
+
+  it('keeps Tab inside the open card and wraps from the last control to I know it', () => {
+    const card = createCard(async () => {});
+    const word = swapSingleWord('en-es', 'house');
+    word.focus();
+    card.show(word);
+
+    const root = cardRoot(document);
+    const known = root.querySelector<HTMLButtonElement>('button.known')!;
+    const learning = root.querySelector<HTMLButtonElement>('button.learning')!;
+    const link = root.querySelector<HTMLAnchorElement>('.report-swap')!;
+    expect(root.activeElement).toBe(known);
+    expect(press(known, 'Tab')).toBe(true);
+
+    link.focus();
+    expect(press(link, 'Tab')).toBe(false);
+    expect(root.activeElement).toBe(known);
+
+    expect(press(known, 'Tab', { shiftKey: true })).toBe(false);
+    expect(root.activeElement).toBe(link);
+    expect(press(learning, 'Tab', { shiftKey: true })).toBe(true);
+
+    expect(press(known, 'Escape')).toBe(false);
+    expect(cardDialog(document).hidden).toBe(true);
+    expect(document.activeElement).toBe(word);
+    expect(press(word, 'Tab')).toBe(true);
+  });
+
+  it('wraps Tab onto the pronounce button when a voice is available, and names the Japanese reading', () => {
+    mockSpeech([{ lang: 'ja-JP', name: 'Japanese' }]);
+    const card = createCard(async () => {});
+    card.show(swapSingleWord('en-ja', 'time'));
+
+    const root = cardRoot(document);
+    const dialog = cardDialog(document);
+    const speak = root.querySelector<HTMLButtonElement>('.speak')!;
+    const known = root.querySelector<HTMLButtonElement>('button.known')!;
+    const link = root.querySelector<HTMLAnchorElement>('.report-swap')!;
+    expect(speak.hidden).toBe(false);
+    expect(root.activeElement).toBe(known);
+    expect(dialog.getAttribute('aria-describedby')).toBe(root.querySelector('.reading')!.id);
+    expect(root.querySelector('.reading')!.textContent).toBe('じかん');
+
+    link.focus();
+    expect(press(link, 'Tab')).toBe(false);
+    expect(root.activeElement).toBe(speak);
+
+    expect(press(speak, 'Tab', { shiftKey: true })).toBe(false);
+    expect(root.activeElement).toBe(link);
+    known.focus();
+    expect(press(known, 'Tab')).toBe(true);
   });
 
   it('opens from Enter or Space on a focused word inside a link', () => {

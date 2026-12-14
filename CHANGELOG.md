@@ -13,6 +13,8 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Tab stays on the open word card and cycles its actions, so a keyboard or screen reader can pronounce or mark a word without falling into the page. The card is a modal dialog; Escape still returns focus to the word.
+
 - Leave prose labelled with a non-English language unchanged, including quotes inside English pages. (#137)
 
 - Possessives and contractions written with a curly apostrophe (`’`, U+2019) or modifier apostrophe (`ʼ`, U+02BC), such as `friend’s`, stay as one token so the base word is no longer swapped separately. (#106)

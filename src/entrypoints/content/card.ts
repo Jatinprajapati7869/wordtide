@@ -20,7 +20,7 @@ const CARD_CSS = `
   .lang { font: 700 10.5px/1 var(--font-ui); letter-spacing: .09em; text-transform: uppercase; }
   .brand { font: 600 11px/1 var(--font-ui); opacity: .9; }
   .entry { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; padding: 14px 16px 12px; }
-  .target { font: 700 34px/1.05 var(--font-word); letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .target { margin: 0; font: 700 34px/1.05 var(--font-word); letter-spacing: -.01em; overflow-wrap: anywhere; }
   .reading { grid-column: 1; color: var(--accent); font-size: var(--text-md); }
   .reading[hidden] { display: none; }
   .mean { display: flex; align-items: baseline; gap: 10px; margin: 0 16px; padding: 10px 0 14px; border-top: 1px dashed var(--line-strong); }
@@ -94,17 +94,20 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
   const lang = el('span', 'lang');
   header.append(lang, el('span', 'brand', t('extName')));
   const entry = el('div', 'entry');
-  const target = el('div', 'target');
+  const target = el('h2', 'target');
   const speakBtn = Object.assign(doc.createElement('button'), { className: 'speak', type: 'button' });
   speakBtn.hidden = true;
   speakBtn.append(speakerIcon(doc));
   const reading = el('div', 'reading');
+  reading.id = 'wordtide-reading';
   const mean = el('div', 'mean');
   const original = el('span', 'original');
   original.lang = 'en';
   mean.append(el('span', 'lang', languageName('en')), original);
   const acts = el('div', 'acts');
   const buttons = { known: el('button', 'known', t('cardKnown')), learning: el('button', 'learning', t('cardLearning')) };
+  buttons.known.setAttribute('type', 'button');
+  buttons.learning.setAttribute('type', 'button');
   buttons.known.prepend(icon(doc, 'M3 8.5l3 3 7-7'));
   buttons.learning.prepend(icon(doc, 'M13 8a5 5 0 11-1.6-3.7', 'M13 2.5v3h-3'));
   entry.append(target, speakBtn, reading);
@@ -118,9 +121,39 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
   card.append(header, entry, mean, acts, report);
   card.hidden = true;
   card.setAttribute('role', 'dialog');
+  card.setAttribute('aria-modal', 'true');
   card.setAttribute('aria-label', t('cardAria'));
   root.append(style, card);
   let current: HTMLElement | null = null;
+
+  /** Pronounce (when shown), I know it, Still learning, then Wrong swap. Hidden controls are skipped. */
+  function focusables(): HTMLElement[] {
+    return [speakBtn, buttons.known, buttons.learning, report].filter((node) => !node.hidden);
+  }
+
+  function trapTab(event: KeyboardEvent) {
+    const items = focusables();
+    if (items.length === 0) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    const first = items[0]!;
+    const last = items[items.length - 1]!;
+    const active = root.activeElement;
+    const inside = active !== null && items.includes(active as HTMLElement);
+    if (event.shiftKey) {
+      if (!inside || active === first) {
+        event.preventDefault();
+        event.stopPropagation();
+        last.focus();
+      }
+    } else if (!inside || active === last) {
+      event.preventDefault();
+      event.stopPropagation();
+      first.focus();
+    }
+  }
 
   const spoken = (word: HTMLElement): Spoken => ({ text: word.dataset.target ?? '', lang: word.lang, reading: word.dataset.reading });
 
@@ -145,10 +178,14 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
   });
 
   doc.addEventListener('keydown', (event) => {
-    if (card.hidden || event.key !== 'Escape') return;
-    event.preventDefault();
-    event.stopPropagation();
-    hide(true);
+    if (card.hidden) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      hide(true);
+      return;
+    }
+    if (event.key === 'Tab') trapTab(event);
   }, true);
 
   /** Under the word, or above it when the bottom edge is too close; kept inside the viewport sideways. The arrow points at the word. */
@@ -196,6 +233,8 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
     syncSpeakButton();
     const name = [word.dataset.target, word.dataset.original].filter(Boolean).join(' = ');
     card.setAttribute('aria-label', name ? t('cardAriaNamed', name) : t('cardAria'));
+    if (reading.hidden) card.removeAttribute('aria-describedby');
+    else card.setAttribute('aria-describedby', reading.id);
     buttons.learning.setAttribute('aria-pressed', String(word.dataset.state === 'learning'));
     card.hidden = false;
     place(word.getBoundingClientRect());
