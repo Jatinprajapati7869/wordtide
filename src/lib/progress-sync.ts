@@ -34,6 +34,8 @@ interface StoredMeta {
 }
 
 const EMPTY_META: StoredMeta = { resetAt: 0, words: {} };
+/** Stamps further ahead than this are treated as a bad clock, not as a later save. */
+const STAMP_AHEAD_LIMIT = 24 * 60 * 60 * 1000;
 
 function syncLimits(): { perItem: number; total: number } {
   return readSyncLimits(browser.storage.sync);
@@ -66,11 +68,24 @@ function metaFromRecords(records: MarkRecord[], resetAt: number): StoredMeta {
   return { resetAt, words };
 }
 
-/** A stamp later than `now` and later than every local or remote mark for this language. */
+/** True when `at` is a real stamp that is not more than a day ahead of `now`. */
+function usableStamp(at: number, now: number): boolean {
+  return Number.isFinite(at) && at <= now + STAMP_AHEAD_LIMIT;
+}
+
+/**
+ * A stamp later than `now` and later than every local or remote mark for this language, ignoring
+ * stamps more than a day ahead of `now` so a bad clock cannot push later saves into the far future.
+ */
 function stampAfterExisting(now: number, meta: StoredMeta, remote: { records: MarkRecord[]; resetAt: number } | null): number {
-  let latest = Math.max(now, meta.resetAt, remote?.resetAt ?? 0);
-  for (const rec of Object.values(meta.words)) latest = Math.max(latest, rec.at);
-  for (const rec of remote?.records ?? []) latest = Math.max(latest, rec.at);
+  let latest = now;
+  const consider = (at: number) => {
+    if (usableStamp(at, now)) latest = Math.max(latest, at);
+  };
+  consider(meta.resetAt);
+  consider(remote?.resetAt ?? 0);
+  for (const rec of Object.values(meta.words)) consider(rec.at);
+  for (const rec of remote?.records ?? []) consider(rec.at);
   return nextTimestamp(now, latest);
 }
 
@@ -193,7 +208,11 @@ async function writeAllProgress(now = Date.now()): Promise<boolean> {
     const progress = await localProgress(pack);
     const meta = await getMeta(pack);
     const review = await localReview(pack);
-    const resetAt = Math.max(meta.resetAt, remote.resetAt);
+    // Same clamp as stampAfterExisting: a far-future reset from a bad clock must not drop a newer save.
+    const resetAt = Math.max(
+      usableStamp(meta.resetAt, now) ? meta.resetAt : 0,
+      usableStamp(remote.resetAt, now) ? remote.resetAt : 0,
+    );
     const merged = mergeMarks(recordsFromLocal(progress, meta, review, now), remote.records, resetAt);
     const visible = visibleProgress(merged);
     const nextMeta = metaFromRecords(merged, resetAt);

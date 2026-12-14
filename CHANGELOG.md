@@ -13,7 +13,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
-- Importing a backup while word-mark sync is on no longer loses the imported marks to a later copy on another browser.
+- Importing a backup while word-mark sync is on no longer loses the imported marks to a later copy on another browser. (#159)
 
 - Leave prose labelled with a non-English language unchanged, including quotes inside English pages. (#137)
 
