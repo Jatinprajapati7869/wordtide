@@ -82,7 +82,7 @@ Prefer a prebuilt zip? Download it from [Releases](https://github.com/Jatinpraja
 Other commands:
 
 ```sh
-npm test             # unit tests (vitest)
+npm test             # unit tests (vitest)o
 npm run typecheck
 npm run verify       # build, load it in headless Chromium, check a sample article, save screenshots/
 npm run verify:firefox  # the same check in Firefox
