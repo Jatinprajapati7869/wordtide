@@ -66,6 +66,14 @@ function metaFromRecords(records: MarkRecord[], resetAt: number): StoredMeta {
   return { resetAt, words };
 }
 
+/** A stamp later than `now` and later than every local or remote mark for this language. */
+function stampAfterExisting(now: number, meta: StoredMeta, remote: { records: MarkRecord[]; resetAt: number } | null): number {
+  let latest = Math.max(now, meta.resetAt, remote?.resetAt ?? 0);
+  for (const rec of Object.values(meta.words)) latest = Math.max(latest, rec.at);
+  for (const rec of remote?.records ?? []) latest = Math.max(latest, rec.at);
+  return nextTimestamp(now, latest);
+}
+
 async function getMeta(pack: PackId): Promise<StoredMeta> {
   const key = progressMetaKey(pack);
   const stored = await browser.storage.local.get(key);
@@ -146,16 +154,21 @@ async function applyChangeToMeta(pack: PackId, change: Extract<MarkChange, { kin
   await browser.storage.local.set({ [progressMetaKey(pack)]: meta });
 }
 
-/** `again` names words whose review schedule changed without their mark changing, so they get a new stamp too. */
-async function stampLocalMarks(now: number, again: Partial<Record<PackId, string[]>> = {}): Promise<void> {
+/**
+ * `again` names words whose review schedule changed without their mark changing, so they get a new stamp too.
+ * When `beatExisting` is set, that stamp is later than any copy already in sync, so a backup import keeps the file.
+ */
+async function stampLocalMarks(now: number, again: Partial<Record<PackId, string[]>> = {}, beatExisting = false): Promise<void> {
+  const area = beatExisting ? await getSyncArea() : null;
   const writes: Record<string, StoredMeta> = {};
   for (const pack of PACK_IDS) {
     const progress = await localProgress(pack);
     const meta = await getMeta(pack);
+    const at = beatExisting ? stampAfterExisting(now, meta, readRemotePack(area ?? {}, pack)) : now;
     const words: StoredMeta['words'] = { ...meta.words };
     for (const [word, state] of Object.entries(progress)) {
       const prev = words[word];
-      if (!prev || prev.state !== state || again[pack]?.includes(word)) words[word] = { state, at: now };
+      if (!prev || prev.state !== state || again[pack]?.includes(word)) words[word] = { state, at };
     }
     writes[progressMetaKey(pack)] = { resetAt: meta.resetAt, words };
   }
@@ -262,10 +275,7 @@ export async function rememberPackMarks(pack: PackId, change: MarkChange, now = 
   if (change.kind === 'reset') {
     const meta = await getMeta(pack);
     const remote = readRemotePack(await getSyncArea(), pack);
-    let latest = Math.max(now, meta.resetAt, remote?.resetAt ?? 0);
-    for (const rec of Object.values(meta.words)) latest = Math.max(latest, rec.at);
-    for (const rec of remote?.records ?? []) latest = Math.max(latest, rec.at);
-    await browser.storage.local.set({ [progressMetaKey(pack)]: { resetAt: nextTimestamp(now, latest), words: {} } });
+    await browser.storage.local.set({ [progressMetaKey(pack)]: { resetAt: stampAfterExisting(now, meta, remote), words: {} } });
     return writeAllProgress(now);
   }
   await applyChangeToMeta(pack, change, now);
@@ -273,28 +283,32 @@ export async function rememberPackMarks(pack: PackId, change: MarkChange, now = 
 }
 
 /**
- * After a backup import, stamp every language and forget remote marks that the file did not hold.
+ * After a backup import, stamp every language later than any copy already in sync, and forget
+ * remote marks the file did not hold. A later stamp on another browser must not replace the file.
  * Caller must already be in the write queue.
  */
 export async function replaceAllPackMarks(progress: Partial<Record<PackId, Progress>>, now = Date.now()): Promise<boolean> {
   if (!(await marksSyncOn())) return false;
+  const area = await getSyncArea();
   const writes: Record<string, StoredMeta> = {};
   for (const pack of PACK_IDS) {
+    const at = stampAfterExisting(now, await getMeta(pack), readRemotePack(area, pack));
     const words: StoredMeta['words'] = {};
-    for (const [word, state] of Object.entries(progress[pack] ?? {})) words[word] = { state, at: now };
-    writes[progressMetaKey(pack)] = { resetAt: now, words };
+    for (const [word, state] of Object.entries(progress[pack] ?? {})) words[word] = { state, at };
+    writes[progressMetaKey(pack)] = { resetAt: at, words };
   }
   await browser.storage.local.set(writes);
   return writeAllProgress(now);
 }
 
 /**
- * After a merge import, stamp added or changed marks so they copy, without dropping marks this
- * browser already had. Local progress is already saved. Caller must already be in the write queue.
+ * After a merge import, stamp added or changed marks later than any copy already in sync, so the
+ * file wins on a word both marked, without dropping marks this browser already had. Local progress
+ * is already saved. Caller must already be in the write queue.
  */
 export async function mergeAllPackMarks(now = Date.now(), again: Partial<Record<PackId, string[]>> = {}): Promise<boolean> {
   if (!(await marksSyncOn())) return false;
-  await stampLocalMarks(now, again);
+  await stampLocalMarks(now, again, true);
   return writeAllProgress(now);
 }
 

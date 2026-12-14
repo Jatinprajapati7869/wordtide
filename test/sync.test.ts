@@ -683,6 +683,56 @@ describe('sync of word marks', () => {
     expect(saved().settings).toMatchObject({ pack: 'en-es', density: 'medium' });
   });
 
+  it('keeps a replace import when another browser has later stamps', async () => {
+    await setSyncEnabled(true, 1_000);
+    await setSyncMarksEnabled(true, 1_000);
+    await settle();
+    arriveProgress(chunkRecords('en-es', [mark('dog', 'learning', 9_000_000_000_000)], 8_000_000_000_000)!);
+    await settle();
+    expect(await getProgress('en-es')).toEqual({ dog: 'learning' });
+
+    const backup = parseBackup(JSON.stringify({
+      app: 'wordtide',
+      version: 1,
+      settings: { enabled: true, disabledSites: [], density: 'medium', pack: 'en-es', levels: {} },
+      progress: { 'en-es': { house: 'known' } },
+    }));
+    await importBackup(backup);
+    await settle();
+
+    expect(await getProgress('en-es')).toEqual({ house: 'known' });
+    expect(await getProgress('en-ja')).toEqual({});
+    const after = readRemotePack(Object.fromEntries(memory.sync), 'en-es')!;
+    expect(visibleProgress(after.records)).toEqual({ house: 'known' });
+    expect(after.resetAt).toBeGreaterThan(8_000_000_000_000);
+    expect(after.records.every((rec) => rec.at >= after.resetAt)).toBe(true);
+  });
+
+  it('keeps the file\'s mark on merge when another browser stamped the same word later', async () => {
+    await markWord('house', 'known');
+    await setSyncEnabled(true, 10);
+    await setSyncMarksEnabled(true, 10);
+    await settle();
+    const later = Date.now() + 60_000;
+    arriveProgress(chunkRecords('en-es', [mark('house', 'known', later), mark('dog', 'learning', later)], 0)!);
+    await settle();
+    expect(await getProgress('en-es')).toEqual({ house: 'known', dog: 'learning' });
+
+    await importBackup(parseBackup(JSON.stringify({
+      app: 'wordtide',
+      version: 1,
+      settings: { pack: 'en-es' },
+      progress: { 'en-es': { house: 'learning' } },
+    })), 'merge');
+    await settle();
+
+    expect(await getProgress('en-es')).toEqual({ house: 'learning', dog: 'learning' });
+    expect(visibleProgress(readRemotePack(Object.fromEntries(memory.sync), 'en-es')!.records)).toEqual({
+      house: 'learning',
+      dog: 'learning',
+    });
+  });
+
   it('copies marks from a backup, and a reset drops older remote marks', async () => {
     await setSyncEnabled(true, 1_000);
     await setSyncMarksEnabled(true, 1_000);
