@@ -9,6 +9,7 @@
     "dev": "wxt",
     "dev:firefox": "wxt -b firefox",
     "build": "wxt zip && wxt zip -b firefox",
+    "size-budget": "node scripts/size-budget.mjs",
     "zip:edge": "wxt zip -b edge",
     "typecheck": "wxt prepare && tsc --noEmit",
     "test": "vitest run",
