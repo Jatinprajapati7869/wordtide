@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { LEVELS, loadEntries, PACKS } from '../src/lib/pack';
+import enDe from '../src/packs/en-de.json';
+import enEs from '../src/packs/en-es.json';
+import enFr from '../src/packs/en-fr.json';
+import enIt from '../src/packs/en-it.json';
+import enJa from '../src/packs/en-ja.json';
+import enPt from '../src/packs/en-pt.json';
+import { LEVELS, loadEntries, PACKS, type PackId } from '../src/lib/pack';
 import { createPlanner } from '../src/lib/swap';
 import variantFile from '../scripts/en-es-variants.json';
 
@@ -66,9 +72,34 @@ describe('loadEntries', () => {
     expect(loadEntries([withReading]).get('house')?.reading).toBeUndefined();
     expect(loadEntries([withReading], { readings: true }).get('house')?.reading).toBe('いえ');
   });
+
+  it('rejects a regional variety the pack does not offer', () => {
+    const spanish = ['es', 'latam'] as const;
+    expect(loadEntries([row({ variants: { br: 'casa' } })], { variants: spanish }).has('house')).toBe(false);
+    expect(
+      loadEntries([row({ variants: { es: 'casa', latam: 'casa' } })], { variants: spanish }).get('house')?.variants,
+    ).toEqual({ es: 'casa', latam: 'casa' });
+  });
 });
 
+const RAW: Record<PackId, unknown> = {
+  'en-de': enDe,
+  'en-es': enEs,
+  'en-fr': enFr,
+  'en-it': enIt,
+  'en-ja': enJa,
+  'en-pt': enPt,
+};
+
 describe('bundled word lists', () => {
+  it('keeps one entry per JSON row, so a skipped row cannot vanish unnoticed', () => {
+    for (const id of Object.keys(PACKS) as PackId[]) {
+      const raw = RAW[id];
+      expect(Array.isArray(raw), id).toBe(true);
+      expect(PACKS[id].entries.size, id).toBe((raw as unknown[]).length);
+    }
+  });
+
   it('gives every entry a noun or adjective tag', () => {
     for (const language of Object.values(PACKS)) {
       for (const entry of language.entries.values()) {
