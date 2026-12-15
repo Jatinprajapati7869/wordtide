@@ -52,7 +52,11 @@ function isSkipped(start: Element | null): boolean {
     if ('isContentEditable' in node && node.isContentEditable) return true;
     const editable = node.getAttribute('contenteditable');
     if (editable !== null && editable !== 'false') return true;
-    if (node.getAttribute('translate') === 'no' || node.getAttribute('aria-hidden') === 'true') return true;
+    if (
+      node.getAttribute('translate') === 'no' ||
+      node.getAttribute('aria-hidden') === 'true' ||
+      node.hasAttribute('hidden')
+    ) return true;
     // The nearest declaration wins, even if it explicitly leaves the language unknown.
     // Keep walking for the existing skip rules when the language allows a swap.
     if (!languageFound) {
@@ -102,7 +106,11 @@ function isBlockedElement(el: Element): boolean {
   if ('isContentEditable' in el && el.isContentEditable) return true;
   const editable = el.getAttribute('contenteditable');
   if (editable !== null && editable !== 'false') return true;
-  return el.getAttribute('translate') === 'no' || el.getAttribute('aria-hidden') === 'true';
+  return (
+    el.getAttribute('translate') === 'no' ||
+    el.getAttribute('aria-hidden') === 'true' ||
+    el.hasAttribute('hidden')
+  );
 }
 
 function acceptEmbedHost(node: Node): number {

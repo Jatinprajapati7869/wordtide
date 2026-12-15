@@ -35,10 +35,42 @@ describe('swapping a page', () => {
       <code>house</code><pre>house</pre><textarea>house</textarea>
       <div contenteditable="true">house</div><div contenteditable><span>house</span></div>
       <script>var house = 1</script><style>.house{}</style><button>house</button>
-      <span aria-hidden="true">house</span><span translate="no">house</span>`;
+      <span aria-hidden="true">house</span><span translate="no">house</span>
+      <div hidden>house</div>`;
     const before = document.body.innerHTML;
     swapPage();
     expect(document.body.innerHTML).toBe(before);
+  });
+
+  it('skips hidden elements and nested subtrees without spending the page cap', () => {
+    document.body.innerHTML = `
+      <div hidden>The house</div>
+      <div hidden="until-found"><section><p><span>The father</span></p></section></div>
+      <p id="visible">The dog</p>`;
+    const hiddenLeaf = document.querySelector('span')!.firstChild as Text;
+    // Direct text-node check exercises isSkipped() independently of the tree walker's isBlockedElement().
+    expect(readableTextNodes(hiddenLeaf)).toEqual([]);
+    const plan = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
+    const budget = { swapped: 0, cap: 1 };
+    const count = swapReadable(document.body, plan, budget);
+    expect(count).toBe(1);
+    expect(budget.swapped).toBe(1);
+    expect(document.querySelector('[hidden]')!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(document.querySelector('[hidden="until-found"]')!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(document.getElementById('visible')!.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('perro');
+  });
+
+  it('skips hidden content inside an open shadow root and under a hidden shadow host', () => {
+    document.body.innerHTML = '<div id="hidden-host" hidden></div><div id="open-host"></div>';
+    const hiddenHostShadow = document.getElementById('hidden-host')!.attachShadow({ mode: 'open' });
+    hiddenHostShadow.innerHTML = '<p>The house</p>';
+    const openHostShadow = document.getElementById('open-host')!.attachShadow({ mode: 'open' });
+    openHostShadow.innerHTML = '<div hidden><p>The father</p></div><p id="shown">The dog</p>';
+    swapPage();
+    expect(hiddenHostShadow.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(hiddenHostShadow.textContent).toBe('The house');
+    expect(openHostShadow.querySelector('[hidden]')!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(openHostShadow.getElementById('shown')!.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('perro');
   });
 
   it('does not swap English text inside a word that is already swapped', () => {

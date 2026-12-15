@@ -24,6 +24,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Leave text inside elements with the `hidden` attribute untouched, so hidden panels and templates are not swapped and do not use up the page word cap. (#183)
 - Tab stays on the open word card and cycles its actions, so a keyboard or screen reader can pronounce or mark a word without falling into the page. The card is a modal dialog; Escape still returns focus to the word.
 - Importing a backup while word-mark sync is on no longer loses the imported marks to a later copy on another browser. (#159)
 - Pronunciation waits for the browser’s voices to finish loading, prefers a local voice that matches the word’s language, and cancels speech already in progress before starting the next word. When the engine is present but has no voices (Firefox on some Linux setups) the speaker button stays hidden.
