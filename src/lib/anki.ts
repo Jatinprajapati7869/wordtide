@@ -1,5 +1,6 @@
 import { hasReadings, type LanguagePack, type Variant } from './pack';
 import { regionalForm, type Progress } from './swap';
+import { localDayKey } from './activity';
 
 function field(text: string): string {
   return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
@@ -34,4 +35,8 @@ export function ankiTextFor(pack: LanguagePack, progress: Progress, variant?: Va
     rows.push(cells.join('\t'));
   }
   return rows.length ? header(includeReading) + rows.join('\n') + '\n' : null;
+}
+
+export function ankiFileName(pack: string, now = new Date()): string {
+  return `wordtide-anki-${pack}-${localDayKey(now)}.txt`;
 }

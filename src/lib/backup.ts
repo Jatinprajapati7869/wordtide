@@ -5,6 +5,7 @@ import { pruneReview, readSchedule, type ReviewMap, type Schedule } from './revi
 import type { Stored } from './store';
 import type { Density, Progress, WordState } from './swap';
 import { normalizeHost } from './sites';
+import { localDayKey } from './activity';
 
 /** The file you get from "Export my data" in the options page. */
 export interface Backup {
@@ -19,6 +20,25 @@ export interface Backup {
 }
 
 export class BackupError extends Error {}
+
+/** Local calendar day used in downloaded filenames, never the UTC date of exportedAt. */
+export function exportFileName(kind: 'backup', backup?: Pick<Backup, 'exportedAt'> | Date | string): string;
+export function exportFileName(kind: 'anki', pack: string, now?: Date): string;
+export function exportFileName(
+  kind: 'backup' | 'anki',
+  value: Pick<Backup, 'exportedAt'> | Date | string = new Date(),
+  now = new Date(),
+): string {
+  if (kind === 'backup') {
+    const date = value instanceof Date ? value : typeof value === 'string' ? new Date(value) : new Date(value.exportedAt);
+    return `wordtide-backup-${localDayKey(date)}.json`;
+  }
+  return `wordtide-anki-${String(value)}-${localDayKey(now)}.txt`;
+}
+
+export function backupFileName(backup: Pick<Backup, 'exportedAt'> | Date | string = new Date()): string {
+  return exportFileName('backup', backup);
+}
 
 const MAX_SITES = 2000;
 const DENSITIES: readonly Density[] = ['low', 'medium', 'high'];
