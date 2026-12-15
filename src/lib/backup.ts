@@ -1,3 +1,4 @@
+import { localDayKey } from './activity';
 import { t } from './i18n';
 import { LEVELS, PACKS, type Level, type PackId } from './pack';
 import { readVariants } from './pack-ids';
@@ -36,6 +37,12 @@ export function createBackup(
 ): Backup {
   const scheduled = Object.fromEntries(Object.entries(review).filter(([, map]) => Object.keys(map).length > 0));
   return { app: 'wordtide', version: 1, exportedAt: now.toISOString(), settings, progress, ...(Object.keys(scheduled).length ? { review: scheduled } : {}) };
+}
+
+/** File name for a downloaded backup or Anki export, dated with the local calendar day. */
+export function exportFileName(kind: 'backup' | 'anki', now = new Date(), pack?: PackId): string {
+  const day = localDayKey(now);
+  return kind === 'backup' ? `wordtide-backup-${day}.json` : `wordtide-anki-${pack}-${day}.txt`;
 }
 
 /**

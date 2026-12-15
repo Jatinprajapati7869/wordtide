@@ -1,6 +1,6 @@
 import { browser } from 'wxt/browser';
 import { ankiTextFor } from '@/lib/anki';
-import { BackupError, parseBackup } from '@/lib/backup';
+import { BackupError, exportFileName, parseBackup } from '@/lib/backup';
 import { applyDocumentI18n, packLabel, t } from '@/lib/i18n';
 import { hasReadings, PACKS, type Level, type PackId } from '@/lib/pack';
 import { PACK_IDS } from '@/lib/pack-ids';
@@ -188,7 +188,7 @@ function downloadFile(contents: string, type: string, name: string) {
 
 $('export').onclick = async () => {
   const backup = await exportBackup();
-  downloadFile(JSON.stringify(backup, null, 2), 'application/json', `wordtide-backup-${backup.exportedAt.slice(0, 10)}.json`);
+  downloadFile(JSON.stringify(backup, null, 2), 'application/json', exportFileName('backup', new Date(backup.exportedAt)));
   setStatus('data-status', t('backupSaved'));
 };
 
@@ -197,8 +197,7 @@ $('export-anki').onclick = async () => {
   const progress = await getProgress(settings.pack);
   const contents = ankiTextFor(PACKS[settings.pack], progress, settings.variant);
   if (!contents) return setStatus('data-status', t('ankiExportEmpty'));
-  const date = new Date().toISOString().slice(0, 10);
-  downloadFile(contents, 'text/plain;charset=utf-8', `wordtide-anki-${settings.pack}-${date}.txt`);
+  downloadFile(contents, 'text/plain;charset=utf-8', exportFileName('anki', new Date(), settings.pack));
   setStatus('data-status', t('ankiExportSaved'));
 };
 
