@@ -155,6 +155,10 @@
     "message": "Still learning",
     "description": "Word card button: mark still learning."
   },
+  "cardWrongSwap": {
+    "message": "Wrong swap?",
+    "description": "Link on the word card to report an incorrect translation."
+  },
   "cardPronounce": {
     "message": "Pronounce $WORD$",
     "description": "Word card speaker button name.",
@@ -196,6 +200,14 @@
   "optionsLevelHint": {
     "message": "Level 1 is the most common words. It goes up by itself as you mark words as known.",
     "description": "Hint under the level picker on the settings page."
+  },
+  "optionsDensityDetail": {
+    "message": "At most $MAX$ on a page, about one every $GAP$ words.",
+    "description": "Live detail for the selected words-per-page choice. $MAX$ is the page cap and $GAP$ is the spacing.",
+    "placeholders": {
+      "max": { "content": "$1", "example": "30" },
+      "gap": { "content": "$2", "example": "20" }
+    }
   },
   "optionsSites": {
     "message": "Sites where wordtide is off",
@@ -388,6 +400,14 @@
   "syncMarksOff": {
     "message": "Off. Word marks stay on this browser.",
     "description": "Status after turning mark sync off."
+  },
+  "ankiExportSaved": {
+    "message": "Anki export saved.",
+    "description": "Status after downloading the Anki export."
+  },
+  "ankiExportEmpty": {
+    "message": "No words marked Still learning to export in this language.",
+    "description": "Status when there are no Anki cards to export for the current language."
   },
   "backupSaved": {
     "message": "Backup saved to your downloads.",
@@ -647,6 +667,14 @@
     "message": "Take back",
     "description": "Settings page: button on a marked word's row that removes the mark."
   },
+  "optionsExportAnki": {
+    "message": "Export words for Anki",
+    "description": "Label and button for downloading the current language's learning words in Anki text format."
+  },
+  "optionsExportAnkiHint": {
+    "message": "Download the words marked Still learning in your current language.",
+    "description": "Hint under the Anki export label."
+  },
   "optionsExportHint": {
     "message": "Download a backup file.",
     "description": "Settings page: hint next to Export my data."
@@ -737,5 +765,46 @@
   "welcomeMarksHint": {
     "message": "Unless you turn on sync in settings. That copies them through your browser account. Word marks have their own switch.",
     "description": "Welcome page: privacy point text."
+  },
+  "badgeDue": {
+    "message": "$COUNT$ words due for review",
+    "description": "Toolbar icon tooltip when two or more words are due for review. $COUNT$ is the number.",
+    "placeholders": {
+      "count": { "content": "$1", "example": "3" }
+    }
+  },
+  "badgeDueOne": {
+    "message": "1 word due for review",
+    "description": "Toolbar icon tooltip when one word is due for review."
+  },
+  "popupStreak": {
+    "message": "day streak",
+    "description": "Popup: label after the current consecutive-day count."
+  },
+  "popupBestStreak": {
+    "message": "best",
+    "description": "Popup: label before the longest streak."
+  },
+  "reviewSeeEnglish": {
+    "message": "See English",
+    "description": "Review page: show the English word first, then recall the word in the language being learned."
+  },
+  "reviewSeeTarget": {
+    "message": "See $LANG$",
+    "description": "Review page: show the word in the language being learned first, then recall the English. $LANG$ is that language's name.",
+    "placeholders": {
+      "lang": { "content": "$1", "example": "Japanese" }
+    }
+  },
+  "reviewDirectionAria": {
+    "message": "Which word to show first",
+    "description": "Review page: accessible name of the control that picks review direction."
+  },
+  "reviewSlotHintProduce": {
+    "message": "Say the $LANG$ word to yourself, then check.",
+    "description": "Review page: shown where the answer will appear, before it is revealed, when English is shown first. $LANG$ is the language being learned.",
+    "placeholders": {
+      "lang": { "content": "$1", "example": "Japanese" }
+    }
   }
 }

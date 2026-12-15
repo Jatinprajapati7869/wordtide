@@ -10,14 +10,25 @@ permissions:
 
 # v2: a queued run on the old group never created jobs and could not be
 # cancelled, which kept later pushes to that ref from starting.
+# Cancel only pull_request runs so a push to main is not dropped mid-job.
 concurrency:
   group: ci-v2-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   ci:
-    name: ci
-    runs-on: ubuntu-latest
+    name: ${{ matrix.check }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            check: ci
+          - os: windows-latest
+            check: ci (Windows)
+          - os: macos-latest
+            check: ci (macOS)
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
@@ -26,36 +37,95 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - run: npx --yes web-ext@8 lint --source-dir output/firefox-mv3
+      - if: runner.os == 'Linux'
+        run: npx --yes web-ext@8 lint --source-dir output/firefox-mv3
+
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.detect.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check whether only documentation changed
+        id: detect
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -eu
+          # Fail open: run the browser check unless every changed path is docs.
+          echo "run=true" >> "$GITHUB_OUTPUT"
+          compare=""
+          if [ "$EVENT_NAME" = "pull_request" ] && [ -n "${BASE_SHA:-}" ]; then
+            compare="$BASE_SHA"
+          elif [ -n "${BEFORE_SHA:-}" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]; then
+            compare="$BEFORE_SHA"
+          else
+            exit 0
+          fi
+          git fetch --no-tags --depth=1 origin "$compare" || exit 0
+          # --no-renames: a move from src/foo.ts to docs/foo.md must still list
+          # the old path, or the browser checks would skip.
+          files="$(git diff --no-renames --name-only "$compare" HEAD)" || exit 0
+          run=false
+          while IFS= read -r file; do
+            [ -z "$file" ] && continue
+            if [[ "$file" == *.md || "$file" == docs/* ]]; then
+              continue
+            fi
+            run=true
+            break
+          done <<< "$files"
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "run=$run"
+          printf '%s\n' "$files"
 
   verify:
     name: verify
+    needs: changes
+    if: always() && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - name: Skip the Chromium check
+        if: needs.changes.outputs.run == 'false'
+        run: echo 'Only documentation changed (markdown or docs/**); skipping the Chromium check.'
+      - if: needs.changes.outputs.run != 'false'
+        uses: actions/checkout@v7
+      - if: needs.changes.outputs.run != 'false'
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - if: needs.changes.outputs.run != 'false'
+        run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
       - name: Find the Playwright version
+        if: needs.changes.outputs.run != 'false'
         id: playwright
         run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
       - name: Cache Playwright Chromium
+        if: needs.changes.outputs.run != 'false'
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
       - name: Install Chromium
+        if: needs.changes.outputs.run != 'false'
         run: npx playwright install --with-deps chromium
       - name: Run the browser check
+        if: needs.changes.outputs.run != 'false'
         run: npm run verify
       - name: Upload screenshots
-        if: success() || failure()
+        if: (success() || failure()) && needs.changes.outputs.run != 'false'
         uses: actions/upload-artifact@v7
         with:
           name: screenshots
@@ -64,18 +134,30 @@ jobs:
 
   verify-firefox:
     name: verify-firefox
+    needs: changes
+    if: always() && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - name: Skip the Firefox check
+        if: needs.changes.outputs.run == 'false'
+        run: echo 'Only documentation changed (markdown or docs/**); skipping the Firefox check.'
+      - if: needs.changes.outputs.run != 'false'
+        uses: actions/checkout@v7
+      - if: needs.changes.outputs.run != 'false'
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - if: needs.changes.outputs.run != 'false'
+        run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
       - name: Install Firefox system libraries
+        if: needs.changes.outputs.run != 'false'
         run: npx playwright install-deps firefox
       - name: Install Firefox and geckodriver
+        if: needs.changes.outputs.run != 'false'
         run: |
           curl -fsL "https://download.mozilla.org/?product=firefox-latest-ssl&os=linux64&lang=en-US" -o /tmp/firefox.tar.xz
           mkdir -p "$HOME/opt"
@@ -84,11 +166,12 @@ jobs:
           echo "FIREFOX_PATH=$HOME/opt/firefox/firefox" >> "$GITHUB_ENV"
           echo "GECKODRIVER=$HOME/opt/geckodriver" >> "$GITHUB_ENV"
       - name: Run the Firefox browser check
+        if: needs.changes.outputs.run != 'false'
         run: npm run verify:firefox
         env:
           MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: '1'
       - name: Upload screenshots
-        if: success() || failure()
+        if: (success() || failure()) && needs.changes.outputs.run != 'false'
         uses: actions/upload-artifact@v7
         with:
           name: screenshots-firefox

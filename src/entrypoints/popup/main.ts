@@ -1,5 +1,5 @@
 import { browser } from 'wxt/browser';
-import { getActivity, seenByDay, summarizeActivity } from '@/lib/activity';
+import { getActivity, seenByDay, summarizeActivity, summarizeStreak } from '@/lib/activity';
 import { applyDocumentI18n, languageName, t, uiLanguage } from '@/lib/i18n';
 import { hasReadings, PACKS, type Level, type PackId } from '@/lib/pack';
 import { PACK_IDS } from '@/lib/pack-ids';
@@ -64,6 +64,7 @@ async function show() {
   const [marks, activity, review] = await Promise.all([getProgress(settings.pack), getActivity(settings.pack), getReview(settings.pack)]);
   const progress = Object.values(marks);
   const summary = summarizeActivity(activity);
+  const streak = summarizeStreak(activity);
   pack.value = settings.pack;
   $('pack-code').textContent = targetLang(settings.pack).toUpperCase();
   showVariantPicker(variantRow, variant, settings.pack, settings.variant);
@@ -81,6 +82,8 @@ async function show() {
   $('today-seen').textContent = String(summary.todaySeen);
   $('week-seen').textContent = String(summary.weekSeen);
   $('week-known').textContent = String(summary.weekKnown);
+  $('streak').textContent = String(streak.current);
+  $('best-streak').textContent = String(streak.best);
   showWeek(seenByDay(activity));
 }
 

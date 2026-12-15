@@ -53,6 +53,7 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 .bars em { font: 600 9.5px/1 var(--font-ui); color: var(--muted); }
 .wk { font-size: 12px; line-height: 1.45; color: var(--muted); }
 .wk b { font-size: 13px; color: var(--text); }
+.wk #streak { color: var(--accent); }
 
 .group { margin: 12px 12px 0; padding: 4px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 41px; padding: 4px 0; font-weight: 600; }

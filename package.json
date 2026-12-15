@@ -9,9 +9,12 @@
     "dev": "wxt",
     "dev:firefox": "wxt -b firefox",
     "build": "wxt zip && wxt zip -b firefox",
+    "package": "node scripts/package.mjs",
+    "size-budget": "node scripts/size-budget.mjs",
     "zip:edge": "wxt zip -b edge",
     "typecheck": "wxt prepare && tsc --noEmit",
     "test": "vitest run",
+    "lint:words": "node scripts/lint-wordlists.mjs",
     "postinstall": "wxt prepare",
     "verify": "npm run build && node scripts/screenshot.mjs",
     "verify:firefox": "npm run build && node scripts/screenshot.mjs --firefox",
@@ -27,6 +30,7 @@
     "build:pack:it": "python3 scripts/build_pack_it.py"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
     "jsdom": "^31.0.1",
     "playwright": "^1.65.2",
     "typescript": "^7.0.2",

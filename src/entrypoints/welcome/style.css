@@ -1,16 +1,24 @@
 @import '../../lib/page.css';
-/* Welcome: a hero with the live demo in a sample browser window, three numbered setup steps, then the privacy summary. */
+/* Welcome: a hero with setup and a live demo in a sample browser window, then what happens next and the privacy summary. */
 body { font-size: 15px; }
 body > main { max-width: 1120px; padding: 28px 40px 56px; }
 .caps { margin: 0; font: 700 11px/1 var(--font-ui); letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
 
-.hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; margin-top: 28px; }
-h1 { font: 700 56px/1.02 var(--font-word); letter-spacing: -0.02em; margin: 18px 0 16px; }
+.hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; margin-top: 28px; }
+h1 { font: 700 48px/1.05 var(--font-word); letter-spacing: -0.02em; margin: 18px 0 16px; }
 h1 em { font-style: normal; padding: 0 4px; border-radius: 4px 4px 0 0; background: var(--soft); box-shadow: inset 0 -4px 0 var(--accent); }
-.lead { font-size: 18px; line-height: 1.5; max-width: 30ch; margin: 0 0 26px; }
+.lead { font-size: 18px; line-height: 1.5; max-width: 30ch; margin: 0 0 22px; }
 .actions { display: flex; align-items: center; gap: 18px; }
 .actions .primary { padding: 16px 24px; border: 0; border-radius: 12px; font: 800 16px/1 var(--font-ui); box-shadow: 0 4px 0 var(--accent-deep); }
 .actions a { font-weight: 700; }
+
+.setup { display: grid; gap: 16px; margin: 0 0 24px; padding: 18px 20px; background: var(--panel); border: 1px solid var(--accent); border-radius: 16px; box-shadow: inset 0 0 0 1px var(--accent); }
+.setup fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.field, .setup fieldset { display: grid; gap: 8px; }
+.field label, .setup legend { padding: 0; font: 700 13px/1.3 var(--font-ui); color: var(--text); }
+.setup .hint { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.setup .ctl { margin: 0; }
+.setup select { width: 100%; }
 
 /* The demo is a page you are reading, so it keeps the white page and dark text of a typical site in both themes. */
 .win { position: relative; overflow: hidden; background: #fff; color: #1d1d1d; border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: 0 20px 50px rgba(16, 38, 43, 0.16); }
@@ -18,24 +26,22 @@ h1 em { font-style: normal; padding: 0 4px; border-radius: 4px 4px 0 0; backgrou
 .chrome i { width: 10px; height: 10px; border-radius: 50%; background: #cfc9b8; }
 .url { flex: 1; padding: 5px 10px; border-radius: 7px; background: #fff; color: #555; font-size: 12px; }
 .chrome img { width: 18px; height: 18px; border-radius: 4px; outline: 2px solid #0f766e; outline-offset: 2px; }
-.demo { margin: 0; padding: 20px 24px 24px; font: 17px/1.85 Georgia, 'Noto Serif', serif; }
+.demo { margin: 0; padding: 20px 24px 16px; font: 17px/1.85 Georgia, 'Noto Serif', serif; }
+.demo .wordtide-word.example { outline: 2px solid #14a394; outline-offset: 2px; }
+.pair { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin: 0; padding: 12px 24px 16px; border-top: 1px dashed #ddd8cb; background: #f7f4ec; font: 700 22px/1.2 var(--font-word); }
+.pair .arrow { color: #889; font: 700 16px/1 var(--font-ui); }
+#pair-from { color: #555; font: 600 16px/1.3 var(--font-ui); }
+#pair-to { padding: 0 6px; border-radius: 4px 4px 0 0; background: rgba(20, 184, 166, 0.16); box-shadow: inset 0 -2px 0 #14a394; }
 .hero .hint { margin-top: 10px; font-size: 13px; }
 
-h2 { margin: 64px 0 18px; font: 700 26px/1.2 var(--font-word); letter-spacing: 0; text-transform: none; color: var(--text); }
+h2 { margin: 0; font: 700 22px/1.25 var(--font-word); letter-spacing: 0; text-transform: none; color: var(--text); }
 section { border: 0; padding: 0; }
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0; padding: 0; list-style: none; }
-.step { display: flex; flex-direction: column; gap: 12px; min-height: 190px; padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
-.step.set { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.n { display: flex; justify-content: space-between; align-items: center; margin: 0; }
-.n b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--text); color: var(--bg); font: 800 15px/1 var(--font-ui); }
-.set .n b { background: var(--accent); color: var(--accent-text); }
-.n span { font: 700 12px/1 var(--font-ui); color: var(--muted); }
-.set .n span { color: var(--accent); }
+.next { display: grid; gap: 10px; margin-top: 48px; padding: 20px 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+.next p:not(.caps) { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.next p:not(.caps) b { color: var(--text); }
+.next .small { font-size: 13px; }
 h3 { margin: 0; font: 700 17px/1.3 var(--font-ui); }
-.step p, .privacy p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
-.step p:not(.n) b { color: var(--text); }
-.step .small { font-size: 13px; }
-.ctl { margin-top: auto; }
+.privacy p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
 
 .privacy { display: grid; grid-template-columns: 1.1fr 1fr 1fr; margin-top: 16px; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
 .privacy > div { padding: 20px 22px; }
@@ -46,8 +52,7 @@ h3 { margin: 0; font: 700 17px/1.3 var(--font-ui); }
 
 @media (max-width: 860px) {
   body > main { padding: 24px 20px 48px; }
-  .hero, .steps, .privacy { grid-template-columns: 1fr; gap: 24px; }
-  h1 { font-size: 44px; }
-  .steps { gap: 12px; }
+  .hero, .privacy { grid-template-columns: 1fr; gap: 24px; }
+  h1 { font-size: 40px; }
   .privacy > div + div { border-left: 0; border-top: 1px solid var(--line); }
 }

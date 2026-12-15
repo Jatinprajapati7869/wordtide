@@ -1,7 +1,7 @@
 // @ts-expect-error the extension tsconfig has no Node types; vitest runs this file in Node
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { applySwaps, readableTextNodes, restore, SWAP_CLASS, swapReadable, swapTarget } from '../src/lib/dom';
+import { applySwaps, hasSwappedWords, readableTextNodes, restore, restoreIfNeeded, SWAP_CLASS, swapReadable, swapTarget } from '../src/lib/dom';
 import { PACKS } from '../src/lib/pack';
 import { styleShadowRoot, WORD_CSS } from '../src/entrypoints/content/word-css';
 import { DENSITY, createPlanner, type Swap } from '../src/lib/swap';
@@ -13,6 +13,7 @@ function swapPage() {
 const shown = () => [...document.querySelectorAll(`.${SWAP_CLASS}`)].map((el) => el.textContent);
 
 beforeEach(() => {
+  document.documentElement.removeAttribute('lang');
   document.body.innerHTML = '';
 });
 
@@ -112,6 +113,22 @@ describe('swapping a page', () => {
     expect(document.querySelector('p')!.childNodes).toHaveLength(1);
   });
 
+  it('puts leftover swapped words back on a first visit after an extension update', () => {
+    document.body.innerHTML = `<p>The <span class="${SWAP_CLASS}" data-original="house">casa</span> was quiet.</p>`;
+    expect(hasSwappedWords(document.body)).toBe(true);
+    restoreIfNeeded(false, document.body);
+    expect(hasSwappedWords(document.body)).toBe(false);
+    expect(document.body.textContent).toBe('The house was quiet.');
+  });
+
+  it('does not restore on a first visit when the page has no leftover swaps', () => {
+    const html = '<p>The house was quiet.</p>';
+    document.body.innerHTML = html;
+    restoreIfNeeded(false, document.body);
+    expect(hasSwappedWords(document.body)).toBe(false);
+    expect(document.body.innerHTML).toBe(html);
+  });
+
   it('shows furigana as ruby text, and restores the original with it on or off', () => {
     const html = '<p>The family sat.</p>';
     const swap: Swap = {
@@ -159,6 +176,84 @@ describe('swapping a page', () => {
     const [prose, code] = [document.querySelector('p')!.firstChild!, document.querySelector('code')!.firstChild!];
     expect(readableTextNodes(prose)).toEqual([prose]);
     expect(readableTextNodes(code)).toEqual([]);
+  });
+
+  it('stops walking a long page once the cap is filled', () => {
+    const para = '<p>The house was quiet and the family sat by the river.</p>';
+    document.body.innerHTML = `${para.repeat(30)}<p id="late">The father waited by the water.</p>${para.repeat(200)}`;
+    const late = document.getElementById('late')!.firstChild as Text;
+    let reads = 0;
+    const watch = (target: Text, prop: 'data' | 'nodeValue') => {
+      const desc =
+        Object.getOwnPropertyDescriptor(CharacterData.prototype, prop) ??
+        Object.getOwnPropertyDescriptor(Node.prototype, prop);
+      if (!desc?.get) return;
+      Object.defineProperty(target, prop, {
+        configurable: true,
+        get() {
+          reads++;
+          return desc.get!.call(this);
+        },
+      });
+    };
+    watch(late, 'data');
+    watch(late, 'nodeValue');
+    const plan = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
+    swapReadable(document.body, plan, { swapped: 0, cap: 2 });
+    expect(document.querySelectorAll(`.${SWAP_CLASS}`)).toHaveLength(2);
+    expect(reads).toBe(0);
+  });
+});
+
+describe('declared text language', () => {
+  it.each(['de', 'fr-CA', 'ja'])('leaves a page marked %s unchanged', (lang) => {
+    document.documentElement.lang = lang;
+    document.body.innerHTML = '<p>The house.</p>';
+    swapPage();
+    expect(shown()).toEqual([]);
+  });
+
+  it.each([null, 'en', 'en-GB', 'EN-us', '', 'und', 'not_a_tag'])(
+    'continues to swap when the language is %s', (lang) => {
+      if (lang !== null) document.documentElement.lang = lang;
+      document.body.innerHTML = '<p>The house.</p>';
+      swapPage();
+      expect(shown()).toEqual(['casa']);
+    },
+  );
+
+  it('uses the nearest declaration and still obeys other skip rules', () => {
+    document.documentElement.lang = 'en';
+    document.body.innerHTML = `
+      <p>The house.</p>
+      <span lang="fr">foreign <b>quote</b>
+        <span lang="en-GB">English again</span>
+        <span lang="">unknown here</span>
+        <span lang="und">unspecified here</span>
+        <code lang="en">code</code>
+      </span>`;
+    expect(readableTextNodes(document.body).map((text) => text.data.trim())).toEqual([
+      'The house.', 'English again', 'unknown here', 'unspecified here',
+    ]);
+  });
+
+  it('uses the host language in open shadow roots unless a nearer tag overrides it', () => {
+    document.body.innerHTML = '<div id="host" lang="fr"></div>';
+    const root = document.getElementById('host')!.attachShadow({ mode: 'open' });
+    root.innerHTML = '<p>foreign prose</p><p lang="en">English prose</p>';
+    expect(readableTextNodes(document.body).map((text) => text.data)).toEqual(['English prose']);
+  });
+
+  it('uses the same-origin frame language independently of the outer document', () => {
+    document.documentElement.lang = 'de';
+    document.body.innerHTML = '<p>outer prose</p><iframe></iframe>';
+    const doc = document.querySelector('iframe')!.contentDocument!;
+    doc.documentElement.lang = 'en';
+    doc.body.innerHTML = '<p>English frame</p><p lang="ja">foreign quote</p>';
+    expect(readableTextNodes(document.body).map((text) => text.data)).toEqual(['English frame']);
+    document.documentElement.lang = 'en';
+    doc.documentElement.lang = 'ja';
+    expect(readableTextNodes(document.body).map((text) => text.data)).toEqual(['outer prose']);
   });
 });
 

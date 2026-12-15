@@ -24,6 +24,7 @@ describe('t()', () => {
     expect(t('importConfirm', '12')).toBe('Replace your settings and word marks with this backup (12 marked words)?');
     expect(t('importMergeConfirm', '12')).toBe('Add 12 marked words from this backup to the ones already here? Your settings stay as they are.');
     expect(t('importMergeDone', '12')).toBe('Added 12 marked words from the file.');
+    expect(t('optionsDensityDetail', ['30', '20'])).toBe('At most 30 on a page, about one every 20 words.');
   });
 
   it('returns the key when the catalog has no such message', () => {
@@ -38,11 +39,26 @@ describe('t()', () => {
     expect(t('cardKnown')).toBe('Lo sé');
   });
 
-  it('falls back to English when getMessage is missing or empty', () => {
+  it('falls back to English when getMessage is missing, empty, whitespace, or throws', () => {
     Object.defineProperty(globalThis, 'chrome', {
       configurable: true,
       value: { i18n: { getMessage: () => '' } },
     });
+    expect(t('cardKnown')).toBe('I know it');
+
+    Object.defineProperty(globalThis, 'chrome', {
+      configurable: true,
+      value: { i18n: { getMessage: () => '  \n' } },
+    });
+    expect(t('cardKnown')).toBe('I know it');
+
+    Object.defineProperty(globalThis, 'chrome', {
+      configurable: true,
+      value: { i18n: { getMessage: () => { throw new Error('no locale'); } } },
+    });
+    expect(t('cardKnown')).toBe('I know it');
+
+    delete (globalThis as { chrome?: unknown }).chrome;
     expect(t('cardKnown')).toBe('I know it');
   });
 });
@@ -133,7 +149,9 @@ describe('English catalog', () => {
     expect(popup).toContain('data-i18n="popupSettings"');
     expect(popup).toContain('data-i18n="popupSeenToday"');
     expect(popup).toContain('data-i18n="popupThisWeek"');
+    expect(popup).toContain('data-i18n="popupStreak"');
     expect(popup).toContain('id="today-seen"');
+    expect(popup).toContain('id="streak"');
 
     const options = readFileSync('src/entrypoints/options/index.html', 'utf8');
     expect(options).toContain('data-i18n="optionsTitle"');
@@ -183,12 +201,17 @@ function readTranslatedCatalogs(): Array<{ locale: string; entries: Record<strin
 
 describe('Translated catalogs', () => {
   it('matches English keys, placeholders, HTML tags, and store limits for every non-English locale', () => {
+    const englishKeys = Object.keys(catalog);
     for (const { locale, entries } of readTranslatedCatalogs()) {
+      const extra = Object.keys(entries).filter((key) => !(key in catalog)).sort();
+      const missing = englishKeys.filter((key) => !(key in entries)).sort();
+      expect(extra, `${locale} extra keys: ${extra.join(', ')}`).toEqual([]);
+      expect(missing, `${locale} missing keys: ${missing.join(', ')}`).toEqual([]);
+
       for (const [key, entry] of Object.entries(entries)) {
         const english = catalog[key];
-        expect(english, `${locale} has unknown key "${key}"`).toBeDefined();
         expect(typeof entry.message, `${locale} "${key}" message must be a string`).toBe('string');
-        expect(entry.message.length, `${locale} "${key}" message must not be empty`).toBeGreaterThan(0);
+        expect(entry.message.trim().length, `${locale} "${key}" message must not be empty`).toBeGreaterThan(0);
 
         if (!english) continue;
 
@@ -227,7 +250,11 @@ function usedKeys(dir: string): Set<string> {
       }
       if (!/\.(ts|html|css)$/.test(entry.name) && entry.name !== 'wxt.config.ts') continue;
       const text = readFileSync(next, 'utf8');
-      for (const match of text.matchAll(/\bt\(\s*['"]([A-Za-z0-9_]+)['"]/g)) keys.add(match[1]!);
+      for (const match of text.matchAll(/\bt\(([^)]*)\)/g)) {
+        const args = match[1]!.replace(/[!=]==?\s*['"][A-Za-z0-9_]+['"]/g, '');
+        for (const inner of args.matchAll(/['"]([A-Za-z0-9_]+)['"]/g)) keys.add(inner[1]!);
+      }
+      for (const match of text.matchAll(/:\s*['"]((?:variant|spanish|portuguese)[A-Za-z0-9]*)['"]/g)) keys.add(match[1]!);
       for (const match of text.matchAll(/data-i18n(?:-html|-placeholder|-title|-aria-label)?="([A-Za-z0-9_]+)"/g)) keys.add(match[1]!);
       for (const match of text.matchAll(/__MSG_([A-Za-z0-9_]+)__/g)) keys.add(match[1]!);
     }
