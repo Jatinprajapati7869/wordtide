@@ -57,6 +57,7 @@ No code to write? You can still help by reviewing a word list in a language you 
 | --- | --- |
 | `npm run dev` / `npm run dev:firefox` | Live-reloading dev browser |
 | `npm test` | Unit tests (vitest) |
+| `npm run test:coverage` | Unit test coverage table for `src/lib/` |
 | `npm run typecheck` | Strict TypeScript check |
 | `npm run build` | Builds `output/chrome-mv3`, `output/firefox-mv3` and both zips |
 | `npm run package` | Builds Chrome and Firefox store zips (and the Firefox sources zip) into `release/`, with SHA256SUMS. See [docs/releasing.md](docs/releasing.md) |

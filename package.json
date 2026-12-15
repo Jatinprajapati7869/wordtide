@@ -14,6 +14,7 @@
     "zip:edge": "wxt zip -b edge",
     "typecheck": "wxt prepare && tsc --noEmit",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "lint:words": "node scripts/lint-wordlists.mjs",
     "postinstall": "wxt prepare",
     "verify": "npm run build && node scripts/screenshot.mjs",
@@ -31,6 +32,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^31.0.1",
     "playwright": "^1.65.2",
     "typescript": "^7.0.2",

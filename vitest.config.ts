@@ -8,7 +8,7 @@ export default defineConfig({
     environment: 'jsdom',
     // The word card reads tokens.css as text, so Vitest must not blank it.
     css: true,
-    // `npx vitest run --coverage` (needs the optional @vitest/coverage-v8 package).
+    // `npm run test:coverage` reports `src/lib/` coverage via @vitest/coverage-v8.
     coverage: {
       provider: 'v8',
       include: ['src/lib/**/*.ts'],
