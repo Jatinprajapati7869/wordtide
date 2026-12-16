@@ -1,8 +1,7 @@
 // @ts-expect-error the extension tsconfig has no Node types; vitest runs this file in Node
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { reviewCards } from '../src/entrypoints/review/cards';
-import { PACKS } from '../src/lib/pack';
+import { dueCount } from '../src/lib/review';
 
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = Date.UTC(2026, 11, 14, 12);
@@ -42,6 +41,13 @@ vi.mock('wxt/browser', () => ({
         painted.title = title;
       },
     },
+    i18n: {
+      getMessage: (key: string, substitutions?: string) => {
+        if (key === 'badgeDueOne') return '1 word due for review';
+        if (key === 'badgeDue') return `${substitutions} words due for review`;
+        return '';
+      },
+    },
     runtime: {
       onStartup: {
         addListener: (fn: () => void) => listeners.startup.push(fn),
@@ -61,7 +67,8 @@ vi.mock('wxt/browser', () => ({
 }));
 
 const { BADGE_BACKGROUND, BADGE_TEXT_COLOR, badgeFromDue, refreshBadge, watchBadge } = await import('../src/lib/badge');
-const { getProgress, getReview, getSettings } = await import('../src/lib/store');
+const { getSettings } = await import('../src/lib/settings-sync');
+const { localProgress, localReview } = await import('../src/lib/progress-sync');
 
 function seed(options: {
   enabled?: boolean;
@@ -112,6 +119,15 @@ describe('badgeFromDue', () => {
     expect(badgeFromDue(true, 1000)).toMatchObject({ text: '999+', title: '1000 words due for review' });
   });
 
+  it('keeps the tooltip in step with the English catalog', () => {
+    const messages = JSON.parse(readFileSync('public/_locales/en/messages.json', 'utf8')) as {
+      badgeDue: { message: string };
+      badgeDueOne: { message: string };
+    };
+    expect(badgeFromDue(true, 1).title).toBe(messages.badgeDueOne.message);
+    expect(badgeFromDue(true, 12).title).toBe(messages.badgeDue.message.replace('$COUNT$', '12'));
+  });
+
   it('uses the light-scheme sun tokens, which stay readable together', () => {
     const tokensCss = readFileSync('src/lib/tokens.css', 'utf8');
     const light = tokensCss.split('prefers-color-scheme: dark')[0]!;
@@ -121,13 +137,13 @@ describe('badgeFromDue', () => {
 });
 
 describe('refreshBadge', () => {
-  it('matches the popup due count for the current language', async () => {
+  it('matches the due count from storage for the current language', async () => {
     seed({
-      progress: { house: 'learning', dog: 'learning', time: 'known', missing: 'learning' },
+      progress: { house: 'learning', dog: 'learning', time: 'known' },
       review: { dog: { box: 1, due: NOW + DAY } },
     });
     const settings = await getSettings();
-    const expected = reviewCards(PACKS[settings.pack], await getProgress(settings.pack), await getReview(settings.pack), settings.variant, NOW).length;
+    const expected = dueCount(await localProgress(settings.pack), await localReview(settings.pack), NOW);
     await refreshBadge(NOW);
     expect(expected).toBe(1);
     expect(painted).toMatchObject({
@@ -196,6 +212,17 @@ describe('watchBadge', () => {
     const source = readFileSync('src/entrypoints/background.ts', 'utf8');
     expect(source).toContain("import { watchBadge } from '@/lib/badge'");
     expect(source).toContain('watchBadge()');
+  });
+
+  it('does not import the word lists into the background', () => {
+    for (const file of ['src/entrypoints/background.ts', 'src/lib/badge.ts']) {
+      const imports = (readFileSync(file, 'utf8').match(/^import .+$/gm) ?? []).join('\n');
+      expect(imports, file).not.toMatch(/from ['"][^'"]*\/pack['"]/);
+      expect(imports, file).not.toContain('PACKS');
+      expect(imports, file).not.toContain('reviewCards');
+      expect(imports, file).not.toMatch(/from ['"][^'"]*\/store['"]/);
+      expect(imports, file).not.toMatch(/from ['"][^'"]*\/i18n['"]/);
+    }
   });
 
   it('refreshes on startup, local storage, and tab or window activity, not on sync storage', async () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { reviewCards } from '../src/entrypoints/review/cards';
-import { BOX_DAYS, MAX_BOX, dueWords, grade, pruneReview, readReviewDirection, readSchedule, sameReview, type Outcome, type Schedule } from '../src/lib/review';
+import { BOX_DAYS, MAX_BOX, dueCount, dueWords, grade, pruneReview, readReviewDirection, readSchedule, sameReview, type Outcome, type Schedule } from '../src/lib/review';
 import { PACKS } from '../src/lib/pack';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -66,6 +66,14 @@ describe('which words are due', () => {
 
   it('breaks ties alphabetically', () => {
     expect(dueWords({ b: 'learning', a: 'learning' }, {}, NOW)).toEqual(['a', 'b']);
+  });
+
+  it('counts the same words dueWords lists, without building the list', () => {
+    expect(dueCount(progress, review, NOW)).toBe(3);
+    expect(dueCount(progress, review, NOW)).toBe(dueWords(progress, review, NOW).length);
+    expect(dueCount(progress, review, NOW + 1)).toBe(4);
+    expect(dueCount({ b: 'learning', a: 'learning' }, {}, NOW)).toBe(2);
+    expect(dueCount({}, {}, NOW)).toBe(0);
   });
 
   it('drops schedules of words that are not learning', () => {

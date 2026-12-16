@@ -24,6 +24,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The toolbar due-count badge reads marks from storage instead of loading the word lists into the background script.
 - Leave text inside elements with the `hidden` attribute untouched, so hidden panels and templates are not swapped and do not use up the page word cap. (#183)
 - Leave hyphenated compounds such as `father-in-law` intact instead of translating individual parts. (#138)
 - Tab stays on the open word card and cycles its actions, so a keyboard or screen reader can pronounce or mark a word without falling into the page. The card is a modal dialog; Escape still returns focus to the word.

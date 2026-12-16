@@ -30,6 +30,15 @@ export function grade(current: Schedule | undefined, gotIt: boolean, now: number
   return { kind: 'schedule', schedule: { box, due: now + BOX_DAYS[box - 1]! * DAY } };
 }
 
+/** How many learning words are due at `now`. Same count as `dueWords`, without building the list. */
+export function dueCount(progress: Progress, review: ReviewMap, now: number): number {
+  let n = 0;
+  for (const word of Object.keys(progress)) {
+    if (progress[word] === 'learning' && (review[word]?.due ?? 0) <= now) n++;
+  }
+  return n;
+}
+
 /** Learning words that are due at `now`, longest overdue first. A word never reviewed counts as due since the start. */
 export function dueWords(progress: Progress, review: ReviewMap, now: number): string[] {
   return Object.keys(progress)
