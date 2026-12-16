@@ -58,8 +58,10 @@ No code to write? You can still help by reviewing a word list in a language you 
 | `npm run dev` / `npm run dev:firefox` | Live-reloading dev browser |
 | `npm test` | Unit tests (vitest) |
 | `npm run typecheck` | Strict TypeScript check |
+| `npm run lint:words` | Lints every bundled word list in `src/packs/`; fails on duplicate sources, empty fields, surrounding spaces, non-lowercase sources, levels outside 1–6, or unknown parts of speech |
 | `npm run build` | Builds `output/chrome-mv3`, `output/firefox-mv3` and both zips |
-| `npm run package` | Builds Chrome and Firefox store zips (and the Firefox sources zip) into `release/`, with SHA256SUMS. See [docs/releasing.md](docs/releasing.md) |
+| `npm run size-budget` | Checks Chrome and Firefox build sizes after `npm run build`; fails if any entry exceeds `scripts/size-budget.json` |
+| `npm run package` | Runs `scripts/package.mjs` after a build and writes the store zips plus `SHA256SUMS` into `release/`. See [docs/releasing.md](docs/releasing.md) |
 | `npm run verify` | Builds, loads the extension in headless Chromium and checks a sample article. Saves screenshots to `screenshots/` |
 | `npm run verify:firefox` | The same kind of check in real Firefox, via geckodriver |
 | `npm run record-demo` | Builds, records the sample page in Chromium, and writes `assets/demo.gif`. Needs ffmpeg |
@@ -68,6 +70,10 @@ No code to write? You can still help by reviewing a word list in a language you 
 | `npm run bench` | Builds, then times a large page and a few live-page cases |
 | `npm run build:pack` / `npm run build:pack:fr` / `npm run build:pack:ja` / `npm run build:pack:de` / `npm run build:pack:it` / `npm run build:pack:pt` | Rebuild the Spanish, French, Japanese, German, Italian or Portuguese word list |
 | `npm run build:icons` | Renders `assets/icon.svg` to `public/icons/` |
+
+`npm install` runs `wxt prepare` through the `postinstall` hook.
+
+Both `npm run verify` and `npm run verify:firefox` also run the accessibility check (`axe`), whose allowlist lives in `ALLOWLIST` inside `scripts/axe-check.mjs`.
 
 ## How word lists are built
 

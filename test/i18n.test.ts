@@ -1,8 +1,8 @@
 // @ts-expect-error the extension tsconfig has no Node types; vitest runs this file in Node
 import { readdirSync, readFileSync } from 'node:fs';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PACK_IDS } from '../src/lib/pack-ids';
-import { applyI18n, packLabel, t } from '../src/lib/i18n';
+import { applyI18n, languageName, packLabel, t, uiLanguage } from '../src/lib/i18n';
 import en from '../public/_locales/en/messages.json';
 
 const catalog = en as Record<string, { message: string; description?: string; placeholders?: Record<string, { content: string }> }>;
@@ -60,6 +60,65 @@ describe('t()', () => {
 
     delete (globalThis as { chrome?: unknown }).chrome;
     expect(t('cardKnown')).toBe('I know it');
+  });
+});
+
+function stubUILanguage(getUILanguage?: () => string) {
+  Object.defineProperty(globalThis, 'browser', {
+    configurable: true,
+    value: { i18n: getUILanguage ? { getUILanguage } : {} },
+  });
+}
+
+describe('uiLanguage()', () => {
+  it('normalizes underscores in browser locale tags', () => {
+    stubUILanguage(() => 'es_419');
+    expect(uiLanguage()).toBe('es-419');
+    stubUILanguage(() => 'zh_Hant_TW');
+    expect(uiLanguage()).toBe('zh-Hant-TW');
+  });
+
+  it('defaults to English when getUILanguage is missing', () => {
+    stubUILanguage();
+    expect(uiLanguage()).toBe('en');
+  });
+
+  it('defaults to English when the browser returns an empty locale', () => {
+    stubUILanguage(() => '');
+    expect(uiLanguage()).toBe('en');
+  });
+
+  it('defaults to English when the browser throws', () => {
+    stubUILanguage(() => { throw new Error('no locale'); });
+    expect(uiLanguage()).toBe('en');
+  });
+});
+
+describe('languageName()', () => {
+  it.each([
+    ['en', 'Spanish', 'Japanese'],
+    ['fr', 'espagnol', 'japonais'],
+  ])('names the base language in the %s UI', (locale, spanish, japanese) => {
+    stubUILanguage(() => locale);
+    expect(languageName('es-419')).toBe(spanish);
+    expect(languageName('ja')).toBe(japanese);
+  });
+
+  it('keeps an unknown language code', () => {
+    expect(languageName('zz')).toBe('zz');
+  });
+
+  it('returns the base code when DisplayNames has no answer', () => {
+    const of = vi.spyOn(Intl.DisplayNames.prototype, 'of').mockReturnValueOnce(undefined);
+    try {
+      expect(languageName('es-419')).toBe('es');
+    } finally {
+      of.mockRestore();
+    }
+  });
+
+  it('returns the base code when DisplayNames rejects it', () => {
+    expect(languageName('bad_code-419')).toBe('bad_code');
   });
 });
 
