@@ -16,6 +16,7 @@ const entries: Entry[] = [
   { source: 'make', target: 'hacer', level: 1, partOfSpeech: 'verb' },
   { source: 'quick', target: 'rápido', level: 1, partOfSpeech: 'adjective' },
   { source: 'friend', target: 'amigo', level: 1, partOfSpeech: 'noun' },
+  { source: 'garden', target: 'jardín', level: 1, partOfSpeech: 'noun' },
 ];
 const pack: LanguagePack = { ...PACKS['en-es'], entries: new Map(entries.map((e) => [e.source, e])) };
 
@@ -43,6 +44,30 @@ describe('createPlanner', () => {
 
   it('counts compound parts towards the gap between swaps', () => {
     expect(originals('house father-in-law father-in-law father-in-law house')).toEqual(['house', 'house']);
+  });
+
+  it('leaves words inside URLs, email addresses and file paths alone', () => {
+    for (const text of [
+      'See www.house.com/dog-park today',
+      'Visit https://house.example.com/dog',
+      'Email maria.garden@example.com now',
+      'Open C:\\Users\\friend\\photos',
+      'Open /home/friend/house.md',
+    ]) {
+      expect(swapped(text)).toEqual([]);
+    }
+  });
+
+  it('still swaps words beside an address and ordinary dotted text', () => {
+    expect(swapped('See www.house.com dog')).toEqual(['perro']);
+    expect(swapped('friend www.house.com')).toEqual(['amigo']);
+    expect(swapped('house.They')).toEqual(['casa']);
+    expect(swapped('Mr.Smith e.g. U.S.')).toEqual([]);
+  });
+
+  it('does not spend the page cap on skipped address words', () => {
+    const plan = createPlanner(pack, { level: 1, progress: {}, density: 'low' });
+    expect(plan('www.house.com '.repeat(20) + 'dog').map((s) => s.original)).toEqual(['dog']);
   });
 
   it('swaps words at your level and leaves easier and harder words alone', () => {
