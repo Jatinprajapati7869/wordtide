@@ -4,7 +4,7 @@ import enFr from '../packs/en-fr.json';
 import enIt from '../packs/en-it.json';
 import enJa from '../packs/en-ja.json';
 import enPt from '../packs/en-pt.json';
-import { type Level, type PackId, type Variant } from './pack-ids';
+import { isVariant, LEVELS, variantsFor, type Level, type PackId, type Variant } from './pack-ids';
 
 export { isVariant, LEVELS, type Level, type PackId, type Variant, variantsFor } from './pack-ids';
 
@@ -33,9 +33,88 @@ export interface LanguagePack {
 }
 
 const ENGLISH_WORD = /[A-Za-z]+(?:['\u2019\u02BC][A-Za-z]+)?/g;
+const PARTS_OF_SPEECH = ['noun', 'verb', 'adjective', 'other'] as const;
 
-function pack(id: string, label: string, targetLang: string, wordPattern: RegExp, entries: Entry[]): LanguagePack {
-  return { id, label, targetLang, wordPattern, entries: new Map(entries.map((e) => [e.source, e])) };
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+const isText = (value: unknown): value is string =>
+  typeof value === 'string' && value.length > 0 && value === value.trim();
+
+function isLevel(value: unknown): value is Level {
+  return LEVELS.some((level) => level === value);
+}
+
+function isPartOfSpeech(value: unknown): value is Entry['partOfSpeech'] {
+  return PARTS_OF_SPEECH.some((part) => part === value);
+}
+
+function readRegional(raw: unknown, allowed: readonly Variant[]): Entry['variants'] | false {
+  if (!isRecord(raw)) return false;
+  const variants: Partial<Record<Variant, string>> = {};
+  for (const [key, value] of Object.entries(raw)) {
+    if (!isVariant(key) || !allowed.includes(key) || !isText(value)) return false;
+    variants[key] = value;
+  }
+  return Object.keys(variants).length > 0 ? variants : undefined;
+}
+
+function readEntry(raw: unknown, readings: boolean, allowed: readonly Variant[]): Entry | undefined {
+  if (!isRecord(raw)) return undefined;
+  if (!isText(raw.source) || raw.source !== raw.source.toLowerCase()) return undefined;
+  if (!isText(raw.target) || !isLevel(raw.level) || !isPartOfSpeech(raw.partOfSpeech)) return undefined;
+  const entry: Entry = {
+    source: raw.source,
+    target: raw.target,
+    level: raw.level,
+    partOfSpeech: raw.partOfSpeech,
+  };
+  if (readings && isText(raw.reading)) entry.reading = raw.reading;
+  if ('variants' in raw) {
+    const variants = readRegional(raw.variants, allowed);
+    if (variants === false) return undefined;
+    if (variants) entry.variants = variants;
+  }
+  return entry;
+}
+
+/**
+ * Turns a JSON word list into entries keyed by the English word. A row that is missing a field,
+ * has an empty target, or uses a level outside 1–6 is left out so it cannot take the page down.
+ * A repeated source keeps the first row. Readings are kept only when `readings` is set.
+ * A regional variety is kept only when it is one the pack offers.
+ */
+export function loadEntries(
+  raw: unknown,
+  options: { readings?: boolean; variants?: readonly Variant[] } = {},
+): ReadonlyMap<string, Entry> {
+  const entries = new Map<string, Entry>();
+  if (!Array.isArray(raw)) return entries;
+  const readings = options.readings === true;
+  const allowed = options.variants ?? [];
+  for (const item of raw) {
+    const entry = readEntry(item, readings, allowed);
+    if (!entry || entries.has(entry.source)) continue;
+    entries.set(entry.source, entry);
+  }
+  return entries;
+}
+
+function pack(
+  id: string,
+  label: string,
+  targetLang: string,
+  wordPattern: RegExp,
+  raw: unknown,
+  options?: { readings?: boolean },
+): LanguagePack {
+  return {
+    id,
+    label,
+    targetLang,
+    wordPattern,
+    entries: loadEntries(raw, { readings: options?.readings, variants: variantsFor(id) }),
+  };
 }
 
 /** True when at least one word carries a reading, such as kana for Japanese. */
@@ -45,10 +124,10 @@ export function hasReadings(language: LanguagePack): boolean {
 }
 
 export const PACKS = {
-  'en-es': pack('en-es', 'English → Spanish', 'es', ENGLISH_WORD, enEs as Entry[]),
-  'en-fr': pack('en-fr', 'English → French', 'fr', ENGLISH_WORD, enFr as Entry[]),
-  'en-ja': pack('en-ja', 'English → Japanese', 'ja', ENGLISH_WORD, enJa as Entry[]),
-  'en-de': pack('en-de', 'English → German', 'de', ENGLISH_WORD, enDe as Entry[]),
-  'en-it': pack('en-it', 'English → Italian', 'it', ENGLISH_WORD, enIt as Entry[]),
-  'en-pt': pack('en-pt', 'English → Portuguese', 'pt-BR', ENGLISH_WORD, enPt as Entry[]),
+  'en-es': pack('en-es', 'English → Spanish', 'es', ENGLISH_WORD, enEs),
+  'en-fr': pack('en-fr', 'English → French', 'fr', ENGLISH_WORD, enFr),
+  'en-ja': pack('en-ja', 'English → Japanese', 'ja', ENGLISH_WORD, enJa, { readings: true }),
+  'en-de': pack('en-de', 'English → German', 'de', ENGLISH_WORD, enDe),
+  'en-it': pack('en-it', 'English → Italian', 'it', ENGLISH_WORD, enIt),
+  'en-pt': pack('en-pt', 'English → Portuguese', 'pt-BR', ENGLISH_WORD, enPt),
 } satisfies Record<PackId, LanguagePack>;

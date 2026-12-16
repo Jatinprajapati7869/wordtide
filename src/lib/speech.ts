@@ -1,7 +1,8 @@
-/** A voice as `speechSynthesis.getVoices()` returns it: we only need the language tag. */
+/** A voice as `speechSynthesis.getVoices()` returns it. */
 export interface VoiceLike {
   lang: string;
   name?: string;
+  localService?: boolean;
 }
 
 const LATAM = new Set([
@@ -21,6 +22,10 @@ function region(lang: string): string | undefined {
   return tag(lang).split('-')[1];
 }
 
+function preferLocal<V extends VoiceLike>(voices: readonly V[]): V | undefined {
+  return voices.find((voice) => voice.localService === true) ?? voices[0];
+}
+
 /** Best installed voice for a BCP 47 tag, or undefined if none share its language. */
 function matchVoice<V extends VoiceLike>(voices: readonly V[], lang: string): V | undefined {
   const want = tag(lang);
@@ -30,18 +35,18 @@ function matchVoice<V extends VoiceLike>(voices: readonly V[], lang: string): V 
   const matches = voices.filter((voice) => primary(voice.lang) === langPrimary);
   if (matches.length === 0) return undefined;
 
-  const exact = matches.find((voice) => tag(voice.lang) === want);
-  if (exact) return exact;
+  const exact = matches.filter((voice) => tag(voice.lang) === want);
+  if (exact.length > 0) return preferLocal(exact);
 
   if (want === 'es-419') {
-    const latam = matches.find((voice) => {
+    const latam = matches.filter((voice) => {
       const code = region(voice.lang);
       return code !== undefined && LATAM.has(code);
     });
-    if (latam) return latam;
+    if (latam.length > 0) return preferLocal(latam);
   }
 
-  return matches[0];
+  return preferLocal(matches);
 }
 
 /**
@@ -86,6 +91,31 @@ function voicesOf(speech: SpeechSynthesis): SpeechSynthesisVoice[] {
   }
 }
 
+const pendingWait = new WeakMap<Window, () => void>();
+
+function dropWait(view: Window): void {
+  pendingWait.get(view)?.();
+  pendingWait.delete(view);
+}
+
+function listenVoices(speech: SpeechSynthesis, onChange: () => void): (() => void) | undefined {
+  try {
+    if (typeof speech.addEventListener === 'function') {
+      speech.addEventListener('voiceschanged', onChange);
+      return () => {
+        try { speech.removeEventListener('voiceschanged', onChange); } catch { /* engine gone */ }
+      };
+    }
+    const prev = speech.onvoiceschanged;
+    speech.onvoiceschanged = onChange;
+    return () => {
+      if (speech.onvoiceschanged === onChange) speech.onvoiceschanged = prev;
+    };
+  } catch {
+    return undefined;
+  }
+}
+
 /** True when the browser has a voice for the word's language, so a speaker button is worth showing. */
 export function canSpeak(view: Window, word: Spoken): boolean {
   const speech = engine(view);
@@ -106,6 +136,7 @@ export function onVoicesChanged(view: Window, onChange: () => void): void {
 }
 
 export function stopSpeech(view: Window): void {
+  dropWait(view);
   try {
     engine(view)?.cancel();
   } catch {
@@ -113,10 +144,7 @@ export function stopSpeech(view: Window): void {
   }
 }
 
-/** Says the word with the best voice for its language. Does nothing when there is none. */
-export function speak(view: Window, word: Spoken): void {
-  const speech = engine(view);
-  if (!speech) return;
+function utter(view: Window, speech: SpeechSynthesis, word: Spoken): void {
   const plan = pickSpeech(word, voicesOf(speech));
   if (!plan) return;
   const Utterance = Reflect.get(view, 'SpeechSynthesisUtterance') as typeof SpeechSynthesisUtterance | undefined;
@@ -139,4 +167,34 @@ export function speak(view: Window, word: Spoken): void {
   } catch {
     // Stay quiet: a missing voice or a blocked speak() is not a page error.
   }
+}
+
+function waitForVoices(view: Window, speech: SpeechSynthesis, then: () => void): void {
+  dropWait(view);
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    dropWait(view);
+    then();
+  };
+  const onChange = () => {
+    if (voicesOf(speech).length > 0) finish();
+  };
+  const stop = listenVoices(speech, onChange);
+  if (stop) pendingWait.set(view, stop);
+  try { speech.getVoices(); } catch { /* getVoices can throw before the engine is ready */ }
+  if (voicesOf(speech).length > 0) finish();
+}
+
+/** Says the word with the best voice for its language. Does nothing when there is none. */
+export function speak(view: Window, word: Spoken): void {
+  const speech = engine(view);
+  if (!speech) return;
+  dropWait(view);
+  if (voicesOf(speech).length === 0) {
+    waitForVoices(view, speech, () => utter(view, speech, word));
+    return;
+  }
+  utter(view, speech, word);
 }

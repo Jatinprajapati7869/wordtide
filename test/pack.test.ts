@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { LEVELS, PACKS } from '../src/lib/pack';
+import enDe from '../src/packs/en-de.json';
+import enEs from '../src/packs/en-es.json';
+import enFr from '../src/packs/en-fr.json';
+import enIt from '../src/packs/en-it.json';
+import enJa from '../src/packs/en-ja.json';
+import enPt from '../src/packs/en-pt.json';
+import { LEVELS, loadEntries, PACKS, type PackId } from '../src/lib/pack';
 import { createPlanner } from '../src/lib/swap';
 import variantFile from '../scripts/en-es-variants.json';
 
@@ -23,7 +29,77 @@ const swap = (text: string) =>
 
 const BUNDLED_POS = ['noun', 'adjective'] as const;
 
+const row = (over: Record<string, unknown> = {}) => ({
+  source: 'house',
+  target: 'casa',
+  level: 1,
+  partOfSpeech: 'noun',
+  ...over,
+});
+
+describe('loadEntries', () => {
+  it('skips a malformed or incomplete row instead of throwing', () => {
+    const rows = [null, { source: 'dog' }, row({ source: 'House' }), row({ partOfSpeech: 'adverb' }), row()];
+    expect(() => loadEntries(rows)).not.toThrow();
+    expect([...loadEntries(rows).keys()]).toEqual(['house']);
+  });
+
+  it('keeps the first row when the same English word appears twice', () => {
+    const entries = loadEntries([row(), row({ target: 'hogar', level: 2 })]);
+    expect(entries.size).toBe(1);
+    expect(entries.get('house')).toMatchObject({ target: 'casa', level: 1 });
+  });
+
+  it('skips a row whose target is empty', () => {
+    const entries = loadEntries([row({ target: '' }), row({ source: 'dog', target: 'perro' })]);
+    expect(entries.has('house')).toBe(false);
+    expect(entries.get('dog')?.target).toBe('perro');
+  });
+
+  it('skips a row whose level is not a whole number from 1 to 6', () => {
+    const rows = [
+      row({ source: 'zero', level: 0 }),
+      row({ source: 'seven', level: 7 }),
+      row({ source: 'half', level: 1.5 }),
+      row({ source: 'text', level: '1' }),
+      row(),
+    ];
+    expect([...loadEntries(rows).keys()]).toEqual(['house']);
+  });
+
+  it('drops a reading unless the pack asked to keep them', () => {
+    const withReading = row({ target: '家', reading: 'いえ' });
+    expect(loadEntries([withReading]).get('house')?.reading).toBeUndefined();
+    expect(loadEntries([withReading], { readings: true }).get('house')?.reading).toBe('いえ');
+  });
+
+  it('rejects a regional variety the pack does not offer', () => {
+    const spanish = ['es', 'latam'] as const;
+    expect(loadEntries([row({ variants: { br: 'casa' } })], { variants: spanish }).has('house')).toBe(false);
+    expect(
+      loadEntries([row({ variants: { es: 'casa', latam: 'casa' } })], { variants: spanish }).get('house')?.variants,
+    ).toEqual({ es: 'casa', latam: 'casa' });
+  });
+});
+
+const RAW: Record<PackId, unknown> = {
+  'en-de': enDe,
+  'en-es': enEs,
+  'en-fr': enFr,
+  'en-it': enIt,
+  'en-ja': enJa,
+  'en-pt': enPt,
+};
+
 describe('bundled word lists', () => {
+  it('keeps one entry per JSON row, so a skipped row cannot vanish unnoticed', () => {
+    for (const id of Object.keys(PACKS) as PackId[]) {
+      const raw = RAW[id];
+      expect(Array.isArray(raw), id).toBe(true);
+      expect(PACKS[id].entries.size, id).toBe((raw as unknown[]).length);
+    }
+  });
+
   it('gives every entry a noun or adjective tag', () => {
     for (const language of Object.values(PACKS)) {
       for (const entry of language.entries.values()) {
@@ -158,6 +234,6 @@ print("ok")
 `;
 
   it('rejects a regional word WikDict does not list, and one whose English word is not in the pack', () => {
-    expect(python(script)).toBe('ok\n');
-  });
+    expect(python(script).replace(/\r\n/g, '\n')).toBe('ok\n');
+  }, 30_000);
 });

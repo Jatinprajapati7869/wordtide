@@ -13,7 +13,7 @@ vi.mock('wxt/browser', () => ({
   },
 }));
 
-const { getSettings, setSettings, markWord, getProgress, toggleEnabled } = await import('../src/lib/store');
+const { getSettings, setSettings, markWord, getProgress, toggleEnabled, getReviewDirection, setReviewDirection } = await import('../src/lib/store');
 
 beforeEach(() => data.clear());
 
@@ -67,6 +67,18 @@ describe('furigana', () => {
     await setSettings({ furigana: true });
     await setSettings({ pack: 'en-ja' });
     expect(await getSettings()).toMatchObject({ pack: 'en-ja', furigana: true });
+  });
+});
+
+describe('review direction', () => {
+  it('starts as recognize, then stays as the last choice, even when the saved value is junk', async () => {
+    expect(await getReviewDirection()).toBe('recognize');
+    await setReviewDirection('produce');
+    expect(await getReviewDirection()).toBe('produce');
+    await setReviewDirection('recognize');
+    expect(await getReviewDirection()).toBe('recognize');
+    data.set('reviewDirection', 'sideways');
+    expect(await getReviewDirection()).toBe('recognize');
   });
 });
 

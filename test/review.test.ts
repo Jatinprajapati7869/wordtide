@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { reviewCards } from '../src/entrypoints/review/cards';
-import { BOX_DAYS, MAX_BOX, dueWords, grade, pruneReview, readSchedule, sameReview, type Outcome, type Schedule } from '../src/lib/review';
+import { BOX_DAYS, MAX_BOX, dueWords, grade, pruneReview, readReviewDirection, readSchedule, sameReview, type Outcome, type Schedule } from '../src/lib/review';
 import { PACKS } from '../src/lib/pack';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -86,6 +86,16 @@ describe('reading a stored schedule', () => {
     expect(sameReview({ a: { box: 1, due: 2 } }, { a: { box: 1, due: 2 } })).toBe(true);
     expect(sameReview({ a: { box: 1, due: 2 } }, { a: { box: 2, due: 2 } })).toBe(false);
     expect(sameReview({ a: { box: 1, due: 2 } }, {})).toBe(false);
+  });
+});
+
+describe('which side of a review card is shown first', () => {
+  it('defaults to showing the target word, and only accepts produce as the other direction', () => {
+    expect(readReviewDirection(undefined)).toBe('recognize');
+    expect(readReviewDirection('recognize')).toBe('recognize');
+    expect(readReviewDirection('produce')).toBe('produce');
+    expect(readReviewDirection('other')).toBe('recognize');
+    expect(readReviewDirection(1)).toBe('recognize');
   });
 });
 

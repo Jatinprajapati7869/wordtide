@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 
 // Same @ alias as WXT, so tests can import content scripts that import lib modules.
@@ -8,6 +9,12 @@ export default defineConfig({
     environment: 'jsdom',
     // The word card reads tokens.css as text, so Vitest must not blank it.
     css: true,
+    // `npm run test:coverage` reports `src/lib/` coverage via @vitest/coverage-v8.
+    coverage: {
+      provider: 'v8',
+      include: ['src/lib/**/*.ts'],
+      reporter: ['text'],
+    },
     exclude: [
       '**/node_modules/**',
       '**/dist/**',
@@ -17,5 +24,5 @@ export default defineConfig({
       '.agents/**',
     ],
   },
-  resolve: { alias: { '@': new URL('./src', import.meta.url).pathname } },
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
 });
