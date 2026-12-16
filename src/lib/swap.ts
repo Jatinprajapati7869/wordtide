@@ -129,14 +129,16 @@ function pluralizeSpanish(word: string): string {
 }
 
 // Matches inside a whitespace-delimited address (URL, email or file path) are left as written.
+// Slashed words such as `house/garden` stay ordinary text.
 function inAddress(text: string, start: number, end: number): boolean {
   let left = start;
   let right = end;
   while (left > 0 && !/\s/.test(text[left - 1]!)) left--;
   while (right < text.length && !/\s/.test(text[right]!)) right++;
   const token = text.slice(left, right);
-  return token.includes('@') || token.includes('/') || token.includes('\\')
-    || token.includes('://') || /www\./i.test(token);
+  return token.includes('@')
+    || /^(?:[a-z][a-z0-9+.-]*:\/\/|\/|\.{1,2}\/|~\/|[a-z]:[\\/]|\\\\)/i.test(token)
+    || /^www\./i.test(token);
 }
 
 function isSentenceStart(text: string, index: number): boolean {

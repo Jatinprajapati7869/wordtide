@@ -58,11 +58,11 @@ describe('createPlanner', () => {
     }
   });
 
-  it('still swaps words beside an address and ordinary dotted text', () => {
+  it('still swaps words beside an address, slashed words and dotted text', () => {
     expect(swapped('See www.house.com dog')).toEqual(['perro']);
     expect(swapped('friend www.house.com')).toEqual(['amigo']);
-    expect(swapped('house.They')).toEqual(['casa']);
-    expect(swapped('Mr.Smith e.g. U.S.')).toEqual([]);
+    expect(swapped('house/garden')).toEqual(['casa']);
+    expect(swapped('the house.Dog')).toEqual(['casa']);
   });
 
   it('does not spend the page cap on skipped address words', () => {
