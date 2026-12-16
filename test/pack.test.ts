@@ -114,9 +114,7 @@ describe('bundled word lists', () => {
     const files = Object.fromEntries(packKeyFiles().map((file: { relativeDest: string; contents: string }) => [file.relativeDest, file.contents]));
     for (const id of Object.keys(PACKS) as PackId[]) {
       expect(packKeyList(RAW[id]), id).toEqual([...PACKS[id].entries.keys()]);
-      const contents = files[`k/${id}.js`] ?? '';
-      const json = contents.match(/^export default new Set\((.*)\)\s*$/s)?.[1];
-      expect(JSON.parse(json ?? 'null'), id).toEqual([...PACKS[id].entries.keys()]);
+      expect(JSON.parse(files[`k/${id}.json`] ?? 'null'), id).toEqual([...PACKS[id].entries.keys()]);
     }
   });
 });

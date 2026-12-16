@@ -8,15 +8,19 @@ const NOW = Date.UTC(2026, 11, 14, 12);
 
 const data = new Map<string, unknown>();
 const painted = { text: '', background: '', textColor: '', title: '' };
-/** Sources the generated `k/<pack>.js` modules would list for the words these tests mark. */
+/** Sources the generated `k/<pack>.json` files would list for the words these tests mark. */
 const PACK_KEYS: Record<string, string[]> = {
   'en-es': ['house', 'dog', 'time'],
   'en-ja': ['book'],
 };
 
-function packKeyUrl(pack: string): string {
-  return `data:text/javascript,${encodeURIComponent(`export default new Set(${JSON.stringify(PACK_KEYS[pack] ?? [])})`)}`;
-}
+const fetchPackKeys = async (url: string | URL) => {
+  const pack = String(url).match(/\/k\/([^/?#]+)\.json$/)?.[1] ?? '';
+  return { json: async () => PACK_KEYS[pack] ?? [] };
+};
+const fetchMock = vi.fn(fetchPackKeys);
+vi.stubGlobal('fetch', fetchMock);
+
 const listeners = {
   startup: [] as Array<() => void>,
   storage: [] as Array<(changes: Record<string, unknown>, area: string) => void>,
@@ -58,8 +62,7 @@ vi.mock('wxt/browser', () => ({
       },
     },
     runtime: {
-      getURL: (path: string) =>
-        path.startsWith('/k/') ? packKeyUrl(path.slice('/k/'.length).replace(/\.js$/, '')) : new URL(path, 'https://wordtide.test/').href,
+      getURL: (path: string) => new URL(path, 'https://wordtide.test/').href,
       onStartup: {
         addListener: (fn: () => void) => listeners.startup.push(fn),
       },
@@ -77,7 +80,7 @@ vi.mock('wxt/browser', () => ({
   },
 }));
 
-const { BADGE_BACKGROUND, BADGE_TEXT_COLOR, badgeFromDue, refreshBadge, watchBadge } = await import('../src/lib/badge');
+const { BADGE_BACKGROUND, BADGE_TEXT_COLOR, badgeFromDue, refreshBadge, resetPackKeyCache, watchBadge } = await import('../src/lib/badge');
 const { getSettings } = await import('../src/lib/settings-sync');
 const { localProgress, localReview } = await import('../src/lib/progress-sync');
 
@@ -107,6 +110,9 @@ beforeEach(() => {
   painted.background = '';
   painted.textColor = '';
   painted.title = '';
+  fetchMock.mockReset();
+  fetchMock.mockImplementation(fetchPackKeys);
+  resetPackKeyCache();
 });
 
 describe('badgeFromDue', () => {
@@ -217,6 +223,38 @@ describe('refreshBadge', () => {
     await refreshBadge(NOW);
     expect(painted).toMatchObject({ text: '2', title: '2 words due for review' });
   });
+
+  it('fetches pack keys once per language', async () => {
+    seed({ progress: { house: 'learning' } });
+    await refreshBadge(NOW);
+    await refreshBadge(NOW);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(String(fetchMock.mock.calls[0]?.[0])).toContain('/k/en-es.json');
+
+    seed({ pack: 'en-ja', jaProgress: { book: 'learning' } });
+    await refreshBadge(NOW);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(painted.text).toBe('1');
+  });
+
+  it('drops a slower refresh that a newer one has already replaced', async () => {
+    seed({ progress: { house: 'learning' } });
+    let release: (() => void) | undefined;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    fetchMock.mockImplementationOnce(async (url) => {
+      await gate;
+      return fetchPackKeys(url);
+    });
+    const first = refreshBadge(NOW);
+    data.set('progress:en-es', {});
+    await refreshBadge(NOW);
+    expect(painted.text).toBe('');
+    release?.();
+    await first;
+    expect(painted.text).toBe('');
+  });
 });
 
 describe('watchBadge', () => {
@@ -228,12 +266,14 @@ describe('watchBadge', () => {
 
   it('does not import the word lists into the background', () => {
     for (const file of ['src/entrypoints/background.ts', 'src/lib/badge.ts']) {
-      const imports = (readFileSync(file, 'utf8').match(/^import .+$/gm) ?? []).join('\n');
+      const source = readFileSync(file, 'utf8');
+      const imports = (source.match(/^import .+$/gm) ?? []).join('\n');
       expect(imports, file).not.toMatch(/from ['"][^'"]*\/pack['"]/);
       expect(imports, file).not.toContain('PACKS');
       expect(imports, file).not.toContain('reviewCards');
       expect(imports, file).not.toMatch(/from ['"][^'"]*\/store['"]/);
       expect(imports, file).not.toMatch(/from ['"][^'"]*\/i18n['"]/);
+      expect(source, file).not.toContain('import(');
     }
   });
 

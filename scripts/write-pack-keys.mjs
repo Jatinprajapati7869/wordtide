@@ -1,5 +1,5 @@
-// English sources of each bundled word list, as a tiny module the toolbar badge
-// imports at runtime. The background script must not import PACKS.
+// English sources of each bundled word list, as a JSON array the toolbar badge
+// fetches at runtime. The background script must not import PACKS.
 // Run from wxt.config.ts (`build:publicAssets`); do not commit the generated files.
 
 import { readdirSync, readFileSync } from 'node:fs';
@@ -29,8 +29,9 @@ export function packKeyList(rows) {
 }
 
 /**
- * One generated public module per pack, named `k/<id>.js` so the background can
- * `import()` it at runtime without bundling the lists.
+ * One generated public JSON array per pack, named `k/<id>.json` so the background
+ * can fetch it at runtime without bundling the lists. Chrome service workers
+ * reject dynamic `import()`.
  * @returns {Array<{ relativeDest: string, contents: string }>}
  */
 export function packKeyFiles() {
@@ -40,6 +41,6 @@ export function packKeyFiles() {
     .map((name) => {
       const id = name.slice(0, -'.json'.length);
       const rows = JSON.parse(readFileSync(join(PACKS_DIR, name), 'utf8'));
-      return { relativeDest: `k/${id}.js`, contents: `export default new Set(${JSON.stringify(packKeyList(rows))})` };
+      return { relativeDest: `k/${id}.json`, contents: JSON.stringify(packKeyList(rows)) };
     });
 }

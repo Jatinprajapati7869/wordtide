@@ -43,9 +43,9 @@ export default defineConfig({
   }),
   hooks: {
     'prepare:publicPaths': (_wxt, paths) => {
-      paths.push({ type: 'templateLiteral', path: 'k/${string}.js' });
+      paths.push({ type: 'templateLiteral', path: 'k/${string}.json' });
     },
-    // Source-key modules the toolbar badge imports at runtime so PACKS stays out of background.js.
+    // Source-key JSON the toolbar badge fetches at runtime so PACKS stays out of background.js.
     'build:publicAssets': (_wxt, files) => {
       files.push(...packKeyFiles());
     },
