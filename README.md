@@ -78,7 +78,7 @@ Prefer a prebuilt zip? Download it from [Releases](https://github.com/Jatinpraja
 
 ## Local development
 
-Needs Node 22, the version CI uses. Node 20 or newer works (`.nvmrc` is 22).
+Needs Node 22.12 or newer (Node 22.12+, 24 or 26). CI runs Node 22 and `.nvmrc` is 22.
 
 ```sh
 npm install
