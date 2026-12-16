@@ -69,11 +69,20 @@ describe('which words are due', () => {
   });
 
   it('counts the same words dueWords lists, without building the list', () => {
-    expect(dueCount(progress, review, NOW)).toBe(3);
-    expect(dueCount(progress, review, NOW)).toBe(dueWords(progress, review, NOW).length);
-    expect(dueCount(progress, review, NOW + 1)).toBe(4);
-    expect(dueCount({ b: 'learning', a: 'learning' }, {}, NOW)).toBe(2);
-    expect(dueCount({}, {}, NOW)).toBe(0);
+    const known = new Set(Object.keys(progress));
+    expect(dueCount(progress, review, NOW, known)).toBe(3);
+    expect(dueCount(progress, review, NOW, known)).toBe(dueWords(progress, review, NOW).length);
+    expect(dueCount(progress, review, NOW + 1, known)).toBe(4);
+    expect(dueCount({ b: 'learning', a: 'learning' }, {}, NOW, new Set(['a', 'b']))).toBe(2);
+    expect(dueCount({}, {}, NOW, new Set())).toBe(0);
+  });
+
+  it('skips a learning word that is not in the pack', () => {
+    const progress = { house: 'learning', gone: 'learning' } as const;
+    expect(dueCount(progress, {}, NOW, new Set(['house']))).toBe(1);
+    expect(dueCount(progress, {}, NOW, new Set(['house']))).toBe(
+      dueWords(progress, {}, NOW).filter((word) => word === 'house').length,
+    );
   });
 
   it('drops schedules of words that are not learning', () => {

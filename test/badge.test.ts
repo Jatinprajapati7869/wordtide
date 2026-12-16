@@ -8,6 +8,15 @@ const NOW = Date.UTC(2026, 11, 14, 12);
 
 const data = new Map<string, unknown>();
 const painted = { text: '', background: '', textColor: '', title: '' };
+/** Sources the generated `k/<pack>.js` modules would list for the words these tests mark. */
+const PACK_KEYS: Record<string, string[]> = {
+  'en-es': ['house', 'dog', 'time'],
+  'en-ja': ['book'],
+};
+
+function packKeyUrl(pack: string): string {
+  return `data:text/javascript,${encodeURIComponent(`export default new Set(${JSON.stringify(PACK_KEYS[pack] ?? [])})`)}`;
+}
 const listeners = {
   startup: [] as Array<() => void>,
   storage: [] as Array<(changes: Record<string, unknown>, area: string) => void>,
@@ -49,6 +58,8 @@ vi.mock('wxt/browser', () => ({
       },
     },
     runtime: {
+      getURL: (path: string) =>
+        path.startsWith('/k/') ? packKeyUrl(path.slice('/k/'.length).replace(/\.js$/, '')) : new URL(path, 'https://wordtide.test/').href,
       onStartup: {
         addListener: (fn: () => void) => listeners.startup.push(fn),
       },
@@ -139,11 +150,12 @@ describe('badgeFromDue', () => {
 describe('refreshBadge', () => {
   it('matches the due count from storage for the current language', async () => {
     seed({
-      progress: { house: 'learning', dog: 'learning', time: 'known' },
+      progress: { house: 'learning', missing: 'learning', dog: 'learning', time: 'known' },
       review: { dog: { box: 1, due: NOW + DAY } },
     });
     const settings = await getSettings();
-    const expected = dueCount(await localProgress(settings.pack), await localReview(settings.pack), NOW);
+    const known = new Set(PACK_KEYS[settings.pack] ?? []);
+    const expected = dueCount(await localProgress(settings.pack), await localReview(settings.pack), NOW, known);
     await refreshBadge(NOW);
     expect(expected).toBe(1);
     expect(painted).toMatchObject({

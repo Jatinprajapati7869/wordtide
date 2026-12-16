@@ -1,9 +1,10 @@
 import { browser } from 'wxt/browser';
 import { localProgress, localReview } from './progress-sync';
-import { dueCount } from './review';
 import { getSettings } from './settings-sync';
 
-// Count due words from storage. Do not import PACKS, reviewCards, or i18n: those would load the word lists or the whole UI catalog into the service worker.
+// Count due words from storage, then keep those still in the pack. Pack keys are a generated
+// module (`k/<pack>.js`) imported at runtime. Do not import PACKS, reviewCards, or i18n: those
+// would load the word lists or the whole UI catalog into the service worker.
 
 /**
  * Light-scheme learning colours from tokens.css (`--sun` and `--on-sun`). The toolbar badge cannot
@@ -31,15 +32,25 @@ export function badgeFromDue(enabled: boolean, due: number): Badge {
     text: due > BADGE_MAX ? `${BADGE_MAX}+` : String(due),
     background: BADGE_BACKGROUND,
     textColor: BADGE_TEXT_COLOR,
-    title: due === 1 ? browser.i18n.getMessage('badgeDueOne') : browser.i18n.getMessage('badgeDue', String(due)),
+    title: browser.i18n.getMessage(due === 1 ? 'badgeDueOne' : 'badgeDue', String(due)),
   };
 }
 
 async function badgeNow(now: number): Promise<Badge> {
   const settings = await getSettings();
   if (!settings.enabled) return badgeFromDue(false, 0);
-  const [progress, review] = await Promise.all([localProgress(settings.pack), localReview(settings.pack)]);
-  return badgeFromDue(true, dueCount(progress, review, now));
+  const pack = settings.pack;
+  const [progress, review, known] = await Promise.all([
+    localProgress(pack),
+    localReview(pack),
+    import(/* @vite-ignore */ browser.runtime.getURL(`/k/${pack}.js`)).then((m: { default: Set<string> }) => m.default),
+  ]);
+  // Same rule as dueCount; inlined so the review helpers are not all pulled into the worker.
+  let due = 0;
+  for (const word of Object.keys(progress)) {
+    if (known.has(word) && progress[word] === 'learning' && (review[word]?.due ?? 0) <= now) due++;
+  }
+  return badgeFromDue(true, due);
 }
 
 async function applyBadge(badge: Badge): Promise<void> {
@@ -50,14 +61,9 @@ async function applyBadge(badge: Badge): Promise<void> {
   await browser.action.setTitle({ title: badge.title });
 }
 
-let generation = 0;
-
-/** Paints the toolbar badge from the current language's due list. A newer call drops an older one still in flight. */
+/** Paints the toolbar badge from the current language's due list. */
 export async function refreshBadge(now = Date.now()): Promise<void> {
-  const mine = ++generation;
-  const badge = await badgeNow(now);
-  if (mine !== generation) return;
-  await applyBadge(badge);
+  await applyBadge(await badgeNow(now));
 }
 
 let watching = false;
@@ -71,11 +77,11 @@ let watching = false;
 export function watchBadge(): void {
   if (watching) return;
   watching = true;
-  browser.runtime.onStartup.addListener(() => void refreshBadge());
+  browser.runtime.onStartup.addListener(() => refreshBadge());
   browser.storage.onChanged.addListener((_changes, area) => {
-    if (area === 'local') void refreshBadge();
+    if (area === 'local') refreshBadge();
   });
-  browser.tabs.onActivated.addListener(() => void refreshBadge());
-  browser.windows.onFocusChanged.addListener(() => void refreshBadge());
-  void refreshBadge();
+  browser.tabs.onActivated.addListener(() => refreshBadge());
+  browser.windows.onFocusChanged.addListener(() => refreshBadge());
+  refreshBadge();
 }

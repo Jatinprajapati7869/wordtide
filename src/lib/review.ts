@@ -30,11 +30,14 @@ export function grade(current: Schedule | undefined, gotIt: boolean, now: number
   return { kind: 'schedule', schedule: { box, due: now + BOX_DAYS[box - 1]! * DAY } };
 }
 
-/** How many learning words are due at `now`. Same count as `dueWords`, without building the list. */
-export function dueCount(progress: Progress, review: ReviewMap, now: number): number {
+/**
+ * How many learning words are due at `now` and present in `known`. `known` is the pack's source
+ * keys, so a mark whose word left the list is not counted, matching the review page.
+ */
+export function dueCount(progress: Progress, review: ReviewMap, now: number, known: ReadonlySet<string>): number {
   let n = 0;
   for (const word of Object.keys(progress)) {
-    if (progress[word] === 'learning' && (review[word]?.due ?? 0) <= now) n++;
+    if (known.has(word) && progress[word] === 'learning' && (review[word]?.due ?? 0) <= now) n++;
   }
   return n;
 }
