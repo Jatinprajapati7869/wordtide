@@ -8,13 +8,20 @@ import { startFirefoxSession } from './firefox-webdriver.mjs';
 const GECKO_UUID = 'd1e7a6c0-4b2f-4e0a-9f11-7c8b3d2a1e09';
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+function localDayKey(now = new Date()) {
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
 /** True when progress and today's activity both record `source` as known. */
-export function wordKnownInStorage(stored, source) {
+export function wordKnownInStorage(stored, source, today = localDayKey()) {
   const pack = stored.settings?.pack ?? 'en-es';
   const progress = stored[`progress:${pack}`] ?? {};
   if (progress[source] !== 'known') return false;
-  const days = stored[`activity:${pack}`]?.days ?? {};
-  return Object.values(days).some((day) => Array.isArray(day?.known) && day.known.includes(source));
+  const known = stored[`activity:${pack}`]?.days?.[today]?.known;
+  return Array.isArray(known) && known.includes(source);
 }
 
 export async function runFirefoxCheck({ outDir, extension, url }) {
