@@ -506,7 +506,7 @@
     "description": "Error when an imported backup specifies a language pack not available in this version."
   },
   "resetConfirm": {
-    "message": "Oublier chaque mot que tu as marqué en $PACK$ ? Ton niveau et tes réglages restent.",
+    "message": "Oublier chaque mot que tu as marqué pour $PACK$ ? Ton niveau et tes réglages restent.",
     "description": "Confirm before clearing marks for one language.",
     "placeholders": {
       "pack": {
@@ -626,7 +626,7 @@
     "description": "Review page button: the person did not know the word, so it comes back sooner."
   },
   "reviewEmpty": {
-    "message": "Rien n'est dû pour le moment. Les mots que tu es encore en train d'apprendre reviennent ici après un jour ou plus.",
+    "message": "Rien à réviser pour le moment. Les mots que tu es encore en train d'apprendre reviennent ici après un jour ou plus.",
     "description": "Review page, when no word is due."
   },
   "reviewDone": {
@@ -650,7 +650,7 @@
     }
   },
   "reviewMore": {
-    "message": "Réviser encore ($COUNT$ encore dus)",
+    "message": "Réviser encore ($COUNT$ restants)",
     "description": "Review page button that starts another sitting. $COUNT$ is how many words are still due.",
     "placeholders": {
       "count": {
@@ -754,7 +754,7 @@
     "description": "Settings page: hint next to Add marks from a file."
   },
   "optionsResetHint": {
-    "message": "Efface chaque marque en $PACK$. Impossible à annuler sans sauvegarde.",
+    "message": "Efface chaque marque pour $PACK$. Impossible à annuler sans sauvegarde.",
     "description": "Settings page: hint next to the forget button.",
     "placeholders": {
       "pack": {
@@ -808,7 +808,7 @@
     "description": "Welcome page: small note in the third setup step."
   },
   "welcomePrivacyCaps": {
-    "message": "Privé par conception",
+    "message": "Confidentiel par principe",
     "description": "Welcome page: small caps label over the privacy summary."
   },
   "welcomeNoServer": {
@@ -862,7 +862,7 @@
     "description": "Review page: show the English word first, then recall the word in the language being learned."
   },
   "reviewSeeTarget": {
-    "message": "Voir $LANG$",
+    "message": "Voir en $LANG$",
     "description": "Review page: show the word in the language being learned first, then recall the English. $LANG$ is that language's name.",
     "placeholders": {
       "lang": {
