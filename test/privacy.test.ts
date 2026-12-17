@@ -2,7 +2,12 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-const FORBIDDEN_MANIFEST_KEYS = ['host_permissions', 'optional_permissions', 'content_security_policy'] as const;
+const FORBIDDEN_MANIFEST_KEYS = ['host_permissions', 'optional_permissions'] as const;
+
+const isCommentLine = (line: string): boolean => {
+  const trimmed = line.trim();
+  return trimmed.startsWith('//') || trimmed.startsWith('/*') || trimmed.startsWith('*');
+};
 
 const NETWORK_CALL_PATTERNS: ReadonlyArray<{ label: string; regex: RegExp }> = [
   { label: 'fetch(', regex: /\bfetch\s*\(/ },
@@ -33,7 +38,7 @@ function collectTsFiles(dir: string): string[] {
 }
 
 describe('privacy guards', () => {
-  it('requests only storage and activeTab permissions with no host or CSP overrides', () => {
+  it('requests only storage and activeTab permissions with no host overrides and connect-src self CSP', () => {
     const config = readFileSync('wxt.config.ts', 'utf8');
     const permissionBlocks = [...config.matchAll(/\bpermissions\s*:\s*\[([^\]]*)\]/g)];
 
@@ -45,9 +50,16 @@ describe('privacy guards', () => {
       `wxt.config.ts permissions must be exactly storage and activeTab (found: ${declared.join(', ') || 'none'})`,
     ).toEqual(['activeTab', 'storage']);
 
+    expect(
+      config,
+      "wxt.config.ts must restrict extension_pages CSP with connect-src 'self'",
+    ).toMatch(/extension_pages:\s*["'][^\n]*connect-src 'self'/);
+
     const lines = config.split(/\r?\n/);
     for (const key of FORBIDDEN_MANIFEST_KEYS) {
-      const lineIndex = lines.findIndex((line: string) => new RegExp(`\\b${key}\\b`).test(line));
+      const lineIndex = lines.findIndex(
+        (line: string) => !isCommentLine(line) && new RegExp(`\\b${key}\\b`).test(line),
+      );
       expect(
         lineIndex,
         lineIndex >= 0
@@ -64,6 +76,7 @@ describe('privacy guards', () => {
       const lines = readFileSync(file, 'utf8').split(/\r?\n/);
       for (let i = 0; i < lines.length; i++) {
         const line = lines[i]!;
+        if (isCommentLine(line)) continue;
         for (const { label, regex } of NETWORK_CALL_PATTERNS) {
           if (regex.test(line)) {
             violations.push(`${file}:${i + 1} [${label}]: ${line.trim()}`);
