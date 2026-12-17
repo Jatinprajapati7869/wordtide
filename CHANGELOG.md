@@ -22,7 +22,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
-- On the settings page, a word search that matches nothing now says "No matches" instead of "None yet". The sites list still says "None yet" when it is empty.
+-- Keep swapped words visible in forced-colors (high contrast) mode (#110).
 
 ### Changed
 
