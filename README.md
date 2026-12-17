@@ -20,20 +20,30 @@ Swap a few words on the pages you already read into the language you're learning
 
 You read an English page as usual. wordtide swaps a handful of words for the language you
 picked, right inside the sentence: "My **padre** told a story about his first job." In
-Japanese it is "My **父親** told a story...", and the card shows the reading (ちちおや). Turn on Furigana in the popup to show that reading above the word.
+Japanese it is "My **父親** told a story...", and the card shows the reading (ちちおや). Turn on Furigana in the popup or on the settings page to show that reading above the word.
 
 - Hover a swapped word to see the English.
-- Click it, or press Enter or Space when it is focused, to see the word, its kana reading for Japanese, and the English. A speaker button reads the word aloud when your browser has a voice for that language. Mark it **I know it** (it stops swapping, on every site) or **Still learning** (it keeps showing, in amber). Escape closes the card.
-- Words you mark **Still learning** come back for review. The popup's **Review N due** button opens one word at a time: you see the word, say the English to yourself, tap **Show answer**, then choose **Got it** or **Again**. A word you get right waits 1, 2, 4, 8 and then 16 days before it is due again, and **Again** sends it back to a one-day wait. After six right answers in a row it is marked known, the same as clicking **I know it**. Each sitting shows at most 20 words.
-- Everything runs in your browser. No API key and no wordtide account. The extension makes no network calls of its own. Settings and word marks stay in this browser (`storage.local`) unless you turn on sync, which copies them through your browser's own account. Word marks, and when each learning word is next due for review, have their own switch, off until you turn it on. The settings page can export them as a file, import that file (which replaces what is here), or add a file's word marks to the ones you already have.
+- Click it, or press Enter or Space when it is focused, to see the word, its kana reading for Japanese, and the English. A speaker button reads the word aloud when your browser has a voice for that language. Mark it **I know it** (it stops swapping, on every site) or **Still learning** (it keeps showing, in amber). **Wrong swap?** opens a GitHub report with those two words filled in, not the sentence or the page address. Escape closes the card.
+- Words you mark **Still learning** come back for review. The popup's **Time to review** block shows how many are due and opens one word at a time from **Review now**: you see the word, say the English to yourself, tap **Show answer**, then choose **Got it** or **Again**. A word you get right waits 1, 2, 4, 8 and then 16 days before it is due again, and **Again** sends it back to a one-day wait. After six right answers in a row it is marked known, the same as clicking **I know it**. Each sitting shows at most 20 words.
+- Everything runs in your browser. No API key and no wordtide account. The extension makes no network calls of its own. It asks for `storage` and `activeTab` only. Settings and word marks stay in this browser (`storage.local`) unless you turn on sync, which copies them through your browser's own account. Word marks, and when each learning word is next due for review, have their own switch, off until you turn it on. The settings page can export them as a file, import that file (which replaces what is here), or add a file's word marks to the ones you already have.
+- To study in Anki (2.1.54 or later), choose a language and click **Settings → Your data → Export words for Anki**. Open the downloaded text file with **File → Import** in Anki and choose a note type with front and back fields, such as Basic. It includes only **Still learning** words, with the displayed translation on the front and English on the back. For Japanese the front also includes the kana reading when the list has one. If multiple English words have the same translation, choose to import duplicates as new notes to keep them all.
 
-The popup has a language picker, an on/off switch, a per-site switch (turning it off on www.example.com turns it off on example.com too), your level (kept separately for each language), how many words to swap
-per page, how many words you know and are learning, how many you saw and marked known today and this week, and, for Japanese, a switch for furigana. For Spanish it also lets you choose Spain or Latin America. A few everyday words
-then change (computer is ordenador or computadora). For Portuguese you choose Brazil or Portugal (bus is ônibus or autocarro). Your word marks stay on the English word.
+The popup has a language picker, an on/off switch, a **Time to review** block (how many words are due, a peek at the next few, and **Review now**), known, learning and seen-today counts, a seven-day bar of unique words seen, how many you marked known this week, your level (kept separately for each language), how many words to swap per page, a per-site switch (turning it off on www.example.com turns it off on example.com too), and, for Japanese, a switch for furigana. For Spanish it also lets you choose Spain or Latin America. A few everyday words then change (computer is ordenador or computadora). For Portuguese you choose Brazil or Portugal (bus is ônibus or autocarro). Your word marks stay on the English word.
 
 Press **Alt+Shift+W** to turn wordtide off or on. The popup's On checkbox follows. Change the shortcut at
 `chrome://extensions/shortcuts` (Chrome or Edge), or in Firefox at `about:addons` → the gear next to wordtide →
 Manage Extension Shortcuts.
+
+## Features
+
+- English pages into Spanish, French, Japanese, German, Italian or Portuguese, from lists bundled with the extension.
+- Six frequency levels. Words at your level swap; easier ones are assumed known; harder ones wait. The level can move up on its own.
+- Word card with hover, click or keyboard, a speaker, **I know it** / **Still learning**, and **Wrong swap?**.
+- Spaced review of **Still learning** words, at most 20 per sitting.
+- Spain or Latin America for Spanish, Brazil or Portugal for Portuguese, furigana for Japanese.
+- Per-site off, including subdomains. Keyboard shortcut Alt+Shift+W.
+- Offline: no wordtide account, no network calls of its own, permissions `storage` and `activeTab` only.
+- Optional browser sync, a backup file (export, import, or add marks), and Anki export of learning words.
 
 ## How the levels work
 
@@ -57,23 +67,32 @@ since learning words keep showing at any level. You can change the level in the 
 
 Swaps are spread out: about one every 40, 20 or 10 words ("A few", "Some", "Lots"),
 with at most 15, 30 or 60 per page. It skips code, form fields, editors, buttons, and
-capitalised words mid-sentence, which are usually names.
+capitalised words mid-sentence, which are usually names. It also leaves text alone when
+the page or a nearer element labels it as a language other than English.
 
 ## Install
 
 Install from [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/mjhndpnahdlgjkpinpminlnlekjeaboh). For Chrome or Firefox, load it from source below.
 
-## Install from source
+Prefer a prebuilt zip? Download it from [Releases](https://github.com/Jatinprajapati7869/wordtide/releases/latest) and load it the same way (unzip it first for Chrome).
 
-Needs Node 22, the version CI uses. Node 20 or newer works.
+## Local development
+
+Needs Node 22, the version CI uses. Node 20 or newer works (`.nvmrc` is 22).
 
 ```sh
 npm install
-npm run build        # writes output/wordtide-<version>-chrome.zip and -firefox.zip
-npm run zip:edge     # writes output/wordtide-<version>-edge.zip
+npm run dev             # live-reloading Chrome with the extension loaded
+npm test                # unit tests (vitest)
+npm run typecheck
+npm run verify          # build, load it in headless Chromium, check a sample article, save screenshots/
+npm run verify:firefox  # the same check in Firefox
+npm run build           # writes output/chrome-mv3, output/firefox-mv3, and output/wordtide-<version>-chrome.zip and -firefox.zip
 ```
 
-Prefer a prebuilt zip? Download it from [Releases](https://github.com/Jatinprajapati7869/wordtide/releases/latest) and load it the same way (unzip it first for Chrome).
+`npm run dev:firefox` is the Firefox equivalent of `npm run dev`. Both need the browser installed.
+
+To load a build by hand:
 
 - **Chrome / Edge**: open `chrome://extensions`, turn on Developer mode, click **Load unpacked**, pick `output/chrome-mv3`.
 - **Firefox**: open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, pick `output/firefox-mv3/manifest.json`.
@@ -82,12 +101,8 @@ Prefer a prebuilt zip? Download it from [Releases](https://github.com/Jatinpraja
 Other commands:
 
 ```sh
-npm test             # unit tests (vitest)
-npm run typecheck
-npm run verify       # build, load it in headless Chromium, check a sample article, save screenshots/
-npm run verify:firefox  # the same check in Firefox
+npm run zip:edge     # writes output/wordtide-<version>-edge.zip
 npm run record-demo  # rebuild assets/demo.gif (needs ffmpeg)
-npm run dev          # live-reloading dev browser
 ```
 
 ## Data and license
@@ -139,13 +154,13 @@ npm run build:pack:pt -- en_50k.txt en-pt.sqlite3 pt-en.sqlite3 pt_br_50k.txt pt
 
 ## Store listing
 
-Listing text, permission justifications, the privacy statement and a submission checklist for the Chrome Web Store, Firefox Add-ons and Edge Add-ons are in [docs/store-listing.md](docs/store-listing.md). `npm run store-assets` rebuilds the store screenshots and promo images in `docs/store-assets/`.
+The privacy policy for Chrome Web Store, Firefox Add-ons and Edge Add-ons is [PRIVACY.md](PRIVACY.md).
+Listing text, permission justifications, the privacy statement and a submission checklist for the Chrome Web Store, Firefox Add-ons and Edge Add-ons are in [docs/store-listing.md](docs/store-listing.md). `npm run store-assets` rebuilds the store screenshots and promo images in `docs/store-assets/`. Chrome and Firefox store zips are built with `npm run package`; the steps are in [docs/releasing.md](docs/releasing.md).
 
 ## Roadmap
 
-1. Better grammar fit: plurals, word forms, and articles that match the Spanish noun's gender.
-2. Levels aligned with CEFR, and with JLPT for Japanese.
-3. More languages, chosen by whoever turns up to help. See [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-language-pack).
+Next up: Chrome and Firefox store listings, and a one-time rate and share prompt.
+See the [full roadmap](docs/ROADMAP.md) for what has shipped and what comes next, or the [roadmap issue](https://github.com/Jatinprajapati7869/wordtide/issues/22) for ways to help.
 
 ## Contributing
 
@@ -157,7 +172,7 @@ Bug reports, bad-swap reports and language packs are welcome. See [CONTRIBUTING.
 - Latin America is one choice. Words that split further inside it (cake, apartment, banana, and others) stay as the list has them. A few of the Latin America words are the widespread one, not every country's.
 - French, like Spanish, shows the dictionary word only. Articles and gender agreement are left for later.
 - Italian is the same: the bare dictionary word, with no article. An adjective is its masculine singular form ("piccolo"), so it will not agree with the noun it sits next to. The Italian dictionary data is thinner than the others, so the list has had a lighter automatic check and a longer hand-reviewed set of drops (`scripts/en-it-overrides.json`). No native speaker has reviewed it yet.
-- Japanese is nouns and adjectives only, and some picks are the formal word rather than the everyday one. The card always shows the kana reading. Furigana above the word stays off until you turn it on in the popup.
+- Japanese is nouns and adjectives only, and some picks are the formal word rather than the everyday one. The card always shows the kana reading. Furigana above the word stays off until you turn it on in the popup or on the settings page.
 - German nouns are shown without their article, so the gender is not on the page ("Haus", not "das Haus"). Compounds stay one word ("Handschuh"). Verbs, including separable verbs, are left out.
 - Portuguese is the bare dictionary word, with no article. An adjective is its masculine singular form ("pequeno"), so it will not agree with the noun it sits next to. The list is Brazilian by default, and about 50 words have a Portugal form (`scripts/en-pt-variants.json`). Only single words are listed, so pairs such as "café da manhã" and "pequeno-almoço" are left out, and pairs that differ only in older Portugal spellings (such as arquitectura) are not variants. WikDict is thin for Portuguese, so the list has had a long hand-reviewed set of drops and additions (`scripts/en-pt-overrides.json`). Levels 1 to 3 were read word by word and levels 4 to 6 skimmed. No native speaker has reviewed it yet.
 - Regular Spanish noun plurals swap ("houses" becomes "casas"). Irregular plurals, verbs, and the other languages stay exact: "children" does not swap.

@@ -13,10 +13,11 @@ import {
   watchProgressSync,
 } from './progress-sync';
 import { copySettingsToSync, getSettings, getStored, getSyncEnabled, inOrder, setSyncEnabled as writeSyncEnabled, withDefaults, writeSettings, type Stored } from './settings-sync';
-import { grade, pruneReview, readSchedule, sameReview, type Outcome, type ReviewMap, type Schedule } from './review';
+import { grade, pruneReview, readReviewDirection, readSchedule, sameReview, type Outcome, type ReviewDirection, type ReviewMap, type Schedule } from './review';
 import { progressLocalKey, reviewLocalKey, toSyncable } from './sync';
 import { nextLevel, type Progress, type WordState } from './swap';
 
+export type { ReviewDirection } from './review';
 export type { Settings, Stored } from './settings-sync';
 export {
   catchUpSettingsSync,
@@ -43,6 +44,18 @@ export async function getProgress(pack: PackId): Promise<Progress> {
   const key = progressKey(pack);
   const stored = await browser.storage.local.get(key);
   return (stored[key] as Progress | undefined) ?? {};
+}
+
+/** Local-only: which side of a review card is shown first. Not synced and not in backups, so the settings page can stay as it is. */
+const REVIEW_DIRECTION_KEY = 'reviewDirection';
+
+export async function getReviewDirection(): Promise<ReviewDirection> {
+  const stored = await browser.storage.local.get(REVIEW_DIRECTION_KEY);
+  return readReviewDirection(stored[REVIEW_DIRECTION_KEY]);
+}
+
+export function setReviewDirection(direction: ReviewDirection): Promise<void> {
+  return browser.storage.local.set({ [REVIEW_DIRECTION_KEY]: direction });
 }
 
 export async function getReview(pack: PackId): Promise<ReviewMap> {
