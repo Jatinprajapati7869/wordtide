@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SWAP_CLASS, applySwaps, readableTextNodes, swapReadable } from '../src/lib/dom';
-import { createLive, type Live } from '../src/lib/live';
+import { SWAP_CLASS, applySwaps, readableTextNodes, restore, swapReadable } from '../src/lib/dom';
+import { createLive, HREF_POLL, type Live } from '../src/lib/live';
 import { PACKS } from '../src/lib/pack';
+import { isBuiltInSkip } from '../src/lib/sites';
 import { DENSITY, createPlanner } from '../src/lib/swap';
 
 /** A page wired the way the content script wires it, with the real planner and DOM code. */
@@ -36,6 +37,11 @@ const later = async () => {
   await Promise.resolve(); // let the observer deliver
   await vi.advanceTimersByTimeAsync(60);
 };
+const afterHref = async () => {
+  await Promise.resolve();
+  await vi.advanceTimersByTimeAsync(HREF_POLL);
+  await vi.advanceTimersByTimeAsync(1);
+};
 let live: Live | undefined;
 
 beforeEach(() => {
@@ -44,6 +50,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   live?.stop();
+  vi.restoreAllMocks();
   vi.useRealTimers();
 });
 
@@ -208,6 +215,46 @@ describe('page budget', () => {
     expect(seen).toEqual(['one']);
   });
 
+  it('disconnects the observer once the page has had its swaps', async () => {
+    const disconnect = vi.spyOn(MutationObserver.prototype, 'disconnect');
+    const { live: l } = wire({ cap: 1 });
+    live = l;
+    live.start();
+    document.body.innerHTML = '<p>The house</p>';
+    await later();
+    expect(shown()).toEqual(['casa']);
+    expect(disconnect).toHaveBeenCalled();
+    const observe = vi.spyOn(MutationObserver.prototype, 'observe');
+    const observed = observe.mock.calls.length;
+    document.body.append(Object.assign(document.createElement('p'), { textContent: 'the father' }));
+    await later();
+    expect(shown()).toEqual(['casa']);
+    expect(observe.mock.calls.length).toBe(observed);
+  });
+
+  it('scans a new view when the address changes with no further mutations', async () => {
+    let href = 'https://example.com/a';
+    let left = 0;
+    const scan = vi.fn((_node: Node) => {
+      left = 5;
+      return 0;
+    });
+    live = createLive({
+      root: document.body,
+      scan,
+      href: () => href,
+      onNavigate: () => {
+        left = 5;
+      },
+      left: () => left,
+      delay: 50,
+    });
+    live.start();
+    href = 'https://example.com/b';
+    await afterHref();
+    expect(scan).toHaveBeenCalled();
+  });
+
   it('does not walk new nodes after the page has had its swaps', async () => {
     const scan = vi.fn((_node: Node) => 0);
     const { live: l } = wire({ cap: 0, scan });
@@ -245,7 +292,7 @@ describe('page budget', () => {
     live.start();
     document.body.append(Object.assign(document.createElement('p'), { textContent: 'ignored' }));
     href = 'https://example.com/b';
-    await later();
+    await afterHref();
     expect(scan).toHaveBeenCalled();
   });
 
@@ -264,7 +311,7 @@ describe('page budget', () => {
     await Promise.resolve();
     href = 'https://example.com/b';
     document.body.append(document.createElement('hr'));
-    await later();
+    await afterHref();
     expect(shadow.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('padre');
   });
 
@@ -283,7 +330,7 @@ describe('page budget', () => {
     expect(frame.contentDocument!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
     href = 'https://example.com/b';
     document.body.append(document.createElement('hr'));
-    await later();
+    await afterHref();
     expect(frame.contentDocument!.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('padre');
   });
 
@@ -302,9 +349,79 @@ describe('page budget', () => {
 
     href = 'https://example.com/b';
     document.body.innerHTML = '<p>The father</p>';
-    await later();
+    await afterHref();
     expect(state.navigations).toBe(1);
     expect(shown()).toEqual(['padre']);
+  });
+
+  it('does not re-observe a frame that loads while paused', async () => {
+    const frame = document.createElement('iframe');
+    document.body.append(frame);
+    const inner = frame.contentDocument!;
+    Object.defineProperty(frame, 'contentDocument', { configurable: true, get: () => null });
+    const { live: l } = wire({ cap: 1 });
+    live = l;
+    live.start();
+    document.body.insertAdjacentHTML('beforeend', '<p>The house</p>');
+    await later();
+    expect(shown()).toEqual(['casa']);
+    const observe = vi.spyOn(MutationObserver.prototype, 'observe');
+    Object.defineProperty(frame, 'contentDocument', { configurable: true, get: () => inner });
+    inner.body.innerHTML = '<p>The father was quiet</p>';
+    frame.dispatchEvent(new Event('load'));
+    await later();
+    expect(observe).not.toHaveBeenCalled();
+    expect(inner.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+  });
+
+  it('stops swapping on a login path and resumes on an article path', async () => {
+    let href = 'https://news.example/article';
+    const cap = DENSITY.high.max;
+    const state: { plan: ReturnType<typeof createPlanner> | null; swapped: number } = {
+      plan: createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' }),
+      swapped: 0,
+    };
+    const place = () => {
+      const url = new URL(href);
+      return { host: url.hostname, path: url.pathname };
+    };
+    live = createLive({
+      root: document.body,
+      scan: (root) => {
+        if (!state.plan) return 0;
+        const budget = { swapped: state.swapped, cap };
+        const count = swapReadable(root, state.plan, budget);
+        state.swapped = budget.swapped;
+        return count;
+      },
+      href: () => href,
+      onNavigate: () => {
+        const { host, path } = place();
+        if (isBuiltInSkip(host, path)) {
+          restore(document.documentElement);
+          state.plan = null;
+          return;
+        }
+        state.plan = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
+        state.swapped = 0;
+      },
+      left: () => (state.plan ? cap - state.swapped : 0),
+      delay: 50,
+    });
+    live.start();
+    document.body.innerHTML = '<p>The house was quiet</p>';
+    await later();
+    expect(shown()).toEqual(['casa']);
+
+    href = 'https://news.example/login';
+    document.body.innerHTML = '<p>The house was quiet</p>';
+    await later();
+    expect(shown()).toEqual([]);
+
+    href = 'https://news.example/article';
+    document.body.innerHTML = '<p>The house was quiet</p>';
+    await afterHref();
+    expect(shown()).toEqual(['casa']);
   });
 });
 

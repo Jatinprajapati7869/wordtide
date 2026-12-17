@@ -2,10 +2,27 @@
 // so this drives a real Firefox through geckodriver.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { checkFirefoxA11y, logAxeTiming } from './axe-check.mjs';
 import { startFirefoxSession } from './firefox-webdriver.mjs';
 
 const GECKO_UUID = 'd1e7a6c0-4b2f-4e0a-9f11-7c8b3d2a1e09';
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function localDayKey(now = new Date()) {
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+/** True when progress and today's activity both record `source` as known. */
+export function wordKnownInStorage(stored, source, today = localDayKey()) {
+  const pack = stored.settings?.pack ?? 'en-es';
+  const progress = stored[`progress:${pack}`] ?? {};
+  if (progress[source] !== 'known') return false;
+  const known = stored[`activity:${pack}`]?.days?.[today]?.known;
+  return Array.isArray(known) && known.includes(source);
+}
 
 export async function runFirefoxCheck({ outDir, extension, url }) {
   mkdirSync(outDir, { recursive: true });
@@ -56,6 +73,7 @@ export async function runFirefoxCheck({ outDir, extension, url }) {
       const card = document.querySelector('wordtide-card')?.shadowRoot?.querySelector('.card');
       return card && !card.hidden;
     }`);
+    await checkFirefoxA11y(session, 'word-card', fail, { include: 'wordtide-card' });
     await shot('word-card.png');
     const speakLabel = await session.eval(`{
       const btn = document.querySelector('wordtide-card')?.shadowRoot?.querySelector('button.speak');
@@ -75,6 +93,11 @@ export async function runFirefoxCheck({ outDir, extension, url }) {
     if (sourcesAfter.join() !== sourcesBefore.filter((word) => word !== source).join()) {
       fail(`marking "${source}" changed the other swaps: ${sourcesBefore.join()} -> ${sourcesAfter.join()}`);
     }
+    // The page restores the word as soon as you click, then markWord writes storage.
+    // Reloading before that write finishes swaps the word again and leaves popup counts at 0.
+    await session.openExtension('/popup.html');
+    await session.waitStorage((stored) => wordKnownInStorage(stored, source));
+    await session.switchToUrl(articlePage);
     await session.goto(url);
     await session.wait(`return !!document.querySelector('.wordtide-word')`);
     if (await session.eval(`return !!document.querySelector('.wordtide-word[data-source="' + arguments[0] + '"]')`, source)) {
@@ -83,13 +106,15 @@ export async function runFirefoxCheck({ outDir, extension, url }) {
 
     await session.switchToUrl('/welcome.html');
     await session.wait(`return !!document.querySelector('#demo .wordtide-word')`);
+    await checkFirefoxA11y(session, 'welcome', fail);
     const demo = await session.eval(`return [...document.querySelectorAll('#demo .wordtide-word')].map((el) => el.textContent)`);
     console.log(`welcome demo: ${demo.join(', ')}`);
     if (demo.length < 3) fail('welcome demo has too few swaps');
     await shot('welcome.png');
 
-    await session.openExtension('/popup.html');
-    await session.wait(`return document.getElementById('known')?.textContent === '1'`);
+    await session.switchToUrl('/popup.html');
+    // known (marks) can paint before recordKnown finishes writing activity.
+    await session.wait(`return document.getElementById('known')?.textContent === '1' && document.getElementById('week-known')?.textContent === '1'`);
     const todaySeen = await session.eval(`return Number(document.getElementById('today-seen')?.textContent)`);
     const weekSeen = await session.eval(`return Number(document.getElementById('week-seen')?.textContent)`);
     const weekKnown = await session.eval(`return document.getElementById('week-known')?.textContent`);
@@ -98,6 +123,7 @@ export async function runFirefoxCheck({ outDir, extension, url }) {
     } else console.log(`popup activity today ${todaySeen} seen, week ${weekSeen} seen / ${weekKnown} known`);
     const onName = await session.eval(`return document.getElementById('enabled')?.getAttribute('aria-label')`);
     if (onName !== 'wordtide is on') fail(`popup On checkbox aria-label was "${onName}"`);
+    await checkFirefoxA11y(session, 'popup', fail);
     const statsRole = await session.eval(`return document.querySelector('.stats')?.getAttribute('role')`);
     if (statsRole !== 'status') fail(`popup stats role was "${statsRole}"`);
     const popupWidth = await session.eval(`return parseFloat(getComputedStyle(document.documentElement).width)`);
@@ -110,6 +136,7 @@ export async function runFirefoxCheck({ outDir, extension, url }) {
     await shot('popup.png');
     await session.openExtension('/review.html');
     await session.wait(`return !!document.querySelector('#review .summary')`);
+    await checkFirefoxA11y(session, 'review', fail);
     console.log('review page opens and says nothing is due');
     await session.switchToUrl(articlePage);
     await sleep(500);
@@ -119,6 +146,7 @@ export async function runFirefoxCheck({ outDir, extension, url }) {
 
     await session.openExtension('/options.html');
     await session.wait(`return !!document.getElementById('sync')`);
+    await checkFirefoxA11y(session, 'options', fail);
     const siteDescribed = await session.eval(`return document.getElementById('site-input')?.getAttribute('aria-describedby')`);
     if (siteDescribed !== 'sites-hint') fail(`site field aria-describedby was "${siteDescribed}"`);
     if (await session.eval(`return document.getElementById('sync').checked`)) fail('sync starts on');
@@ -230,6 +258,7 @@ export async function runFirefoxCheck({ outDir, extension, url }) {
       fail(`cross-origin frame was changed: ${JSON.stringify(cross)}`);
     } else console.log('cross-origin frame left alone');
     await shot('embedded-swapped.png');
+    logAxeTiming();
   } finally {
     await close();
   }

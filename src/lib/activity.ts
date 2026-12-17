@@ -8,14 +8,24 @@ export const ACTIVITY_KEEP_DAYS = 8;
 export const ACTIVITY_WEEK_DAYS = 7;
 const MAX_WORD_LENGTH = 64;
 const DAY_KEY = /^\d{4}-\d{2}-\d{2}$/;
+/** Caps a stored streak so a junk value cannot grow without bound. ~270 years of daily use. */
+const MAX_STREAK = 100_000;
 
 export interface DayActivity {
   seen: string[];
   known: string[];
 }
 
+/** Consecutive local days with activity, stored beside the pruned day lists so a long run survives. */
+export interface Streak {
+  current: number;
+  best: number;
+  lastDay: string;
+}
+
 export interface Activity {
   days: Record<string, DayActivity>;
+  streak?: Streak;
 }
 
 export interface ActivitySummary {
@@ -23,6 +33,11 @@ export interface ActivitySummary {
   todayKnown: number;
   weekSeen: number;
   weekKnown: number;
+}
+
+export interface StreakSummary {
+  current: number;
+  best: number;
 }
 
 const EMPTY_DAY: DayActivity = { seen: [], known: [] };
@@ -66,21 +81,103 @@ function sameList(left: readonly string[], right: readonly string[]): boolean {
   return left.length === right.length && left.every((word, index) => word === right[index]);
 }
 
-export function parseActivity(value: unknown): Activity {
-  if (!isRecord(value) || !isRecord(value.days)) return { days: {} };
+function dayActive(day: DayActivity | undefined): boolean {
+  return day !== undefined && (day.seen.length > 0 || day.known.length > 0);
+}
+
+function clampStreak(value: number): number {
+  return Math.min(Math.max(0, value), MAX_STREAK);
+}
+
+function parseStreak(value: unknown): Streak | undefined {
+  if (!isRecord(value)) return undefined;
+  const rawCurrent = value.current;
+  const rawBest = value.best;
+  if (typeof rawCurrent !== 'number' || typeof rawBest !== 'number') return undefined;
+  if (!Number.isInteger(rawCurrent) || !Number.isInteger(rawBest)) return undefined;
+  if (typeof value.lastDay !== 'string' || !DAY_KEY.test(value.lastDay)) return undefined;
+  const current = clampStreak(rawCurrent);
+  const best = clampStreak(Math.max(rawBest, current));
+  return { current, best, lastDay: value.lastDay };
+}
+
+function parseDays(value: unknown): Record<string, DayActivity> {
+  if (!isRecord(value)) return {};
   const days: Record<string, DayActivity> = {};
-  for (const [day, rec] of Object.entries(value.days)) {
+  for (const [day, rec] of Object.entries(value)) {
     if (!DAY_KEY.test(day)) continue;
     const parsed = readDay(rec);
-    if (parsed.seen.length === 0 && parsed.known.length === 0) continue;
+    if (!dayActive(parsed)) continue;
     days[day] = parsed;
   }
-  return { days };
+  return days;
+}
+
+function withStreak(days: Record<string, DayActivity>, streak: Streak | undefined): Activity {
+  return streak ? { days, streak } : { days };
+}
+
+function sameStreak(left: Streak | undefined, right: Streak | undefined): boolean {
+  if (left === undefined && right === undefined) return true;
+  if (left === undefined || right === undefined) return false;
+  return left.current === right.current && left.best === right.best && left.lastDay === right.lastDay;
+}
+
+/**
+ * A day counts when unique words were swapped on a page (`seen`) or marked known (`known`).
+ * That is the same activity the popup already shows, so opening the popup does not count.
+ */
+function deriveStreak(days: Record<string, DayActivity>, today: string): Streak {
+  let lastDay: string | undefined;
+  for (const day of Object.keys(days)) {
+    if (day > today || !dayActive(days[day])) continue;
+    if (lastDay === undefined || day > lastDay) lastDay = day;
+  }
+  if (lastDay === undefined) return { current: 0, best: 0, lastDay: '' };
+  let current = 0;
+  for (let day = lastDay; dayActive(days[day]) && current < MAX_STREAK; day = shiftDay(day, -1)) current += 1;
+  return { current, best: current, lastDay };
+}
+
+function bumpStreak(streak: Streak, today: string): Streak {
+  const current = clampStreak(streak.current);
+  const best = clampStreak(Math.max(streak.best, current));
+  if (!DAY_KEY.test(streak.lastDay)) return { current: 1, best: Math.max(best, 1), lastDay: today };
+  // lastDay on or after today: this local day (or a later one, after a timezone jump) is already counted.
+  if (streak.lastDay >= today) return { current: Math.max(current, 1), best: Math.max(best, 1), lastDay: streak.lastDay };
+  const next = streak.lastDay === shiftDay(today, -1) ? current + 1 : 1;
+  return { current: clampStreak(next), best: clampStreak(Math.max(best, next)), lastDay: today };
+}
+
+/** Records today's visit in the compact streak. No-op when today already counted or has no activity. */
+export function stampStreak(activity: Activity, today: string): Activity {
+  if (!dayActive(activity.days[today])) return activity;
+  const next = bumpStreak(activity.streak ?? deriveStreak(activity.days, today), today);
+  if (sameStreak(activity.streak, next)) return activity;
+  return { days: activity.days, streak: next };
+}
+
+/**
+ * Current run if the last active local day is today or yesterday; otherwise 0.
+ * YYYY-MM-DD compares in calendar order, so a lastDay after today (clock/timezone moved back)
+ * still counts as live and is not incremented again.
+ */
+export function summarizeStreak(activity: Activity, today = localDayKey()): StreakSummary {
+  const streak = activity.streak ?? deriveStreak(activity.days, today);
+  const best = Math.max(streak.best, streak.current);
+  if (streak.lastDay && streak.lastDay >= shiftDay(today, -1)) return { current: streak.current, best };
+  return { current: 0, best };
+}
+
+export function parseActivity(value: unknown): Activity {
+  if (!isRecord(value)) return { days: {} };
+  return withStreak(parseDays(value.days), parseStreak(value.streak));
 }
 
 export function sameActivity(left: Activity, right: Activity): boolean {
   const days = Object.keys(left.days);
   if (days.length !== Object.keys(right.days).length) return false;
+  if (!sameStreak(left.streak, right.streak)) return false;
   return days.every((day) => {
     const a = left.days[day];
     const b = right.days[day];
@@ -94,15 +191,15 @@ export function pruneActivity(activity: Activity, today: string, keepDays = ACTI
   for (const [day, rec] of Object.entries(activity.days)) {
     if (day >= oldest && day <= today) days[day] = rec;
   }
-  return { days };
+  return withStreak(days, activity.streak);
 }
 
 function withDay(activity: Activity, day: string, next: DayActivity): Activity {
-  if (next.seen.length === 0 && next.known.length === 0) {
+  if (!dayActive(next)) {
     const { [day]: _dropped, ...days } = activity.days;
-    return { days };
+    return withStreak(days, activity.streak);
   }
-  return { days: { ...activity.days, [day]: next } };
+  return withStreak({ ...activity.days, [day]: next }, activity.streak);
 }
 
 export function mergeSeen(activity: Activity, words: readonly string[], day: string): Activity {
@@ -154,7 +251,7 @@ export async function getActivity(pack: PackId): Promise<Activity> {
 async function writeActivity(pack: PackId, next: Activity, today: string): Promise<void> {
   const pruned = pruneActivity(next, today);
   const key = activityLocalKey(pack);
-  if (Object.keys(pruned.days).length === 0) {
+  if (Object.keys(pruned.days).length === 0 && pruned.streak === undefined) {
     await browser.storage.local.remove(key);
     return;
   }
@@ -179,7 +276,7 @@ export function rememberSeen(pack: PackId, words: readonly string[], now = new D
     if (words.length === 0) return;
     const today = localDayKey(now);
     const current = await getActivity(pack);
-    const next = mergeSeen(current, words, today);
+    const next = stampStreak(mergeSeen(current, words, today), today);
     if (sameActivity(current, next)) return;
     await writeActivity(pack, next, today);
   });
@@ -193,7 +290,7 @@ export async function recordKnown(pack: PackId, word: string, now = new Date()):
   if (!word) return;
   const today = localDayKey(now);
   const current = await getActivity(pack);
-  const next = mergeKnown(current, word, today);
+  const next = stampStreak(mergeKnown(current, word, today), today);
   if (sameActivity(current, next)) return;
   await writeActivity(pack, next, today);
 }

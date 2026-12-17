@@ -1,5 +1,6 @@
 import { browser } from 'wxt/browser';
 import { defineBackground } from 'wxt/utils/define-background';
+import { watchBadge } from '@/lib/badge';
 import { catchUpProgressSync, watchProgressSync } from '@/lib/progress-sync';
 import { catchUpSettingsSync, toggleEnabled, watchSettingsSync } from '@/lib/settings-sync';
 
@@ -9,6 +10,8 @@ export default defineBackground(() => {
   watchProgressSync();
   void catchUpSettingsSync();
   void catchUpProgressSync();
+  // No alarms permission: the due-count badge refreshes on startup, storage changes, and tab/window activity.
+  watchBadge();
 
   // Show the welcome page once, on a fresh install. Updates and browser restarts stay quiet.
   browser.runtime.onInstalled.addListener(({ reason }) => {

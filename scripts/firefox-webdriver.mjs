@@ -81,6 +81,31 @@ export class FirefoxSession {
     return this.session('POST', '/execute/sync', { script, args });
   }
 
+  /** Last argument to `script` is the WebDriver callback. Must call it. */
+  evalAsync(script, ...args) {
+    return this.session('POST', '/execute/async', { script, args });
+  }
+
+  /**
+   * Read `storage.local`. Must run on an extension page (`popup.html`, `options.html`, …).
+   * `keys` is passed to `storage.local.get`; omit it (or pass null) for every item.
+   */
+  storageLocal(keys = null) {
+    return this.evalAsync(`
+      const keys = arguments[0];
+      const done = arguments[arguments.length - 1];
+      const api = globalThis.browser ?? globalThis.chrome;
+      if (!api?.storage?.local) {
+        done(null);
+        return;
+      }
+      api.storage.local.get(keys).then(
+        (value) => done(value),
+        () => done(null),
+      );
+    `, keys);
+  }
+
   async wait(script, timeout = 20_000, ...args) {
     const start = Date.now();
     let last;
@@ -94,6 +119,22 @@ export class FirefoxSession {
       await sleep(150);
     }
     throw new Error(`timed out waiting for: ${script}\nlast=${JSON.stringify(last)}`);
+  }
+
+  /** Poll `storage.local` until `check(stored)` is truthy. Must run on an extension page. */
+  async waitStorage(check, timeout = 20_000) {
+    const start = Date.now();
+    let last;
+    while (Date.now() - start < timeout) {
+      try {
+        last = await this.storageLocal();
+        if (last && check(last)) return last;
+      } catch {
+        // The extension page may still be loading.
+      }
+      await sleep(150);
+    }
+    throw new Error(`timed out waiting for extension storage\nlast=${JSON.stringify(last)}`);
   }
 
   goto(url) {
