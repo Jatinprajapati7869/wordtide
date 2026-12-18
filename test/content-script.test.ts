@@ -38,9 +38,10 @@ const { getProgress } = await import('../src/lib/store');
 
 // Short sentences at a medium gap so the first words are spread out and the page cap is the only limit.
 const PROSE = 'Time is money here. People see the day. Life is new. Money is time. ' + 'People say the day is new. Time is life. Money is here. '.repeat(8);
-const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
+const tick = () => vi.advanceTimersByTimeAsync(0);
 async function settle() {
-  for (let i = 0; i < 20; i++) await tick();
+  // Drain pending storage work without firing the live observer debounce.
+  await tick();
 }
 const swapped = () => [...document.querySelectorAll<HTMLElement>('.' + SWAP_CLASS)];
 /** `data-source` is the word list key, so it does not depend on how the page capitalised it. */
@@ -68,6 +69,7 @@ async function saveSettings(patch: Record<string, unknown>) {
 }
 
 beforeEach(() => {
+  vi.useFakeTimers();
   gate.hold = null;
   gate.holdSettingsOnce = false;
   gate.held = 0;
@@ -76,6 +78,7 @@ beforeEach(() => {
 
 afterEach(() => {
   stopContentScript();
+  vi.useRealTimers();
   document.querySelectorAll('wordtide-card').forEach((el) => el.remove());
   history.replaceState(null, '', '/');
 });
@@ -143,7 +146,7 @@ describe('the content script', () => {
     const view = document.createElement('p');
     view.textContent = 'Sign in to continue.';
     document.body.append(view);
-    await new Promise((resolve) => setTimeout(resolve, 300));
+    await vi.advanceTimersByTimeAsync(300);
     await settle();
     expect(swapped()).toHaveLength(0);
     // Every swapped word is back to the page's own text; the new view is still there.
@@ -151,7 +154,7 @@ describe('the content script', () => {
     const added = document.createElement('p');
     added.textContent = 'Time is money.';
     document.body.append(added);
-    await new Promise((resolve) => setTimeout(resolve, 300));
+    await vi.advanceTimersByTimeAsync(300);
     await settle();
     expect(swapped()).toHaveLength(0);
   });
