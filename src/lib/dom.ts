@@ -124,7 +124,7 @@ function acceptEmbedHost(node: Node): number {
 function acceptReadable(node: Node): number {
   if (node.nodeType === Node.TEXT_NODE) return isReadable(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
   const el = node as Element;
-  if (isBlockedElement(el) && el.tagName !== 'IFRAME') return NodeFilter.FILTER_REJECT;
+  if (isBlockedElement(el)) return NodeFilter.FILTER_REJECT;
   if (el.shadowRoot || el.tagName === 'IFRAME') return NodeFilter.FILTER_ACCEPT;
   return NodeFilter.FILTER_SKIP;
 }
@@ -167,7 +167,7 @@ function forEachReadableText(
     return true;
   }
   if (isElementNode(root) && root.tagName === CARD_TAG) return true;
-  if (isIframeElement(root)) return enterFrame(root);
+  if (isIframeElement(root)) return isBlockedElement(root) ? true : enterFrame(root);
   if (isElementNode(root) && root.shadowRoot && !enterShadow(root.shadowRoot)) return false;
   if (!isQueryRoot(root)) return true;
 
