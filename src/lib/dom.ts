@@ -47,6 +47,8 @@ function isSkipped(start: Element | null): boolean {
   let languageFound = false;
   for (let node = start; node; node = elementParent(node)) {
     if (node.tagName === CARD_TAG || SKIP_TAGS.has(node.tagName.toUpperCase())) return true;
+    // A swapped word acts as a button and would intercept the link's click.
+    if (node.tagName === 'A' && node.hasAttribute('href')) return true;
     if (node.namespaceURI === SVG_NS || node.namespaceURI === MATHML_NS) return true;
     if (node.classList.contains(SWAP_CLASS)) return true;
     if ('isContentEditable' in node && node.isContentEditable) return true;

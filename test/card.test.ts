@@ -373,11 +373,31 @@ describe('word card', () => {
     expect(press(known, 'Tab')).toBe(true);
   });
 
-  it('opens from Enter or Space on a focused word inside a link', () => {
+  it('leaves links to the page and opens the card on nearby prose', () => {
     const doc = frameDoc();
     const card = createCard(async () => {}, doc);
     bindCard(doc, card);
-    const word = swapHtml(doc.body, '<p><a href="https://example.com/gone">the house</a></p>');
+    const word = swapHtml(doc.body, '<a href="#home"><b>house</b></a><p>house</p>');
+    const link = doc.querySelector('a')!;
+    const onClick = vi.fn((event: MouseEvent) => {
+      expect(event.defaultPrevented).toBe(false);
+      event.preventDefault(); // Simulate a router handling the link without navigating jsdom.
+    });
+    link.addEventListener('click', onClick);
+    expect(link.textContent).toBe('house');
+    expect(link.querySelector('[role="button"]')).toBeNull();
+    link.querySelector('b')!.click();
+    expect(onClick).toHaveBeenCalledOnce();
+    expect(doc.querySelector('wordtide-card')).toBeNull();
+    word.click();
+    expect(cardDialog(doc).hidden).toBe(false);
+  });
+
+  it('opens from Enter or Space on a focused word outside links', () => {
+    const doc = frameDoc();
+    const card = createCard(async () => {}, doc);
+    bindCard(doc, card);
+    const word = swapHtml(doc.body, '<p>the house</p>');
 
     word.focus();
     expect(press(word, 'Enter')).toBe(false);
