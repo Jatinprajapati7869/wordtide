@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 
 // Same @ alias as WXT, so tests can import content scripts that import lib modules.
@@ -23,5 +24,5 @@ export default defineConfig({
       '.agents/**',
     ],
   },
-  resolve: { alias: { '@': new URL('./src', import.meta.url).pathname } },
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
 });
