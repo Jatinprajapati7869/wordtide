@@ -13,12 +13,20 @@ const button = (name: string) => [...root.querySelectorAll('button')].find((b) =
 const visible = (selector: string) => root.querySelector<HTMLElement>(`${selector}:not([hidden])`);
 
 beforeEach(() => {
-  document.body.innerHTML = '<section id="review"></section>';
+  document.body.innerHTML = '<h1 id="h-review">Review your words</h1><section id="review" aria-labelledby="h-review"></section>';
   root = document.getElementById('review')!;
 });
 
 describe('the review screen', () => {
-  it('shows the word first with its reading, and hides the English until asked', () => {
+  it('keeps the aria-labelledby heading in the DOM for a card and the finished state', async () => {
+      const labelledby = root.getAttribute('aria-labelledby')!;
+      startReview(root, cards, 0, { onAnswer: async () => false, onMore: () => {} });
+      expect(document.getElementById(labelledby)).not.toBeNull();
+      startReview(root, [], 0, { onAnswer: async () => false, onMore: () => {} });
+      expect(document.getElementById(labelledby)).not.toBeNull();
+    });
+  
+    it('shows the word first with its reading, and hides the English until asked', () => {
     startReview(root, cards, 0, { onAnswer: async () => false, onMore: () => {} });
     expect(root.querySelector('.target')?.getAttribute('lang')).toBe('ja');
     expect(root.querySelector('.target ruby')?.textContent).toBe('本ほん');
