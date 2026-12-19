@@ -26,6 +26,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Keep swapped words visible in forced-colors (high contrast) mode. (#110)
 - French UI includes the skip-page popup note (`popupSkipNote`).
 - The popup now says when the page is on a built-in skip host or path (webmail, banks, editors, sign-in or checkout) and disables the per-site switch, which would otherwise do nothing. (#188)
 - Leave text inside elements with the `hidden` attribute untouched, so hidden panels and templates are not swapped and do not use up the page word cap. (#183)
