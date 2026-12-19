@@ -31,10 +31,10 @@
     "build:pack:it": "python3 scripts/build_pack_it.py"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.13.0",
+    "@axe-core/playwright": "4.14.1",
     "@vitest/coverage-v8": "^5.1.2",
-    "jsdom": "^31.0.1",
-    "playwright": "^1.65.2",
+    "jsdom": "^31.3.0",
+    "playwright": "^1.66.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2",
     "wxt": "^0.21.5"
