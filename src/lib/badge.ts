@@ -1,8 +1,10 @@
 import { browser } from 'wxt/browser';
-import { reviewCards } from '@/entrypoints/review/cards';
-import { t } from './i18n';
-import { PACKS } from './pack';
-import { getProgress, getReview, getSettings } from './store';
+import { localProgress, localReview } from './progress-sync';
+import { getSettings } from './settings-sync';
+
+// Count due words from storage, then keep those still in the pack. Pages that already load PACKS write
+// the English sources to storage.local (`keys:<pack>`). Do not import PACKS, reviewCards, or i18n:
+// those would load the word lists or the whole UI catalog into the service worker.
 
 /**
  * Light-scheme learning colours from tokens.css (`--sun` and `--on-sun`). The toolbar badge cannot
@@ -30,26 +32,23 @@ export function badgeFromDue(enabled: boolean, due: number): Badge {
     text: due > BADGE_MAX ? `${BADGE_MAX}+` : String(due),
     background: BADGE_BACKGROUND,
     textColor: BADGE_TEXT_COLOR,
-    title: due === 1 ? t('badgeDueOne') : t('badgeDue', String(due)),
+    title: browser.i18n.getMessage(due === 1 ? 'badgeDueOne' : 'badgeDue', String(due)),
   };
 }
 
 async function badgeNow(now: number): Promise<Badge> {
   const settings = await getSettings();
   if (!settings.enabled) return badgeFromDue(false, 0);
-  const [progress, review] = await Promise.all([getProgress(settings.pack), getReview(settings.pack)]);
-  const due = reviewCards(PACKS[settings.pack], progress, review, settings.variant, now).length;
-  return badgeFromDue(true, due);
-}
-
-async function applyBadge(badge: Badge): Promise<void> {
-  await browser.action.setBadgeText({ text: badge.text });
-  await browser.action.setBadgeBackgroundColor({ color: badge.background });
-  // Older Firefox builds had `action` without text colour; the sun background still reads with the default.
-  if (typeof browser.action.setBadgeTextColor === 'function') {
-    await browser.action.setBadgeTextColor({ color: badge.textColor });
+  const pack = settings.pack;
+  const key = `keys:${pack}`;
+  const [progress, review, stored] = await Promise.all([localProgress(pack), localReview(pack), browser.storage.local.get(key)]);
+  const known = stored[key] as Record<string, unknown> | undefined;
+  // Same rule as dueCount; inlined so the review helpers are not all pulled into the worker.
+  let due = 0;
+  for (const word of Object.keys(progress)) {
+    if (known?.[word] && progress[word] === 'learning' && (review[word]?.due ?? 0) <= now) due++;
   }
-  await browser.action.setTitle({ title: badge.title });
+  return badgeFromDue(true, due);
 }
 
 let generation = 0;
@@ -59,7 +58,10 @@ export async function refreshBadge(now = Date.now()): Promise<void> {
   const mine = ++generation;
   const badge = await badgeNow(now);
   if (mine !== generation) return;
-  await applyBadge(badge);
+  await browser.action.setBadgeText({ text: badge.text });
+  await browser.action.setBadgeBackgroundColor({ color: badge.background });
+  await browser.action.setBadgeTextColor({ color: badge.textColor });
+  await browser.action.setTitle({ title: badge.title });
 }
 
 let watching = false;

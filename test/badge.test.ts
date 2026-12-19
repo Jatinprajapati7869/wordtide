@@ -1,14 +1,22 @@
 // @ts-expect-error the extension tsconfig has no Node types; vitest runs this file in Node
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { reviewCards } from '../src/entrypoints/review/cards';
-import { PACKS } from '../src/lib/pack';
+import { packKeysStorageKey } from '../src/lib/pack-keys';
+import { dueCount } from '../src/lib/review';
 
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = Date.UTC(2026, 11, 14, 12);
 
 const data = new Map<string, unknown>();
 const painted = { text: '', background: '', textColor: '', title: '' };
+/** English sources a page that loads PACKS would write for the words these tests mark. */
+const PACK_KEYS: Record<string, Record<string, 1>> = {
+  'en-es': { house: 1, dog: 1, time: 1 },
+  'en-ja': { book: 1 },
+};
+
+let packKeysGate: Promise<void> | undefined;
+
 const listeners = {
   startup: [] as Array<() => void>,
   storage: [] as Array<(changes: Record<string, unknown>, area: string) => void>,
@@ -20,7 +28,10 @@ vi.mock('wxt/browser', () => ({
   browser: {
     storage: {
       local: {
-        get: async (key: string) => (data.has(key) ? { [key]: data.get(key) } : {}),
+        get: async (key: string) => {
+          if (typeof key === 'string' && key.startsWith('keys:') && packKeysGate) await packKeysGate;
+          return data.has(key) ? { [key]: data.get(key) } : {};
+        },
         set: async (items: Record<string, unknown>) => void Object.entries(items).forEach(([k, v]) => data.set(k, v)),
         remove: async (key: string) => void data.delete(key),
       },
@@ -42,7 +53,15 @@ vi.mock('wxt/browser', () => ({
         painted.title = title;
       },
     },
+    i18n: {
+      getMessage: (key: string, substitutions?: string) => {
+        if (key === 'badgeDueOne') return '1 word due for review';
+        if (key === 'badgeDue') return `${substitutions} words due for review`;
+        return '';
+      },
+    },
     runtime: {
+      getURL: (path: string) => new URL(path, 'https://wordtide.test/').href,
       onStartup: {
         addListener: (fn: () => void) => listeners.startup.push(fn),
       },
@@ -61,7 +80,8 @@ vi.mock('wxt/browser', () => ({
 }));
 
 const { BADGE_BACKGROUND, BADGE_TEXT_COLOR, badgeFromDue, refreshBadge, watchBadge } = await import('../src/lib/badge');
-const { getProgress, getReview, getSettings } = await import('../src/lib/store');
+const { getSettings } = await import('../src/lib/settings-sync');
+const { localProgress, localReview } = await import('../src/lib/progress-sync');
 
 function seed(options: {
   enabled?: boolean;
@@ -69,18 +89,24 @@ function seed(options: {
   progress?: Record<string, 'known' | 'learning'>;
   review?: Record<string, { box: number; due: number }>;
   jaProgress?: Record<string, 'known' | 'learning'>;
+  /** Pass `null` to leave pack keys unwritten, as before a PACKS page has loaded. */
+  packKeys?: Record<string, 1> | null;
 } = {}) {
+  const pack = options.pack ?? 'en-es';
   data.set('settings', {
     enabled: options.enabled ?? true,
     disabledSites: [],
     density: 'medium',
-    pack: options.pack ?? 'en-es',
+    pack,
     levels: {},
     furigana: false,
   });
   data.set('progress:en-es', options.progress ?? {});
   data.set('review:en-es', options.review ?? {});
   data.set('progress:en-ja', options.jaProgress ?? {});
+  if (options.packKeys !== null) {
+    data.set(packKeysStorageKey(pack), options.packKeys ?? PACK_KEYS[pack] ?? {});
+  }
 }
 
 beforeEach(() => {
@@ -89,6 +115,7 @@ beforeEach(() => {
   painted.background = '';
   painted.textColor = '';
   painted.title = '';
+  packKeysGate = undefined;
 });
 
 describe('badgeFromDue', () => {
@@ -112,6 +139,15 @@ describe('badgeFromDue', () => {
     expect(badgeFromDue(true, 1000)).toMatchObject({ text: '999+', title: '1000 words due for review' });
   });
 
+  it('keeps the tooltip in step with the English catalog', () => {
+    const messages = JSON.parse(readFileSync('public/_locales/en/messages.json', 'utf8')) as {
+      badgeDue: { message: string };
+      badgeDueOne: { message: string };
+    };
+    expect(badgeFromDue(true, 1).title).toBe(messages.badgeDueOne.message);
+    expect(badgeFromDue(true, 12).title).toBe(messages.badgeDue.message.replace('$COUNT$', '12'));
+  });
+
   it('uses the light-scheme sun tokens, which stay readable together', () => {
     const tokensCss = readFileSync('src/lib/tokens.css', 'utf8');
     const light = tokensCss.split('prefers-color-scheme: dark')[0]!;
@@ -121,13 +157,14 @@ describe('badgeFromDue', () => {
 });
 
 describe('refreshBadge', () => {
-  it('matches the popup due count for the current language', async () => {
+  it('matches the due count from storage for the current language', async () => {
     seed({
-      progress: { house: 'learning', dog: 'learning', time: 'known', missing: 'learning' },
+      progress: { house: 'learning', missing: 'learning', dog: 'learning', time: 'known' },
       review: { dog: { box: 1, due: NOW + DAY } },
     });
     const settings = await getSettings();
-    const expected = reviewCards(PACKS[settings.pack], await getProgress(settings.pack), await getReview(settings.pack), settings.variant, NOW).length;
+    const known = new Set(Object.keys(PACK_KEYS[settings.pack] ?? {}));
+    const expected = dueCount(await localProgress(settings.pack), await localReview(settings.pack), NOW, known);
     await refreshBadge(NOW);
     expect(expected).toBe(1);
     expect(painted).toMatchObject({
@@ -189,6 +226,31 @@ describe('refreshBadge', () => {
     await refreshBadge(NOW);
     expect(painted).toMatchObject({ text: '2', title: '2 words due for review' });
   });
+
+  it('waits to count until a page writes the pack keys', async () => {
+    seed({ progress: { house: 'learning' }, packKeys: null });
+    await refreshBadge(NOW);
+    expect(painted.text).toBe('');
+    data.set(packKeysStorageKey('en-es'), PACK_KEYS['en-es']);
+    await refreshBadge(NOW);
+    expect(painted.text).toBe('1');
+  });
+
+  it('drops a slower refresh that a newer one has already replaced', async () => {
+    seed({ progress: { house: 'learning' } });
+    let release: (() => void) | undefined;
+    packKeysGate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const first = refreshBadge(NOW);
+    data.set('progress:en-es', {});
+    packKeysGate = undefined;
+    await refreshBadge(NOW);
+    expect(painted.text).toBe('');
+    release?.();
+    await first;
+    expect(painted.text).toBe('');
+  });
 });
 
 describe('watchBadge', () => {
@@ -196,6 +258,20 @@ describe('watchBadge', () => {
     const source = readFileSync('src/entrypoints/background.ts', 'utf8');
     expect(source).toContain("import { watchBadge } from '@/lib/badge'");
     expect(source).toContain('watchBadge()');
+  });
+
+  it('does not import the word lists into the background', () => {
+    for (const file of ['src/entrypoints/background.ts', 'src/lib/badge.ts']) {
+      const source = readFileSync(file, 'utf8');
+      const imports = (source.match(/^import .+$/gm) ?? []).join('\n');
+      expect(imports, file).not.toMatch(/from ['"][^'"]*\/pack['"]/);
+      expect(imports, file).not.toContain('PACKS');
+      expect(imports, file).not.toContain('reviewCards');
+      expect(imports, file).not.toMatch(/from ['"][^'"]*\/store['"]/);
+      expect(imports, file).not.toMatch(/from ['"][^'"]*\/i18n['"]/);
+      expect(source, file).not.toContain('import(');
+      expect(source, file).not.toMatch(/\bfetch\s*\(/);
+    }
   });
 
   it('refreshes on startup, local storage, and tab or window activity, not on sync storage', async () => {

@@ -12,6 +12,7 @@ Settings, word marks, review state, and today/this-week counts stay in this brow
 - **Word marks.** For each language, which English words you marked known or still learning.
 - **Review state.** For still-learning words, which review box they are in and when they are next due.
 - **Today and this-week counts.** Unique English words you saw (swapped on a page) and marked known, grouped by local calendar day. Kept for about a week.
+- **Pack word list.** A copy of the English words in the language you picked, so the toolbar badge can count due words without loading the lists in the background. This is data that already ships in the extension.
 
 The text of a page, its address, and the sentence a word appeared in are not stored. A host name is stored only when you turn wordtide off for that site.
 

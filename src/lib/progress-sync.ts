@@ -95,13 +95,15 @@ async function getMeta(pack: PackId): Promise<StoredMeta> {
   return readMeta(stored[key]);
 }
 
-async function localProgress(pack: PackId): Promise<Progress> {
+/** Marks stored for this language in `storage.local`. The background badge reads this so it does not load `store.ts` or the word lists. */
+export async function localProgress(pack: PackId): Promise<Progress> {
   const key = progressLocalKey(pack);
   const stored = await browser.storage.local.get(key);
   return (stored[key] as Progress | undefined) ?? {};
 }
 
-async function localReview(pack: PackId): Promise<ReviewMap> {
+/** Review schedules stored for this language in `storage.local`. Same reason as `localProgress`. */
+export async function localReview(pack: PackId): Promise<ReviewMap> {
   const key = reviewLocalKey(pack);
   const stored = await browser.storage.local.get(key);
   const raw = stored[key];
