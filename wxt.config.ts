@@ -1,6 +1,4 @@
 import { defineConfig } from 'wxt';
-// @ts-expect-error scripts are plain JS; the config runs in Node
-import { packKeyFiles } from './scripts/write-pack-keys.mjs';
 
 export default defineConfig({
   srcDir: 'src',
@@ -41,13 +39,4 @@ export default defineConfig({
       },
     }),
   }),
-  hooks: {
-    'prepare:publicPaths': (_wxt, paths) => {
-      paths.push({ type: 'templateLiteral', path: 'k/${string}.json' });
-    },
-    // Source-key JSON the toolbar badge fetches at runtime so PACKS stays out of background.js.
-    'build:publicAssets': (_wxt, files) => {
-      files.push(...packKeyFiles());
-    },
-  },
 });

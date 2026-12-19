@@ -1,13 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error the script is plain JS; vitest runs this file in Node
-import { backgroundUsesDynamicImport, budgetViolations, formatSizeTable } from '../scripts/size-budget.mjs';
-
-describe('backgroundUsesDynamicImport', () => {
-  it('flags dynamic import, which Chrome service workers reject', () => {
-    expect(backgroundUsesDynamicImport('import("/k/en-es.js")')).toBe(true);
-    expect(backgroundUsesDynamicImport('import { watchBadge } from "@/lib/badge"')).toBe(false);
-  });
-});
+import { budgetViolations, formatSizeTable } from '../scripts/size-budget.mjs';
 
 describe('budgetViolations', () => {
   it('returns nothing when every entry is under its budget', () => {

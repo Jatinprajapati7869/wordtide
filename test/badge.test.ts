@@ -1,6 +1,7 @@
 // @ts-expect-error the extension tsconfig has no Node types; vitest runs this file in Node
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { packKeysStorageKey } from '../src/lib/pack-keys';
 import { dueCount } from '../src/lib/review';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -8,18 +9,13 @@ const NOW = Date.UTC(2026, 11, 14, 12);
 
 const data = new Map<string, unknown>();
 const painted = { text: '', background: '', textColor: '', title: '' };
-/** Sources the generated `k/<pack>.json` files would list for the words these tests mark. */
-const PACK_KEYS: Record<string, string[]> = {
-  'en-es': ['house', 'dog', 'time'],
-  'en-ja': ['book'],
+/** English sources a page that loads PACKS would write for the words these tests mark. */
+const PACK_KEYS: Record<string, Record<string, 1>> = {
+  'en-es': { house: 1, dog: 1, time: 1 },
+  'en-ja': { book: 1 },
 };
 
-const fetchPackKeys = async (url: string | URL) => {
-  const pack = String(url).match(/\/k\/([^/?#]+)\.json$/)?.[1] ?? '';
-  return { json: async () => PACK_KEYS[pack] ?? [] };
-};
-const fetchMock = vi.fn(fetchPackKeys);
-vi.stubGlobal('fetch', fetchMock);
+let packKeysGate: Promise<void> | undefined;
 
 const listeners = {
   startup: [] as Array<() => void>,
@@ -32,7 +28,10 @@ vi.mock('wxt/browser', () => ({
   browser: {
     storage: {
       local: {
-        get: async (key: string) => (data.has(key) ? { [key]: data.get(key) } : {}),
+        get: async (key: string) => {
+          if (typeof key === 'string' && key.startsWith('keys:') && packKeysGate) await packKeysGate;
+          return data.has(key) ? { [key]: data.get(key) } : {};
+        },
         set: async (items: Record<string, unknown>) => void Object.entries(items).forEach(([k, v]) => data.set(k, v)),
         remove: async (key: string) => void data.delete(key),
       },
@@ -80,7 +79,7 @@ vi.mock('wxt/browser', () => ({
   },
 }));
 
-const { BADGE_BACKGROUND, BADGE_TEXT_COLOR, badgeFromDue, refreshBadge, resetPackKeyCache, watchBadge } = await import('../src/lib/badge');
+const { BADGE_BACKGROUND, BADGE_TEXT_COLOR, badgeFromDue, refreshBadge, watchBadge } = await import('../src/lib/badge');
 const { getSettings } = await import('../src/lib/settings-sync');
 const { localProgress, localReview } = await import('../src/lib/progress-sync');
 
@@ -90,18 +89,24 @@ function seed(options: {
   progress?: Record<string, 'known' | 'learning'>;
   review?: Record<string, { box: number; due: number }>;
   jaProgress?: Record<string, 'known' | 'learning'>;
+  /** Pass `null` to leave pack keys unwritten, as before a PACKS page has loaded. */
+  packKeys?: Record<string, 1> | null;
 } = {}) {
+  const pack = options.pack ?? 'en-es';
   data.set('settings', {
     enabled: options.enabled ?? true,
     disabledSites: [],
     density: 'medium',
-    pack: options.pack ?? 'en-es',
+    pack,
     levels: {},
     furigana: false,
   });
   data.set('progress:en-es', options.progress ?? {});
   data.set('review:en-es', options.review ?? {});
   data.set('progress:en-ja', options.jaProgress ?? {});
+  if (options.packKeys !== null) {
+    data.set(packKeysStorageKey(pack), options.packKeys ?? PACK_KEYS[pack] ?? {});
+  }
 }
 
 beforeEach(() => {
@@ -110,9 +115,7 @@ beforeEach(() => {
   painted.background = '';
   painted.textColor = '';
   painted.title = '';
-  fetchMock.mockReset();
-  fetchMock.mockImplementation(fetchPackKeys);
-  resetPackKeyCache();
+  packKeysGate = undefined;
 });
 
 describe('badgeFromDue', () => {
@@ -160,7 +163,7 @@ describe('refreshBadge', () => {
       review: { dog: { box: 1, due: NOW + DAY } },
     });
     const settings = await getSettings();
-    const known = new Set(PACK_KEYS[settings.pack] ?? []);
+    const known = new Set(Object.keys(PACK_KEYS[settings.pack] ?? {}));
     const expected = dueCount(await localProgress(settings.pack), await localReview(settings.pack), NOW, known);
     await refreshBadge(NOW);
     expect(expected).toBe(1);
@@ -224,31 +227,24 @@ describe('refreshBadge', () => {
     expect(painted).toMatchObject({ text: '2', title: '2 words due for review' });
   });
 
-  it('fetches pack keys once per language', async () => {
-    seed({ progress: { house: 'learning' } });
+  it('waits to count until a page writes the pack keys', async () => {
+    seed({ progress: { house: 'learning' }, packKeys: null });
     await refreshBadge(NOW);
+    expect(painted.text).toBe('');
+    data.set(packKeysStorageKey('en-es'), PACK_KEYS['en-es']);
     await refreshBadge(NOW);
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(String(fetchMock.mock.calls[0]?.[0])).toContain('/k/en-es.json');
-
-    seed({ pack: 'en-ja', jaProgress: { book: 'learning' } });
-    await refreshBadge(NOW);
-    expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(painted.text).toBe('1');
   });
 
   it('drops a slower refresh that a newer one has already replaced', async () => {
     seed({ progress: { house: 'learning' } });
     let release: (() => void) | undefined;
-    const gate = new Promise<void>((resolve) => {
+    packKeysGate = new Promise<void>((resolve) => {
       release = resolve;
-    });
-    fetchMock.mockImplementationOnce(async (url) => {
-      await gate;
-      return fetchPackKeys(url);
     });
     const first = refreshBadge(NOW);
     data.set('progress:en-es', {});
+    packKeysGate = undefined;
     await refreshBadge(NOW);
     expect(painted.text).toBe('');
     release?.();
@@ -274,6 +270,7 @@ describe('watchBadge', () => {
       expect(imports, file).not.toMatch(/from ['"][^'"]*\/store['"]/);
       expect(imports, file).not.toMatch(/from ['"][^'"]*\/i18n['"]/);
       expect(source, file).not.toContain('import(');
+      expect(source, file).not.toMatch(/\bfetch\s*\(/);
     }
   });
 

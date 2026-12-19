@@ -6,8 +6,6 @@ import enIt from '../src/packs/en-it.json';
 import enJa from '../src/packs/en-ja.json';
 import enPt from '../src/packs/en-pt.json';
 import { LEVELS, loadEntries, PACKS, type PackId } from '../src/lib/pack';
-// @ts-expect-error scripts are plain JS; vitest loads them in Node
-import { packKeyFiles, packKeyList } from '../scripts/write-pack-keys.mjs';
 import { createPlanner } from '../src/lib/swap';
 import variantFile from '../scripts/en-es-variants.json';
 
@@ -107,14 +105,6 @@ describe('bundled word lists', () => {
       for (const entry of language.entries.values()) {
         expect(BUNDLED_POS, `${language.id} ${entry.source}`).toContain(entry.partOfSpeech);
       }
-    }
-  });
-
-  it('lists the same sources the toolbar badge fetches, so a skipped row cannot count as due', () => {
-    const files = Object.fromEntries(packKeyFiles().map((file: { relativeDest: string; contents: string }) => [file.relativeDest, file.contents]));
-    for (const id of Object.keys(PACKS) as PackId[]) {
-      expect(packKeyList(RAW[id]), id).toEqual([...PACKS[id].entries.keys()]);
-      expect(JSON.parse(files[`k/${id}.json`] ?? 'null'), id).toEqual([...PACKS[id].entries.keys()]);
     }
   });
 });
