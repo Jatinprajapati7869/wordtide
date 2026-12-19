@@ -16,6 +16,12 @@ body:
       placeholder: pentagrama
     validations:
       required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language wordtide showed
+      description: The language pack the shown word came from, if you know it.
+      placeholder: es
   - type: textarea
     id: sentence
     attributes:

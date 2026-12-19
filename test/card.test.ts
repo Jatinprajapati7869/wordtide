@@ -102,9 +102,9 @@ describe('word card', () => {
   });
 
   it.each([
-    ['en-es', 'house', 'casa'],
-    ['en-ja', 'time', '時間'],
-  ] as const)('links to a prefilled wrong-swap report for %s', (packId, english, shown) => {
+    ['en-es', 'house', 'casa', 'es'],
+    ['en-ja', 'time', '時間', 'ja'],
+  ] as const)('links to a prefilled wrong-swap report for %s', (packId, english, shown, language) => {
     const card = createCard(async () => {});
     card.show(swapSingleWord(packId, english));
 
@@ -115,7 +115,7 @@ describe('word card', () => {
     expect(link.target).toBe('_blank');
     expect(link.rel).toBe('noopener noreferrer');
     expect(url.origin + url.pathname).toBe('https://github.com/Jatinprajapati7869/wordtide/issues/new');
-    expect(Object.fromEntries(url.searchParams)).toEqual({ template: 'wrong_translation.yml', word: english, shown });
+    expect(Object.fromEntries(url.searchParams)).toEqual({ template: 'wrong_translation.yml', word: english, shown, language });
   });
 
   it('encodes the two words without adding query parameters', () => {
@@ -126,7 +126,7 @@ describe('word card', () => {
     card.show(word);
     const link = cardRoot(document).querySelector<HTMLAnchorElement>('.report-swap')!;
     expect(Object.fromEntries(new URL(link.href).searchParams)).toEqual({
-      template: 'wrong_translation.yml', word: 'house & garden', shown: 'hogar&sentence=private',
+      template: 'wrong_translation.yml', word: 'house & garden', shown: 'hogar&sentence=private', language: 'es',
     });
   });
 
@@ -373,11 +373,31 @@ describe('word card', () => {
     expect(press(known, 'Tab')).toBe(true);
   });
 
-  it('opens from Enter or Space on a focused word inside a link', () => {
+  it('leaves links to the page and opens the card on nearby prose', () => {
     const doc = frameDoc();
     const card = createCard(async () => {}, doc);
     bindCard(doc, card);
-    const word = swapHtml(doc.body, '<p><a href="https://example.com/gone">the house</a></p>');
+    const word = swapHtml(doc.body, '<a href="#home"><b>house</b></a><p>house</p>');
+    const link = doc.querySelector('a')!;
+    const onClick = vi.fn((event: MouseEvent) => {
+      expect(event.defaultPrevented).toBe(false);
+      event.preventDefault(); // Simulate a router handling the link without navigating jsdom.
+    });
+    link.addEventListener('click', onClick);
+    expect(link.textContent).toBe('house');
+    expect(link.querySelector('[role="button"]')).toBeNull();
+    link.querySelector('b')!.click();
+    expect(onClick).toHaveBeenCalledOnce();
+    expect(doc.querySelector('wordtide-card')).toBeNull();
+    word.click();
+    expect(cardDialog(doc).hidden).toBe(false);
+  });
+
+  it('opens from Enter or Space on a focused word outside links', () => {
+    const doc = frameDoc();
+    const card = createCard(async () => {}, doc);
+    bindCard(doc, card);
+    const word = swapHtml(doc.body, '<p>the house</p>');
 
     word.focus();
     expect(press(word, 'Enter')).toBe(false);

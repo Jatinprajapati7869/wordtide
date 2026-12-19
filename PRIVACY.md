@@ -12,6 +12,7 @@ Settings, word marks, review state, and today/this-week counts stay in this brow
 - **Word marks.** For each language, which English words you marked known or still learning.
 - **Review state.** For still-learning words, which review box they are in and when they are next due.
 - **Today and this-week counts.** Unique English words you saw (swapped on a page) and marked known, grouped by local calendar day. Kept for about a week.
+- **Pack word list.** A copy of the English words in the language you picked, so the toolbar badge can count due words without loading the lists in the background. This is data that already ships in the extension.
 
 The text of a page, its address, and the sentence a word appeared in are not stored. A host name is stored only when you turn wordtide off for that site.
 
@@ -27,7 +28,7 @@ If the marks do not fit the browser's sync limit, they stay on this browser. Tur
 
 wordtide makes no network requests of its own. Nothing is sent to a wordtide server. There is no analytics, advertising, or tracking. The Firefox listing declares that no data collection is required.
 
-The popup, settings page, and word card can open this GitHub project when you click a link. Those clicks do not send your settings or marks. The word card's "Wrong swap?" link opens a GitHub issue form with the English word and the shown word. The page address and sentence are not included.
+The popup, settings page, and word card can open this GitHub project when you click a link. Those clicks do not send your settings or marks. The word card's "Wrong swap?" link opens a GitHub issue form with the English word, the shown word, and its language. The page address and sentence are not included.
 
 ## Speech
 

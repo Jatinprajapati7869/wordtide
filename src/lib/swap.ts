@@ -65,6 +65,7 @@ export function createPlanner(
       const end = start + word.length;
       if (/\p{L}[-\u2010\u2011]$/u.test(text.slice(Math.max(0, start - 3), start)) ||
           /^[-\u2010\u2011]\p{L}/u.test(text.slice(end, end + 3))) continue;
+      if (inAddress(text, start, end)) continue;
       const resolved = resolveEntry(pack, word);
       const entry = resolved?.entry;
       if (!entry || !isEligible(entry, options.level, options.progress)) continue;
@@ -125,6 +126,19 @@ function pluralizeSpanish(word: string): string {
     return vowelCount === 1 ? `${word}es` : word;
   }
   return `${removeWrittenAccents(word)}es`;
+}
+
+// Matches inside a whitespace-delimited address (URL, email or file path) are left as written.
+// Slashed words such as `house/garden` stay ordinary text.
+function inAddress(text: string, start: number, end: number): boolean {
+  let left = start;
+  let right = end;
+  while (left > 0 && !/\s/.test(text[left - 1]!)) left--;
+  while (right < text.length && !/\s/.test(text[right]!)) right++;
+  const token = text.slice(left, right);
+  return token.includes('@')
+    || /^(?:[a-z][a-z0-9+.-]*:\/\/|\/|\.{1,2}\/|~\/|[a-z]:[\\/]|\\\\)/i.test(token)
+    || /^www\./i.test(token);
 }
 
 function isSentenceStart(text: string, index: number): boolean {
