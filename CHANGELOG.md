@@ -29,6 +29,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - French UI includes the skip-page popup note (`popupSkipNote`).
 - The popup now says when the page is on a built-in skip host or path (webmail, banks, editors, sign-in or checkout) and disables the per-site switch, which would otherwise do nothing. (#188)
 - Leave text inside elements with the `hidden` attribute untouched, so hidden panels and templates are not swapped and do not use up the page word cap. (#183)
+- Leave words inside links unchanged so clicks and Enter still follow the link. (#186)
 - Leave hyphenated compounds such as `father-in-law` intact instead of translating individual parts. (#138)
 - Tab stays on the open word card and cycles its actions, so a keyboard or screen reader can pronounce or mark a word without falling into the page. The card is a modal dialog; Escape still returns focus to the word.
 - Importing a backup while word-mark sync is on no longer loses the imported marks to a later copy on another browser. (#159)
