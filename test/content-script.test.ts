@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SWAP_CLASS } from '../src/lib/dom';
+import { HREF_POLL } from '../src/lib/live';
 
 const data = new Map<string, unknown>();
 const gate = { hold: null as Promise<void> | null, holdSettingsOnce: false, held: 0 };
@@ -167,7 +168,8 @@ describe('the content script', () => {
     const view = document.createElement('p');
     view.textContent = PROSE;
     document.body.append(view);
-    await vi.advanceTimersByTimeAsync(300);
+    await vi.advanceTimersByTimeAsync(HREF_POLL);
+    await vi.advanceTimersByTimeAsync(1);
     await settle();
     expect(swapped().length).toBeGreaterThan(0);
     await saveSettings({ enabled: false });
