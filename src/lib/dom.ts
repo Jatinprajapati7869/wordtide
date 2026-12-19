@@ -131,13 +131,18 @@ function acceptReadable(node: Node): number {
   return NodeFilter.FILTER_SKIP;
 }
 
-/** Open shadow hosts and iframe elements at or under `root`, in tree order. */
-export function visitEmbedHosts(root: Node, visit: (el: Element) => void): void {
-  if (isElementNode(root) && (root.shadowRoot || root.tagName === 'IFRAME') && root.tagName !== CARD_TAG) visit(root);
-  if (!isQueryRoot(root)) return;
-  if (isElementNode(root) && !root.firstElementChild) return;
+/** Open shadow hosts and iframe elements at or under `root`, in tree order. Return `false` to stop. */
+export function visitEmbedHosts(root: Node, visit: (el: Element) => boolean | void): boolean {
+  if (isElementNode(root) && (root.shadowRoot || root.tagName === 'IFRAME') && root.tagName !== CARD_TAG) {
+    if (visit(root) === false) return false;
+  }
+  if (!isQueryRoot(root)) return true;
+  if (isElementNode(root) && !root.firstElementChild) return true;
   const walker = ownerDoc(root).createTreeWalker(root, NodeFilter.SHOW_ELEMENT, { acceptNode: acceptEmbedHost });
-  for (let current = walker.nextNode(); current; current = walker.nextNode()) visit(current as Element);
+  for (let current = walker.nextNode(); current; current = walker.nextNode()) {
+    if (visit(current as Element) === false) return false;
+  }
+  return true;
 }
 
 /**
@@ -287,30 +292,29 @@ export function swapTarget(event: Event): HTMLElement | null {
 
 /**
  * Calls `visit` for every open shadow root and same-origin frame document under `root`.
- * Closed shadow roots and cross-origin frames are skipped.
+ * Closed shadow roots and cross-origin frames are skipped. Return `false` to stop.
  */
-export function visitEmbedded(root: Node, visit: (node: Document | ShadowRoot) => void): void {
+export function visitEmbedded(root: Node, visit: (node: Document | ShadowRoot) => boolean | void): void {
   const seenDocs = new Set<Document>();
   const seenShadows = new Set<ShadowRoot>();
-  const enterShadow = (shadow: ShadowRoot) => {
-    if (seenShadows.has(shadow)) return;
+  const enterShadow = (shadow: ShadowRoot): boolean => {
+    if (seenShadows.has(shadow)) return true;
     seenShadows.add(shadow);
-    visit(shadow);
-    walk(shadow);
+    if (visit(shadow) === false) return false;
+    return walk(shadow);
   };
-  const enterFrame = (frame: HTMLIFrameElement) => {
+  const enterFrame = (frame: HTMLIFrameElement): boolean => {
     const doc = frameDocument(frame);
-    if (!doc || seenDocs.has(doc)) return;
+    if (!doc || seenDocs.has(doc)) return true;
     seenDocs.add(doc);
-    visit(doc);
-    if (doc.documentElement) walk(doc.documentElement);
+    if (visit(doc) === false) return false;
+    return doc.documentElement ? walk(doc.documentElement) : true;
   };
-  const walk = (node: Node) => {
+  const walk = (node: Node): boolean =>
     visitEmbedHosts(node, (el) => {
-      if (el.shadowRoot) enterShadow(el.shadowRoot);
-      if (isIframeElement(el)) enterFrame(el);
+      if (el.shadowRoot && !enterShadow(el.shadowRoot)) return false;
+      if (isIframeElement(el) && !enterFrame(el)) return false;
     });
-  };
   walk(root);
 }
 
@@ -319,22 +323,22 @@ function escapeAttribute(value: string): string {
   return value.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
 }
 
-/** Every root whose own elements can hold a swapped word: `root`, plus shadow trees and frame documents. */
-function eachScope(root: ParentNode, visit: (scope: ParentNode) => void): void {
+/** Every root whose own elements can hold a swapped word: `root`, plus shadow trees and frame documents. Return `false` to stop. */
+function eachScope(root: ParentNode, visit: (scope: ParentNode) => boolean | void): void {
   const seen = new Set<ParentNode>();
-  const once = (scope: ParentNode) => {
-    if (seen.has(scope)) return;
+  const once = (scope: ParentNode): boolean => {
+    if (seen.has(scope)) return true;
     seen.add(scope);
-    visit(scope);
+    return visit(scope) !== false;
   };
-  once(root);
+  if (!once(root)) return;
   visitEmbedded(root, (node) => {
     if (node.nodeType === Node.DOCUMENT_NODE) {
       const doc = node as Document;
-      if (doc.documentElement) once(doc.documentElement);
+      if (doc.documentElement && !once(doc.documentElement)) return false;
       return;
     }
-    once(node);
+    if (!once(node)) return false;
   });
 }
 
@@ -342,7 +346,9 @@ function eachScope(root: ParentNode, visit: (scope: ParentNode) => void): void {
 export function swapElements(root: ParentNode, source?: string): HTMLElement[] {
   const selector = source === undefined ? `.${SWAP_CLASS}` : `.${SWAP_CLASS}[data-source="${escapeAttribute(source)}"]`;
   const found: HTMLElement[] = [];
-  eachScope(root, (scope) => found.push(...scope.querySelectorAll<HTMLElement>(selector)));
+  eachScope(root, (scope) => {
+    found.push(...scope.querySelectorAll<HTMLElement>(selector));
+  });
   return found;
 }
 
@@ -386,7 +392,13 @@ export function applySwaps(node: Text, swaps: Swap[], options?: { furigana?: boo
 
 /** True when this tree already holds swapped words, including leftovers from a previous content script. */
 export function hasSwappedWords(root: ParentNode): boolean {
-  return root.querySelector(`.${SWAP_CLASS}`) !== null;
+  let found = false;
+  eachScope(root, (scope) => {
+    if (scope.querySelector(`.${SWAP_CLASS}`) === null) return;
+    found = true;
+    return false;
+  });
+  return found;
 }
 
 /** A first visit skips restore unless a previous script left swapped words on the page. */
