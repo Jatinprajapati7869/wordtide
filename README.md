@@ -14,7 +14,7 @@ Swap a few words on the pages you already read into the language you're learning
 </p>
 
 > **Test version.** This is a one-week experiment to find out whether people keep it switched on.
-> It ships English → Spanish, English → French, English → Japanese, English → German, English → Italian and English → Portuguese, the word lists have rough edges, and it is on Microsoft Edge Add-ons. Chrome and Firefox are not on a store yet.
+> It ships English → Spanish, English → French, English → Japanese, English → German, English → Italian and English → Portuguese, the word lists have rough edges, and it is on Microsoft Edge Add-ons and Firefox Add-ons. Chrome is not on a store yet.
 
 ## What it does
 
@@ -72,7 +72,7 @@ the page or a nearer element labels it as a language other than English.
 
 ## Install
 
-Install from [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/mjhndpnahdlgjkpinpminlnlekjeaboh). For Chrome or Firefox, load it from source below.
+Install from [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/mjhndpnahdlgjkpinpminlnlekjeaboh) or [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/wordtide/). For Chrome, load it from source below.
 
 Prefer a prebuilt zip? Download it from [Releases](https://github.com/Jatinprajapati7869/wordtide/releases/latest) and load it the same way (unzip it first for Chrome or Edge).
 
@@ -159,7 +159,7 @@ Listing text, permission justifications, the privacy statement and a submission 
 
 ## Roadmap
 
-Next up: Chrome and Firefox store listings, and a one-time rate and share prompt.
+Next up: Chrome Web Store listing, and a one-time rate and share prompt.
 See the [full roadmap](docs/ROADMAP.md) for what has shipped and what comes next, or the [roadmap issue](https://github.com/Jatinprajapati7869/wordtide/issues/22) for ways to help.
 
 ## Contributing
