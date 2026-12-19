@@ -159,6 +159,22 @@ describe('the content script', () => {
     expect(swapped()).toHaveLength(0);
   });
 
+  it('tracks live swaps after navigating away from a skip path and restores when disabled', async () => {
+    history.replaceState(null, '', '/login');
+    await open('<p>Sign in to continue.</p>');
+    expect(swapped()).toHaveLength(0);
+    history.pushState(null, '', '/');
+    const view = document.createElement('p');
+    view.textContent = PROSE;
+    document.body.append(view);
+    await vi.advanceTimersByTimeAsync(300);
+    await settle();
+    expect(swapped().length).toBeGreaterThan(0);
+    await saveSettings({ enabled: false });
+    expect(swapped()).toHaveLength(0);
+    expect(document.body.textContent).toBe('Sign in to continue.' + PROSE);
+  });
+
   it('lets a newer render win over a slower older one', async () => {
     await open(`<p>${PROSE}</p>`);
     const painted = swapped().length;

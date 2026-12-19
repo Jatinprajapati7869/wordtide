@@ -506,6 +506,38 @@ describe('shadow roots and frames', () => {
     expect(frame.contentDocument!.body.textContent).toBe(frameText);
   });
 
+  it('detects and restores leftover swapped words inside an open shadow root', () => {
+    const host = document.createElement('div');
+    document.body.append(host);
+    try {
+      const shadow = host.attachShadow({ mode: 'open' });
+      shadow.innerHTML = `<p>The <span class="${SWAP_CLASS}" data-original="house">casa</span> was quiet.</p>`;
+      expect(hasSwappedWords(document.body)).toBe(true);
+      restoreIfNeeded(false, document.body);
+      expect(hasSwappedWords(document.body)).toBe(false);
+      expect(shadow.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+      expect(shadow.textContent).toBe('The house was quiet.');
+    } finally {
+      host.remove();
+    }
+  });
+
+  it('detects and restores leftover swapped words inside a same-origin frame', () => {
+    const frame = document.createElement('iframe');
+    document.body.append(frame);
+    try {
+      const doc = frame.contentDocument!;
+      doc.body.innerHTML = `<p>The <span class="${SWAP_CLASS}" data-original="dog">perro</span> barked.</p>`;
+      expect(hasSwappedWords(document.body)).toBe(true);
+      restoreIfNeeded(false, document.body);
+      expect(hasSwappedWords(document.body)).toBe(false);
+      expect(doc.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+      expect(doc.body.textContent).toBe('The dog barked.');
+    } finally {
+      frame.remove();
+    }
+  });
+
   it('finds a clicked word inside an open shadow root', () => {
     const host = document.createElement('div');
     document.body.append(host);
