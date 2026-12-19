@@ -125,7 +125,10 @@ function pluralizeSpanish(word: string): string {
     const vowelCount = (word.match(/[aeiouáéíóúü]/gi) ?? []).length;
     return vowelCount === 1 ? `${word}es` : word;
   }
-  return `${removeWrittenAccents(word)}es`;
+  // Only final-stressed -n nouns drop the accent (corazón → corazones);
+  // earlier accents stay (árbol → árboles, ataúd → ataúdes).
+  if (/[áéíóú]n$/i.test(word)) return `${removeWrittenAccents(word)}es`;
+  return `${word}es`;
 }
 
 // Matches inside a whitespace-delimited address (URL, email or file path) are left as written.

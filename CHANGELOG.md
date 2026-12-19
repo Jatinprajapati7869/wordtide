@@ -26,6 +26,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Spanish plurals keep written accents that are still needed, so "trees" becomes "árboles" and "dollars" becomes "dólares", while final-stressed -n nouns still drop theirs ("hearts" becomes "corazones"). (#226)
 - The popup now says when the page is on a built-in skip host or path (webmail, banks, editors, sign-in or checkout) and disables the per-site switch, which would otherwise do nothing. (#188)
 - Leave text inside elements with the `hidden` attribute untouched, so hidden panels and templates are not swapped and do not use up the page word cap. (#183)
 - Leave hyphenated compounds such as `father-in-law` intact instead of translating individual parts. (#138)
