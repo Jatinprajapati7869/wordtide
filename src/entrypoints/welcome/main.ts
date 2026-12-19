@@ -1,6 +1,6 @@
 import { browser } from 'wxt/browser';
 import { bindCard, createCard } from '@/entrypoints/content/card';
-import { applySwaps, readableTextNodes, restore, SWAP_CLASS } from '@/lib/dom';
+import { applySwaps, readableTextNodes, restore, startsBlock, SWAP_CLASS } from '@/lib/dom';
 import { applyDocumentI18n, packLabel } from '@/lib/i18n';
 import { PACKS, type Level, type PackId, type Variant } from '@/lib/pack';
 import { PACK_IDS } from '@/lib/pack-ids';
@@ -39,7 +39,7 @@ function renderDemo() {
   restore(demo);
   demo.textContent = DEMO_TEXT;
   const plan = createPlanner(PACKS[pack.value as PackId], { level: chosenLevel(), progress: demoMarks, density: 'high', variant });
-  for (const node of readableTextNodes(demo)) applySwaps(node, plan(node.data));
+  for (const node of readableTextNodes(demo)) applySwaps(node, plan(node.data, { atBlockStart: startsBlock(node) }));
   const first = demo.querySelector<HTMLElement>(`.${SWAP_CLASS}`);
   first?.classList.add('example');
   showPair(first ?? undefined);

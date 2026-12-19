@@ -26,6 +26,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A capitalised word that starts a text node in the middle of a sentence, such as `Grace` in `My sister <b>Grace</b> called me.`, is no longer treated as a sentence start and swapped; the first word of a paragraph, heading or list item still swaps. (#185)
 - Leave text inside elements with the `hidden` attribute untouched, so hidden panels and templates are not swapped and do not use up the page word cap. (#183)
 - Leave hyphenated compounds such as `father-in-law` intact instead of translating individual parts. (#138)
 - Tab stays on the open word card and cycles its actions, so a keyboard or screen reader can pronounce or mark a word without falling into the page. The card is a modal dialog; Escape still returns focus to the word.
