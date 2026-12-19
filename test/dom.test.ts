@@ -443,6 +443,52 @@ describe('shadow roots and frames', () => {
     }
   });
 
+  it('skips hidden, aria-hidden, and translate="no" iframes while swapping normal sibling iframes', () => {
+    const blockedAttrs: [string, string][] = [
+      ['hidden', ''],
+      ['aria-hidden', 'true'],
+      ['translate', 'no'],
+    ];
+    const blockedFrames = blockedAttrs.map(([name, value]) => {
+      const frame = document.createElement('iframe');
+      frame.setAttribute(name, value);
+      document.body.append(frame);
+      frame.contentDocument!.body.innerHTML = '<p>The house</p>';
+      return frame;
+    });
+    const normal = document.createElement('iframe');
+    document.body.append(normal);
+    normal.contentDocument!.body.innerHTML = '<p>The dog</p>';
+
+    expect(textOf(document.body)).toEqual(['The dog']);
+    for (const frame of blockedFrames) {
+      expect(textOf(frame as unknown as ParentNode)).toEqual([]);
+    }
+
+    swapPage();
+    for (const frame of blockedFrames) {
+      expect(frame.contentDocument!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+      expect(frame.contentDocument!.body.textContent).toBe('The house');
+    }
+    expect(normal.contentDocument!.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('perro');
+  });
+
+  it('skips an iframe nested inside a blocked ancestor', () => {
+    document.body.innerHTML = '<div id="h" hidden></div><div id="a" aria-hidden="true"></div><div id="t" translate="no"></div>';
+    for (const id of ['h', 'a', 't']) {
+      const frame = document.createElement('iframe');
+      document.getElementById(id)!.append(frame);
+      frame.contentDocument!.body.innerHTML = '<p>The house</p>';
+    }
+    expect(textOf(document.body)).toEqual([]);
+    swapPage();
+    for (const id of ['h', 'a', 't']) {
+      const frame = document.getElementById(id)!.querySelector('iframe')!;
+      expect(frame.contentDocument!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+      expect(frame.contentDocument!.body.textContent).toBe('The house');
+    }
+  });
+
   it('does not restart spacing in each frame, and stops at one page cap', () => {
     for (const word of ['house', 'father', 'mother', 'book', 'water']) {
       const frame = document.createElement('iframe');

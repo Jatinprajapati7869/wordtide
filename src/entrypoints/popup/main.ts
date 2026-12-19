@@ -3,7 +3,7 @@ import { getActivity, seenByDay, summarizeActivity, summarizeStreak } from '@/li
 import { applyDocumentI18n, languageName, t, uiLanguage } from '@/lib/i18n';
 import { hasReadings, PACKS, type Level, type PackId } from '@/lib/pack';
 import { PACK_IDS } from '@/lib/pack-ids';
-import { isSiteDisabled, siteToDisable, sitesWith, sitesWithout } from '@/lib/sites';
+import { isBuiltInSkip, isSiteDisabled, siteToDisable, sitesWith, sitesWithout } from '@/lib/sites';
 import { reviewCards } from '@/entrypoints/review/cards';
 import { getProgress, getReview, getSettings, setSettings, updateSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
@@ -32,6 +32,9 @@ const weekday = new Intl.DateTimeFormat(uiLanguage(), { weekday: 'narrow' });
 
 const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
 const host = tab?.url?.startsWith('http') ? new URL(tab.url).hostname : null;
+const path = tab?.url?.startsWith('http') ? new URL(tab.url).pathname : '/';
+// The content script skips some hosts and paths whatever the saved list says, so the switch would do nothing there.
+const skipped = host !== null && isBuiltInSkip(host, path);
 
 function showWeek(days: { day: string; seen: number }[]) {
   const most = Math.max(1, ...days.map((d) => d.seen));
@@ -70,8 +73,10 @@ async function show() {
   showVariantPicker(variantRow, variant, settings.pack, settings.variant);
   $('site').textContent = host ? siteToDisable(host) : t('thisPage');
   enabled.checked = settings.enabled;
-  siteOff.disabled = host === null;
-  siteOff.checked = host !== null && isSiteDisabled(settings.disabledSites, host);
+  // Turning the switch on a skipped page would save a site that still swaps nothing. Say why instead.
+  siteOff.disabled = host === null || skipped;
+  siteOff.checked = host !== null && (skipped || isSiteDisabled(settings.disabledSites, host));
+  $('skip-note').hidden = !skipped;
   level.value = String(settings.level);
   density.value = settings.density;
   furigana.checked = settings.furigana;

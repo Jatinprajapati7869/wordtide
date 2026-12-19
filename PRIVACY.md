@@ -27,7 +27,7 @@ If the marks do not fit the browser's sync limit, they stay on this browser. Tur
 
 wordtide makes no network requests of its own. Nothing is sent to a wordtide server. There is no analytics, advertising, or tracking. The Firefox listing declares that no data collection is required.
 
-The popup, settings page, and word card can open this GitHub project when you click a link. Those clicks do not send your settings or marks. The word card's "Wrong swap?" link opens a GitHub issue form with the English word and the shown word. The page address and sentence are not included.
+The popup, settings page, and word card can open this GitHub project when you click a link. Those clicks do not send your settings or marks. The word card's "Wrong swap?" link opens a GitHub issue form with the English word, the shown word, and its language. The page address and sentence are not included.
 
 ## Speech
 

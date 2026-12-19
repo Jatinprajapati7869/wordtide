@@ -121,6 +121,7 @@ describe('dark mode', () => {
     expect(highlightCss).toContain('#14a394');
     expect(highlightCss).toContain('#d48a06');
     expect(highlightCss).toMatch(/\[aria-expanded='true'\]/);
+    expect(highlightCss).toMatch(/@media\s*\(\s*forced-colors:\s*active\s*\)/);
   });
 
   it('injects those highlight rules into an open shadow root once', () => {
