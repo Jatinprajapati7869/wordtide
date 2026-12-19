@@ -91,6 +91,19 @@ describe('createPlanner', () => {
     expect(swapped('We met Dog yesterday')).toEqual([]);
   });
 
+
+  it('takes a capitalised word at the start of the text as a sentence start only when asked to', () => {
+    // A planner keeps its gap and cap, so each case gets its own.
+    const plan = (text: string, atBlockStart?: boolean) =>
+      createPlanner(pack, { level: 1, progress: {}, density: 'high' })(text, atBlockStart === undefined ? undefined : { atBlockStart }).map((s) => s.shown);
+    expect(plan('House prices')).toEqual(['Casa']);
+    expect(plan('House prices', true)).toEqual(['Casa']);
+    expect(plan('House prices', false)).toEqual([]);
+    // A capitalised word after a full stop is a sentence start either way, and a lowercase word is swapped as it was.
+    expect(plan('. Dog', false)).toEqual(['Perro']);
+    expect(plan('the house', false)).toEqual(['casa']);
+  });
+
   it('spaces swaps out by the density gap, across texts', () => {
     const plan = createPlanner(pack, { level: 1, progress: {}, density: 'high' });
     const filler = ' word'.repeat(5);

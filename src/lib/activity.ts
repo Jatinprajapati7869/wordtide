@@ -260,11 +260,11 @@ async function writeActivity(pack: PackId, next: Activity, today: string): Promi
 
 /** Runs `plan` and records the source of each swap it returns, ignoring anything else in the DOM. */
 export function trackPlannerSources<T extends { entry: { source: string } }>(
-  plan: (text: string) => T[],
+  plan: (text: string, context: { atBlockStart: boolean }) => T[],
   into: Set<string>,
-): (text: string) => T[] {
-  return (text) => {
-    const swaps = plan(text);
+): (text: string, context: { atBlockStart: boolean }) => T[] {
+  return (text, context) => {
+    const swaps = plan(text, context);
     for (const swap of swaps) into.add(swap.entry.source);
     return swaps;
   };

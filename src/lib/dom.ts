@@ -188,6 +188,53 @@ function forEachReadableText(
   return true;
 }
 
+/** Tags that open a new block, so a readable text node that starts one can begin a sentence. */
+const BLOCK_TAGS = new Set([
+  'ADDRESS', 'ARTICLE', 'ASIDE', 'BLOCKQUOTE', 'BODY', 'CAPTION', 'DD', 'DETAILS', 'DIALOG', 'DIV', 'DL', 'DT',
+  'FIELDSET', 'FIGCAPTION', 'FIGURE', 'FOOTER', 'FORM', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'HEADER', 'HGROUP',
+  'HR', 'HTML', 'LI', 'MAIN', 'NAV', 'OL', 'P', 'PRE', 'SECTION', 'SUMMARY', 'TABLE', 'TBODY', 'TD', 'TFOOT', 'TH',
+  'THEAD', 'TR', 'UL',
+]);
+
+/** A display that puts the element on its own line, for pages that style a span or a custom element as a block. */
+const BLOCK_DISPLAY = /^(block|list-item|table|table-(row|cell|caption|footer|header)|flex|grid|flow-root)$/;
+
+function isBlockElement(el: Element): boolean {
+  if (BLOCK_TAGS.has(el.tagName)) return true;
+  try {
+    const display = el.ownerDocument.defaultView?.getComputedStyle(el).display ?? '';
+    return BLOCK_DISPLAY.test(display);
+  } catch {
+    return false;
+  }
+}
+
+/** True when this subtree holds text a reader would see, used to look for content before a text node. */
+function hasReadableText(node: Node): boolean {
+  if (node.nodeType === Node.TEXT_NODE) return !!node.nodeValue?.trim();
+  if (!isElementNode(node)) return false;
+  if (isBlockedElement(node) && node.tagName !== 'IFRAME') return false;
+  return (node.textContent ?? '').trim() !== '';
+}
+
+/**
+ * True when nothing readable comes before this text node in its block, so its first word can
+ * start a sentence. A word alone in an inline element mid-sentence is not a sentence start,
+ * while the first word of a paragraph, heading or list item is.
+ */
+export function startsBlock(node: Text): boolean {
+  let current: Node = node;
+  for (;;) {
+    for (let sibling = current.previousSibling; sibling; sibling = sibling.previousSibling) {
+      if (hasReadableText(sibling)) return false;
+    }
+    const parent = elementParent(current);
+    if (!parent) return true;
+    if (isBlockElement(parent)) return true;
+    current = parent;
+  }
+}
+
 /** Text nodes at or under `root` a reader would see as prose, in document order. */
 export function readableTextNodes(root: Node): Text[] {
   const nodes: Text[] = [];
@@ -205,7 +252,7 @@ export function readableTextNodes(root: Node): Text[] {
  */
 export function swapReadable(
   root: Node,
-  plan: (text: string) => Swap[],
+  plan: (text: string, context: { atBlockStart: boolean }) => Swap[],
   budget: { swapped: number; cap: number },
   options?: { furigana?: boolean; onShadow?: (root: ShadowRoot) => void; onFrame?: (doc: Document) => void },
 ): number {
@@ -216,7 +263,7 @@ export function swapReadable(
     root,
     (node) => {
       if (budget.swapped + count >= budget.cap) return false;
-      const swaps = plan(node.data);
+      const swaps = plan(node.data, { atBlockStart: startsBlock(node) });
       if (swaps.length > 0) jobs.push({ node, swaps });
       count += swaps.length;
       return budget.swapped + count < budget.cap;
