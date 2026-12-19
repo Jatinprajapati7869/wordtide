@@ -224,8 +224,8 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
     original.textContent = english ?? '';
     report.hidden = !english || !shown;
     if (english && shown) {
-      // Only include the word pair, never the surrounding sentence or page URL.
-      const params = new URLSearchParams({ template: 'wrong_translation.yml', word: english, shown });
+      // Only include the word pair and its language, never the surrounding sentence or page URL.
+      const params = new URLSearchParams({ template: 'wrong_translation.yml', word: english, shown, language: word.lang });
       report.href = `https://github.com/Jatinprajapati7869/wordtide/issues/new?${params}`;
     } else {
       report.removeAttribute('href');

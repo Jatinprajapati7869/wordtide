@@ -6,7 +6,7 @@ By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Quick start
 
-You need [Node.js](https://nodejs.org/) 22 (the version CI uses; 20 or newer works, and `.nvmrc` is there if you use nvm) and Git. Python 3 is only needed to rebuild word lists. A [dev container](.devcontainer/devcontainer.json) with Node 22 is included if you would rather not install anything.
+You need [Node.js](https://nodejs.org/) 22.12 or newer (Node 22.12+, 24 or 26; CI runs Node 22 and `.nvmrc` is there if you use nvm) and Git. Python 3 is only needed to rebuild word lists. A [dev container](.devcontainer/devcontainer.json) with Node 22 is included if you would rather not install anything.
 
 ```sh
 git clone https://github.com/Jatinprajapati7869/wordtide.git

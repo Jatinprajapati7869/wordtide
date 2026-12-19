@@ -39,8 +39,18 @@ function slotHintText(card: ReviewCard, direction: ReviewDirection): string {
 }
 
 /** 1 and 2 must still grade while the direction radios are focused; they stay off in a real text field. */
+function isEditableElement(target: Element): boolean {
+  if ('isContentEditable' in target && target.isContentEditable) return true;
+  for (let node: Element | null = target; node; node = node.parentElement) {
+    const editable = node.getAttribute('contenteditable');
+    if (editable !== null) return editable !== 'false';
+  }
+  return false;
+}
+
 function inTypingField(target: EventTarget | null): boolean {
   if (!(target instanceof Element)) return false;
+  if (isEditableElement(target)) return true;
   const field = target.closest('input, textarea, select');
   if (!field) return false;
   if (field instanceof HTMLInputElement && (field.type === 'radio' || field.type === 'checkbox' || field.type === 'button')) return false;
@@ -171,6 +181,7 @@ export function startReview(root: HTMLElement, cards: ReviewCard[], later: numbe
     reveal.dataset.key = 'Enter';
     again.dataset.key = '1';
     got.dataset.key = '2';
+    reveal.setAttribute('aria-keyshortcuts', 'Enter');
     again.setAttribute('aria-keyshortcuts', '1');
     got.setAttribute('aria-keyshortcuts', '2');
     const grades = el('div', { className: 'grades' }, el('span', { className: 'ask', textContent: t('reviewAsk') }), again, got);
@@ -222,7 +233,15 @@ export function startReview(root: HTMLElement, cards: ReviewCard[], later: numbe
     again.onclick = answerWith(false);
     got.onclick = answerWith(true);
     onKey = (event) => {
-      if (grades.hidden) return;
+      if (grades.hidden) {
+        if (event.key !== 'Enter' || reveal.hidden) return;
+        const target = event.target instanceof Element ? event.target : null;
+        const interactive = target?.closest('button, a, input[type="button"], input[type="submit"], input[type="reset"]');
+        if (interactive && interactive !== reveal) return;
+        reveal.click();
+        event.preventDefault();
+        return;
+      }
       if (event.key === '1' && !again.disabled) again.click();
       else if (event.key === '2' && !got.disabled) got.click();
       else return;

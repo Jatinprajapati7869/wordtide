@@ -13,9 +13,11 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The toolbar icon shows how many words are due for review in the current language, and hides the badge when none are due or when wordtide is off. (#152)
 - The welcome page puts language and starting level beside the live demo, and shows one swapped word as English → the translation, so a first run can set up without scrolling.
 - Skip swapping on a built-in list of editors, webmail, banking and login or checkout pages, where changing the text would get in the way. Documentation sites stay on. The per-site switch still follows only the sites you turned off.
+- Expand the built-in skip list with more webmail, banking and wallet hosts. (#181)
 - The settings page’s Words per page choices show the page cap (15, 30 or 60) and how far apart swaps sit.
-- A "Wrong swap?" link on the word card opens the GitHub report form with the two words filled in. It does not include the sentence or page address. (#105)
+- A "Wrong swap?" link on the word card opens the GitHub report form with the two words and their language filled in. It does not include the sentence or page address. (#105, #229)
 - Export the current language’s Still learning words as Anki cards from the settings page. Each note has a stable id so importing again updates it, tags for the language and Still learning, and a separate reading field when the pack has one (kana for Japanese).
+- Each word in Settings → Your words shows its translated word (and reading when the pack has one) alongside the English word, and search matches both. (#119)
 
 ### Changed
 
@@ -25,7 +27,11 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Fixed
 
 - The toolbar due-count badge reads marks from storage instead of loading the word lists into the background script. Words that are no longer in the pack do not count, matching the review page.
+- Keep swapped words visible in forced-colors (high contrast) mode. (#110)
+- French UI includes the skip-page popup note (`popupSkipNote`).
+- The popup now says when the page is on a built-in skip host or path (webmail, banks, editors, sign-in or checkout) and disables the per-site switch, which would otherwise do nothing. (#188)
 - Leave text inside elements with the `hidden` attribute untouched, so hidden panels and templates are not swapped and do not use up the page word cap. (#183)
+- Leave words inside links unchanged so clicks and Enter still follow the link. (#186)
 - Leave hyphenated compounds such as `father-in-law` intact instead of translating individual parts. (#138)
 - Tab stays on the open word card and cycles its actions, so a keyboard or screen reader can pronounce or mark a word without falling into the page. The card is a modal dialog; Escape still returns focus to the word.
 - Importing a backup while word-mark sync is on no longer loses the imported marks to a later copy on another browser. (#159)
