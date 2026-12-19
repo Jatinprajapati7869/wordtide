@@ -1,8 +1,11 @@
 import { browser } from 'wxt/browser';
-import { reviewCards } from '@/entrypoints/review/cards';
-import { t } from './i18n';
-import { PACKS } from './pack';
-import { getProgress, getReview, getSettings } from './store';
+import { localProgress, localReview } from './progress-sync';
+import { getSettings } from './settings-sync';
+
+// Count due words from storage, then keep those still in the pack. Pack keys are a generated
+// JSON array (`k/<pack>.json`) fetched at runtime. Do not import PACKS, reviewCards, or i18n:
+// those would load the word lists or the whole UI catalog into the service worker. Chrome's
+// service worker rejects a runtime module load.
 
 /**
  * Light-scheme learning colours from tokens.css (`--sun` and `--on-sun`). The toolbar badge cannot
@@ -13,6 +16,13 @@ export const BADGE_TEXT_COLOR = '#231c04';
 
 /** Chrome and Firefox clip a badge around four characters, so a huge backlog still fits. */
 const BADGE_MAX = 999;
+
+const knownByPack = new Map<string, Set<string>>();
+
+/** Tests call this so a fetched key set cannot leak into the next case. */
+export function resetPackKeyCache(): void {
+  knownByPack.clear();
+}
 
 export interface Badge {
   text: string;
@@ -30,15 +40,29 @@ export function badgeFromDue(enabled: boolean, due: number): Badge {
     text: due > BADGE_MAX ? `${BADGE_MAX}+` : String(due),
     background: BADGE_BACKGROUND,
     textColor: BADGE_TEXT_COLOR,
-    title: due === 1 ? t('badgeDueOne') : t('badgeDue', String(due)),
+    title: browser.i18n.getMessage(due === 1 ? 'badgeDueOne' : 'badgeDue', String(due)),
   };
+}
+
+async function knownFor(pack: string): Promise<Set<string>> {
+  const cached = knownByPack.get(pack);
+  if (cached) return cached;
+  const res = await fetch(browser.runtime.getURL(`/k/${pack}.json`));
+  const known = new Set<string>(await res.json());
+  knownByPack.set(pack, known);
+  return known;
 }
 
 async function badgeNow(now: number): Promise<Badge> {
   const settings = await getSettings();
   if (!settings.enabled) return badgeFromDue(false, 0);
-  const [progress, review] = await Promise.all([getProgress(settings.pack), getReview(settings.pack)]);
-  const due = reviewCards(PACKS[settings.pack], progress, review, settings.variant, now).length;
+  const pack = settings.pack;
+  const [progress, review, known] = await Promise.all([localProgress(pack), localReview(pack), knownFor(pack)]);
+  // Same rule as dueCount; inlined so the review helpers are not all pulled into the worker.
+  let due = 0;
+  for (const word of Object.keys(progress)) {
+    if (known.has(word) && progress[word] === 'learning' && (review[word]?.due ?? 0) <= now) due++;
+  }
   return badgeFromDue(true, due);
 }
 

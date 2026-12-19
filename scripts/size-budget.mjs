@@ -27,6 +27,11 @@ const LABELS = {
   packs: 'word lists',
 };
 
+/** Chrome's MV3 service worker rejects dynamic `import()`. */
+export function backgroundUsesDynamicImport(source) {
+  return source.includes('import(');
+}
+
 /**
  * Compare measured sizes to budgets. A value equal to the budget is allowed.
  * `sizes` and `budgets` are keyed by the same ids (for example `chrome/content`).
@@ -133,6 +138,13 @@ function main() {
         return 1;
       }
       const key = `${browser.id}/${id}`;
+      if (id === 'background') {
+        const source = readFileSync(join(browser.root, 'background.js'), 'utf8');
+        if (backgroundUsesDynamicImport(source)) {
+          console.error(`${browser.id} background.js uses import(), which Chrome service workers reject.`);
+          return 1;
+        }
+      }
       const size = measure(browser.root, globs);
       sizes[key] = size;
       budgets[key] = budget;
