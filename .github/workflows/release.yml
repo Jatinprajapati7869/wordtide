@@ -20,6 +20,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - run: npm run zip:edge
       - name: Check the tag matches package.json
         run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
       - name: Extract release notes from CHANGELOG.md
@@ -40,4 +41,6 @@ jobs:
             --title "$GITHUB_REF_NAME" \
             --notes-file release-notes.md \
             output/wordtide-*-chrome.zip \
-            output/wordtide-*-firefox.zip
+            output/wordtide-*-edge.zip \
+            output/wordtide-*-firefox.zip \
+            output/wordtide-*-sources.zip
