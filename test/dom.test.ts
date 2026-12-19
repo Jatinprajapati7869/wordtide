@@ -1,7 +1,7 @@
 // @ts-expect-error the extension tsconfig has no Node types; vitest runs this file in Node
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { applySwaps, readableTextNodes, restore, SWAP_CLASS, swapReadable, swapTarget } from '../src/lib/dom';
+import { applySwaps, hasSwappedWords, readableTextNodes, restore, restoreIfNeeded, SWAP_CLASS, swapReadable, swapTarget } from '../src/lib/dom';
 import { PACKS } from '../src/lib/pack';
 import { styleShadowRoot, WORD_CSS } from '../src/entrypoints/content/word-css';
 import { DENSITY, createPlanner, type Swap } from '../src/lib/swap';
@@ -13,6 +13,7 @@ function swapPage() {
 const shown = () => [...document.querySelectorAll(`.${SWAP_CLASS}`)].map((el) => el.textContent);
 
 beforeEach(() => {
+  document.documentElement.removeAttribute('lang');
   document.body.innerHTML = '';
 });
 
@@ -34,10 +35,42 @@ describe('swapping a page', () => {
       <code>house</code><pre>house</pre><textarea>house</textarea>
       <div contenteditable="true">house</div><div contenteditable><span>house</span></div>
       <script>var house = 1</script><style>.house{}</style><button>house</button>
-      <span aria-hidden="true">house</span><span translate="no">house</span>`;
+      <span aria-hidden="true">house</span><span translate="no">house</span>
+      <div hidden>house</div>`;
     const before = document.body.innerHTML;
     swapPage();
     expect(document.body.innerHTML).toBe(before);
+  });
+
+  it('skips hidden elements and nested subtrees without spending the page cap', () => {
+    document.body.innerHTML = `
+      <div hidden>The house</div>
+      <div hidden="until-found"><section><p><span>The father</span></p></section></div>
+      <p id="visible">The dog</p>`;
+    const hiddenLeaf = document.querySelector('span')!.firstChild as Text;
+    // Direct text-node check exercises isSkipped() independently of the tree walker's isBlockedElement().
+    expect(readableTextNodes(hiddenLeaf)).toEqual([]);
+    const plan = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
+    const budget = { swapped: 0, cap: 1 };
+    const count = swapReadable(document.body, plan, budget);
+    expect(count).toBe(1);
+    expect(budget.swapped).toBe(1);
+    expect(document.querySelector('[hidden]')!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(document.querySelector('[hidden="until-found"]')!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(document.getElementById('visible')!.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('perro');
+  });
+
+  it('skips hidden content inside an open shadow root and under a hidden shadow host', () => {
+    document.body.innerHTML = '<div id="hidden-host" hidden></div><div id="open-host"></div>';
+    const hiddenHostShadow = document.getElementById('hidden-host')!.attachShadow({ mode: 'open' });
+    hiddenHostShadow.innerHTML = '<p>The house</p>';
+    const openHostShadow = document.getElementById('open-host')!.attachShadow({ mode: 'open' });
+    openHostShadow.innerHTML = '<div hidden><p>The father</p></div><p id="shown">The dog</p>';
+    swapPage();
+    expect(hiddenHostShadow.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(hiddenHostShadow.textContent).toBe('The house');
+    expect(openHostShadow.querySelector('[hidden]')!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(openHostShadow.getElementById('shown')!.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('perro');
   });
 
   it('does not swap English text inside a word that is already swapped', () => {
@@ -112,6 +145,22 @@ describe('swapping a page', () => {
     expect(document.querySelector('p')!.childNodes).toHaveLength(1);
   });
 
+  it('puts leftover swapped words back on a first visit after an extension update', () => {
+    document.body.innerHTML = `<p>The <span class="${SWAP_CLASS}" data-original="house">casa</span> was quiet.</p>`;
+    expect(hasSwappedWords(document.body)).toBe(true);
+    restoreIfNeeded(false, document.body);
+    expect(hasSwappedWords(document.body)).toBe(false);
+    expect(document.body.textContent).toBe('The house was quiet.');
+  });
+
+  it('does not restore on a first visit when the page has no leftover swaps', () => {
+    const html = '<p>The house was quiet.</p>';
+    document.body.innerHTML = html;
+    restoreIfNeeded(false, document.body);
+    expect(hasSwappedWords(document.body)).toBe(false);
+    expect(document.body.innerHTML).toBe(html);
+  });
+
   it('shows furigana as ruby text, and restores the original with it on or off', () => {
     const html = '<p>The family sat.</p>';
     const swap: Swap = {
@@ -159,6 +208,84 @@ describe('swapping a page', () => {
     const [prose, code] = [document.querySelector('p')!.firstChild!, document.querySelector('code')!.firstChild!];
     expect(readableTextNodes(prose)).toEqual([prose]);
     expect(readableTextNodes(code)).toEqual([]);
+  });
+
+  it('stops walking a long page once the cap is filled', () => {
+    const para = '<p>The house was quiet and the family sat by the river.</p>';
+    document.body.innerHTML = `${para.repeat(30)}<p id="late">The father waited by the water.</p>${para.repeat(200)}`;
+    const late = document.getElementById('late')!.firstChild as Text;
+    let reads = 0;
+    const watch = (target: Text, prop: 'data' | 'nodeValue') => {
+      const desc =
+        Object.getOwnPropertyDescriptor(CharacterData.prototype, prop) ??
+        Object.getOwnPropertyDescriptor(Node.prototype, prop);
+      if (!desc?.get) return;
+      Object.defineProperty(target, prop, {
+        configurable: true,
+        get() {
+          reads++;
+          return desc.get!.call(this);
+        },
+      });
+    };
+    watch(late, 'data');
+    watch(late, 'nodeValue');
+    const plan = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
+    swapReadable(document.body, plan, { swapped: 0, cap: 2 });
+    expect(document.querySelectorAll(`.${SWAP_CLASS}`)).toHaveLength(2);
+    expect(reads).toBe(0);
+  });
+});
+
+describe('declared text language', () => {
+  it.each(['de', 'fr-CA', 'ja'])('leaves a page marked %s unchanged', (lang) => {
+    document.documentElement.lang = lang;
+    document.body.innerHTML = '<p>The house.</p>';
+    swapPage();
+    expect(shown()).toEqual([]);
+  });
+
+  it.each([null, 'en', 'en-GB', 'EN-us', '', 'und', 'not_a_tag'])(
+    'continues to swap when the language is %s', (lang) => {
+      if (lang !== null) document.documentElement.lang = lang;
+      document.body.innerHTML = '<p>The house.</p>';
+      swapPage();
+      expect(shown()).toEqual(['casa']);
+    },
+  );
+
+  it('uses the nearest declaration and still obeys other skip rules', () => {
+    document.documentElement.lang = 'en';
+    document.body.innerHTML = `
+      <p>The house.</p>
+      <span lang="fr">foreign <b>quote</b>
+        <span lang="en-GB">English again</span>
+        <span lang="">unknown here</span>
+        <span lang="und">unspecified here</span>
+        <code lang="en">code</code>
+      </span>`;
+    expect(readableTextNodes(document.body).map((text) => text.data.trim())).toEqual([
+      'The house.', 'English again', 'unknown here', 'unspecified here',
+    ]);
+  });
+
+  it('uses the host language in open shadow roots unless a nearer tag overrides it', () => {
+    document.body.innerHTML = '<div id="host" lang="fr"></div>';
+    const root = document.getElementById('host')!.attachShadow({ mode: 'open' });
+    root.innerHTML = '<p>foreign prose</p><p lang="en">English prose</p>';
+    expect(readableTextNodes(document.body).map((text) => text.data)).toEqual(['English prose']);
+  });
+
+  it('uses the same-origin frame language independently of the outer document', () => {
+    document.documentElement.lang = 'de';
+    document.body.innerHTML = '<p>outer prose</p><iframe></iframe>';
+    const doc = document.querySelector('iframe')!.contentDocument!;
+    doc.documentElement.lang = 'en';
+    doc.body.innerHTML = '<p>English frame</p><p lang="ja">foreign quote</p>';
+    expect(readableTextNodes(document.body).map((text) => text.data)).toEqual(['English frame']);
+    document.documentElement.lang = 'en';
+    doc.documentElement.lang = 'ja';
+    expect(readableTextNodes(document.body).map((text) => text.data)).toEqual(['outer prose']);
   });
 });
 
@@ -280,6 +407,52 @@ describe('shadow roots and frames', () => {
       const shadow = document.getElementById(id)!.querySelector('span')!.shadowRoot!;
       expect(shadow.querySelector(`.${SWAP_CLASS}`)).toBeNull();
       expect(shadow.textContent).toBe('The house');
+    }
+  });
+
+  it('skips hidden, aria-hidden, and translate="no" iframes while swapping normal sibling iframes', () => {
+    const blockedAttrs: [string, string][] = [
+      ['hidden', ''],
+      ['aria-hidden', 'true'],
+      ['translate', 'no'],
+    ];
+    const blockedFrames = blockedAttrs.map(([name, value]) => {
+      const frame = document.createElement('iframe');
+      frame.setAttribute(name, value);
+      document.body.append(frame);
+      frame.contentDocument!.body.innerHTML = '<p>The house</p>';
+      return frame;
+    });
+    const normal = document.createElement('iframe');
+    document.body.append(normal);
+    normal.contentDocument!.body.innerHTML = '<p>The dog</p>';
+
+    expect(textOf(document.body)).toEqual(['The dog']);
+    for (const frame of blockedFrames) {
+      expect(textOf(frame as unknown as ParentNode)).toEqual([]);
+    }
+
+    swapPage();
+    for (const frame of blockedFrames) {
+      expect(frame.contentDocument!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+      expect(frame.contentDocument!.body.textContent).toBe('The house');
+    }
+    expect(normal.contentDocument!.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('perro');
+  });
+
+  it('skips an iframe nested inside a blocked ancestor', () => {
+    document.body.innerHTML = '<div id="h" hidden></div><div id="a" aria-hidden="true"></div><div id="t" translate="no"></div>';
+    for (const id of ['h', 'a', 't']) {
+      const frame = document.createElement('iframe');
+      document.getElementById(id)!.append(frame);
+      frame.contentDocument!.body.innerHTML = '<p>The house</p>';
+    }
+    expect(textOf(document.body)).toEqual([]);
+    swapPage();
+    for (const id of ['h', 'a', 't']) {
+      const frame = document.getElementById(id)!.querySelector('iframe')!;
+      expect(frame.contentDocument!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+      expect(frame.contentDocument!.body.textContent).toBe('The house');
     }
   });
 

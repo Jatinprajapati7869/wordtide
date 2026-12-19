@@ -1,0 +1,83 @@
+import { browser } from 'wxt/browser';
+import { reviewCards } from '@/entrypoints/review/cards';
+import { t } from './i18n';
+import { PACKS } from './pack';
+import { getProgress, getReview, getSettings } from './store';
+
+/**
+ * Light-scheme learning colours from tokens.css (`--sun` and `--on-sun`). The toolbar badge cannot
+ * follow the OS colour scheme, and this pair stays readable on a light or dark toolbar.
+ */
+export const BADGE_BACKGROUND = '#f5c94d';
+export const BADGE_TEXT_COLOR = '#231c04';
+
+/** Chrome and Firefox clip a badge around four characters, so a huge backlog still fits. */
+const BADGE_MAX = 999;
+
+export interface Badge {
+  text: string;
+  background: string;
+  textColor: string;
+  title: string;
+}
+
+/** What the toolbar badge should show for this due count. Empty when nothing is due or wordtide is off. */
+export function badgeFromDue(enabled: boolean, due: number): Badge {
+  if (!enabled || due <= 0) {
+    return { text: '', background: BADGE_BACKGROUND, textColor: BADGE_TEXT_COLOR, title: '' };
+  }
+  return {
+    text: due > BADGE_MAX ? `${BADGE_MAX}+` : String(due),
+    background: BADGE_BACKGROUND,
+    textColor: BADGE_TEXT_COLOR,
+    title: due === 1 ? t('badgeDueOne') : t('badgeDue', String(due)),
+  };
+}
+
+async function badgeNow(now: number): Promise<Badge> {
+  const settings = await getSettings();
+  if (!settings.enabled) return badgeFromDue(false, 0);
+  const [progress, review] = await Promise.all([getProgress(settings.pack), getReview(settings.pack)]);
+  const due = reviewCards(PACKS[settings.pack], progress, review, settings.variant, now).length;
+  return badgeFromDue(true, due);
+}
+
+async function applyBadge(badge: Badge): Promise<void> {
+  await browser.action.setBadgeText({ text: badge.text });
+  await browser.action.setBadgeBackgroundColor({ color: badge.background });
+  // Older Firefox builds had `action` without text colour; the sun background still reads with the default.
+  if (typeof browser.action.setBadgeTextColor === 'function') {
+    await browser.action.setBadgeTextColor({ color: badge.textColor });
+  }
+  await browser.action.setTitle({ title: badge.title });
+}
+
+let generation = 0;
+
+/** Paints the toolbar badge from the current language's due list. A newer call drops an older one still in flight. */
+export async function refreshBadge(now = Date.now()): Promise<void> {
+  const mine = ++generation;
+  const badge = await badgeNow(now);
+  if (mine !== generation) return;
+  await applyBadge(badge);
+}
+
+let watching = false;
+
+/**
+ * Keeps the badge in step without the `alarms` permission. The worker refreshes when it starts,
+ * when local storage changes (marks, reviews, language, on/off), and when the user switches tab
+ * or window — which also wakes a sleeping worker, so a word that became due while idle shows up
+ * then rather than at the exact due instant.
+ */
+export function watchBadge(): void {
+  if (watching) return;
+  watching = true;
+  browser.runtime.onStartup.addListener(() => void refreshBadge());
+  browser.storage.onChanged.addListener((_changes, area) => {
+    if (area === 'local') void refreshBadge();
+  });
+  browser.tabs.onActivated.addListener(() => void refreshBadge());
+  browser.windows.onFocusChanged.addListener(() => void refreshBadge());
+  void refreshBadge();
+}

@@ -53,12 +53,18 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 .bars em { font: 600 9.5px/1 var(--font-ui); color: var(--muted); }
 .wk { font-size: 12px; line-height: 1.45; color: var(--muted); }
 .wk b { font-size: 13px; color: var(--text); }
+.wk #streak { color: var(--accent); }
 
 .group { margin: 12px 12px 0; padding: 4px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 41px; padding: 4px 0; font-weight: 600; }
 .row:not([hidden]) ~ .row { border-top: 1px solid var(--line); }
 .row[hidden] { display: none; }
 .row small { display: block; margin-top: 1px; font-size: 11px; font-weight: 500; color: var(--muted); }
+#site-row label { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.row input:disabled { cursor: not-allowed; }
+/* Why nothing swaps on a host or path the extension skips whatever the saved list says. */
+.skip-note { margin: 0; padding: 0 0 8px; font-size: 11px; font-weight: 500; color: var(--muted); }
+.skip-note[hidden] { display: none; }
 .row select { min-width: 0; }
 .seg.level label { min-width: 24px; padding: 5px 6px; }
 

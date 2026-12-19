@@ -1,0 +1,241 @@
+// @ts-expect-error the extension tsconfig has no Node types; vitest runs this file in Node
+import { readFileSync } from 'node:fs';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { reviewCards } from '../src/entrypoints/review/cards';
+import { PACKS } from '../src/lib/pack';
+
+const DAY = 24 * 60 * 60 * 1000;
+const NOW = Date.UTC(2026, 11, 14, 12);
+
+const data = new Map<string, unknown>();
+const painted = { text: '', background: '', textColor: '', title: '' };
+const listeners = {
+  startup: [] as Array<() => void>,
+  storage: [] as Array<(changes: Record<string, unknown>, area: string) => void>,
+  activated: [] as Array<() => void>,
+  focus: [] as Array<(id: number) => void>,
+};
+
+vi.mock('wxt/browser', () => ({
+  browser: {
+    storage: {
+      local: {
+        get: async (key: string) => (data.has(key) ? { [key]: data.get(key) } : {}),
+        set: async (items: Record<string, unknown>) => void Object.entries(items).forEach(([k, v]) => data.set(k, v)),
+        remove: async (key: string) => void data.delete(key),
+      },
+      onChanged: {
+        addListener: (fn: (changes: Record<string, unknown>, area: string) => void) => listeners.storage.push(fn),
+      },
+    },
+    action: {
+      setBadgeText: async ({ text }: { text: string }) => {
+        painted.text = text;
+      },
+      setBadgeBackgroundColor: async ({ color }: { color: string }) => {
+        painted.background = color;
+      },
+      setBadgeTextColor: async ({ color }: { color: string }) => {
+        painted.textColor = color;
+      },
+      setTitle: async ({ title }: { title: string }) => {
+        painted.title = title;
+      },
+    },
+    runtime: {
+      onStartup: {
+        addListener: (fn: () => void) => listeners.startup.push(fn),
+      },
+    },
+    tabs: {
+      onActivated: {
+        addListener: (fn: () => void) => listeners.activated.push(fn),
+      },
+    },
+    windows: {
+      onFocusChanged: {
+        addListener: (fn: (id: number) => void) => listeners.focus.push(fn),
+      },
+    },
+  },
+}));
+
+const { BADGE_BACKGROUND, BADGE_TEXT_COLOR, badgeFromDue, refreshBadge, watchBadge } = await import('../src/lib/badge');
+const { getProgress, getReview, getSettings } = await import('../src/lib/store');
+
+function seed(options: {
+  enabled?: boolean;
+  pack?: 'en-es' | 'en-ja';
+  progress?: Record<string, 'known' | 'learning'>;
+  review?: Record<string, { box: number; due: number }>;
+  jaProgress?: Record<string, 'known' | 'learning'>;
+} = {}) {
+  data.set('settings', {
+    enabled: options.enabled ?? true,
+    disabledSites: [],
+    density: 'medium',
+    pack: options.pack ?? 'en-es',
+    levels: {},
+    furigana: false,
+  });
+  data.set('progress:en-es', options.progress ?? {});
+  data.set('review:en-es', options.review ?? {});
+  data.set('progress:en-ja', options.jaProgress ?? {});
+}
+
+beforeEach(() => {
+  data.clear();
+  painted.text = '';
+  painted.background = '';
+  painted.textColor = '';
+  painted.title = '';
+});
+
+describe('badgeFromDue', () => {
+  it('is blank when wordtide is off or nothing is due', () => {
+    expect(badgeFromDue(false, 4)).toMatchObject({ text: '', title: '' });
+    expect(badgeFromDue(true, 0)).toMatchObject({ text: '', title: '' });
+  });
+
+  it('shows the count, the learning colours, and a tooltip', () => {
+    expect(badgeFromDue(true, 1)).toEqual({
+      text: '1',
+      background: BADGE_BACKGROUND,
+      textColor: BADGE_TEXT_COLOR,
+      title: '1 word due for review',
+    });
+    expect(badgeFromDue(true, 12).text).toBe('12');
+    expect(badgeFromDue(true, 12).title).toBe('12 words due for review');
+  });
+
+  it('caps a four-digit backlog so the badge still fits', () => {
+    expect(badgeFromDue(true, 1000)).toMatchObject({ text: '999+', title: '1000 words due for review' });
+  });
+
+  it('uses the light-scheme sun tokens, which stay readable together', () => {
+    const tokensCss = readFileSync('src/lib/tokens.css', 'utf8');
+    const light = tokensCss.split('prefers-color-scheme: dark')[0]!;
+    expect(light).toMatch(new RegExp(`--sun:\\s*${BADGE_BACKGROUND}`, 'i'));
+    expect(light).toMatch(new RegExp(`--on-sun:\\s*${BADGE_TEXT_COLOR}`, 'i'));
+  });
+});
+
+describe('refreshBadge', () => {
+  it('matches the popup due count for the current language', async () => {
+    seed({
+      progress: { house: 'learning', dog: 'learning', time: 'known', missing: 'learning' },
+      review: { dog: { box: 1, due: NOW + DAY } },
+    });
+    const settings = await getSettings();
+    const expected = reviewCards(PACKS[settings.pack], await getProgress(settings.pack), await getReview(settings.pack), settings.variant, NOW).length;
+    await refreshBadge(NOW);
+    expect(expected).toBe(1);
+    expect(painted).toMatchObject({
+      text: '1',
+      background: BADGE_BACKGROUND,
+      textColor: BADGE_TEXT_COLOR,
+      title: '1 word due for review',
+    });
+  });
+
+  it('hides the badge when wordtide is off, even if words are due', async () => {
+    seed({ enabled: false, progress: { house: 'learning' } });
+    await refreshBadge(NOW);
+    expect(painted).toMatchObject({ text: '', title: '' });
+  });
+
+  it('hides the badge when every learning word is still waiting', async () => {
+    seed({
+      progress: { house: 'learning' },
+      review: { house: { box: 2, due: NOW + DAY } },
+    });
+    await refreshBadge(NOW);
+    expect(painted.text).toBe('');
+  });
+
+  it('follows the chosen language', async () => {
+    seed({
+      pack: 'en-ja',
+      progress: { house: 'learning' },
+      jaProgress: { book: 'learning' },
+    });
+    await refreshBadge(NOW);
+    expect(painted.text).toBe('1');
+    expect(painted.title).toBe('1 word due for review');
+  });
+
+  it('picks up a word that has become due since the last paint', async () => {
+    seed({
+      progress: { house: 'learning' },
+      review: { house: { box: 1, due: NOW + 1 } },
+    });
+    await refreshBadge(NOW);
+    expect(painted.text).toBe('');
+    await refreshBadge(NOW + 1);
+    expect(painted.text).toBe('1');
+  });
+
+  it('clears the badge after the last due word is marked known', async () => {
+    seed({ progress: { house: 'learning', dog: 'known' } });
+    await refreshBadge(NOW);
+    expect(painted.text).toBe('1');
+    data.set('progress:en-es', { house: 'known', dog: 'known' });
+    await refreshBadge(NOW);
+    expect(painted.text).toBe('');
+  });
+
+  it('shows two due words as 2', async () => {
+    seed({ progress: { house: 'learning', dog: 'learning' } });
+    await refreshBadge(NOW);
+    expect(painted).toMatchObject({ text: '2', title: '2 words due for review' });
+  });
+});
+
+describe('watchBadge', () => {
+  it('the background page starts the watcher', () => {
+    const source = readFileSync('src/entrypoints/background.ts', 'utf8');
+    expect(source).toContain("import { watchBadge } from '@/lib/badge'");
+    expect(source).toContain('watchBadge()');
+  });
+
+  it('refreshes on startup, local storage, and tab or window activity, not on sync storage', async () => {
+    seed({ progress: { house: 'learning' } });
+    watchBadge();
+    await vi.waitFor(() => expect(painted.text).toBe('1'));
+
+    data.set('progress:en-es', {});
+    painted.text = 'stale';
+    listeners.storage.forEach((fn) => fn({}, 'sync'));
+    await Promise.resolve();
+    expect(painted.text).toBe('stale');
+
+    listeners.storage.forEach((fn) => fn({}, 'local'));
+    await vi.waitFor(() => expect(painted.text).toBe(''));
+
+    data.set('progress:en-es', { house: 'learning' });
+    listeners.startup.forEach((fn) => fn());
+    await vi.waitFor(() => expect(painted.text).toBe('1'));
+
+    data.set('progress:en-es', {});
+    listeners.activated.forEach((fn) => fn());
+    await vi.waitFor(() => expect(painted.text).toBe(''));
+
+    data.set('progress:en-es', { house: 'learning' });
+    listeners.focus.forEach((fn) => fn(1));
+    await vi.waitFor(() => expect(painted.text).toBe('1'));
+
+    const counts = {
+      startup: listeners.startup.length,
+      storage: listeners.storage.length,
+      activated: listeners.activated.length,
+      focus: listeners.focus.length,
+    };
+    watchBadge();
+    expect({
+      startup: listeners.startup.length,
+      storage: listeners.storage.length,
+      activated: listeners.activated.length,
+      focus: listeners.focus.length,
+    }).toEqual(counts);
+  });
+});

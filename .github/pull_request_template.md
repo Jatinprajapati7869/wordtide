@@ -8,8 +8,11 @@
 
 ## Checklist
 
-- [ ] `npm run typecheck` and `npm test` pass
+- [ ] `npm test` passes
+- [ ] `npm run typecheck` passes
+- [ ] `npm run verify` passes
+- [ ] `npm run verify:firefox` passes
 - [ ] `npm run build` works
-- [ ] Behavior changes have a test
+- [ ] Tests added for behavior changes
 - [ ] User-facing changes are in `CHANGELOG.md` under Unreleased
 - [ ] New data has its license in `NOTICE`

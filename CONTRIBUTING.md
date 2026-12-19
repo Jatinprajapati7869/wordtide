@@ -6,18 +6,21 @@ By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Quick start
 
-You need [Node.js](https://nodejs.org/) 22 (the version CI uses; 20 or newer works, and `.nvmrc` is there if you use nvm) and Git. Python 3 is only needed to rebuild word lists. A [dev container](.devcontainer/devcontainer.json) with Node 22 is included if you would rather not install anything.
+You need [Node.js](https://nodejs.org/) 22.12 or newer (Node 22.12+, 24 or 26; CI runs Node 22 and `.nvmrc` is there if you use nvm) and Git. Python 3 is only needed to rebuild word lists. A [dev container](.devcontainer/devcontainer.json) with Node 22 is included if you would rather not install anything.
 
 ```sh
 git clone https://github.com/Jatinprajapati7869/wordtide.git
 cd wordtide
 npm ci
-npm test            # unit tests, about two seconds
+npm run dev         # live-reloading Chrome; npm run dev:firefox for Firefox
+npm test            # unit tests (vitest)
 npm run typecheck   # strict TypeScript
+npm run verify      # build, load it in headless Chromium, check a sample article
+npm run verify:firefox
 npm run build       # builds output/chrome-mv3 and output/firefox-mv3, plus zips
 ```
 
-If those three pass, your setup works.
+If `npm test`, `npm run typecheck` and `npm run build` pass, your setup works. `verify` and `verify:firefox` need the browsers described below.
 
 ### Run it in a browser
 
@@ -54,13 +57,24 @@ No code to write? You can still help by reviewing a word list in a language you 
 | --- | --- |
 | `npm run dev` / `npm run dev:firefox` | Live-reloading dev browser |
 | `npm test` | Unit tests (vitest) |
+| `npm run test:coverage` | Unit test coverage table for `src/lib/` |
 | `npm run typecheck` | Strict TypeScript check |
+| `npm run lint:words` | Lints every bundled word list in `src/packs/`; fails on duplicate sources, empty fields, surrounding spaces, non-lowercase sources, levels outside 1–6, or unknown parts of speech |
 | `npm run build` | Builds `output/chrome-mv3`, `output/firefox-mv3` and both zips |
+| `npm run size-budget` | Checks Chrome and Firefox build sizes after `npm run build`; fails if any entry exceeds `scripts/size-budget.json` |
+| `npm run package` | Runs `scripts/package.mjs` after a build and writes the store zips plus `SHA256SUMS` into `release/`. See [docs/releasing.md](docs/releasing.md) |
 | `npm run verify` | Builds, loads the extension in headless Chromium and checks a sample article. Saves screenshots to `screenshots/` |
 | `npm run verify:firefox` | The same kind of check in real Firefox, via geckodriver |
 | `npm run record-demo` | Builds, records the sample page in Chromium, and writes `assets/demo.gif`. Needs ffmpeg |
+| `npm run zip:edge` | Builds `output/wordtide-<version>-edge.zip` |
+| `npm run store-assets` | Rebuilds the store screenshots and promo images in `docs/store-assets/` |
+| `npm run bench` | Builds, then times a large page and a few live-page cases |
 | `npm run build:pack` / `npm run build:pack:fr` / `npm run build:pack:ja` / `npm run build:pack:de` / `npm run build:pack:it` / `npm run build:pack:pt` | Rebuild the Spanish, French, Japanese, German, Italian or Portuguese word list |
 | `npm run build:icons` | Renders `assets/icon.svg` to `public/icons/` |
+
+`npm install` runs `wxt prepare` through the `postinstall` hook.
+
+Both `npm run verify` and `npm run verify:firefox` also run the accessibility check (`axe`), whose allowlist lives in `ALLOWLIST` inside `scripts/axe-check.mjs`.
 
 ## How word lists are built
 
@@ -118,7 +132,8 @@ The scripts print how many entries they wrote. The tests in `test/pack.test.ts`,
 - `src/lib/dom.ts` finds readable text and applies or undoes swaps.
 - `src/lib/pack.ts` defines language packs and loads the bundled ones.
 - `src/lib/store.ts` reads and writes settings and word marks.
-- `src/entrypoints/` holds the content script and popup.
+- `src/lib/review.ts` and `src/lib/anki.ts` are the review schedule and the Anki export.
+- `src/entrypoints/` holds the content script, popup, settings, welcome page and review page.
 - `src/packs/` holds the generated word lists. Do not edit them by hand.
 
 ## Adding a language pack
@@ -128,7 +143,7 @@ A pack is a word list plus a pattern that matches one word in the source languag
 Open an [Add a language](https://github.com/Jatinprajapati7869/wordtide/issues/new?template=add_language.yml) issue first, so the data sources and reviewers are agreed before you build.
 
 1. Find openly licensed sources for word frequency and translations. Record them in `NOTICE` with their licenses. Do not invent data.
-2. Write a script in `scripts/` that generates `src/packs/<source>-<target>.json` as an array of `{ "source", "target", "level", "partOfSpeech" }`. Levels are 1 to 6. `partOfSpeech` is `noun` or `adjective` and describes the English source word. Add `reading` when the target needs one, such as kana. `scripts/build_pack.py` (Spanish), `scripts/build_pack_fr.py` (French), `scripts/build_pack_ja.py` (Japanese) `scripts/build_pack_de.py` (German) and `scripts/build_pack_pt.py` (Portuguese, with Brazil and Portugal variants) are the examples. Keep hand-made fixes in an `*-overrides.json` next to the script, and make the script fail if a fix is not in the source data.
+2. Write a script in `scripts/` that generates `src/packs/<source>-<target>.json` as an array of `{ "source", "target", "level", "partOfSpeech" }`. Levels are 1 to 6. `partOfSpeech` is `noun` or `adjective` and describes the English source word. Add `reading` when the target needs one, such as kana. `scripts/build_pack.py` (Spanish), `scripts/build_pack_fr.py` (French), `scripts/build_pack_ja.py` (Japanese), `scripts/build_pack_de.py` (German), `scripts/build_pack_it.py` (Italian) and `scripts/build_pack_pt.py` (Portuguese, with Brazil and Portugal variants) are the examples. Keep hand-made fixes in an `*-overrides.json` next to the script, and make the script fail if a fix is not in the source data.
 3. Register the pack in `src/lib/pack.ts` with `pack(id, label, targetLang, wordPattern, entries)`, and add its id to `PACK_IDS` in `src/lib/pack-ids.ts` (sync recognises a language from that list). Add `pack_<source>_<target>` to `public/_locales/en/messages.json` and a case in `packLabel` in `src/lib/i18n.ts`. The pattern must use the `g` flag. It then shows up in the popup's language picker.
 4. Add tests next to the existing ones in `test/`. Cover behavior a user would see, such as which words swap and how levels move.
 5. Update the README's data and license section.
@@ -137,7 +152,7 @@ Languages that do not separate words with spaces (Japanese, Chinese) need a segm
 
 ## Translating the UI
 
-The popup, settings page, welcome page, word card, and the store name live in `public/_locales/`. English (`en`) is the default. The browser language picks the locale; there is no in-extension language picker.
+The popup, settings page, welcome page, review page, word card, and the store name live in `public/_locales/`. English (`en`) is the default. The browser language picks the locale; there is no in-extension language picker.
 
 To add a language, copy `public/_locales/en/messages.json` to `public/_locales/<locale>/messages.json` (for example `es` or `ja`). Translate every `"message"` value. Leave keys, `"description"`, and `"placeholders"` as they are. Keys whose English message contains HTML should keep the same tags and attributes.
 

@@ -19,6 +19,140 @@ export const canonicalHost = (host: string): string => host.toLowerCase().replac
 const covers = (site: string, host: string) => host === site || host.endsWith(`.${site}`);
 
 /**
+ * Hosts where swapping words would get in the way: editors, webmail, sign-in
+ * and payments. A listed host also covers its subdomains. Article sites stay off this list.
+ */
+export const SKIP_HOSTS: readonly string[] = [
+  'accounts.google.com',
+  'myaccount.google.com',
+  'pay.google.com',
+  'payments.google.com',
+  'checkout.google.com',
+  'mail.google.com',
+  'docs.google.com',
+  'sheets.google.com',
+  'slides.google.com',
+  'forms.google.com',
+  'login.microsoftonline.com',
+  'login.microsoft.com',
+  'account.microsoft.com',
+  'login.live.com',
+  'account.live.com',
+  'signup.live.com',
+  'office.com',
+  'microsoft365.com',
+  'office365.com',
+  'officeapps.live.com',
+  'onedrive.live.com',
+  'outlook.live.com',
+  'outlook.office.com',
+  'outlook.office365.com',
+  'appleid.apple.com',
+  'id.apple.com',
+  'auth0.com',
+  'okta.com',
+  '1password.com',
+  'bitwarden.com',
+  'lastpass.com',
+  'dashlane.com',
+  'keepersecurity.com',
+  'paypal.com',
+  'stripe.com',
+  'square.com',
+  'venmo.com',
+  'chase.com',
+  'bankofamerica.com',
+  'wellsfargo.com',
+  'capitalone.com',
+  'americanexpress.com',
+  'discover.com',
+  'citi.com',
+  'citibank.com',
+  'hsbc.com',
+  'barclays.co.uk',
+  'wise.com',
+  'revolut.com',
+  'coinbase.com',
+  'binance.com',
+  'monzo.com',
+  'n26.com',
+  'vscode.dev',
+  'github.dev',
+  'codesandbox.io',
+  'stackblitz.com',
+  'jsbin.com',
+  'codepen.io',
+  'replit.com',
+  'jsfiddle.net',
+  'leetcode.com',
+  'hackerrank.com',
+  'coderpad.io',
+  'mail.yahoo.com',
+  'mail.proton.me',
+  'app.fastmail.com',
+  'app.hey.com',
+  'mail.zoho.com',
+  'www.icloud.com',
+  'outlook.office365.us',
+  'notion.so',
+  'figma.com',
+];
+
+/** Path segments that mean sign-in, checkout, or compose, including `login.php`. */
+const SKIP_PATH_SEGMENTS = new Set([
+  'login',
+  'log-in',
+  'signin',
+  'sign-in',
+  'signin-oidc',
+  'signup',
+  'sign-up',
+  'register',
+  'checkout',
+  'cart',
+  'basket',
+  'payment',
+  'payments',
+  'billing',
+  'pay',
+  'compose',
+  'auth',
+  'oauth',
+  'authorize',
+  'sso',
+  'saml',
+  'saml2',
+  'password',
+  'passwd',
+  'reset-password',
+  'forgot-password',
+  'change-password',
+  'changepassword',
+  'wp-login',
+  'wp-admin',
+]);
+
+function isSensitivePath(path: string): boolean {
+  return path
+    .toLowerCase()
+    .split('/')
+    .filter(Boolean)
+    .map((part) => part.replace(/\.(html?|php|aspx?|jsp|cgi)$/i, ''))
+    .some((part) => SKIP_PATH_SEGMENTS.has(part));
+}
+
+/**
+ * True when swapping this host (and optional path) would get in the way.
+ * `host` is a host name, not a page address. Documentation sites are left alone.
+ */
+export function isBuiltInSkip(host: string, path = '/'): boolean {
+  const here = canonicalHost(host);
+  if (here === 'bank' || here.endsWith('.bank')) return true;
+  if (SKIP_HOSTS.some((site) => covers(site, here))) return true;
+  return isSensitivePath(path);
+}
+
+/**
  * The host stored when turning a site off. A leading `www.` is the site itself, so pausing
  * www.example.com also pauses example.com and news.example.com. Other labels stay (`mail.google.com`).
  * `www.com` stays `www.com`: stripping that `www.` would leave the TLD `com` and turn every .com site off.

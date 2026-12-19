@@ -74,7 +74,7 @@ describe('dark mode', () => {
     // A fixed cap cut "1 · Most common words" short; the selects take the room the row leaves them.
     expect(popupCss).not.toMatch(/(^|\n)select\s*\{[^}]*max-width:\s*\d+px/);
     expect(popupCss).toMatch(/button:focus-visible,\s*select:focus-visible,\s*input:focus-visible,\s*a:focus-visible\s*\{\s*outline:\s*2px\s+solid\s+var\(--accent\)/);
-    for (const id of ['known', 'learning', 'today-seen', 'week-seen', 'week-known', 'bars']) expect(popupHtml).toContain(`id="${id}"`);
+    for (const id of ['known', 'learning', 'today-seen', 'week-seen', 'week-known', 'streak', 'best-streak', 'bars']) expect(popupHtml).toContain(`id="${id}"`);
   });
 
   it('puts the review tile before the counts and the reading controls in the popup', () => {

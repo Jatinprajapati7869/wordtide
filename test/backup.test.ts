@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { BackupError, createBackup, mergeProgress, parseBackup } from '../src/lib/backup';
+import { localDayKey } from '../src/lib/activity';
+import { BackupError, createBackup, exportFileName, mergeProgress, parseBackup } from '../src/lib/backup';
 
 const settings = { enabled: false, disabledSites: ['example.com'], density: 'high' as const, pack: 'en-ja' as const, levels: { 'en-es': 4 as const, 'en-ja': 2 as const }, furigana: true };
 const progress = { 'en-es': { house: 'known' as const, dog: 'learning' as const }, 'en-ja': { book: 'known' as const } };
@@ -77,6 +78,20 @@ describe('review schedules in a backup file', () => {
       review: { 'en-es': { dog: { box: 2, due: 5 }, house: { box: 1, due: 5 }, car: { box: 1, due: 5 }, time: { box: 9, due: 5 } }, 'en-xx': { dog: { box: 1, due: 1 } }, 'en-ja': 'no' },
     };
     expect(parseBackup(JSON.stringify(messy)).review).toEqual({ 'en-es': { dog: { box: 2, due: 5 } } });
+  });
+});
+
+describe('exportFileName', () => {
+  it('uses the local calendar day rather than the UTC date', () => {
+    const lateLocal = new Date(2026, 11, 15, 23, 30);
+    const earlyLocal = new Date(2026, 11, 16, 0, 30);
+
+    expect(exportFileName('backup', lateLocal)).toBe('wordtide-backup-2026-12-15.json');
+    expect(exportFileName('anki', earlyLocal, 'en-ja')).toBe('wordtide-anki-en-ja-2026-12-16.txt');
+
+    const backup = createBackup(settings, progress, earlyLocal);
+    expect(backup.exportedAt).toBe(earlyLocal.toISOString());
+    expect(exportFileName('backup', new Date(backup.exportedAt))).toBe(`wordtide-backup-${localDayKey(earlyLocal)}.json`);
   });
 });
 

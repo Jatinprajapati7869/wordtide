@@ -2,14 +2,23 @@ import './style.css';
 import { browser } from 'wxt/browser';
 import { defineContentScript } from 'wxt/utils/define-content-script';
 import { rememberSeen, trackPlannerSources } from '@/lib/activity';
-import { isShadowRootNode, restore, swapElements, swapReadable, visitEmbedded } from '@/lib/dom';
+import { isShadowRootNode, restore, restoreIfNeeded, swapElements, swapReadable } from '@/lib/dom';
 import { createLive } from '@/lib/live';
 import { PACKS, type PackId } from '@/lib/pack';
-import { isSiteDisabled } from '@/lib/sites';
+import { isBuiltInSkip, isSiteDisabled } from '@/lib/sites';
 import { changesAffectPage, getProgress, getSettings, markWord } from '@/lib/store';
 import { DENSITY, createPlanner, type Progress, type Swap, type WordState } from '@/lib/swap';
 import { bindCard, createCard, type WordCard } from './card';
 import { styleShadowRoot } from './word-css';
+
+/** Stops the script started on this page: the watcher, the card bindings and the storage listener. */
+let active: (() => void) | null = null;
+
+/** Stops the current content script. Exported for tests; a page runs one script at a time. */
+export function stopContentScript(): void {
+  active?.();
+  active = null;
+}
 
 export default defineContentScript({
   matches: ['<all_urls>'],
@@ -20,6 +29,7 @@ export default defineContentScript({
   async main() {
     // One planner for the tab. A same-origin frame is walked from here, so five frames share one cap.
     if (!isTopFrame()) return;
+    stopContentScript();
 
     let plan: ((text: string) => Swap[]) | null = null;
     let makePlan: (() => (text: string) => Swap[]) | null = null;
@@ -30,14 +40,17 @@ export default defineContentScript({
     let latest = 0; // the newest render, so a slower older one does not paint over it
     const bound = new Set<Document>();
     const cards = new Map<Document, WordCard>();
+    let painted = false;
 
     function swapIn(root: Node): number {
       if (!plan) return 0;
-      visitEmbedded(root, (node) => {
-        if (isShadowRootNode(node)) styleShadowRoot(node);
-      });
+      if (isShadowRootNode(root)) styleShadowRoot(root);
       const sources = new Set<string>();
-      const added = swapReadable(root, trackPlannerSources(plan, sources), budget, { furigana });
+      const added = swapReadable(root, trackPlannerSources(plan, sources), budget, {
+        furigana,
+        onShadow: styleShadowRoot,
+        onFrame: bindDocument,
+      });
       if (added > 0) void rememberSeen(pack, [...sources]);
       return added;
     }
@@ -56,6 +69,11 @@ export default defineContentScript({
       href: () => location.href,
       // A single-page app replaced its content: give the new view its own share of swaps.
       onNavigate: () => {
+        if (isBuiltInSkip(location.hostname, location.pathname)) {
+          restore(document.documentElement);
+          plan = null;
+          return;
+        }
         if (makePlan) plan = makePlan();
         budget.swapped = 0;
       },
@@ -66,7 +84,9 @@ export default defineContentScript({
     async function render() {
       const mine = ++latest;
       live.stop();
-      restore(document.documentElement);
+      // Skip restore on a first visit unless a previous script left swapped words on the page.
+      restoreIfNeeded(painted, document.documentElement);
+      painted = false;
       plan = makePlan = null;
       const settings = await getSettings();
       if (!settings.enabled || isSiteDisabled(settings.disabledSites, location.hostname)) return;
@@ -77,15 +97,17 @@ export default defineContentScript({
       furigana = settings.furigana;
       // A new view of a single-page app is planned from the marks as they are now, not as they were when the page loaded.
       makePlan = () => createPlanner(PACKS[settings.pack], { ...settings, progress: shown });
-      plan = makePlan();
       budget.cap = DENSITY[settings.density].max;
       budget.swapped = 0;
       const page = document.body ?? document.documentElement;
       bindDocument(document);
-      visitEmbedded(page, (node) => {
-        if (node.nodeType === Node.DOCUMENT_NODE) bindDocument(node as Document);
-      });
+      if (isBuiltInSkip(location.hostname, location.pathname)) {
+        live.start();
+        return;
+      }
+      plan = makePlan();
       swapIn(page);
+      painted = true;
       live.start();
     }
 
@@ -100,9 +122,15 @@ export default defineContentScript({
       await markWord(source, state);
     }
 
-    browser.storage.onChanged.addListener((changes, area) => {
+    const onChanged = (changes: Record<string, { newValue?: unknown } | undefined>, area: string) => {
       if (area === 'local' && changesAffectPage(changes, pack, shown)) void render();
-    });
+    };
+    browser.storage.onChanged.addListener(onChanged);
+    active = () => {
+      live.stop();
+      browser.storage.onChanged.removeListener(onChanged);
+      for (const card of cards.values()) card.hide();
+    };
     await render();
   },
 });

@@ -1,6 +1,6 @@
 import { browser } from 'wxt/browser';
 import { bindCard, createCard } from '@/entrypoints/content/card';
-import { applySwaps, readableTextNodes, restore } from '@/lib/dom';
+import { applySwaps, readableTextNodes, restore, SWAP_CLASS } from '@/lib/dom';
 import { applyDocumentI18n, packLabel } from '@/lib/i18n';
 import { PACKS, type Level, type PackId, type Variant } from '@/lib/pack';
 import { PACK_IDS } from '@/lib/pack-ids';
@@ -11,6 +11,9 @@ import { DEMO_TEXT } from './demo';
 applyDocumentI18n();
 
 const demo = document.getElementById('demo')!;
+const pair = document.getElementById('pair') as HTMLParagraphElement;
+const pairFrom = document.getElementById('pair-from')!;
+const pairTo = document.getElementById('pair-to')!;
 const pack = document.getElementById('pack') as HTMLSelectElement;
 const choices = () => [...document.querySelectorAll<HTMLInputElement>('input[name="know"]')];
 const chosenLevel = () => Number(choices().find((c) => c.checked)?.value ?? 1) as Level;
@@ -20,11 +23,26 @@ pack.replaceChildren(...PACK_IDS.map((id) => new Option(packLabel(id), id)));
 /** The demo uses the real planner and DOM code, with the pack and level the person picked. */
 let demoMarks: Progress = {}; // marks made on the demo are for the demo only; nothing is saved
 let variant: Variant | undefined; // the saved variety, so the demo matches the pages they will read
+
+/** One swapped word as English → the translation, so the demo is readable without a click. */
+function showPair(word: HTMLElement | undefined) {
+  const from = word?.dataset.original ?? '';
+  const to = word?.dataset.target ?? '';
+  pair.hidden = !from || !to;
+  pairFrom.textContent = from;
+  pairTo.textContent = to;
+  if (word?.lang) pairTo.lang = word.lang;
+  else pairTo.removeAttribute('lang');
+}
+
 function renderDemo() {
   restore(demo);
   demo.textContent = DEMO_TEXT;
   const plan = createPlanner(PACKS[pack.value as PackId], { level: chosenLevel(), progress: demoMarks, density: 'high', variant });
   for (const node of readableTextNodes(demo)) applySwaps(node, plan(node.data));
+  const first = demo.querySelector<HTMLElement>(`.${SWAP_CLASS}`);
+  first?.classList.add('example');
+  showPair(first ?? undefined);
 }
 
 const card = createCard(async (el, state) => {

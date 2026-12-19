@@ -22,6 +22,8 @@ main > section > .hint { max-width: 62ch; margin: 0 0 12px; line-height: 1.5; }
 .panel .row b { display: block; font-weight: 650; }
 .panel .row small { display: block; max-width: 46ch; margin-top: 3px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
 .row:has(input:disabled) { opacity: 0.65; }
+.panel .seg.pace label { min-width: 4.5rem; padding: 6px 12px; }
+.panel .seg.pace small { display: block; max-width: none; margin-top: 1px; font-size: 11px; font-weight: 700; line-height: 1.2; color: inherit; }
 .panel button { padding: 9px 14px; border-radius: var(--radius-sm); font-weight: 650; white-space: nowrap; }
 input[type='text'], input[type='search'] { padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--bg); }
 input::placeholder { color: var(--muted); opacity: 1; }
@@ -33,6 +35,9 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .chips li > :first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 #sites li > span { font-weight: 600; }
 .words .chips li strong { font: 600 18px/1.2 var(--font-word); }
+.words .chips .word-pair { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.words .chips .word-target { font: 600 16px/1.2 var(--font-word); color: var(--accent); }
+.words .chips .word-reading { font-size: var(--text-xs); color: var(--muted); }
 .chips button { padding: 4px 6px; border: 0; background: transparent; color: var(--muted); font-weight: 650; }
 .chips button:hover { background: transparent; color: var(--text); }
 .words .chips button::after { content: ' ×'; }
