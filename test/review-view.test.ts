@@ -117,6 +117,74 @@ describe('the review screen', () => {
     expect(answers).toEqual([]);
   });
 
+  it('reveals the answer with Enter while the reveal button or a direction radio is focused', async () => {
+    startReview(root, cards, 0, { onAnswer: async () => false, onMore: () => {} });
+    const show = button('Show answer');
+    expect(show.getAttribute('aria-keyshortcuts')).toBe('Enter');
+    show.focus();
+    const enterOnReveal = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+    show.dispatchEvent(enterOnReveal);
+    expect(enterOnReveal.defaultPrevented).toBe(true);
+    expect(visible('.answer')?.textContent).toBe('book');
+    expect(document.activeElement).toBe(button('Got it'));
+
+    button('Got it').click();
+    await vi.waitFor(() => expect(root.querySelector('[role="status"]')?.textContent).toBe('2 of 2'));
+
+    const radio = root.querySelector<HTMLInputElement>('input[name="review-direction"]:checked')!;
+    radio.focus();
+    const enterOnRadio = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+    radio.dispatchEvent(enterOnRadio);
+    expect(enterOnRadio.defaultPrevented).toBe(true);
+    expect(visible('.answer')?.textContent).toBe('house');
+    expect(document.activeElement).toBe(button('Got it'));
+  });
+
+  it('does not reveal with Enter when focus is on another button, a link, or a typing field', () => {
+    startReview(root, cards, 0, { onAnswer: async () => false, onMore: () => {} });
+    const otherButton = document.body.appendChild(document.createElement('button'));
+    otherButton.type = 'button';
+    otherButton.focus();
+    otherButton.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    expect(visible('.answer')).toBeNull();
+
+    const link = document.body.appendChild(document.createElement('a'));
+    link.href = '#home';
+    link.focus();
+    link.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    expect(visible('.answer')).toBeNull();
+
+    const field = document.body.appendChild(document.createElement('input'));
+    field.focus();
+    field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    expect(visible('.answer')).toBeNull();
+  });
+
+  it('does not reveal with Enter when focus is inside a contenteditable field', () => {
+    startReview(root, cards, 0, { onAnswer: async () => false, onMore: () => {} });
+    const editable = document.body.appendChild(document.createElement('div'));
+    editable.setAttribute('contenteditable', 'true');
+    editable.tabIndex = 0;
+    editable.focus();
+    editable.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    expect(visible('.answer')).toBeNull();
+  });
+
+  it('ignores Enter after the answer is already revealed', () => {
+    const onAnswer = vi.fn(async () => false);
+    startReview(root, cards, 0, { onAnswer, onMore: () => {} });
+    const show = button('Show answer');
+    const onRevealClick = vi.spyOn(show, 'click');
+    show.click();
+    expect(onRevealClick).toHaveBeenCalledTimes(1);
+
+    const enterAfterReveal = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+    document.body.dispatchEvent(enterAfterReveal);
+    expect(enterAfterReveal.defaultPrevented).toBe(false);
+    expect(onRevealClick).toHaveBeenCalledTimes(1);
+    expect(onAnswer).not.toHaveBeenCalled();
+  });
+
   it('names the stages reached and marks the current one', () => {
     startReview(root, [cards[1]!], 0, { onAnswer: async () => false, onMore: () => {} });
     const chips = [...root.querySelectorAll('.stage i')];
