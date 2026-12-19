@@ -21,10 +21,27 @@ vi.mock('wxt/browser', () => ({
 const { getSettings, setSettings, updateSettings, markWord, reviewWord, getReview, getProgress, clearWord, resetProgress, exportBackup, importBackup, changesAffectPage } = await import('../src/lib/store');
 const { parseBackup } = await import('../src/lib/backup');
 const { PACKS } = await import('../src/lib/pack');
+const { packKeysStorageKey } = await import('../src/lib/pack-keys');
 
 beforeEach(() => {
   data.clear();
   lag = false;
+});
+
+describe('pack keys for the toolbar badge', () => {
+  it('writes the current pack\'s English sources so the badge can count without loading the lists', async () => {
+    await getSettings();
+    expect(Object.keys(data.get(packKeysStorageKey('en-es')) as object)).toEqual([...PACKS['en-es'].entries.keys()]);
+    await setSettings({ pack: 'en-ja' });
+    await getSettings();
+    expect(Object.keys(data.get(packKeysStorageKey('en-ja')) as object)).toEqual([...PACKS['en-ja'].entries.keys()]);
+  });
+
+  it('stays out of the backup file', async () => {
+    await getSettings();
+    expect(data.has(packKeysStorageKey('en-es'))).toBe(true);
+    expect(JSON.stringify(await exportBackup())).not.toContain('keys:');
+  });
 });
 
 describe('taking marks back', () => {

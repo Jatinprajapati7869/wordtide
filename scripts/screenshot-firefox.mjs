@@ -8,6 +8,22 @@ import { startFirefoxSession } from './firefox-webdriver.mjs';
 const GECKO_UUID = 'd1e7a6c0-4b2f-4e0a-9f11-7c8b3d2a1e09';
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+function localDayKey(now = new Date()) {
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+/** True when progress and today's activity both record `source` as known. */
+export function wordKnownInStorage(stored, source, today = localDayKey()) {
+  const pack = stored.settings?.pack ?? 'en-es';
+  const progress = stored[`progress:${pack}`] ?? {};
+  if (progress[source] !== 'known') return false;
+  const known = stored[`activity:${pack}`]?.days?.[today]?.known;
+  return Array.isArray(known) && known.includes(source);
+}
+
 export async function runFirefoxCheck({ outDir, extension, url }) {
   mkdirSync(outDir, { recursive: true });
   const manifest = JSON.parse(readFileSync(join(extension, 'manifest.json'), 'utf8'));
@@ -77,6 +93,11 @@ export async function runFirefoxCheck({ outDir, extension, url }) {
     if (sourcesAfter.join() !== sourcesBefore.filter((word) => word !== source).join()) {
       fail(`marking "${source}" changed the other swaps: ${sourcesBefore.join()} -> ${sourcesAfter.join()}`);
     }
+    // The page restores the word as soon as you click, then markWord writes storage.
+    // Reloading before that write finishes swaps the word again and leaves popup counts at 0.
+    await session.openExtension('/popup.html');
+    await session.waitStorage((stored) => wordKnownInStorage(stored, source));
+    await session.switchToUrl(articlePage);
     await session.goto(url);
     await session.wait(`return !!document.querySelector('.wordtide-word')`);
     if (await session.eval(`return !!document.querySelector('.wordtide-word[data-source="' + arguments[0] + '"]')`, source)) {
@@ -91,7 +112,7 @@ export async function runFirefoxCheck({ outDir, extension, url }) {
     if (demo.length < 3) fail('welcome demo has too few swaps');
     await shot('welcome.png');
 
-    await session.openExtension('/popup.html');
+    await session.switchToUrl('/popup.html');
     // known (marks) can paint before recordKnown finishes writing activity.
     await session.wait(`return document.getElementById('known')?.textContent === '1' && document.getElementById('week-known')?.textContent === '1'`);
     const todaySeen = await session.eval(`return Number(document.getElementById('today-seen')?.textContent)`);

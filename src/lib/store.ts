@@ -2,6 +2,7 @@ import { browser } from 'wxt/browser';
 import { clearActivity, recordKnown } from './activity';
 import { createBackup, mergeProgress, type Backup } from './backup';
 import { PACKS, type PackId } from './pack';
+import { packKeysStorageKey } from './pack-keys';
 import {
   catchUpProgressSync,
   getSyncMarksEnabled,
@@ -12,7 +13,7 @@ import {
   setSyncMarksEnabled,
   watchProgressSync,
 } from './progress-sync';
-import { copySettingsToSync, getSettings, getStored, getSyncEnabled, inOrder, setSyncEnabled as writeSyncEnabled, withDefaults, writeSettings, type Stored } from './settings-sync';
+import { copySettingsToSync, getSettings as readSettings, getStored, getSyncEnabled, inOrder, setSyncEnabled as writeSyncEnabled, withDefaults, writeSettings, type Settings, type Stored } from './settings-sync';
 import { grade, pruneReview, readReviewDirection, readSchedule, sameReview, type Outcome, type ReviewDirection, type ReviewMap, type Schedule } from './review';
 import { progressLocalKey, reviewLocalKey, toSyncable } from './sync';
 import { nextLevel, type Progress, type WordState } from './swap';
@@ -21,7 +22,6 @@ export type { ReviewDirection } from './review';
 export type { Settings, Stored } from './settings-sync';
 export {
   catchUpSettingsSync,
-  getSettings,
   getSyncEnabled,
   setSettings,
   toggleEnabled,
@@ -32,6 +32,34 @@ export {
 export { catchUpProgressSync, getSyncMarksEnabled, setSyncMarksEnabled, watchProgressSync };
 
 const progressKey = progressLocalKey;
+
+function packKeysStamp(list: string[]): string {
+  return `${list.length}:${list[0] ?? ''}:${list[list.length - 1] ?? ''}`;
+}
+
+/**
+ * Writes this pack's English sources so the toolbar badge can skip words that left the list, without
+ * loading PACKS in the background. No-op when storage already has the same list. The stamp does not
+ * depend on key order, so a storage round-trip cannot loop the write.
+ */
+async function cachePackKeys(pack: PackId): Promise<void> {
+  const key = packKeysStorageKey(pack);
+  const stampKey = `${key}#`;
+  const list = [...PACKS[pack].entries.keys()];
+  const stamp = packKeysStamp(list);
+  const stored = await browser.storage.local.get(stampKey);
+  if (stored[stampKey] === stamp) return;
+  const keys: Record<string, 1> = {};
+  for (const word of list) keys[word] = 1;
+  await browser.storage.local.set({ [key]: keys, [stampKey]: stamp });
+}
+
+/** Settings plus a copy of the current pack's English sources for the toolbar badge. */
+export async function getSettings(): Promise<Settings> {
+  const settings = await readSettings();
+  await cachePackKeys(settings.pack);
+  return settings;
+}
 
 export function setSyncEnabled(on: boolean, now = Date.now()): Promise<{ on: boolean; synced: boolean }> {
   return writeSyncEnabled(on, now).then(async (result) => {
