@@ -489,6 +489,38 @@ describe('shadow roots and frames', () => {
     }
   });
 
+  it('skips a dynamically added iframe reached directly under a blocked ancestor', () => {
+    // The live path hands the added node straight to swapReadable, so the
+    // blocked ancestor is never walked past: call both entry points directly
+    // on the iframe and on a wrapper nested inside the blocked ancestor.
+    const blockedAttrs: [string, string][] = [
+      ['hidden', ''],
+      ['aria-hidden', 'true'],
+      ['translate', 'no'],
+    ];
+    for (const [name, value] of blockedAttrs) {
+      const ancestor = document.createElement('div');
+      ancestor.setAttribute(name, value);
+      const wrapper = document.createElement('div');
+      const frame = document.createElement('iframe');
+      wrapper.append(frame);
+      ancestor.append(wrapper);
+      document.body.append(ancestor);
+      frame.contentDocument!.body.innerHTML = '<p>The house</p>';
+
+      expect(textOf(frame as unknown as ParentNode)).toEqual([]);
+      expect(textOf(wrapper)).toEqual([]);
+
+      const plan = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
+      const budget = { swapped: 0, cap: DENSITY.high.max };
+      expect(swapReadable(frame, plan, budget)).toBe(0);
+      expect(swapReadable(wrapper, plan, budget)).toBe(0);
+      expect(budget.swapped).toBe(0);
+      expect(frame.contentDocument!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+      expect(frame.contentDocument!.body.textContent).toBe('The house');
+    }
+  });
+
   it('does not restart spacing in each frame, and stops at one page cap', () => {
     for (const word of ['house', 'father', 'mother', 'book', 'water']) {
       const frame = document.createElement('iframe');
