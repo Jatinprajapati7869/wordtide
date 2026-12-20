@@ -8,7 +8,7 @@ import { isSiteDisabled, normalizeHost, siteToDisable, sitesWith } from '@/lib/s
 import { clearWord, exportBackup, getProgress, getSettings, getSyncEnabled, getSyncMarksEnabled, importBackup, resetProgress, setSettings, setSyncEnabled, setSyncMarksEnabled, updateSettings, type BackupImportMode } from '@/lib/store';
 import { DENSITY, type Density } from '@/lib/swap';
 import { pickedVariant, showVariantPicker } from '@/lib/variant-picker';
-import { actionButton, renderMarkedWords } from './words';
+import { actionButton, renderMarkedWords, replaceListKeepingFocus } from './words';
 
 applyDocumentI18n();
 
@@ -94,13 +94,15 @@ async function show() {
   $<HTMLInputElement>('furigana').checked = settings.furigana;
   $('furigana-row').hidden = !hasReadings(PACKS[settings.pack]);
 
-  $('sites').replaceChildren(
-    ...settings.disabledSites.map((site) =>
+  replaceListKeepingFocus(
+    $('sites'),
+    settings.disabledSites.map((site) =>
       siteRow(site, async () => {
         await updateSettings((now) => ({ disabledSites: now.disabledSites.filter((s) => s !== site) }));
         setStatus('site-status', t('siteBackOn', site));
       }),
     ),
+    $('site-input'),
   );
 
   $('words-pack').textContent = packLabel(settings.pack);
