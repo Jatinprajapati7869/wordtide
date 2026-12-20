@@ -65,6 +65,13 @@ describe('createPlanner', () => {
     expect(swapped('the house.Dog')).toEqual(['casa']);
   });
 
+  it('leaves wrapped URLs and file paths alone', () => {
+    expect(swapped('(see https://example.com/house)')).toEqual([]);
+    expect(swapped('open "src/lib/house.ts"')).toEqual([]);
+    expect(swapped("[house](https://example.com)")).toEqual([]);
+    expect(swapped('<https://example.com/house>')).toEqual([]);
+  });
+
   it('does not spend the page cap on skipped address words', () => {
     const plan = createPlanner(pack, { level: 1, progress: {}, density: 'low' });
     expect(plan('www.house.com '.repeat(20) + 'dog').map((s) => s.original)).toEqual(['dog']);
