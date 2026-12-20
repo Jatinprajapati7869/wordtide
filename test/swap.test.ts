@@ -16,6 +16,7 @@ const entries: Entry[] = [
   { source: 'make', target: 'hacer', level: 1, partOfSpeech: 'verb' },
   { source: 'quick', target: 'rápido', level: 1, partOfSpeech: 'adjective' },
   { source: 'friend', target: 'amigo', level: 1, partOfSpeech: 'noun' },
+  { source: 'garden', target: 'jardín', level: 1, partOfSpeech: 'noun' },
 ];
 const pack: LanguagePack = { ...PACKS['en-es'], entries: new Map(entries.map((e) => [e.source, e])) };
 
@@ -45,6 +46,30 @@ describe('createPlanner', () => {
     expect(originals('house father-in-law father-in-law father-in-law house')).toEqual(['house', 'house']);
   });
 
+  it('leaves words inside URLs, email addresses and file paths alone', () => {
+    for (const text of [
+      'See www.house.com/dog-park today',
+      'Visit https://house.example.com/dog',
+      'Email maria.garden@example.com now',
+      'Open C:\\Users\\friend\\photos',
+      'Open /home/friend/house.md',
+    ]) {
+      expect(swapped(text)).toEqual([]);
+    }
+  });
+
+  it('still swaps words beside an address, slashed words and dotted text', () => {
+    expect(swapped('See www.house.com dog')).toEqual(['perro']);
+    expect(swapped('friend www.house.com')).toEqual(['amigo']);
+    expect(swapped('house/garden')).toEqual(['casa']);
+    expect(swapped('the house.Dog')).toEqual(['casa']);
+  });
+
+  it('does not spend the page cap on skipped address words', () => {
+    const plan = createPlanner(pack, { level: 1, progress: {}, density: 'low' });
+    expect(plan('www.house.com '.repeat(20) + 'dog').map((s) => s.original)).toEqual(['dog']);
+  });
+
   it('swaps words at your level and leaves easier and harder words alone', () => {
     expect(swapped('the house in the city by the mountain', { level: 2 })).toEqual(['ciudad']);
   });
@@ -64,6 +89,19 @@ describe('createPlanner', () => {
 
   it('skips capitalised words mid-sentence, which are usually names', () => {
     expect(swapped('We met Dog yesterday')).toEqual([]);
+  });
+
+
+  it('takes a capitalised word at the start of the text as a sentence start only when asked to', () => {
+    // A planner keeps its gap and cap, so each case gets its own.
+    const plan = (text: string, atBlockStart?: boolean) =>
+      createPlanner(pack, { level: 1, progress: {}, density: 'high' })(text, atBlockStart === undefined ? undefined : { atBlockStart }).map((s) => s.shown);
+    expect(plan('House prices')).toEqual(['Casa']);
+    expect(plan('House prices', true)).toEqual(['Casa']);
+    expect(plan('House prices', false)).toEqual([]);
+    // A capitalised word after a full stop is a sentence start either way, and a lowercase word is swapped as it was.
+    expect(plan('. Dog', false)).toEqual(['Perro']);
+    expect(plan('the house', false)).toEqual(['casa']);
   });
 
   it('spaces swaps out by the density gap, across texts', () => {

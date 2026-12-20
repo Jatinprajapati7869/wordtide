@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { reviewCards } from '../src/entrypoints/review/cards';
-import { BOX_DAYS, MAX_BOX, dueWords, grade, pruneReview, readReviewDirection, readSchedule, sameReview, type Outcome, type Schedule } from '../src/lib/review';
+import { BOX_DAYS, MAX_BOX, dueCount, dueWords, grade, pruneReview, readReviewDirection, readSchedule, sameReview, type Outcome, type Schedule } from '../src/lib/review';
 import { PACKS } from '../src/lib/pack';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -66,6 +66,23 @@ describe('which words are due', () => {
 
   it('breaks ties alphabetically', () => {
     expect(dueWords({ b: 'learning', a: 'learning' }, {}, NOW)).toEqual(['a', 'b']);
+  });
+
+  it('counts the same words dueWords lists, without building the list', () => {
+    const known = new Set(Object.keys(progress));
+    expect(dueCount(progress, review, NOW, known)).toBe(3);
+    expect(dueCount(progress, review, NOW, known)).toBe(dueWords(progress, review, NOW).length);
+    expect(dueCount(progress, review, NOW + 1, known)).toBe(4);
+    expect(dueCount({ b: 'learning', a: 'learning' }, {}, NOW, new Set(['a', 'b']))).toBe(2);
+    expect(dueCount({}, {}, NOW, new Set())).toBe(0);
+  });
+
+  it('skips a learning word that is not in the pack', () => {
+    const progress = { house: 'learning', gone: 'learning' } as const;
+    expect(dueCount(progress, {}, NOW, new Set(['house']))).toBe(1);
+    expect(dueCount(progress, {}, NOW, new Set(['house']))).toBe(
+      dueWords(progress, {}, NOW).filter((word) => word === 'house').length,
+    );
   });
 
   it('drops schedules of words that are not learning', () => {

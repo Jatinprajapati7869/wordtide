@@ -95,6 +95,10 @@
     "message": "this page",
     "description": "Popup per-site label when the tab has no http host."
   },
+  "popupSkipNote": {
+    "message": "wordtide skips sign-in, payment and editor pages.",
+    "description": "Popup note under the per-site switch when the built-in skip list keeps this page unchanged, whatever the saved sites say."
+  },
   "level": {
     "message": "Level",
     "description": "Level picker label on the popup and settings page."

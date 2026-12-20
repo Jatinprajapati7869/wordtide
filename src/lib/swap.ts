@@ -43,18 +43,27 @@ export function regionalForm(pack: LanguagePack, entry: Entry, variant: Variant 
 }
 
 /**
+ * How a call to the planner's `plan` reads its text. `atBlockStart` says a readable block
+ * starts here, so the first word can begin a sentence; the default keeps the old reading,
+ * where the beginning of the text is a sentence start. Frames and shadow trees are their own block.
+ */
+export interface PlanContext {
+  atBlockStart?: boolean;
+}
+
+/**
  * Returns a function that finds the swaps in each text it is given, in page order.
  * It keeps the spacing and the page cap across calls, so call it once per page.
  */
 export function createPlanner(
   pack: LanguagePack,
   options: { level: Level; progress: Progress; density: Density; variant?: Variant },
-): (text: string) => Swap[] {
+): (text: string, context?: PlanContext) => Swap[] {
   const { gap, max } = DENSITY[options.density];
   let sinceLast = gap;
   let used = 0;
 
-  return (text) => {
+  return (text, context) => {
     const swaps: Swap[] = [];
     for (const match of text.matchAll(pack.wordPattern)) {
       sinceLast++;
@@ -65,12 +74,13 @@ export function createPlanner(
       const end = start + word.length;
       if (/\p{L}[-\u2010\u2011]$/u.test(text.slice(Math.max(0, start - 3), start)) ||
           /^[-\u2010\u2011]\p{L}/u.test(text.slice(end, end + 3))) continue;
+      if (inAddress(text, start, end)) continue;
       const resolved = resolveEntry(pack, word);
       const entry = resolved?.entry;
       if (!entry || !isEligible(entry, options.level, options.progress)) continue;
       const form = regionalForm(pack, entry, options.variant);
       const target = resolved.plural ? pluralizeSpanish(form.target) : form.target;
-      const shown = matchCase(word, target, isSentenceStart(text, start));
+      const shown = matchCase(word, target, isSentenceStart(text, start, context?.atBlockStart ?? true));
       if (shown === null) continue;
       const learning = options.progress[entry.source] === 'learning';
       swaps.push({ start, end: start + word.length, original: word, shown, entry, learning, lang: form.lang });
@@ -127,9 +137,28 @@ function pluralizeSpanish(word: string): string {
   return `${removeWrittenAccents(word)}es`;
 }
 
-function isSentenceStart(text: string, index: number): boolean {
+// Matches inside a whitespace-delimited address (URL, email or file path) are left as written.
+// Slashed words such as `house/garden` stay ordinary text.
+function inAddress(text: string, start: number, end: number): boolean {
+  let left = start;
+  let right = end;
+  while (left > 0 && !/\s/.test(text[left - 1]!)) left--;
+  while (right < text.length && !/\s/.test(text[right]!)) right++;
+  const token = text.slice(left, right);
+  return token.includes('@')
+    || /^(?:[a-z][a-z0-9+.-]*:\/\/|\/|\.{1,2}\/|~\/|[a-z]:[\\/]|\\\\)/i.test(token)
+    || /^www\./i.test(token);
+}
+
+/**
+ * True when a capitalised word here may start a sentence. The first word of a text node only
+ * counts when the node begins a block: plan numbers run from the start of the text they are
+ * given, so a word in the middle of a sentence in the middle of a paragraph must not look like one.
+ */
+function isSentenceStart(text: string, index: number, atBlockStart = true): boolean {
   const before = text.slice(0, index).trimEnd();
-  return before === '' || /[.!?:"“(]$/.test(before);
+  if (before === '') return atBlockStart;
+  return /[.!?:"“(]$/.test(before);
 }
 
 /** Null when the word looks like a name: capitalised in the middle of a sentence. */

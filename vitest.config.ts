@@ -1,3 +1,4 @@
+// @ts-expect-error the extension tsconfig has no Node types; vitest runs this file in Node
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 

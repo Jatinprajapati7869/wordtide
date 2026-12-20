@@ -73,6 +73,39 @@ describe('swapping a page', () => {
     expect(openHostShadow.getElementById('shown')!.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('perro');
   });
 
+  it('does not swap a capitalised name alone in an inline element mid-sentence', () => {
+    document.body.innerHTML = '<p>My sister <b>Grace</b> called me.</p>' +
+      '<p>Read more about <a href="/faith">Faith</a> in the series.</p>' +
+      '<p>A note by <span>Rose</span> about the trip.</p>';
+    swapPage();
+    expect(shown()).toEqual([]);
+  });
+
+  it('still swaps the first word of a paragraph, heading and list item', () => {
+    const check = (html: string) => {
+      document.body.innerHTML = html;
+      swapPage();
+      return shown();
+    };
+    expect(check('<h2>Houses for sale</h2>')).toEqual(['Casas']);
+    expect(check('<p>Houses are cheap.</p>')).toEqual(['Casas']);
+    expect(check('<ul><li>Houses here</li></ul>')).toEqual(['Casas']);
+  });
+
+  it('treats text in a styled block as the start of a block', () => {
+    document.body.innerHTML = '<span style="display:block">Houses</span><span> are</span>';
+    swapPage();
+    expect(shown()).toEqual(['Casas']);
+  });
+
+  it('starts a sentence inside a shadow root on its own', () => {
+    document.body.innerHTML = '<p>My sister <b>Grace</b> <span id="host"></span></p>';
+    const shadow = document.getElementById('host')!.attachShadow({ mode: 'open' });
+    shadow.innerHTML = '<p>Houses for sale</p>';
+    swapPage();
+    expect([...shadow.querySelectorAll(`.${SWAP_CLASS}`)].map((el) => el.textContent)).toEqual(['Casas']);
+  });
+
   it('does not swap English text inside a word that is already swapped', () => {
     document.body.innerHTML = `<p><span class="${SWAP_CLASS}">The house</span> and the dog</p>`;
     swapPage();
@@ -410,6 +443,52 @@ describe('shadow roots and frames', () => {
     }
   });
 
+  it('skips hidden, aria-hidden, and translate="no" iframes while swapping normal sibling iframes', () => {
+    const blockedAttrs: [string, string][] = [
+      ['hidden', ''],
+      ['aria-hidden', 'true'],
+      ['translate', 'no'],
+    ];
+    const blockedFrames = blockedAttrs.map(([name, value]) => {
+      const frame = document.createElement('iframe');
+      frame.setAttribute(name, value);
+      document.body.append(frame);
+      frame.contentDocument!.body.innerHTML = '<p>The house</p>';
+      return frame;
+    });
+    const normal = document.createElement('iframe');
+    document.body.append(normal);
+    normal.contentDocument!.body.innerHTML = '<p>The dog</p>';
+
+    expect(textOf(document.body)).toEqual(['The dog']);
+    for (const frame of blockedFrames) {
+      expect(textOf(frame as unknown as ParentNode)).toEqual([]);
+    }
+
+    swapPage();
+    for (const frame of blockedFrames) {
+      expect(frame.contentDocument!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+      expect(frame.contentDocument!.body.textContent).toBe('The house');
+    }
+    expect(normal.contentDocument!.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('perro');
+  });
+
+  it('skips an iframe nested inside a blocked ancestor', () => {
+    document.body.innerHTML = '<div id="h" hidden></div><div id="a" aria-hidden="true"></div><div id="t" translate="no"></div>';
+    for (const id of ['h', 'a', 't']) {
+      const frame = document.createElement('iframe');
+      document.getElementById(id)!.append(frame);
+      frame.contentDocument!.body.innerHTML = '<p>The house</p>';
+    }
+    expect(textOf(document.body)).toEqual([]);
+    swapPage();
+    for (const id of ['h', 'a', 't']) {
+      const frame = document.getElementById(id)!.querySelector('iframe')!;
+      expect(frame.contentDocument!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+      expect(frame.contentDocument!.body.textContent).toBe('The house');
+    }
+  });
+
   it('does not restart spacing in each frame, and stops at one page cap', () => {
     for (const word of ['house', 'father', 'mother', 'book', 'water']) {
       const frame = document.createElement('iframe');
@@ -458,6 +537,38 @@ describe('shadow roots and frames', () => {
     expect(shadow.textContent).toBe('The house');
     expect(frame.contentDocument!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
     expect(frame.contentDocument!.body.textContent).toBe(frameText);
+  });
+
+  it('detects and restores leftover swapped words inside an open shadow root', () => {
+    const host = document.createElement('div');
+    document.body.append(host);
+    try {
+      const shadow = host.attachShadow({ mode: 'open' });
+      shadow.innerHTML = `<p>The <span class="${SWAP_CLASS}" data-original="house">casa</span> was quiet.</p>`;
+      expect(hasSwappedWords(document.body)).toBe(true);
+      restoreIfNeeded(false, document.body);
+      expect(hasSwappedWords(document.body)).toBe(false);
+      expect(shadow.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+      expect(shadow.textContent).toBe('The house was quiet.');
+    } finally {
+      host.remove();
+    }
+  });
+
+  it('detects and restores leftover swapped words inside a same-origin frame', () => {
+    const frame = document.createElement('iframe');
+    document.body.append(frame);
+    try {
+      const doc = frame.contentDocument!;
+      doc.body.innerHTML = `<p>The <span class="${SWAP_CLASS}" data-original="dog">perro</span> barked.</p>`;
+      expect(hasSwappedWords(document.body)).toBe(true);
+      restoreIfNeeded(false, document.body);
+      expect(hasSwappedWords(document.body)).toBe(false);
+      expect(doc.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+      expect(doc.body.textContent).toBe('The dog barked.');
+    } finally {
+      frame.remove();
+    }
   });
 
   it('finds a clicked word inside an open shadow root', () => {

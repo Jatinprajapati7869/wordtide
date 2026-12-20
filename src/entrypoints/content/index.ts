@@ -11,6 +11,15 @@ import { DENSITY, createPlanner, type Progress, type Swap, type WordState } from
 import { bindCard, createCard, type WordCard } from './card';
 import { styleShadowRoot } from './word-css';
 
+/** Stops the script started on this page: the watcher, the card bindings and the storage listener. */
+let active: (() => void) | null = null;
+
+/** Stops the current content script. Exported for tests; a page runs one script at a time. */
+export function stopContentScript(): void {
+  active?.();
+  active = null;
+}
+
 export default defineContentScript({
   matches: ['<all_urls>'],
   // Frames get the stylesheet. The top frame does the swapping, so cross-origin frames are not edited.
@@ -20,6 +29,7 @@ export default defineContentScript({
   async main() {
     // One planner for the tab. A same-origin frame is walked from here, so five frames share one cap.
     if (!isTopFrame()) return;
+    stopContentScript();
 
     let plan: ((text: string) => Swap[]) | null = null;
     let makePlan: (() => (text: string) => Swap[]) | null = null;
@@ -41,7 +51,10 @@ export default defineContentScript({
         onShadow: styleShadowRoot,
         onFrame: bindDocument,
       });
-      if (added > 0) void rememberSeen(pack, [...sources]);
+      if (added > 0) {
+        painted = true;
+        void rememberSeen(pack, [...sources]);
+      }
       return added;
     }
 
@@ -97,7 +110,6 @@ export default defineContentScript({
       }
       plan = makePlan();
       swapIn(page);
-      painted = true;
       live.start();
     }
 
@@ -112,9 +124,15 @@ export default defineContentScript({
       await markWord(source, state);
     }
 
-    browser.storage.onChanged.addListener((changes, area) => {
+    const onChanged = (changes: Record<string, { newValue?: unknown } | undefined>, area: string) => {
       if (area === 'local' && changesAffectPage(changes, pack, shown)) void render();
-    });
+    };
+    browser.storage.onChanged.addListener(onChanged);
+    active = () => {
+      live.stop();
+      browser.storage.onChanged.removeListener(onChanged);
+      for (const card of cards.values()) card.hide();
+    };
     await render();
   },
 });

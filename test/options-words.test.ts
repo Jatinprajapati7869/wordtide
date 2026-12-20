@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { matchingWords, renderMarkedWords } from '../src/entrypoints/options/words';
+import { PACKS } from '../src/lib/pack';
 import type { Progress } from '../src/lib/swap';
 
 const progress: Progress = {
@@ -39,14 +40,14 @@ describe('the word lists on the settings page', () => {
   });
 
   it('narrows both lists, updates the counts, and brings everything back when the box is cleared', () => {
-    renderMarkedWords(document, progress, 'do', () => {});
+    renderMarkedWords(document, progress, 'do', { onTakeBack: () => {} });
     expect(words('known')).toEqual([]);
     expect(words('learning')).toEqual(['dog', 'door']);
     expect(count('known')).toBe('0');
     expect(count('learning')).toBe('2');
     expect(count('all')).toBe('2');
 
-    renderMarkedWords(document, progress, '', () => {});
+    renderMarkedWords(document, progress, '', { onTakeBack: () => {} });
     expect(words('known')).toEqual(['apple', 'horse', 'house']);
     expect(words('learning')).toEqual(['dog', 'door']);
     expect(count('known')).toBe('3');
@@ -55,7 +56,7 @@ describe('the word lists on the settings page', () => {
   });
 
   it('leaves a list empty when nothing matches, which is what shows the empty message', () => {
-    renderMarkedWords(document, progress, 'zzz', () => {});
+    renderMarkedWords(document, progress, 'zzz', { onTakeBack: () => {} });
     for (const id of ['known', 'learning']) {
       const list = document.getElementById(id)!;
       expect(list.childElementCount).toBe(0);
@@ -67,7 +68,7 @@ describe('the word lists on the settings page', () => {
 
   it('still takes a mark back from a word the search left on screen', () => {
     const taken: string[] = [];
-    renderMarkedWords(document, progress, 'hou', (word) => taken.push(word));
+    renderMarkedWords(document, progress, 'hou', { onTakeBack: (word) => taken.push(word) });
     const row = document.querySelector('#known li')!;
     expect(row.querySelector('strong')!.textContent).toBe('house');
     expect(row.querySelector('.tag')!.textContent).toBe('Known');
@@ -81,7 +82,7 @@ describe('the word lists on the settings page', () => {
 
   it('marks a learning word known and keeps known rows to Take back only', () => {
     const marked: string[] = [];
-    renderMarkedWords(document, progress, 'do', () => {}, (word) => marked.push(word));
+    renderMarkedWords(document, progress, 'do', { onTakeBack: () => {}, onMarkKnown: (word) => marked.push(word) });
     const learningRow = document.querySelector('#learning li')!;
     const buttons = [...learningRow.querySelectorAll('button')];
     expect(buttons.map((button) => button.textContent)).toEqual(['I know it', 'Take back']);
@@ -89,14 +90,65 @@ describe('the word lists on the settings page', () => {
     buttons[0]!.click();
     expect(marked).toEqual(['dog']);
 
-    renderMarkedWords(document, progress, 'hou', () => {}, () => {});
+    renderMarkedWords(document, progress, 'hou', { onTakeBack: () => {}, onMarkKnown: () => {} });
     const knownRow = document.querySelector('#known li')!;
     expect([...knownRow.querySelectorAll('button')].map((button) => button.textContent)).toEqual(['Take back']);
   });
 
   it('tags each word with its list', () => {
-    renderMarkedWords(document, progress, 'do', () => {});
+    renderMarkedWords(document, progress, 'do', { onTakeBack: () => {} });
     expect([...document.querySelectorAll('#learning .tag')].map((tag) => tag.textContent)).toEqual(['Still learning', 'Still learning']);
+  });
+
+  it('shows the swapped Spanish word next to the English word and searches by it', () => {
+    renderMarkedWords(document, { house: 'known' }, '', { onTakeBack: () => {}, pack: PACKS['en-es'] });
+    const row = document.querySelector('#known li')!;
+    expect(row.querySelector('strong')!.textContent).toBe('house');
+    expect(row.querySelector('strong')!.getAttribute('lang')).toBe('en');
+    const shown = row.querySelector('.word-target')!;
+    expect(shown.textContent).toBe('casa');
+    expect(shown.getAttribute('lang')).toBe('es');
+    expect(row.querySelector('.word-reading')).toBeNull();
+    expect(row.querySelector('button')!.getAttribute('aria-label')).toBe('Take back the mark on “house”');
+
+    renderMarkedWords(document, { house: 'known', dog: 'learning' }, 'cas', { onTakeBack: () => {}, pack: PACKS['en-es'] });
+    expect(words('known')).toEqual(['house']);
+    expect(words('learning')).toEqual([]);
+  });
+
+  it('follows Spain versus Latin America variants for Spanish rows', () => {
+    renderMarkedWords(document, { car: 'known' }, '', { onTakeBack: () => {}, pack: PACKS['en-es'], variant: 'es' });
+    let shown = document.querySelector('#known li .word-target')!;
+    expect(shown.textContent).toBe('coche');
+    expect(shown.getAttribute('lang')).toBe('es-ES');
+
+    renderMarkedWords(document, { car: 'known' }, '', { onTakeBack: () => {}, pack: PACKS['en-es'], variant: 'latam' });
+    shown = document.querySelector('#known li .word-target')!;
+    expect(shown.textContent).toBe('carro');
+    expect(shown.getAttribute('lang')).toBe('es-419');
+  });
+
+  it('shows the Japanese word and kana reading with Japanese language tags', () => {
+    renderMarkedWords(document, { house: 'learning' }, '', { onTakeBack: () => {}, pack: PACKS['en-ja'] });
+    const row = document.querySelector('#learning li')!;
+    expect(row.querySelector('strong')!.textContent).toBe('house');
+    const shown = row.querySelector('.word-target')!;
+    expect(shown.textContent).toBe('家');
+    expect(shown.getAttribute('lang')).toBe('ja');
+    const reading = row.querySelector('.word-reading')!;
+    expect(reading.textContent).toBe('いえ');
+    expect(reading.getAttribute('lang')).toBe('ja');
+  });
+
+  it('shows only the English word when a marked word is no longer in the pack', () => {
+    const taken: string[] = [];
+    renderMarkedWords(document, { obsoleteword: 'known' }, '', { onTakeBack: (word) => taken.push(word), pack: PACKS['en-es'] });
+    const row = document.querySelector('#known li')!;
+    expect(row.querySelector('strong')!.textContent).toBe('obsoleteword');
+    expect(row.querySelector('.word-target')).toBeNull();
+    expect(row.querySelector('.word-reading')).toBeNull();
+    row.querySelector('button')!.click();
+    expect(taken).toEqual(['obsoleteword']);
   });
 });
 
@@ -116,27 +168,27 @@ describe('the empty message in the settings stylesheet', () => {
   });
 
   it('says "No matches" on empty word lists while a search is active, and "None yet" on the sites list', () => {
-    renderMarkedWords(document, progress, 'zzz', () => {});
+    renderMarkedWords(document, progress, 'zzz', { onTakeBack: () => {} });
     expect(emptyMessage('known')).toBe('"No matches"');
     expect(emptyMessage('learning')).toBe('"No matches"');
     expect(emptyMessage('sites')).toBe('"None yet"');
   });
 
   it('goes back to "None yet" on empty word lists once the search is cleared', () => {
-    renderMarkedWords(document, {}, '', () => {});
+    renderMarkedWords(document, {}, '', { onTakeBack: () => {} });
     expect(emptyMessage('known')).toBe('"None yet"');
     expect(emptyMessage('learning')).toBe('"None yet"');
 
-    renderMarkedWords(document, {}, 'zzz', () => {});
+    renderMarkedWords(document, {}, 'zzz', { onTakeBack: () => {} });
     expect(emptyMessage('known')).toBe('"No matches"');
 
-    renderMarkedWords(document, {}, '  ', () => {});
+    renderMarkedWords(document, {}, '  ', { onTakeBack: () => {} });
     expect(emptyMessage('known')).toBe('"None yet"');
     expect(emptyMessage('learning')).toBe('"None yet"');
   });
 
   it('adds the × decoration only to Take back actions', () => {
-    renderMarkedWords(document, progress, 'do', () => {}, () => {});
+    renderMarkedWords(document, progress, 'do', { onTakeBack: () => {}, onMarkKnown: () => {} });
     const [markKnown, takeBack] = document.querySelectorAll('#learning button');
     expect(getComputedStyle(markKnown!, '::after').content).not.toBe('" ×"');
     expect(getComputedStyle(takeBack!, '::after').content).toBe('" ×"');

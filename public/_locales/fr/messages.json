@@ -1,0 +1,902 @@
+{
+  "extName": {
+    "message": "wordtide",
+    "description": "Extension name in the browser and on the popup heading."
+  },
+  "extStoreName": {
+    "message": "wordtide : espagnol, français, allemand, japonais, italien, portugais",
+    "description": "Extension name in the Chrome and Edge stores and the extensions page. At most 75 characters. Firefox uses extName."
+  },
+  "extDescription": {
+    "message": "Gratuit, hors ligne, sans compte. Remplace quelques mots des pages que tu lis par l'espagnol, le français ou une autre langue.",
+    "description": "Short description in the browser's extension list and the store summary. At most 132 characters."
+  },
+  "cmdToggle": {
+    "message": "Activer ou désactiver wordtide",
+    "description": "Keyboard shortcut description on chrome://extensions/shortcuts."
+  },
+  "pack_en_es": {
+    "message": "Anglais → Espagnol",
+    "description": "Language picker label."
+  },
+  "pack_en_fr": {
+    "message": "Anglais → Français",
+    "description": "Language picker label."
+  },
+  "pack_en_ja": {
+    "message": "Anglais → Japonais",
+    "description": "Language picker label."
+  },
+  "pack_en_de": {
+    "message": "Anglais → Allemand",
+    "description": "Language picker label."
+  },
+  "pack_en_it": {
+    "message": "Anglais → Italien",
+    "description": "Language picker label."
+  },
+  "pack_en_pt": {
+    "message": "Anglais → Portugais",
+    "description": "Language picker label."
+  },
+  "learn": {
+    "message": "Apprendre",
+    "description": "Popup language picker label."
+  },
+  "spanishFrom": {
+    "message": "Espagnol de",
+    "description": "Spain / Latin America picker label."
+  },
+  "spanishFromHint": {
+    "message": "Certains mots du quotidien diffèrent. Tes marques de mots restent les mêmes dans les deux cas.",
+    "description": "Hint under the Spanish variety picker on the settings page."
+  },
+  "portugueseFrom": {
+    "message": "Portugais de",
+    "description": "Brazil / Portugal picker label."
+  },
+  "portugueseFromHint": {
+    "message": "Certains mots du quotidien diffèrent. Tes marques de mots restent les mêmes dans les deux cas.",
+    "description": "Hint under the Portuguese variety picker on the settings page."
+  },
+  "variantList": {
+    "message": "la liste de mots",
+    "description": "Spanish variety meaning: keep the list's own words."
+  },
+  "variantSpain": {
+    "message": "Espagne",
+    "description": "Spanish variety: Spain."
+  },
+  "variantLatam": {
+    "message": "Amérique latine",
+    "description": "Spanish variety: Latin America."
+  },
+  "variantBrazil": {
+    "message": "Brésil",
+    "description": "Portuguese variety: Brazil."
+  },
+  "variantPortugal": {
+    "message": "Portugal",
+    "description": "Portuguese variety: Portugal."
+  },
+  "on": {
+    "message": "Activé",
+    "description": "Popup master switch label."
+  },
+  "popupOffOnPrefix": {
+    "message": "Désactivé sur",
+    "description": "Popup per-site switch, in front of the host name."
+  },
+  "thisSite": {
+    "message": "ce site",
+    "description": "Fallback host name on the popup per-site switch."
+  },
+  "thisPage": {
+    "message": "cette page",
+    "description": "Popup per-site label when the tab has no http host."
+  },
+  "popupSkipNote": {
+    "message": "wordtide ignore les pages de connexion, de paiement et d'édition.",
+    "description": "Popup note under the per-site switch when the built-in skip list keeps this page unchanged, whatever the saved sites say."
+  },
+  "level": {
+    "message": "Niveau",
+    "description": "Level picker label on the popup and settings page."
+  },
+  "wordsPerPage": {
+    "message": "Mots par page",
+    "description": "Density picker label."
+  },
+  "densityLow": {
+    "message": "Quelques-uns",
+    "description": "Density: few swaps."
+  },
+  "densityMedium": {
+    "message": "Plusieurs",
+    "description": "Density: medium swaps."
+  },
+  "densityHigh": {
+    "message": "Beaucoup",
+    "description": "Density: many swaps."
+  },
+  "furigana": {
+    "message": "Furigana",
+    "description": "Popup switch for Japanese readings above words."
+  },
+  "furiganaHint": {
+    "message": "Afficher la lecture en kana au-dessus des mots japonais.",
+    "description": "Hint under the furigana switch on the settings page."
+  },
+  "popupKnown": {
+    "message": "connus",
+    "description": "Popup stats: count of known words."
+  },
+  "popupLearning": {
+    "message": "en apprentissage",
+    "description": "Popup stats: count of learning words."
+  },
+  "popupThisWeek": {
+    "message": "Cette semaine",
+    "description": "Popup activity: this week's unique words."
+  },
+  "popupSeen": {
+    "message": "vus",
+    "description": "Popup activity: unique words seen."
+  },
+  "popupSettings": {
+    "message": "Réglages, tes mots et sauvegarde",
+    "description": "Popup link to the settings page."
+  },
+  "popupSourcesHtml": {
+    "message": "Listes de mots issues de <a href=\"https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE\" target=\"_blank\" rel=\"noreferrer\">JMdict, WikDict et FrequencyWords</a> (CC BY-SA 4.0).",
+    "description": "Popup attribution. Keep the <a> tag and its href."
+  },
+  "cardKnown": {
+    "message": "Je le connais",
+    "description": "Word card button: mark known."
+  },
+  "cardLearning": {
+    "message": "Encore en apprentissage",
+    "description": "Word card button: mark still learning."
+  },
+  "cardWrongSwap": {
+    "message": "Mauvais remplacement ?",
+    "description": "Link on the word card to report an incorrect translation."
+  },
+  "cardPronounce": {
+    "message": "Prononcer $WORD$",
+    "description": "Word card speaker button name.",
+    "placeholders": {
+      "word": {
+        "content": "$1",
+        "example": "casa"
+      }
+    }
+  },
+  "cardPronounceBare": {
+    "message": "Prononcer",
+    "description": "Speaker button name when the word is missing."
+  },
+  "cardAria": {
+    "message": "Wordtide",
+    "description": "Word card dialog name when empty."
+  },
+  "cardAriaNamed": {
+    "message": "Wordtide : $NAME$",
+    "description": "Word card dialog name with the shown pair.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "casa = house"
+      }
+    }
+  },
+  "optionsTitle": {
+    "message": "Réglages de wordtide",
+    "description": "Settings page title."
+  },
+  "optionsLead": {
+    "message": "Enregistré dans ce navigateur. La synchronisation est désactivée jusqu'à ce que tu l'actives.",
+    "description": "Settings page lead."
+  },
+  "optionsReading": {
+    "message": "Lecture",
+    "description": "Settings section heading."
+  },
+  "optionsEnabled": {
+    "message": "wordtide est activé",
+    "description": "Settings master switch."
+  },
+  "optionsLevelHint": {
+    "message": "Le niveau 1 correspond aux mots les plus courants. Il monte tout seul quand tu marques des mots comme connus.",
+    "description": "Hint under the level picker on the settings page."
+  },
+  "optionsDensityDetail": {
+    "message": "Au maximum $MAX$ par page, environ un tous les $GAP$ mots.",
+    "description": "Live detail for the selected words-per-page choice. $MAX$ is the page cap and $GAP$ is the spacing.",
+    "placeholders": {
+      "max": {
+        "content": "$1",
+        "example": "30"
+      },
+      "gap": {
+        "content": "$2",
+        "example": "20"
+      }
+    }
+  },
+  "optionsSites": {
+    "message": "Sites où wordtide est désactivé",
+    "description": "Settings section heading."
+  },
+  "optionsSitesHint": {
+    "message": "Désactiver un site le désactive aussi sur ses sous-domaines. Un www au début, c'est le site lui-même.",
+    "description": "Hint under the turned-off sites list."
+  },
+  "optionsSiteInput": {
+    "message": "Site à désactiver",
+    "description": "Accessible name of the add-site field."
+  },
+  "optionsSitePlaceholder": {
+    "message": "exemple.com",
+    "description": "Placeholder for the add-site field."
+  },
+  "optionsTurnOffHere": {
+    "message": "Désactiver ici",
+    "description": "Button that adds a turned-off site."
+  },
+  "optionsWords": {
+    "message": "Tes mots",
+    "description": "Settings section heading."
+  },
+  "optionsWordsHintBefore": {
+    "message": "Mots que tu as marqués en",
+    "description": "Before the language name on the Your words hint."
+  },
+  "thisLanguage": {
+    "message": "cette langue",
+    "description": "Fallback language name on the Your words hint."
+  },
+  "optionsWordsHintAfter": {
+    "message": ". Retire une marque et le mot pourra réapparaître.",
+    "description": "After the language name on the Your words hint."
+  },
+  "optionsSearchLabel": {
+    "message": "Rechercher tes mots",
+    "description": "Accessible name of the word search field."
+  },
+  "optionsSearchPlaceholder": {
+    "message": "Rechercher tes mots",
+    "description": "Placeholder of the word search field."
+  },
+  "optionsKnown": {
+    "message": "Connus",
+    "description": "Heading for known words."
+  },
+  "optionsKnownAria": {
+    "message": "Mots connus",
+    "description": "Accessible name of the known-words list."
+  },
+  "optionsLearning": {
+    "message": "Encore en apprentissage",
+    "description": "Heading for learning words."
+  },
+  "optionsLearningAria": {
+    "message": "Mots que tu es encore en train d'apprendre",
+    "description": "Accessible name of the learning-words list."
+  },
+  "optionsData": {
+    "message": "Tes données",
+    "description": "Settings section heading."
+  },
+  "optionsDataHint": {
+    "message": "Une sauvegarde contient tes réglages et chaque mot que tu as marqué, dans toutes les langues.",
+    "description": "Hint under Your data."
+  },
+  "optionsExport": {
+    "message": "Exporter mes données",
+    "description": "Export backup button."
+  },
+  "optionsImport": {
+    "message": "Importer depuis un fichier…",
+    "description": "Import backup button."
+  },
+  "optionsImportMerge": {
+    "message": "Ajouter les marques d'un fichier…",
+    "description": "Merge word marks from a backup without replacing settings."
+  },
+  "optionsReset": {
+    "message": "Oublier mes mots dans cette langue",
+    "description": "Reset word marks button."
+  },
+  "optionsPrivacy": {
+    "message": "Confidentialité et synchronisation",
+    "description": "Settings section heading."
+  },
+  "optionsPrivacy1": {
+    "message": "Les pages que tu lis restent dans ce navigateur. Rien n'est copié tant que tu n'actives pas la synchronisation.",
+    "description": "First privacy paragraph."
+  },
+  "optionsPrivacy2": {
+    "message": "La synchronisation copie ta langue, ton niveau, le nombre de mots par page, l'état activé ou non de wordtide et les sites que tu as désactivés. Active-la ici et sur l'autre navigateur, et un changement y apparaît sans rechargement. Si les deux changent en même temps, la dernière sauvegarde gagne. Les marques de mots restent sur ce navigateur jusqu'à ce que tu actives aussi cette option. Si deux navigateurs marquent le même mot, la dernière marque gagne. Si les marques ne tiennent pas, elles restent sur ce navigateur.",
+    "description": "Second privacy paragraph."
+  },
+  "optionsSyncSettings": {
+    "message": "Synchroniser les réglages",
+    "description": "Settings sync switch."
+  },
+  "optionsSyncMarks": {
+    "message": "Synchroniser aussi les marques de mots",
+    "description": "Word-mark sync switch."
+  },
+  "optionsSyncMarksHintOff": {
+    "message": "Active d'abord la synchronisation des réglages.",
+    "description": "Hint when settings sync is off."
+  },
+  "optionsSyncMarksHintOn": {
+    "message": "Copie les mots que tu as marqués comme connus ou encore en apprentissage. S'ils ne tiennent pas, ils restent sur ce navigateur.",
+    "description": "Hint when settings sync is on."
+  },
+  "optionsAbout": {
+    "message": "À propos",
+    "description": "Settings section heading."
+  },
+  "optionsSource": {
+    "message": "Code source et problèmes",
+    "description": "About link."
+  },
+  "optionsLicenses": {
+    "message": "Sources et licences des listes de mots",
+    "description": "About link."
+  },
+  "optionsShowWelcome": {
+    "message": "Afficher la page de bienvenue",
+    "description": "About link."
+  },
+  "siteBackOn": {
+    "message": "wordtide est réactivé sur $SITE$.",
+    "description": "Status after removing a turned-off site.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "siteTurnBackOn": {
+    "message": "Réactiver wordtide sur $SITE$",
+    "description": "Title on a turned-off site chip.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "siteNotName": {
+    "message": "Ce n'est pas un nom de site. Essaie quelque chose comme exemple.com.",
+    "description": "Error when the add-site field is not a host."
+  },
+  "siteAlreadyOff": {
+    "message": "wordtide est déjà désactivé sur $SITE$.",
+    "description": "Status when that site is already turned off.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "wordtide est désactivé sur $SITE$.",
+    "description": "Status after turning a site off.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "syncTooBig": {
+    "message": "Ces réglages sont trop volumineux pour être synchronisés. Ils restent sur ce navigateur.",
+    "description": "Error when settings do not fit in sync storage."
+  },
+  "syncOn": {
+    "message": "Activé. Les navigateurs où tu l'actives suivront ces réglages.",
+    "description": "Status after turning settings sync on."
+  },
+  "syncOff": {
+    "message": "Désactivé. Rien de nouveau n'est copié.",
+    "description": "Status after turning settings sync off."
+  },
+  "syncCouldNot": {
+    "message": "Impossible de changer la synchronisation. Réessaie.",
+    "description": "Error when toggling sync throws."
+  },
+  "syncMarksNeedSettings": {
+    "message": "Active d'abord la synchronisation des réglages.",
+    "description": "Error when turning on mark sync without settings sync."
+  },
+  "syncMarksTooMany": {
+    "message": "Les marques de mots sont trop nombreuses pour être synchronisées. Elles restent sur ce navigateur. Les réglages sont quand même copiés.",
+    "description": "Error when word marks do not fit in sync storage."
+  },
+  "syncMarksOn": {
+    "message": "Activé. Les marques de mots suivront aussi, quand elles tiennent.",
+    "description": "Status after turning mark sync on."
+  },
+  "syncMarksOff": {
+    "message": "Désactivé. Les marques de mots restent sur ce navigateur.",
+    "description": "Status after turning mark sync off."
+  },
+  "ankiExportSaved": {
+    "message": "Export Anki enregistré.",
+    "description": "Status after downloading the Anki export."
+  },
+  "ankiExportEmpty": {
+    "message": "Aucun mot marqué « Encore en apprentissage » à exporter dans cette langue.",
+    "description": "Status when there are no Anki cards to export for the current language."
+  },
+  "backupSaved": {
+    "message": "Sauvegarde enregistrée dans tes téléchargements.",
+    "description": "Status after export."
+  },
+  "importConfirm": {
+    "message": "Remplacer tes réglages et tes marques de mots par cette sauvegarde ($COUNT$ mots marqués) ?",
+    "description": "Confirm before import.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "imported": {
+    "message": "$COUNT$ mots marqués et tes réglages ont été importés.",
+    "description": "Status after a successful import.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "importMergeConfirm": {
+    "message": "Ajouter $COUNT$ mots marqués de cette sauvegarde à ceux déjà présents ? Tes réglages restent tels quels.",
+    "description": "Confirm before merging word marks from a file.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "importMergeDone": {
+    "message": "$COUNT$ mots marqués ajoutés depuis le fichier.",
+    "description": "Status after merging word marks from a file.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "couldNotReadFile": {
+    "message": "Impossible de lire ce fichier.",
+    "description": "Error when import fails for a reason other than BackupError."
+  },
+  "fileTooBig": {
+    "message": "Ce fichier est trop volumineux pour être une sauvegarde wordtide.",
+    "description": "Error when the chosen backup file is huge."
+  },
+  "backupInvalidJson": {
+    "message": "Ce n'est pas une sauvegarde wordtide : le fichier n'est pas un JSON valide.",
+    "description": "Error when an imported backup file cannot be parsed as JSON."
+  },
+  "backupNotWordtide": {
+    "message": "Ce n'est pas une sauvegarde wordtide.",
+    "description": "Error when an imported JSON file is not a wordtide backup."
+  },
+  "backupWrongVersion": {
+    "message": "Cette sauvegarde a été faite par une autre version de wordtide et ne peut pas être lue.",
+    "description": "Error when an imported backup has an unsupported version number."
+  },
+  "backupNoSettings": {
+    "message": "La sauvegarde ne contient aucun réglage.",
+    "description": "Error when an imported backup is missing its settings object."
+  },
+  "backupUnknownPack": {
+    "message": "La sauvegarde concerne une langue que cette version n'a pas.",
+    "description": "Error when an imported backup specifies a language pack not available in this version."
+  },
+  "resetConfirm": {
+    "message": "Oublier chaque mot que tu as marqué pour $PACK$ ? Ton niveau et tes réglages restent.",
+    "description": "Confirm before clearing marks for one language.",
+    "placeholders": {
+      "pack": {
+        "content": "$1",
+        "example": "English → Spanish"
+      }
+    }
+  },
+  "resetDone": {
+    "message": "C'est fait. Tes mots dans cette langue sont effacés.",
+    "description": "Status after clearing marks."
+  },
+  "takeBackMark": {
+    "message": "Retirer la marque sur « $WORD$ »",
+    "description": "Title on a word chip in Your words.",
+    "placeholders": {
+      "word": {
+        "content": "$1",
+        "example": "house"
+      }
+    }
+  },
+  "markKnownTitle": {
+    "message": "Marquer « $WORD$ » comme connu",
+    "description": "Accessible name for the button that marks a still-learning word as known.",
+    "placeholders": {
+      "word": {
+        "content": "$1",
+        "example": "house"
+      }
+    }
+  },
+  "welcomeTitle": {
+    "message": "Bienvenue sur wordtide",
+    "description": "Welcome page title."
+  },
+  "welcomeLead": {
+    "message": "Quelques mots à la fois deviennent la langue que tu apprends.",
+    "description": "Welcome page lead."
+  },
+  "welcomeTryHint": {
+    "message": "Essaie : clique sur un mot surligné pour voir ce qu'il signifie et le marquer. Les marques de cette démo ne sont pas enregistrées. Survole pour voir l'original.",
+    "description": "Hint under the welcome demo."
+  },
+  "welcomeSetup": {
+    "message": "Configure-le",
+    "description": "Welcome section heading."
+  },
+  "welcomeLearning": {
+    "message": "J'apprends",
+    "description": "Welcome language picker."
+  },
+  "welcomeHowMuch": {
+    "message": "Qu'est-ce que tu connais déjà ?",
+    "description": "Welcome starting-level prompt."
+  },
+  "welcomeStarting": {
+    "message": "Je débute",
+    "description": "Welcome level: 1."
+  },
+  "welcomeBasics": {
+    "message": "Les bases",
+    "description": "Welcome level: 3."
+  },
+  "welcomeSetupHint": {
+    "message": "Le niveau 1 utilise les mots les plus courants. wordtide te fait monter tout seul quand tu marques des mots comme connus.",
+    "description": "Hint under the welcome level choice."
+  },
+  "welcomeStart": {
+    "message": "Commencer à lire",
+    "description": "Welcome primary button."
+  },
+  "welcomeOpenSettings": {
+    "message": "Ouvrir les réglages",
+    "description": "Welcome link to settings."
+  },
+  "popupReviewNone": {
+    "message": "Rien à réviser pour le moment",
+    "description": "Popup button text, disabled, when no learning word is due."
+  },
+  "reviewTitle": {
+    "message": "Révise tes mots",
+    "description": "Title and heading of the review page."
+  },
+  "reviewProgress": {
+    "message": "$CURRENT$ sur $TOTAL$",
+    "description": "Review page, which card this is. $CURRENT$ and $TOTAL$ are numbers.",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "20"
+      }
+    }
+  },
+  "reviewStage": {
+    "message": "Étape de révision $STAGE$ sur $MAX$",
+    "description": "Review page, read aloud for the five dots that show how far a word has come. $STAGE$ and $MAX$ are numbers.",
+    "placeholders": {
+      "stage": {
+        "content": "$1",
+        "example": "2"
+      },
+      "max": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "reviewStageNew": {
+    "message": "Nouveau mot, pas encore révisé",
+    "description": "Review page, read aloud for the five stage dots of a word that has not been reviewed yet."
+  },
+  "reviewShow": {
+    "message": "Afficher la réponse",
+    "description": "Review page button that shows the English word."
+  },
+  "reviewGot": {
+    "message": "Je savais",
+    "description": "Review page button: the person knew the word."
+  },
+  "reviewAgain": {
+    "message": "Encore",
+    "description": "Review page button: the person did not know the word, so it comes back sooner."
+  },
+  "reviewEmpty": {
+    "message": "Rien à réviser pour le moment. Les mots que tu es encore en train d'apprendre reviennent ici après un jour ou plus.",
+    "description": "Review page, when no word is due."
+  },
+  "reviewDone": {
+    "message": "Terminé. Mots révisés : $COUNT$",
+    "description": "Review page, after the last card. $COUNT$ is a number.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "reviewGraduated": {
+    "message": "Maintenant marqués comme connus : $COUNT$",
+    "description": "Review page, after the last card, when words passed enough reviews to become known. $COUNT$ is a number.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "reviewMore": {
+    "message": "Réviser encore ($COUNT$ restants)",
+    "description": "Review page button that starts another sitting. $COUNT$ is how many words are still due.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "30"
+      }
+    }
+  },
+  "popupReviewTitle": {
+    "message": "C'est l'heure de réviser",
+    "description": "Popup: caption of the review tile when words are due."
+  },
+  "popupDueOne": {
+    "message": "mot à réviser",
+    "description": "Popup: after a big 1 in the review tile."
+  },
+  "popupDueMany": {
+    "message": "mots à réviser",
+    "description": "Popup: after a big number (2 or more) in the review tile."
+  },
+  "popupReviewNow": {
+    "message": "Réviser maintenant",
+    "description": "Popup: button that opens the review page."
+  },
+  "popupReviewEmptyHtml": {
+    "message": "Marque un mot <b>Encore en apprentissage</b> sur n'importe quelle page et il reviendra ici.",
+    "description": "Popup: review tile text when nothing is due. Keep the <b> tags."
+  },
+  "popupSeenToday": {
+    "message": "vus aujourd'hui",
+    "description": "Popup: label under the number of words seen today."
+  },
+  "popupLevelHint": {
+    "message": "1 = les plus courants",
+    "description": "Popup: short hint under Level."
+  },
+  "reviewStageChip": {
+    "message": "Étape $STAGE$",
+    "description": "Review page: a chip for a stage the word has reached.",
+    "placeholders": {
+      "stage": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "reviewAsk": {
+    "message": "Tu le savais ?",
+    "description": "Review page: question next to the Again and Got it buttons."
+  },
+  "reviewSlotHint": {
+    "message": "Dis le mot en anglais dans ta tête, puis vérifie.",
+    "description": "Review page: shown where the answer will appear, before it is revealed."
+  },
+  "optionsHeading": {
+    "message": "Réglages",
+    "description": "Settings page: the main heading. The tab title stays optionsTitle."
+  },
+  "optionsNavAria": {
+    "message": "Sections des réglages",
+    "description": "Settings page: accessible name of the side navigation."
+  },
+  "optionsReadingHint": {
+    "message": "Ce qui est remplacé pendant que tu lis.",
+    "description": "Settings page: hint under the Reading heading."
+  },
+  "optionsSitesNav": {
+    "message": "Sites désactivés",
+    "description": "Settings page: short side-navigation name for the sites section."
+  },
+  "optionsTurnBackOn": {
+    "message": "Réactiver",
+    "description": "Settings page: button on a turned-off site's row."
+  },
+  "optionsAll": {
+    "message": "Tous",
+    "description": "Settings page: filter chip that shows known and still-learning words together."
+  },
+  "optionsTakeBack": {
+    "message": "Retirer",
+    "description": "Settings page: button on a marked word's row that removes the mark."
+  },
+  "optionsExportAnki": {
+    "message": "Exporter les mots pour Anki",
+    "description": "Label and button for downloading the current language's learning words in Anki text format."
+  },
+  "optionsExportAnkiHint": {
+    "message": "Télécharge les mots marqués « Encore en apprentissage » dans ta langue actuelle.",
+    "description": "Hint under the Anki export label."
+  },
+  "optionsExportHint": {
+    "message": "Télécharger un fichier de sauvegarde.",
+    "description": "Settings page: hint next to Export my data."
+  },
+  "optionsImportHint": {
+    "message": "L'import remplace ce qui est là maintenant.",
+    "description": "Settings page: hint next to Import from a file."
+  },
+  "optionsImportMergeHint": {
+    "message": "Conserve tes réglages et les mots déjà marqués ici ; si les deux ont marqué le même mot, la marque du fichier est gardée.",
+    "description": "Settings page: hint next to Add marks from a file."
+  },
+  "optionsResetHint": {
+    "message": "Efface chaque marque pour $PACK$. Impossible à annuler sans sauvegarde.",
+    "description": "Settings page: hint next to the forget button.",
+    "placeholders": {
+      "pack": {
+        "content": "$1",
+        "example": "English → Spanish"
+      }
+    }
+  },
+  "optionsResetButton": {
+    "message": "Oublier mes mots",
+    "description": "Settings page: the button that clears the marks in this language."
+  },
+  "optionsNoServer": {
+    "message": "wordtide n'a pas de serveur.",
+    "description": "Settings page: bold first line of the privacy callout."
+  },
+  "optionsSyncHint": {
+    "message": "Utilise le compte du navigateur lui-même (Google ou Firefox), pas un compte wordtide.",
+    "description": "Settings page: hint under Sync settings."
+  },
+  "optionsSyncDetails": {
+    "message": "Ce que la synchronisation copie et comment les conflits fonctionnent",
+    "description": "Settings page: summary of a collapsible block that explains sync."
+  },
+  "welcomeHeadlineHtml": {
+    "message": "Lis ce que tu <em>lis déjà.</em>",
+    "description": "Welcome page: the big headline. The <em> part gets a highlight like a swapped word."
+  },
+  "welcomeDemoAria": {
+    "message": "Essaie : une page d'exemple avec des mots remplacés",
+    "description": "Welcome page: accessible name of the sample browser window that holds the demo."
+  },
+  "welcomeStepSet": {
+    "message": "✓ Fait",
+    "description": "Welcome page: badge on a setup step that already has a value."
+  },
+  "welcomeStepNext": {
+    "message": "Suivant",
+    "description": "Welcome page: badge on the setup step still to do."
+  },
+  "welcomeStep3": {
+    "message": "Ouvre n'importe quelle page en anglais",
+    "description": "Welcome page: title of the third setup step."
+  },
+  "welcomeStep3Html": {
+    "message": "Quelques mots sont remplacés, espacés pour que le texte reste lisible. Clique sur l'un d'eux, puis choisis <b>Je le connais</b> ou <b>Encore en apprentissage</b>.",
+    "description": "Welcome page: text of the third setup step. Bold names match the card buttons."
+  },
+  "welcomeStep3Toolbar": {
+    "message": "Utilise l'icône de la barre d'outils pour désactiver wordtide, ou le désactiver sur un seul site.",
+    "description": "Welcome page: small note in the third setup step."
+  },
+  "welcomePrivacyCaps": {
+    "message": "Confidentiel par principe",
+    "description": "Welcome page: small caps label over the privacy summary."
+  },
+  "welcomeNoServer": {
+    "message": "wordtide n'a pas de serveur.",
+    "description": "Welcome page: privacy summary title."
+  },
+  "welcomeNoServerHint": {
+    "message": "Rien de ce que tu lis ne quitte ton navigateur.",
+    "description": "Welcome page: line under the privacy summary title."
+  },
+  "welcomeListsTitle": {
+    "message": "Listes de mots dans l'extension",
+    "description": "Welcome page: privacy point title."
+  },
+  "welcomeListsHint": {
+    "message": "Le remplacement se fait sur cet ordinateur. Les pages que tu lis ne sont jamais envoyées nulle part.",
+    "description": "Welcome page: privacy point text."
+  },
+  "welcomeMarksTitle": {
+    "message": "Réglages et marques restent ici",
+    "description": "Welcome page: privacy point title."
+  },
+  "welcomeMarksHint": {
+    "message": "Sauf si tu actives la synchronisation dans les réglages. Elle les copie via ton compte de navigateur. Les marques de mots ont leur propre interrupteur.",
+    "description": "Welcome page: privacy point text."
+  },
+  "badgeDue": {
+    "message": "$COUNT$ mots à réviser",
+    "description": "Toolbar icon tooltip when two or more words are due for review. $COUNT$ is the number.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "badgeDueOne": {
+    "message": "1 mot à réviser",
+    "description": "Toolbar icon tooltip when one word is due for review."
+  },
+  "popupStreak": {
+    "message": "jours d'affilée",
+    "description": "Popup: label after the current consecutive-day count."
+  },
+  "popupBestStreak": {
+    "message": "record",
+    "description": "Popup: label before the longest streak."
+  },
+  "reviewSeeEnglish": {
+    "message": "Voir l'anglais",
+    "description": "Review page: show the English word first, then recall the word in the language being learned."
+  },
+  "reviewSeeTarget": {
+    "message": "Voir en $LANG$",
+    "description": "Review page: show the word in the language being learned first, then recall the English. $LANG$ is that language's name.",
+    "placeholders": {
+      "lang": {
+        "content": "$1",
+        "example": "Japanese"
+      }
+    }
+  },
+  "reviewDirectionAria": {
+    "message": "Quel mot afficher en premier",
+    "description": "Review page: accessible name of the control that picks review direction."
+  },
+  "reviewSlotHintProduce": {
+    "message": "Dis le mot en $LANG$ dans ta tête, puis vérifie.",
+    "description": "Review page: shown where the answer will appear, before it is revealed, when English is shown first. $LANG$ is the language being learned.",
+    "placeholders": {
+      "lang": {
+        "content": "$1",
+        "example": "Japanese"
+      }
+    }
+  }
+}

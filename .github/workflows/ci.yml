@@ -43,6 +43,8 @@ jobs:
       - run: npm test
       - run: npm run build
       - if: runner.os == 'Linux'
+        run: npm run size-budget
+      - if: runner.os == 'Linux'
         run: npx --yes web-ext@8 lint --source-dir output/firefox-mv3
 
   changes:
