@@ -144,8 +144,8 @@ function inAddress(text: string, start: number, end: number): boolean {
   let right = end;
   while (left > 0 && !/\s/.test(text[left - 1]!)) left--;
   while (right < text.length && !/\s/.test(text[right]!)) right++;
-  const token = text.slice(left, right);
-  return token.includes('@')
+  const token = text.slice(left, right).replace(/^[([{<"'“‘]+/, '').replace(/[)\]}>"'”’.,;:!?]+$/, '');
+  return token.includes('@') || token.includes('://') || /^[\w.-]+(?:\/[\w.-]+)+\.[a-z0-9]+$/i.test(token)
     || /^(?:[a-z][a-z0-9+.-]*:\/\/|\/|\.{1,2}\/|~\/|[a-z]:[\\/]|\\\\)/i.test(token)
     || /^www\./i.test(token);
 }
