@@ -115,6 +115,20 @@ function isBlockedElement(el: Element): boolean {
   );
 }
 
+/**
+ * True when an ancestor blocks its whole subtree. Like `isSkipped`, but without
+ * the language rule: a frame's own document declares its language, so the outer
+ * document's `lang` must not decide whether the frame is entered.
+ */
+function hasBlockedAncestor(start: Element | null): boolean {
+  for (let node = start; node; node = elementParent(node)) {
+    if (isBlockedElement(node)) return true;
+    if (node.tagName === 'A' && node.hasAttribute('href')) return true;
+    if (node.namespaceURI === SVG_NS || node.namespaceURI === MATHML_NS) return true;
+  }
+  return false;
+}
+
 function acceptEmbedHost(node: Node): number {
   const el = node as Element;
   if (el.tagName === CARD_TAG) return NodeFilter.FILTER_REJECT;
@@ -161,6 +175,11 @@ function forEachReadableText(
     return forEachReadableText(shadow, visit, options, seenDocs);
   };
   const enterFrame = (frame: HTMLIFrameElement): boolean => {
+    // A frame added dynamically under a blocked ancestor (hidden, aria-hidden,
+    // translate="no", contenteditable, ...) is reached directly, without the
+    // walk rejecting that ancestor; inside the frame document the ancestor is
+    // invisible, so check the frame's place in the outer document first.
+    if (hasBlockedAncestor(elementParent(frame))) return true;
     const doc = frameDocument(frame);
     if (!doc || seenDocs.has(doc)) return true;
     seenDocs.add(doc);
