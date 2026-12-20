@@ -125,6 +125,11 @@ Italian swaps are the bare dictionary word, in lowercase with its accents, and a
 | `test/overrides.test.ts` | Override file shape and consistency of drops, fixes and additions with generated packs |
 | `test/package.test.ts` | Checksum packaging writes GNU sha256sum lines with file basenames |
 | `test/size-budget.test.ts` | Raw and gzip size-budget comparisons, missing measurements and report formatting |
+| `test/background.test.ts` | Service-worker boot watchers and catch-up, welcome tab on fresh install, and the toggle command |
+| `test/content-script.test.ts` | Content-script rendering, settings and progress updates, built-in skip paths, live swap tracking, and render ordering |
+| `test/popup-skip-note.test.ts` | Popup skip notice and disabled site switch on built-in skip hosts, sign-in paths, ordinary pages, and non-HTTP tabs |
+| `test/privacy.test.ts` | Privacy guards: `wxt.config.ts` permissions and `connect-src 'self'` CSP, and no network calls in `src/` |
+| `test/screenshot-firefox.test.ts` | `wordKnownInStorage` helper checks for current-pack progress and today's activity |
 | `scripts/bench.mjs` | `npm run bench` (builds first): a 750,000-word page, a feed that keeps adding posts (including after the swap cap), a single-page app that navigates, text rewritten in place. Fails on a main-thread block over 250 ms and on the two dynamic-page bugs |
 | `scripts/screenshot.mjs` | Loads the built extension in headless Chromium, or real Firefox with `--firefox`, and checks a sample article. Run with `npm run verify` or `npm run verify:firefox` |
 | `scripts/record-demo.mjs` | Records `assets/demo.gif` from the built Chrome extension on `scripts/fixtures/demo.html`. Run with `npm run record-demo` (needs ffmpeg) |
