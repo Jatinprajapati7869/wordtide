@@ -148,7 +148,7 @@ describe('the empty message in the settings stylesheet', () => {
       <ul id="known" class="chips" aria-label="Known words"></ul>
       <span id="learning-count"></span>
       <ul id="learning" class="chips" aria-label="Words you are still learning"></ul>
-      <ul id="sites" class="chips" aria-label="Sites where wordtide is off"></ul>`;
+      <ul id="sites" class="chips" data-empty="None yet" aria-label="Sites where wordtide is off"></ul>`;
   });
 
   it('says "No matches" on empty word lists while a search is active, and "None yet" on the sites list', () => {
@@ -169,5 +169,19 @@ describe('the empty message in the settings stylesheet', () => {
     renderMarkedWords(document, {}, '  ', { onTakeBack: () => {} });
     expect(emptyMessage('known')).toBe('"None yet"');
     expect(emptyMessage('learning')).toBe('"None yet"');
+  });
+
+  it('uses the localized chipsEmpty message for empty word lists', () => {
+    Object.defineProperty(globalThis, 'browser', {
+      configurable: true,
+      value: { i18n: { getMessage: (key: string) => (key === 'chipsEmpty' ? 'Aucun pour l’instant' : '') } },
+    });
+    try {
+      renderMarkedWords(document, {}, '', { onTakeBack: () => {} });
+      expect(emptyMessage('known')).toBe('"Aucun pour l’instant"');
+      expect(emptyMessage('learning')).toBe('"Aucun pour l’instant"');
+    } finally {
+      delete (globalThis as { browser?: unknown }).browser;
+    }
   });
 });

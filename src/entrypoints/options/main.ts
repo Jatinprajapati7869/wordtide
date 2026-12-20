@@ -94,6 +94,7 @@ async function show() {
   $<HTMLInputElement>('furigana').checked = settings.furigana;
   $('furigana-row').hidden = !hasReadings(PACKS[settings.pack]);
 
+  $('sites').dataset.empty = t('chipsEmpty');
   $('sites').replaceChildren(
     ...settings.disabledSites.map((site) =>
       siteRow(site, async () => {

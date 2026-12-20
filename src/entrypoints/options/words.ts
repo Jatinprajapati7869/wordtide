@@ -90,6 +90,7 @@ export function renderMarkedWords(
     count.textContent = String(words.length);
     all += words.length;
     list.replaceChildren(...words.map((word) => wordRow(word, state, options)));
+    list.dataset.empty = t('chipsEmpty');
     list.toggleAttribute('data-searching', query.trim() !== '');
   }
   const allCount = root.querySelector('#all-count');
