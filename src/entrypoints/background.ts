@@ -19,17 +19,10 @@ export default defineBackground(() => {
   });
 
   // Command names are declared in wxt.config.ts.
-  browser.commands.onCommand.addListener((command) => {
-    if (command === 'toggle') {
-      void toggleEnabled();
-      return;
-    }
-    if (command === 'next-word' || command === 'prev-word') {
-      const direction = command === 'next-word' ? 'next' : 'prev';
-      void browser.tabs.query({ active: true, currentWindow: true }).then(([tab]) => {
-        if (tab?.id === undefined) return;
-        return browser.tabs.sendMessage(tab.id, { type: 'wordtide:focus-word', direction }).catch(() => {});
-      });
+  browser.commands.onCommand.addListener((command, tab) => {
+    if (command === 'toggle') void toggleEnabled();
+    else if ((command === 'next-word' || command === 'prev-word') && tab?.id !== undefined) {
+      void browser.tabs.sendMessage(tab.id, command).catch(() => {});
     }
   });
 });

@@ -128,12 +128,9 @@ export default defineContentScript({
       if (area === 'local' && changesAffectPage(changes, pack, shown)) void render();
     };
     const onMessage = (message: unknown) => {
-      if (typeof message !== 'object' || message === null) return;
-      const msg = message as { type?: unknown; direction?: unknown };
-      if (msg.type !== 'wordtide:focus-word') return;
-      if (msg.direction !== 'next' && msg.direction !== 'prev') return;
+      if (message !== 'next-word' && message !== 'prev-word') return;
       if ([...cards.values()].some((card) => card.isOpen())) return;
-      focusAdjacentSwap(document.documentElement, msg.direction);
+      focusAdjacentSwap(document.documentElement, message === 'next-word' ? 'next' : 'prev');
     };
     browser.storage.onChanged.addListener(onChanged);
     browser.runtime.onMessage.addListener(onMessage);

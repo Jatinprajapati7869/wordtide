@@ -26,6 +26,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Swapped words no longer add sequential Tab stops (`tabIndex = -1`); use `Alt+Shift+N` and `Alt+Shift+P` (customizable in extension shortcuts) to jump between swapped words across pages, open shadow roots, and same-origin frames, while keeping `role="button"`, `Enter`/`Space` activation, and `Escape` focus restoration. (#191)
 - The toolbar due-count badge reads marks from storage instead of loading the word lists into the background script. Words that are no longer in the pack do not count, matching the review page.
 - Keep swapped words visible in forced-colors (high contrast) mode. (#110)
 - French UI includes the skip-page popup note (`popupSkipNote`).

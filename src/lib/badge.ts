@@ -58,10 +58,11 @@ export async function refreshBadge(now = Date.now()): Promise<void> {
   const mine = ++generation;
   const badge = await badgeNow(now);
   if (mine !== generation) return;
-  await browser.action.setBadgeText({ text: badge.text });
-  await browser.action.setBadgeBackgroundColor({ color: badge.background });
-  await browser.action.setBadgeTextColor({ color: badge.textColor });
-  await browser.action.setTitle({ title: badge.title });
+  const { action } = browser;
+  await action.setBadgeText({ text: badge.text });
+  await action.setBadgeBackgroundColor({ color: badge.background });
+  await action.setBadgeTextColor({ color: badge.textColor });
+  await action.setTitle({ title: badge.title });
 }
 
 let watching = false;
@@ -75,11 +76,12 @@ let watching = false;
 export function watchBadge(): void {
   if (watching) return;
   watching = true;
-  browser.runtime.onStartup.addListener(() => void refreshBadge());
+  const refresh = () => void refreshBadge();
+  browser.runtime.onStartup.addListener(refresh);
   browser.storage.onChanged.addListener((_changes, area) => {
-    if (area === 'local') void refreshBadge();
+    if (area === 'local') refresh();
   });
-  browser.tabs.onActivated.addListener(() => void refreshBadge());
-  browser.windows.onFocusChanged.addListener(() => void refreshBadge());
-  void refreshBadge();
+  browser.tabs.onActivated.addListener(refresh);
+  browser.windows.onFocusChanged.addListener(refresh);
+  refresh();
 }

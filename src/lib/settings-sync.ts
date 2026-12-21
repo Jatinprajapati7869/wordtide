@@ -90,7 +90,7 @@ async function syncOn(): Promise<boolean> {
 async function localUpdatedAt(): Promise<number> {
   const stored = await browser.storage.local.get(UPDATED_AT);
   const value = stored[UPDATED_AT];
-  return typeof value === 'number' && Number.isFinite(value) ? value : 0;
+  return Number.isFinite(value) ? (value as number) : 0;
 }
 
 async function remoteUpdatedAt(area?: Record<string, unknown>): Promise<number> {

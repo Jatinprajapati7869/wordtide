@@ -216,18 +216,18 @@ describe('the content script', () => {
     const words = swapped();
     expect(words.length).toBeGreaterThan(1);
 
-    for (const fn of messageListeners) fn({ type: 'wordtide:focus-word', direction: 'next' });
+    for (const fn of messageListeners) fn('next-word');
     expect(document.activeElement).toBe(words[0]);
 
-    for (const fn of messageListeners) fn({ type: 'wordtide:focus-word', direction: 'next' });
+    for (const fn of messageListeners) fn('next-word');
     expect(document.activeElement).toBe(words[1]);
 
-    for (const fn of messageListeners) fn({ type: 'wordtide:focus-word', direction: 'prev' });
+    for (const fn of messageListeners) fn('prev-word');
     expect(document.activeElement).toBe(words[0]);
 
     words[0]!.click();
     expect(cardRoot().querySelector<HTMLElement>('.card')!.hidden).toBe(false);
-    for (const fn of messageListeners) fn({ type: 'wordtide:focus-word', direction: 'next' });
+    for (const fn of messageListeners) fn('next-word');
     expect(document.activeElement).not.toBe(words[1]);
   });
 });
