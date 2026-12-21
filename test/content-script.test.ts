@@ -116,6 +116,29 @@ describe('the content script', () => {
     expect(swapped().length).toBeGreaterThan(0);
   });
 
+  it('closes an open card when wordtide is turned off', async () => {
+    await open(`<p>${PROSE}</p>`, { density: 'high' });
+    swapped()[0]!.click();
+    const host = [...document.querySelectorAll('wordtide-card')].at(-1)!;
+    expect(host.shadowRoot!.querySelector<HTMLElement>('.card')!.hidden).toBe(false);
+    await saveSettings({ enabled: false });
+    expect(host.shadowRoot!.querySelector<HTMLElement>('.card')!.hidden).toBe(true);
+  });
+
+  it('closes an open card when an SPA navigates to a built-in skip path', async () => {
+    await open(`<p>${PROSE}</p>`, { density: 'high' });
+    swapped()[0]!.click();
+    const host = [...document.querySelectorAll('wordtide-card')].at(-1)!;
+    expect(host.shadowRoot!.querySelector<HTMLElement>('.card')!.hidden).toBe(false);
+    history.pushState(null, '', '/login');
+    const view = document.createElement('p');
+    view.textContent = 'Sign in to continue.';
+    document.body.append(view);
+    await vi.advanceTimersByTimeAsync(300);
+    await settle();
+    expect(host.shadowRoot!.querySelector<HTMLElement>('.card')!.hidden).toBe(true);
+  });
+
   it('takes a known word out of every copy and keeps the rest', async () => {
     await open(`<p>${PROSE}</p>`, { density: 'high' });
     expect(sources().filter((word) => word === 'time').length).toBeGreaterThan(1);
