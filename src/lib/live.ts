@@ -1,4 +1,4 @@
-import { frameDocument, isShadowRootNode, visitEmbedHosts } from './dom';
+import { frameDocument, isBlockedTree, isShadowRootNode, visitEmbedHosts } from './dom';
 
 /**
  * Keeps a page swapped while it changes: text added later, text changed in place, and single-page
@@ -219,7 +219,7 @@ export function createLive(options: LiveOptions): Live {
   }
 
   function watchFrame(frame: HTMLIFrameElement) {
-    if (frameListeners.has(frame)) return;
+    if (frameListeners.has(frame) || isBlockedTree(frame)) return;
     const onLoad = () => noteFrame(frame, true);
     frameListeners.set(frame, onLoad);
     frame.addEventListener('load', onLoad);
@@ -229,7 +229,7 @@ export function createLive(options: LiveOptions): Live {
   }
 
   function noteFrame(frame: HTMLIFrameElement, fromLoad: boolean) {
-    if (paused) return;
+    if (paused || isBlockedTree(frame)) return;
     const doc = frameDocument(frame);
     const target = doc?.documentElement;
     if (!doc || !target) return;
