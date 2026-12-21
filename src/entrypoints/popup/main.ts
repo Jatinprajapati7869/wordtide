@@ -5,6 +5,7 @@ import { hasReadings, PACKS, type Level, type PackId } from '@/lib/pack';
 import { PACK_IDS } from '@/lib/pack-ids';
 import { isBuiltInSkip, isSiteDisabled, siteToDisable, sitesWith, sitesWithout } from '@/lib/sites';
 import { reviewCards } from '@/entrypoints/review/cards';
+import { needsFirefoxSiteAccess } from '@/lib/site-access';
 import { getProgress, getReview, getSettings, setSettings, updateSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
 import { pickedVariant, showVariantPicker } from '@/lib/variant-picker';
@@ -77,6 +78,7 @@ async function show() {
   siteOff.disabled = host === null || skipped;
   siteOff.checked = host !== null && (skipped || isSiteDisabled(settings.disabledSites, host));
   $('skip-note').hidden = !skipped;
+  $('firefox-access-note').hidden = !(await needsFirefoxSiteAccess());
   level.value = String(settings.level);
   density.value = settings.density;
   furigana.checked = settings.furigana;
