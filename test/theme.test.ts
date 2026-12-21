@@ -68,6 +68,20 @@ describe('dark mode', () => {
     expect(rules).not.toMatch(/#[0-9a-f]{3,6}\b/i);
   });
 
+  it('keeps the card, pointer and controls visible in forced-colors mode', () => {
+    const css = cardCss();
+    expect(css).toMatch(/@media\s*\(\s*forced-colors:\s*active\s*\)/);
+    const forced = css.slice(css.indexOf('@media (forced-colors: active)'));
+    for (const color of ['ButtonBorder', 'Canvas', 'CanvasText', 'Highlight', 'HighlightText']) {
+      expect(forced).toContain(color);
+    }
+    expect(forced).toMatch(/\.card\s*\{[^}]*border-color:\s*CanvasText/);
+    expect(forced).toMatch(/\.card::before\s*\{[^}]*border:\s*1px solid CanvasText/);
+    expect(forced).toMatch(/\.acts button\s*\{[^}]*border-color:\s*ButtonBorder/);
+    expect(forced).toMatch(/button\.learning\[aria-pressed='true'\]\s*\{[^}]*border-color:\s*Highlight/);
+    expect(forced).toMatch(/button\.speak\s*\{[^}]*border:\s*1px solid ButtonBorder/);
+  });
+
   it('puts the popup on the shared tokens and keeps its activity counters', () => {
     expect(popupCss).toContain("@import '../../lib/tokens.css'");
     expect(popupCss).not.toMatch(/#[0-9a-f]{3,6}\b/i);
