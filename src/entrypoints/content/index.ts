@@ -51,7 +51,10 @@ export default defineContentScript({
         onShadow: styleShadowRoot,
         onFrame: bindDocument,
       });
-      if (added > 0) void rememberSeen(pack, [...sources]);
+      if (added > 0) {
+        painted = true;
+        void rememberSeen(pack, [...sources]);
+      }
       return added;
     }
 
@@ -107,7 +110,6 @@ export default defineContentScript({
       }
       plan = makePlan();
       swapIn(page);
-      painted = true;
       live.start();
     }
 

@@ -30,6 +30,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Keep swapped words visible in forced-colors (high contrast) mode. (#110)
 - French UI includes the skip-page popup note (`popupSkipNote`).
 - The popup now says when the page is on a built-in skip host or path (webmail, banks, editors, sign-in or checkout) and disables the per-site switch, which would otherwise do nothing. (#188)
+- A capitalised word that starts a text node in the middle of a sentence, such as `Grace` in `My sister <b>Grace</b> called me.`, is no longer treated as a sentence start and swapped; the first word of a paragraph, heading or list item still swaps. (#185)
 - Leave text inside elements with the `hidden` attribute untouched, so hidden panels and templates are not swapped and do not use up the page word cap. (#183)
 - Leave words inside links unchanged so clicks and Enter still follow the link. (#186)
 - Leave hyphenated compounds such as `father-in-law` intact instead of translating individual parts. (#138)
