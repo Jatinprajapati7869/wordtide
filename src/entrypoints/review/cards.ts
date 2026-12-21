@@ -1,6 +1,6 @@
 import { dueWords, type ReviewMap } from '@/lib/review';
 import { regionalForm, type Progress } from '@/lib/swap';
-import type { LanguagePack, Variant } from '@/lib/pack';
+import { withArticle, type LanguagePack, type Variant } from '@/lib/pack';
 
 /** One word to review. Which side is shown first is the sitting's direction, not a property of the card. */
 export interface ReviewCard {
@@ -21,6 +21,6 @@ export function reviewCards(pack: LanguagePack, progress: Progress, review: Revi
     const entry = pack.entries.get(word);
     if (!entry) return [];
     const form = regionalForm(pack, entry, variant);
-    return [{ word, target: form.target, lang: form.lang, box: review[word]?.box ?? 0, ...(entry.reading ? { reading: entry.reading } : {}) }];
+    return [{ word, target: withArticle(form.target, entry.article), lang: form.lang, box: review[word]?.box ?? 0, ...(entry.reading ? { reading: entry.reading } : {}) }];
   });
 }

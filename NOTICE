@@ -43,7 +43,10 @@ under CC BY-SA 4.0.
 
 Changes made to the German list (src/packs/en-de.json): the same selection as the Spanish
 list, using the German frequency file and WikDict en-de / de-en. A noun is the bare word
-with its capital letter ("Haus", not "das Haus" and not "haus"). An adjective stays
+with its capital letter ("Haus", not "das Haus" and not "haus"). Unambiguous grammatical
+articles (`der`, `die`, `das`) for nouns are added from German Wiktionary (`de.wiktionary.org`,
+CC BY-SA 4.0) so the word card, review cards and Anki export can show the article without
+changing the swapped word in running text. An adjective stays
 lowercase ("klein"). A compound is kept only when it is already one unhyphenated word
 ("Handschuh"); phrases and hyphenated forms are left out, and compounds are not split.
 Verbs are left out, including separable verbs, because a verb swapped on its own breaks

@@ -371,6 +371,7 @@ export function applySwaps(node: Text, swaps: Swap[], options?: { furigana?: boo
     el.lang = swap.lang;
     const reading = swap.entry.reading;
     if (reading) el.dataset.reading = reading;
+    if (swap.entry.article) el.dataset.article = swap.entry.article;
     if (furigana && reading) {
       const ruby = doc.createElement('ruby');
       ruby.append(swap.shown);
