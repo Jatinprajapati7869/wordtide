@@ -39,6 +39,10 @@
     "message": "Anglais → Portugais",
     "description": "Language picker label."
   },
+  "pack_en_zh": {
+    "message": "Anglais → Chinois",
+    "description": "Language picker label."
+  },
   "learn": {
     "message": "Apprendre",
     "description": "Popup language picker label."
