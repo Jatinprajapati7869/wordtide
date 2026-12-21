@@ -18,8 +18,18 @@ export default defineBackground(() => {
     if (reason === 'install') void browser.tabs.create({ url: browser.runtime.getURL('/welcome.html') });
   });
 
-  // The command name is `toggle` in wxt.config.ts. Pages already re-render when `enabled` is saved.
+  // Command names are declared in wxt.config.ts.
   browser.commands.onCommand.addListener((command) => {
-    if (command === 'toggle') void toggleEnabled();
+    if (command === 'toggle') {
+      void toggleEnabled();
+      return;
+    }
+    if (command === 'next-word' || command === 'prev-word') {
+      const direction = command === 'next-word' ? 'next' : 'prev';
+      void browser.tabs.query({ active: true, currentWindow: true }).then(([tab]) => {
+        if (tab?.id === undefined) return;
+        return browser.tabs.sendMessage(tab.id, { type: 'wordtide:focus-word', direction }).catch(() => {});
+      });
+    }
   });
 });

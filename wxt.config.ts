@@ -21,11 +21,19 @@ export default defineConfig({
     content_security_policy: {
       extension_pages: "script-src 'self'; object-src 'none'; connect-src 'self'",
     },
-    // Alt+Shift+W is not a Chrome, Edge or Firefox built-in (Ctrl+Shift+W closes the window).
+    // Alt+Shift+W/N/P avoid Chrome, Edge and Firefox built-ins (Ctrl+Shift+W/N/P open/close windows).
     commands: {
       toggle: {
         suggested_key: { default: 'Alt+Shift+W' },
         description: '__MSG_cmdToggle__',
+      },
+      'next-word': {
+        suggested_key: { default: 'Alt+Shift+N' },
+        description: '__MSG_cmdNextWord__',
+      },
+      'prev-word': {
+        suggested_key: { default: 'Alt+Shift+P' },
+        description: '__MSG_cmdPrevWord__',
       },
     },
     ...(browser === 'firefox' && {

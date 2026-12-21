@@ -15,6 +15,14 @@
     "message": "Turn wordtide on or off",
     "description": "Keyboard shortcut description on chrome://extensions/shortcuts."
   },
+  "cmdNextWord": {
+    "message": "Focus next swapped word",
+    "description": "Keyboard shortcut description on chrome://extensions/shortcuts."
+  },
+  "cmdPrevWord": {
+    "message": "Focus previous swapped word",
+    "description": "Keyboard shortcut description on chrome://extensions/shortcuts."
+  },
   "pack_en_es": {
     "message": "English → Spanish",
     "description": "Language picker label."
@@ -150,6 +158,10 @@
   "popupSourcesHtml": {
     "message": "Word lists from <a href=\"https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE\" target=\"_blank\" rel=\"noreferrer\">JMdict, WikDict and FrequencyWords</a> (CC BY-SA 4.0).",
     "description": "Popup attribution. Keep the <a> tag and its href."
+  },
+  "popupShortcutsHint": {
+    "message": "Shortcuts: Alt+Shift+N / P to jump between words, Alt+Shift+W to toggle.",
+    "description": "Short keyboard shortcut hint in the popup footer."
   },
   "cardKnown": {
     "message": "I know it",
@@ -741,6 +753,10 @@
   "welcomeStep3Toolbar": {
     "message": "Use the toolbar icon to turn wordtide off, or off on one site.",
     "description": "Welcome page: small note in the third setup step."
+  },
+  "welcomeShortcutsHint": {
+    "message": "Keyboard: press Alt+Shift+N or Alt+Shift+P to jump between swapped words, then Enter or Space to open the card.",
+    "description": "Welcome page: keyboard shortcut hint in the third setup step."
   },
   "welcomePrivacyCaps": {
     "message": "Private by design",

@@ -8,6 +8,8 @@ const mocks = vi.hoisted(() => ({
   watchBadge: vi.fn(),
   toggleEnabled: vi.fn(),
   createTab: vi.fn(async () => ({})),
+  queryTabs: vi.fn(async () => [{ id: 42 }]),
+  sendMessage: vi.fn(async () => undefined),
 }));
 
 const listeners = {
@@ -23,7 +25,11 @@ vi.mock('wxt/browser', () => ({
       },
       getURL: (path: string) => `moz-extension://wordtide/${path.replace(/^\//, '')}`,
     },
-    tabs: { create: mocks.createTab },
+    tabs: {
+      create: mocks.createTab,
+      query: mocks.queryTabs,
+      sendMessage: mocks.sendMessage,
+    },
     commands: {
       onCommand: {
         addListener: (fn: (command: string) => void) => listeners.command.push(fn),
@@ -84,17 +90,29 @@ describe('background entrypoint', () => {
     expect(mocks.createTab).not.toHaveBeenCalled();
   });
 
-  it('toggles only on the toggle command', async () => {
+  it('toggles on toggle, sends focus messages on next-word/prev-word, and ignores unknown commands', async () => {
     background();
 
     listeners.command[0]!('toggle');
     await Promise.resolve();
     expect(mocks.toggleEnabled).toHaveBeenCalledTimes(1);
 
+    listeners.command[0]!('next-word');
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(mocks.queryTabs).toHaveBeenCalledWith({ active: true, currentWindow: true });
+    expect(mocks.sendMessage).toHaveBeenCalledWith(42, { type: 'wordtide:focus-word', direction: 'next' });
+
+    listeners.command[0]!('prev-word');
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(mocks.sendMessage).toHaveBeenCalledWith(42, { type: 'wordtide:focus-word', direction: 'prev' });
+
     mocks.toggleEnabled.mockClear();
-    listeners.command[0]!('next');
-    listeners.command[0]!('prev');
+    mocks.sendMessage.mockClear();
+    listeners.command[0]!('unknown');
     await Promise.resolve();
     expect(mocks.toggleEnabled).not.toHaveBeenCalled();
+    expect(mocks.sendMessage).not.toHaveBeenCalled();
   });
 });

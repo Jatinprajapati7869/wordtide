@@ -10,6 +10,7 @@ type Manifest = {
   optional_permissions?: string[];
   optional_host_permissions?: string[];
   content_security_policy?: { extension_pages?: string };
+  commands?: Record<string, { suggested_key?: { default?: string }; description?: string }>;
   browser_specific_settings?: {
     gecko?: {
       id?: string;
@@ -59,5 +60,15 @@ describe('built manifest', () => {
       strict_min_version: GECKO_MIN,
       data_collection_permissions: { required: ['none'] },
     });
+  });
+
+  it('registers toggle, next-word, and prev-word commands on both browsers', () => {
+    for (const manifest of [chrome, firefox]) {
+      expect(manifest.commands).toEqual({
+        toggle: { suggested_key: { default: 'Alt+Shift+W' }, description: expect.any(String) },
+        'next-word': { suggested_key: { default: 'Alt+Shift+N' }, description: expect.any(String) },
+        'prev-word': { suggested_key: { default: 'Alt+Shift+P' }, description: expect.any(String) },
+      });
+    }
   });
 });

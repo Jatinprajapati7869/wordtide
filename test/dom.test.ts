@@ -1,7 +1,7 @@
 // @ts-expect-error the extension tsconfig has no Node types; vitest runs this file in Node
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { applySwaps, hasSwappedWords, readableTextNodes, restore, restoreIfNeeded, SWAP_CLASS, swapReadable, swapTarget } from '../src/lib/dom';
+import { applySwaps, focusAdjacentSwap, hasSwappedWords, readableTextNodes, restore, restoreIfNeeded, SWAP_CLASS, swapReadable, swapTarget } from '../src/lib/dom';
 import { PACKS } from '../src/lib/pack';
 import { styleShadowRoot, WORD_CSS } from '../src/entrypoints/content/word-css';
 import { DENSITY, createPlanner, type Swap } from '../src/lib/swap';
@@ -24,9 +24,11 @@ describe('swapping a page', () => {
     const el = document.querySelector<HTMLElement>(`.${SWAP_CLASS}`)!;
     expect(el.textContent).toBe('casa');
     expect(el.title).toBe('house');
-    expect(el.tabIndex).toBe(0);
+    expect(el.tabIndex).toBe(-1);
     expect(el.getAttribute('role')).toBe('button');
     expect(el.getAttribute('aria-haspopup')).toBe('dialog');
+    el.focus();
+    expect(document.activeElement).toBe(el);
     expect(document.body.textContent).toBe('The casa was quiet.');
   });
 
@@ -621,5 +623,105 @@ describe('shadow roots and frames', () => {
       : (shadow.querySelector('style')?.textContent ?? '');
     expect(css).toContain('.wordtide-word ruby');
     expect(css).toContain('.wordtide-word rt');
+  });
+});
+
+describe('keyboard navigation between swapped words', () => {
+  it('moves forward and backward across swapped words and wraps at both ends', () => {
+    const pad = ' and so on'.repeat(4);
+    document.body.innerHTML = `<p>My house${pad} my car${pad} my dog.</p>`;
+    swapPage();
+    const words = [...document.querySelectorAll<HTMLElement>(`.${SWAP_CLASS}`)];
+    expect(words).toHaveLength(3);
+
+    expect(focusAdjacentSwap(document.body, 'next')).toBe(words[0]);
+    expect(document.activeElement).toBe(words[0]);
+    expect(focusAdjacentSwap(document.body, 'next')).toBe(words[1]);
+    expect(focusAdjacentSwap(document.body, 'next')).toBe(words[2]);
+    expect(focusAdjacentSwap(document.body, 'next')).toBe(words[0]);
+
+    expect(focusAdjacentSwap(document.body, 'prev')).toBe(words[2]);
+    expect(document.activeElement).toBe(words[2]);
+    expect(focusAdjacentSwap(document.body, 'prev')).toBe(words[1]);
+  });
+
+  it('starts at the last word when navigating backward with no word focused', () => {
+    const pad = ' and so on'.repeat(4);
+    document.body.innerHTML = `<p>My house${pad} my car.</p>`;
+    swapPage();
+    const words = [...document.querySelectorAll<HTMLElement>(`.${SWAP_CLASS}`)];
+    expect(focusAdjacentSwap(document.body, 'prev')).toBe(words[words.length - 1]);
+  });
+
+  it('navigates into open shadow roots and same-origin iframes in document order', () => {
+    const pad = ' and so on'.repeat(4);
+    document.body.innerHTML = `<p>My house${pad}</p><div id="host"></div><iframe></iframe><p>${pad} my dog.</p>`;
+    const shadow = document.getElementById('host')!.attachShadow({ mode: 'open' });
+    shadow.innerHTML = `<p>My car${pad}</p>`;
+    const frame = document.querySelector('iframe')!;
+    frame.contentDocument!.body.innerHTML = `<p>My father${pad}</p>`;
+
+    const plan = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
+    for (const node of readableTextNodes(document.body)) {
+      applySwaps(node, plan(node.data));
+    }
+
+    const first = document.querySelector<HTMLElement>(`.${SWAP_CLASS}`)!;
+    const inShadow = shadow.querySelector<HTMLElement>(`.${SWAP_CLASS}`)!;
+    const inFrame = frame.contentDocument!.querySelector<HTMLElement>(`.${SWAP_CLASS}`)!;
+    const last = [...document.querySelectorAll<HTMLElement>(`.${SWAP_CLASS}`)].pop()!;
+
+    expect(focusAdjacentSwap(document.body, 'next')).toBe(first);
+    expect(focusAdjacentSwap(document.body, 'next')).toBe(inShadow);
+    expect(shadow.activeElement).toBe(inShadow);
+    expect(focusAdjacentSwap(document.body, 'next')).toBe(inFrame);
+    expect(frame.contentDocument!.activeElement).toBe(inFrame);
+    expect(focusAdjacentSwap(document.body, 'next')).toBe(last);
+    expect(document.activeElement).toBe(last);
+  });
+
+  it('discovers dynamically inserted words and skips hidden or disconnected ones', () => {
+    document.body.innerHTML = '<p>The house</p><p hidden>The car</p><p aria-hidden="true">The book</p><p id="css-hidden" style="display: none">The water</p>';
+    const plan = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
+    for (const text of [
+      document.querySelector('p')!.firstChild as Text,
+      document.querySelector('[hidden]')!.firstChild as Text,
+      document.querySelector('[aria-hidden="true"]')!.firstChild as Text,
+      document.getElementById('css-hidden')!.firstChild as Text,
+    ]) {
+      applySwaps(text, [{ start: 4, end: text.data.length, original: 'x', shown: 'y', entry: { source: 'x', target: 'y', level: 1, partOfSpeech: 'noun' }, learning: false, lang: 'es' }]);
+    }
+
+    const dynamic = document.createElement('p');
+    dynamic.textContent = 'The dog';
+    document.body.append(dynamic);
+    applySwaps(dynamic.firstChild as Text, plan(dynamic.textContent));
+
+    const first = document.querySelector<HTMLElement>(`.${SWAP_CLASS}`)!;
+    const second = dynamic.querySelector<HTMLElement>(`.${SWAP_CLASS}`)!;
+
+    expect(focusAdjacentSwap(document.body, 'next')).toBe(first);
+    expect(focusAdjacentSwap(document.body, 'next')).toBe(second);
+    expect(focusAdjacentSwap(document.body, 'next')).toBe(first);
+  });
+
+  it('does not interrupt typing in inputs, textareas, contenteditable, or an open card', () => {
+    document.body.innerHTML = '<p>The house</p><input id="in" /><textarea id="ta"></textarea><div id="ed" contenteditable="true">edit</div><wordtide-card></wordtide-card>';
+    swapPage();
+
+    for (const id of ['in', 'ta', 'ed']) {
+      const el = document.getElementById(id)!;
+      el.focus();
+      expect(focusAdjacentSwap(document.body, 'next')).toBeNull();
+      expect(document.activeElement).toBe(el);
+    }
+
+    const cardHost = document.querySelector('wordtide-card')!;
+    const cardRoot = cardHost.attachShadow({ mode: 'open' });
+    const btn = document.createElement('button');
+    cardRoot.append(btn);
+    btn.focus();
+    expect(focusAdjacentSwap(document.body, 'next')).toBeNull();
+    expect(cardRoot.activeElement).toBe(btn);
   });
 });

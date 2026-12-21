@@ -15,6 +15,14 @@
     "message": "Activer ou désactiver wordtide",
     "description": "Keyboard shortcut description on chrome://extensions/shortcuts."
   },
+  "cmdNextWord": {
+    "message": "Aller au mot traduit suivant",
+    "description": "Keyboard shortcut description on chrome://extensions/shortcuts."
+  },
+  "cmdPrevWord": {
+    "message": "Aller au mot traduit précédent",
+    "description": "Keyboard shortcut description on chrome://extensions/shortcuts."
+  },
   "pack_en_es": {
     "message": "Anglais → Espagnol",
     "description": "Language picker label."
@@ -150,6 +158,10 @@
   "popupSourcesHtml": {
     "message": "Listes de mots issues de <a href=\"https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE\" target=\"_blank\" rel=\"noreferrer\">JMdict, WikDict et FrequencyWords</a> (CC BY-SA 4.0).",
     "description": "Popup attribution. Keep the <a> tag and its href."
+  },
+  "popupShortcutsHint": {
+    "message": "Raccourcis : Alt+Shift+N / P pour naviguer entre les mots, Alt+Shift+W pour activer ou désactiver.",
+    "description": "Short keyboard shortcut hint in the popup footer."
   },
   "cardKnown": {
     "message": "Je le connais",
@@ -810,6 +822,10 @@
   "welcomeStep3Toolbar": {
     "message": "Utilise l'icône de la barre d'outils pour désactiver wordtide, ou le désactiver sur un seul site.",
     "description": "Welcome page: small note in the third setup step."
+  },
+  "welcomeShortcutsHint": {
+    "message": "Clavier : appuie sur Alt+Shift+N ou Alt+Shift+P pour naviguer entre les mots traduits, puis sur Entrée ou Espace pour ouvrir la carte.",
+    "description": "Welcome page: keyboard shortcut hint in the third setup step."
   },
   "welcomePrivacyCaps": {
     "message": "Confidentiel par principe",

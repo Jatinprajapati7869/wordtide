@@ -379,7 +379,7 @@ export function applySwaps(node: Text, swaps: Swap[], options?: { furigana?: boo
       ruby.append(rt);
       el.append(ruby);
     } else el.textContent = swap.shown;
-    el.tabIndex = 0;
+    el.tabIndex = -1;
     el.setAttribute('role', 'button');
     el.setAttribute('aria-haspopup', 'dialog');
     if (swap.learning) el.dataset.state = 'learning';
@@ -416,4 +416,129 @@ export function restore(root: ParentNode, source?: string): void {
       parent?.normalize();
     }
   });
+}
+
+function isEditableElement(el: Element): boolean {
+  const tag = el.tagName.toUpperCase();
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+  if ('isContentEditable' in el && (el as HTMLElement).isContentEditable) return true;
+  const editable = el.getAttribute('contenteditable');
+  return editable !== null && editable !== 'false';
+}
+
+function isInsideCard(node: Node): boolean {
+  for (let current: Element | null = isElementNode(node) ? node : elementParent(node); current; current = elementParent(current)) {
+    if (current.tagName === CARD_TAG) return true;
+  }
+  return false;
+}
+
+function deepActiveElement(doc: Document): Element | null {
+  let active = doc.activeElement;
+  const seen = new Set<Element>();
+  while (active && !seen.has(active)) {
+    seen.add(active);
+    if (active.shadowRoot?.activeElement) {
+      active = active.shadowRoot.activeElement;
+      continue;
+    }
+    if (isIframeElement(active)) {
+      const inner = frameDocument(active)?.activeElement ?? null;
+      if (inner) {
+        active = inner;
+        continue;
+      }
+    }
+    break;
+  }
+  return active;
+}
+
+function isVisibleSwap(el: HTMLElement): boolean {
+  if (!el.isConnected) return false;
+  for (let current: Element | null = el; current; current = elementParent(current)) {
+    if (current.hasAttribute('hidden') || current.getAttribute('aria-hidden') === 'true') return false;
+    try {
+      const style = current.ownerDocument.defaultView?.getComputedStyle(current);
+      if (style?.display === 'none') return false;
+      if (current === el && (style?.visibility === 'hidden' || style?.visibility === 'collapse')) return false;
+    } catch {
+      // Keep going if computed style is unavailable.
+    }
+  }
+  return true;
+}
+
+function acceptFocusableSwap(node: Node): number {
+  const el = node as Element;
+  if (el.tagName === CARD_TAG) return NodeFilter.FILTER_REJECT;
+  if (el.tagName !== 'IFRAME' && SKIP_TAGS.has(el.tagName)) return NodeFilter.FILTER_REJECT;
+  if (el.hasAttribute('hidden') || el.getAttribute('aria-hidden') === 'true') return NodeFilter.FILTER_REJECT;
+  try {
+    if (el.ownerDocument.defaultView?.getComputedStyle(el).display === 'none') return NodeFilter.FILTER_REJECT;
+  } catch {
+    // Keep going if computed style is unavailable.
+  }
+  if (el.classList.contains(SWAP_CLASS) || el.shadowRoot || el.tagName === 'IFRAME') return NodeFilter.FILTER_ACCEPT;
+  return NodeFilter.FILTER_SKIP;
+}
+
+function collectFocusableSwaps(root: Node, out: HTMLElement[], seenDocs = new Set<Document>(), seenShadows = new Set<ShadowRoot>()): void {
+  const enterShadow = (shadow: ShadowRoot) => {
+    if (seenShadows.has(shadow)) return;
+    seenShadows.add(shadow);
+    collectFocusableSwaps(shadow, out, seenDocs, seenShadows);
+  };
+  const enterFrame = (frame: HTMLIFrameElement) => {
+    const doc = frameDocument(frame);
+    if (!doc || seenDocs.has(doc)) return;
+    seenDocs.add(doc);
+    const start = doc.body ?? doc.documentElement;
+    if (start) collectFocusableSwaps(start, out, seenDocs, seenShadows);
+  };
+
+  if (isElementNode(root)) {
+    if (root.tagName === CARD_TAG) return;
+    if (root.hasAttribute('hidden') || root.getAttribute('aria-hidden') === 'true') return;
+    if (isIframeElement(root)) {
+      enterFrame(root);
+      return;
+    }
+    if (root.classList.contains(SWAP_CLASS) && isVisibleSwap(root as HTMLElement)) out.push(root as HTMLElement);
+    if (root.shadowRoot) enterShadow(root.shadowRoot);
+  }
+  if (!isQueryRoot(root)) return;
+
+  const walker = ownerDoc(root).createTreeWalker(root, NodeFilter.SHOW_ELEMENT, { acceptNode: acceptFocusableSwap });
+  for (let current = walker.nextNode(); current; current = walker.nextNode()) {
+    const el = current as Element;
+    if (el.classList.contains(SWAP_CLASS) && isVisibleSwap(el as HTMLElement)) out.push(el as HTMLElement);
+    if (el.shadowRoot) enterShadow(el.shadowRoot);
+    if (isIframeElement(el)) enterFrame(el);
+  }
+}
+
+/**
+ * Moves focus to the next or previous visible swapped word under `root`, including open shadow
+ * roots and same-origin frames. Returns the focused word, or `null` if skipped or none exist.
+ */
+export function focusAdjacentSwap(root: ParentNode, direction: 'next' | 'prev'): HTMLElement | null {
+  const doc = ownerDoc(root);
+  const active = deepActiveElement(doc);
+  if (active && (isEditableElement(active) || isInsideCard(active))) return null;
+
+  const words: HTMLElement[] = [];
+  collectFocusableSwaps(root, words);
+  if (words.length === 0) return null;
+
+  const index = active ? words.indexOf(active as HTMLElement) : -1;
+  const targetIndex = index >= 0
+    ? (direction === 'next' ? (index + 1) % words.length : (index - 1 + words.length) % words.length)
+    : (direction === 'next' ? 0 : words.length - 1);
+
+  const target = words[targetIndex]!;
+  if (target.ownerDocument !== doc) target.ownerDocument.defaultView?.focus?.();
+  target.focus();
+  target.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+  return target;
 }
