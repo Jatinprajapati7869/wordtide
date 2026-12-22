@@ -123,6 +123,7 @@ export function renderMarkedWords(
     if (!(count instanceof HTMLElement) || !(list instanceof HTMLElement)) throw new Error(`the ${state} list is missing from the settings page`);
     count.textContent = String(words.length);
     all += words.length;
+    list.dataset.empty = t('chipsEmpty');
     const fallback = root.querySelector('#word-query');
     replaceListKeepingFocus(
       list,

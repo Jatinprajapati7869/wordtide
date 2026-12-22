@@ -44,7 +44,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .tag { padding: 5px 8px; border-radius: 6px; font: 700 11px/1 var(--font-ui); }
 #known .tag { background: var(--soft); color: var(--accent); }
 #learning .tag { background: var(--learn-soft); color: var(--learn); }
-.chips:empty::after { content: 'None yet'; display: block; padding: 11px 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--text-sm); }
+.chips:empty::after { content: attr(data-empty); display: block; padding: 11px 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--text-sm); }
 #known[data-searching]:empty::after, #learning[data-searching]:empty::after { content: 'No matches'; }
 
 /* Filter chips are radios; which list shows follows the checked one, with no script. */

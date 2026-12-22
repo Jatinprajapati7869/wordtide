@@ -678,6 +678,10 @@
     "message": "取り消す",
     "description": "Settings page: button on a marked word's row that removes the mark."
   },
+  "chipsEmpty": {
+    "message": "まだありません",
+    "description": "Empty state text for chip lists (turned-off sites, known words, and still-learning words) on the settings page."
+  },
   "optionsExportAnki": {
     "message": "Anki 用に単語をエクスポート",
     "description": "Label and button for downloading the current language's learning words in Anki text format."

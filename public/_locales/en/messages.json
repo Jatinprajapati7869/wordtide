@@ -678,6 +678,10 @@
     "message": "Take back",
     "description": "Settings page: button on a marked word's row that removes the mark."
   },
+  "chipsEmpty": {
+    "message": "None yet",
+    "description": "Empty state text for chip lists (turned-off sites, known words, and still-learning words) on the settings page."
+  },
   "optionsExportAnki": {
     "message": "Export words for Anki",
     "description": "Label and button for downloading the current language's learning words in Anki text format."
