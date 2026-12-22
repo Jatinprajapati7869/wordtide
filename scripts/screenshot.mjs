@@ -106,7 +106,7 @@ const kbAttrs = await kbWord.evaluate((el) => ({
   popup: el.getAttribute('aria-haspopup'),
   role: el.getAttribute('role'),
 }));
-if (kbAttrs.tab !== 0 || kbAttrs.popup !== 'dialog' || kbAttrs.role !== 'button') {
+if (kbAttrs.tab !== -1 || kbAttrs.popup !== 'dialog' || kbAttrs.role !== 'button') {
   fail(`swapped word a11y attrs were ${JSON.stringify(kbAttrs)}`);
 }
 await kbWord.evaluate((el) => el.focus({ focusVisible: true }));

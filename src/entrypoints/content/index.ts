@@ -2,7 +2,7 @@ import './style.css';
 import { browser } from 'wxt/browser';
 import { defineContentScript } from 'wxt/utils/define-content-script';
 import { rememberSeen, trackPlannerSources } from '@/lib/activity';
-import { isShadowRootNode, restore, restoreIfNeeded, swapElements, swapReadable } from '@/lib/dom';
+import { focusAdjacentSwap, isShadowRootNode, restore, restoreIfNeeded, swapElements, swapReadable } from '@/lib/dom';
 import { createLive } from '@/lib/live';
 import { PACKS, type PackId } from '@/lib/pack';
 import { isBuiltInSkip, isSiteDisabled } from '@/lib/sites';
@@ -127,10 +127,17 @@ export default defineContentScript({
     const onChanged = (changes: Record<string, { newValue?: unknown } | undefined>, area: string) => {
       if (area === 'local' && changesAffectPage(changes, pack, shown)) void render();
     };
+    const onMessage = (message: unknown) => {
+      if (message !== 'next-word' && message !== 'prev-word') return;
+      if ([...cards.values()].some((card) => card.isOpen())) return;
+      focusAdjacentSwap(document.documentElement, message === 'next-word' ? 'next' : 'prev');
+    };
     browser.storage.onChanged.addListener(onChanged);
+    browser.runtime.onMessage.addListener(onMessage);
     active = () => {
       live.stop();
       browser.storage.onChanged.removeListener(onChanged);
+      browser.runtime.onMessage.removeListener(onMessage);
       for (const card of cards.values()) card.hide();
     };
     await render();

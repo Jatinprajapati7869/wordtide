@@ -5,6 +5,7 @@ import { HREF_POLL } from '../src/lib/live';
 const data = new Map<string, unknown>();
 const gate = { hold: null as Promise<void> | null, holdSettingsOnce: false, held: 0 };
 const listeners: Array<(changes: Record<string, { newValue?: unknown }>, area: string) => void> = [];
+const messageListeners: Array<(message: unknown) => void> = [];
 vi.mock('wxt/browser', () => ({
   browser: {
     storage: {
@@ -29,7 +30,17 @@ vi.mock('wxt/browser', () => ({
         },
       },
     },
-    runtime: { getURL: (path: string) => path, id: 'test' },
+    runtime: {
+      getURL: (path: string) => path,
+      id: 'test',
+      onMessage: {
+        addListener: (fn: (typeof messageListeners)[number]) => void messageListeners.push(fn),
+        removeListener: (fn: (typeof messageListeners)[number]) => {
+          const at = messageListeners.indexOf(fn);
+          if (at >= 0) messageListeners.splice(at, 1);
+        },
+      },
+    },
     tabs: { getCurrent: async () => undefined },
   },
 }));
@@ -51,6 +62,7 @@ const cardRoot = () => document.querySelector('wordtide-card')!.shadowRoot!;
 
 async function open(html: string, settings?: Record<string, unknown>) {
   listeners.length = 0;
+  messageListeners.length = 0;
   stopContentScript();
   data.clear();
   if (settings) data.set('settings', settings);
@@ -197,5 +209,25 @@ describe('the content script', () => {
     // The stale low-density paint must not replace the newer high-density one.
     expect(newer).toBeGreaterThan(painted);
     expect(swapped().length).toBe(newer);
+  });
+
+  it('navigates between swapped words via extension command messages unless a card is open', async () => {
+    await open(`<p>${PROSE}</p>`);
+    const words = swapped();
+    expect(words.length).toBeGreaterThan(1);
+
+    for (const fn of messageListeners) fn('next-word');
+    expect(document.activeElement).toBe(words[0]);
+
+    for (const fn of messageListeners) fn('next-word');
+    expect(document.activeElement).toBe(words[1]);
+
+    for (const fn of messageListeners) fn('prev-word');
+    expect(document.activeElement).toBe(words[0]);
+
+    words[0]!.click();
+    expect(cardRoot().querySelector<HTMLElement>('.card')!.hidden).toBe(false);
+    for (const fn of messageListeners) fn('next-word');
+    expect(document.activeElement).not.toBe(words[1]);
   });
 });

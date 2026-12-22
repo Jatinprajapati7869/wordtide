@@ -254,6 +254,7 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
   return {
     show,
     hide,
+    isOpen: () => !card.hidden,
     // A node from another frame fails `instanceof Node`, so check the shape instead.
     contains: (node: EventTarget | null) => {
       if (typeof node !== 'object' || node === null || !('nodeType' in node)) return false;

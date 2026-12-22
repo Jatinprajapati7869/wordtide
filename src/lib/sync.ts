@@ -63,7 +63,7 @@ export function syncItemBytes(key: string, value: unknown): number {
 
 /** A positive finite quota, or null when the browser did not expose one. */
 function positiveQuota(value: unknown): number | null {
-  return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : null;
+  return Number.isFinite(value) && (value as number) > 0 ? (value as number) : null;
 }
 
 /**
@@ -80,20 +80,21 @@ export function readSyncLimits(sync: { QUOTA_BYTES?: unknown; QUOTA_BYTES_PER_IT
   };
 }
 
+const DEFAULT_LIMITS = { perItem: SYNC_QUOTA_BYTES_PER_ITEM, total: SYNC_QUOTA_BYTES };
+
 /** True when this one item fits the per-item limit and, on its own, the total. */
 export function withinSyncQuota(
   key: string,
   value: unknown,
-  limits: { perItem: number; total: number } = { perItem: SYNC_QUOTA_BYTES_PER_ITEM, total: SYNC_QUOTA_BYTES },
+  limits: { perItem: number; total: number } = DEFAULT_LIMITS,
 ): boolean {
-  const bytes = syncItemBytes(key, value);
-  return bytes <= limits.perItem && bytes <= limits.total;
+  return fitsSyncArea({ [key]: value }, limits);
 }
 
 /** True when every item fits 8 KB and the whole map fits 100 KB. */
 export function fitsSyncArea(
   items: Record<string, unknown>,
-  limits: { perItem: number; total: number } = { perItem: SYNC_QUOTA_BYTES_PER_ITEM, total: SYNC_QUOTA_BYTES },
+  limits: { perItem: number; total: number } = DEFAULT_LIMITS,
 ): boolean {
   let total = 0;
   for (const [key, value] of Object.entries(items)) {
@@ -127,7 +128,7 @@ export function toSyncable(stored: Stored): SyncableSettings {
   const variants = readVariants(rest.variants, rest.variant);
   if (Object.keys(variants).length) settings.variants = variants;
   if (variants['en-es']) settings.variant = variants['en-es'];
-  if (level !== undefined && settings.levels['en-es'] === undefined) settings.levels = { ...settings.levels, 'en-es': level };
+  if (level !== undefined) settings.levels['en-es'] ??= level;
   return settings;
 }
 
@@ -135,10 +136,10 @@ export function toSyncable(stored: Stored): SyncableSettings {
 export function readSyncPayload(value: unknown): SyncPayload | null {
   if (!isRecord(value)) return null;
   const { updatedAt } = value;
-  if (typeof updatedAt !== 'number' || !Number.isFinite(updatedAt)) return null;
+  if (!Number.isFinite(updatedAt)) return null;
   const settings = readSettings(value.settings);
   if (!settings) return null;
-  return { updatedAt, settings };
+  return { updatedAt: updatedAt as number, settings };
 }
 
 function readSettings(value: unknown): SyncableSettings | null {
@@ -149,16 +150,17 @@ function readSettings(value: unknown): SyncableSettings | null {
 
   const disabledSites: string[] = [];
   for (const site of value.disabledSites.slice(0, MAX_SITES)) {
-    if (typeof site !== 'string') continue;
-    const host = normalizeHost(site);
+    const host = typeof site === 'string' ? normalizeHost(site) : null;
     if (host !== null && !disabledSites.includes(host)) disabledSites.push(host);
   }
 
-  const rawLevels = isRecord(value.levels) ? value.levels : {};
   const levels: Partial<Record<PackId, Level>> = {};
-  for (const id of PACK_IDS) {
-    const level = LEVELS.find((item) => item === rawLevels[id]);
-    if (level !== undefined) levels[id] = level;
+  const rawLevels = value.levels;
+  if (isRecord(rawLevels)) {
+    for (const id of PACK_IDS) {
+      const level = LEVELS.find((item) => item === rawLevels[id]);
+      if (level !== undefined) levels[id] = level;
+    }
   }
 
   const variants = readVariants(value.variants, value.variant);
@@ -210,7 +212,7 @@ export const progressIndexKey = (pack: PackId) => `p:${pack}`;
 export const progressChunkKey = (pack: PackId, index: number) => `p:${pack}:${index}`;
 
 export function isProgressSyncKey(key: string): boolean {
-  return PACK_IDS.some((id) => key === progressIndexKey(id) || key.startsWith(`${progressIndexKey(id)}:`));
+  return PACK_IDS.some((id) => isPackSyncKey(id, key));
 }
 
 export function isPackSyncKey(pack: PackId, key: string): boolean {
@@ -218,26 +220,14 @@ export function isPackSyncKey(pack: PackId, key: string): boolean {
   return key === index || key.startsWith(`${index}:`);
 }
 
+const STATES: readonly MarkState[] = ['learning', 'known', 'cleared'];
+
 function stateCode(state: MarkState): 0 | 1 | 2 {
-  switch (state) {
-    case 'learning':
-      return 0;
-    case 'known':
-      return 1;
-    case 'cleared':
-      return 2;
-    default: {
-      const unreachable: never = state;
-      return unreachable;
-    }
-  }
+  return STATES.indexOf(state) as 0 | 1 | 2;
 }
 
 function readState(code: unknown): MarkState | null {
-  if (code === 0) return 'learning';
-  if (code === 1) return 'known';
-  if (code === 2) return 'cleared';
-  return null;
+  return (typeof code === 'number' ? STATES[code] : undefined) ?? null;
 }
 
 /**
@@ -301,25 +291,27 @@ function encodeChunk(records: MarkRecord[]): { b: number; e: Row[] } {
 }
 
 function decodeChunk(value: unknown): MarkRecord[] | null {
-  if (!isRecord(value) || typeof value.b !== 'number' || !Number.isFinite(value.b) || !Array.isArray(value.e)) return null;
+  if (!isRecord(value) || !Number.isFinite(value.b) || !Array.isArray(value.e)) return null;
+  const base = value.b as number;
   const records: MarkRecord[] = [];
   for (const item of value.e) {
     if (!Array.isArray(item) || item.length < 3) continue;
     const [word, code, delta, box, dueHours] = item;
     if (typeof word !== 'string' || word.length === 0 || word.length > SYNC_MAX_WORD_LENGTH) continue;
     const state = readState(code);
-    if (state === null || typeof delta !== 'number' || !Number.isFinite(delta)) continue;
-    const review = state === 'learning' && item.length >= 5 ? readSchedule({ box, due: value.b + Number(dueHours) * HOUR }) : null;
-    records.push({ word, state, at: value.b + delta, ...(review ? { review } : {}) });
+    if (state === null || !Number.isFinite(delta)) continue;
+    const review = state === 'learning' && item.length >= 5 ? readSchedule({ box, due: base + Number(dueHours) * HOUR }) : null;
+    records.push({ word, state, at: base + (delta as number), ...(review ? { review } : {}) });
   }
   return records;
 }
 
 function readIndex(value: unknown): { n: number; r: number } | null {
   if (!isRecord(value)) return null;
-  if (typeof value.n !== 'number' || !Number.isInteger(value.n) || value.n < 0 || value.n > SYNC_MAX_CHUNKS) return null;
-  const r = typeof value.r === 'number' && Number.isFinite(value.r) ? value.r : 0;
-  return { n: value.n, r };
+  const n = value.n;
+  if (!Number.isInteger(n) || (n as number) < 0 || (n as number) > SYNC_MAX_CHUNKS) return null;
+  const r = Number.isFinite(value.r) ? (value.r as number) : 0;
+  return { n: n as number, r };
 }
 
 /**
@@ -348,7 +340,7 @@ export function chunkRecords(
   pack: PackId,
   records: MarkRecord[],
   resetAt: number,
-  limits: { perItem: number; total: number } = { perItem: SYNC_QUOTA_BYTES_PER_ITEM, total: SYNC_QUOTA_BYTES },
+  limits: { perItem: number; total: number } = DEFAULT_LIMITS,
 ): Record<string, unknown> | null {
   const sorted = [...records].sort((a, b) => (a.word < b.word ? -1 : a.word > b.word ? 1 : 0));
   const chunks: Array<ReturnType<typeof encodeChunk>> = [];
