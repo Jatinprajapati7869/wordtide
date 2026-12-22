@@ -58,15 +58,16 @@ export function replaceListKeepingFocus(
 
 export interface WordRowOptions {
   onTakeBack: (word: string) => void;
+  onMarkKnown?: (word: string) => void;
   pack?: LanguagePack;
   variant?: Variant;
 }
 
-/** One row: the English word and its swapped form when known in the current pack, its Known or Still learning tag, and a button that takes the mark back. */
+/** One row: the English word and its swapped form when known in the current pack, its Known or Still learning tag, and its available actions. */
 function wordRow(
   word: string,
   state: WordState,
-  { onTakeBack, pack, variant }: WordRowOptions,
+  { onTakeBack, onMarkKnown, pack, variant }: WordRowOptions,
 ): HTMLLIElement {
   const li = document.createElement('li');
   const name = Object.assign(document.createElement('strong'), { textContent: word, lang: 'en' });
@@ -94,8 +95,15 @@ function wordRow(
   }
   const tag = Object.assign(document.createElement('span'), { className: 'tag', textContent: t(state === 'known' ? 'optionsKnown' : 'optionsLearning') });
   const button = actionButton(t('optionsTakeBack'), t('takeBackMark', word));
+  button.className = 'take-back';
   button.onclick = () => onTakeBack(word);
-  li.append(lead, tag, button);
+  li.append(lead, tag);
+  if (state === 'learning' && onMarkKnown) {
+    const markKnown = actionButton(t('cardKnown'), t('markKnownTitle', word));
+    markKnown.onclick = () => onMarkKnown(word);
+    li.append(markKnown);
+  }
+  li.append(button);
   return li;
 }
 
