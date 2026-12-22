@@ -8,6 +8,8 @@ import { isVariant, LEVELS, variantsFor, type Level, type PackId, type Variant }
 
 export { isVariant, LEVELS, type Level, type PackId, type Variant, variantsFor } from './pack-ids';
 
+export type Article = 'der' | 'die' | 'das';
+
 export interface Entry {
   /** Lowercase word as it appears on pages in the pack's source language. */
   source: string;
@@ -16,10 +18,17 @@ export interface Entry {
   level: Level;
   /** Part of speech of the source (English) word, when a feature needs a safe grammatical distinction. */
   partOfSpeech: 'noun' | 'verb' | 'adjective' | 'other';
+  /** Grammatical article for nouns when known (e.g. `der`, `die`, `das` in German). */
+  article?: Article;
   /** How to read `target` aloud, for scripts that need it (kana for Japanese). Absent when the target is already how it sounds. */
   reading?: string;
   /** Regional words, Spain and Latin America for Spanish or Brazil and Portugal for Portuguese. `target` stays the default when the reader has not chosen a variety. */
   variants?: Partial<Record<Variant, string>>;
+}
+
+/** Prepends a noun's grammatical article when present (e.g. `das Haus`). */
+export function withArticle(target: string, article?: Article): string {
+  return article ? `${article} ${target}` : target;
 }
 
 export interface LanguagePack {
@@ -34,6 +43,11 @@ export interface LanguagePack {
 
 const ENGLISH_WORD = /[A-Za-z]+(?:['\u2019\u02BC][A-Za-z]+)?/g;
 const PARTS_OF_SPEECH = ['noun', 'verb', 'adjective', 'other'] as const;
+const ARTICLES: readonly Article[] = ['der', 'die', 'das'];
+
+function isArticle(value: unknown): value is Article {
+  return ARTICLES.some((article) => article === value);
+}
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -70,6 +84,10 @@ function readEntry(raw: unknown, readings: boolean, allowed: readonly Variant[])
     partOfSpeech: raw.partOfSpeech,
   };
   if (readings && isText(raw.reading)) entry.reading = raw.reading;
+  if ('article' in raw) {
+    if (!isArticle(raw.article)) return undefined;
+    entry.article = raw.article;
+  }
   if ('variants' in raw) {
     const variants = readRegional(raw.variants, allowed);
     if (variants === false) return undefined;

@@ -1,5 +1,6 @@
 import { swapTarget } from '@/lib/dom';
 import { languageName, t } from '@/lib/i18n';
+import { withArticle, type Article } from '@/lib/pack';
 import TOKENS from '@/lib/tokens.css?raw';
 import { canSpeak, onVoicesChanged, speak, stopSpeech, type Spoken } from '@/lib/speech';
 import type { WordState } from '@/lib/swap';
@@ -228,7 +229,8 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
     current = word;
     word.setAttribute('aria-expanded', 'true');
     lang.textContent = languageName(word.lang);
-    target.textContent = word.dataset.target ?? '';
+    const displayTarget = withArticle(word.dataset.target ?? '', word.dataset.article as Article | undefined);
+    target.textContent = displayTarget;
     target.lang = word.lang;
     reading.textContent = word.dataset.reading ?? '';
     reading.hidden = !word.dataset.reading;
@@ -244,7 +246,7 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
       report.removeAttribute('href');
     }
     syncSpeakButton();
-    const name = [word.dataset.target, word.dataset.original].filter(Boolean).join(' = ');
+    const name = [displayTarget, word.dataset.original].filter(Boolean).join(' = ');
     card.setAttribute('aria-label', name ? t('cardAriaNamed', name) : t('cardAria'));
     if (reading.hidden) card.removeAttribute('aria-describedby');
     else card.setAttribute('aria-describedby', reading.id);
