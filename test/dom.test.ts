@@ -660,4 +660,33 @@ describe('shadow roots and frames', () => {
     expect(css).toContain('.wordtide-word ruby');
     expect(css).toContain('.wordtide-word rt');
   });
+
+  it.each([
+    ['hidden', (el: HTMLElement) => el.setAttribute('hidden', '')],
+    ['aria-hidden="true"', (el: HTMLElement) => el.setAttribute('aria-hidden', 'true')],
+    ['translate="no"', (el: HTMLElement) => el.setAttribute('translate', 'no')],
+  ])('skips iframes inside a %s ancestor when reading or swapping a subtree', (_label, block) => {
+    const blocked = document.createElement('div');
+    block(blocked);
+    const wrapper = document.createElement('div');
+    const directFrame = document.createElement('iframe');
+    const wrappedFrame = document.createElement('iframe');
+    wrapper.append(wrappedFrame);
+    blocked.append(directFrame, wrapper);
+    document.body.append(blocked);
+    directFrame.contentDocument!.body.innerHTML = '<p>The house</p>';
+    wrappedFrame.contentDocument!.body.innerHTML = '<p>The dog</p>';
+
+    expect(readableTextNodes(directFrame)).toEqual([]);
+    expect(readableTextNodes(wrapper)).toEqual([]);
+
+    const plan = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
+    const budget = { swapped: 0, cap: DENSITY.high.max };
+    swapReadable(directFrame, plan, budget);
+    swapReadable(wrapper, plan, budget);
+
+    expect(budget.swapped).toBe(0);
+    expect(directFrame.contentDocument!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(wrappedFrame.contentDocument!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+  });
 });
