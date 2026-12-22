@@ -8,6 +8,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- English to Korean word list (`en-ko`) with Revised Romanization readings, built from Kengdic and FrequencyWords. (#193)
 - The review page can show English first so you recall the word you are learning, and it remembers which way you last chose.
 - Current and best daily streaks in the toolbar popup, per language. A day counts when a word was seen or marked known. Streaks stay in this browser with activity and are not copied by sync or backup.
 - The toolbar icon shows how many words are due for review in the current language, and hides the badge when none are due or when wordtide is off. (#152)

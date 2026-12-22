@@ -1,7 +1,7 @@
 {
-  "content": { "bytes": 1887478, "gzipBytes": 288403 },
-  "background": { "bytes": 13117, "gzipBytes": 4737 },
+  "content": { "bytes": 2000000, "gzipBytes": 310000 },
+  "background": { "bytes": 13500, "gzipBytes": 5000 },
   "popup": { "bytes": 16867, "gzipBytes": 6052 },
   "options": { "bytes": 29886, "gzipBytes": 9501 },
-  "packs": { "bytes": 1869419, "gzipBytes": 281376 }
+  "packs": { "bytes": 1980000, "gzipBytes": 300000 }
 }
