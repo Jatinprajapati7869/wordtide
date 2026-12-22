@@ -57,7 +57,9 @@ function isSkipped(start: Element | null): boolean {
     if (
       node.getAttribute('translate') === 'no' ||
       node.getAttribute('aria-hidden') === 'true' ||
-      node.hasAttribute('hidden')
+      node.hasAttribute('hidden') ||
+      node.hasAttribute('inert') ||
+      ('inert' in node && node.inert === true)
     ) return true;
     // The nearest declaration wins, even if it explicitly leaves the language unknown.
     // Keep walking for the existing skip rules when the language allows a swap.
@@ -111,7 +113,9 @@ function isBlockedElement(el: Element): boolean {
   return (
     el.getAttribute('translate') === 'no' ||
     el.getAttribute('aria-hidden') === 'true' ||
-    el.hasAttribute('hidden')
+    el.hasAttribute('hidden') ||
+    el.hasAttribute('inert') ||
+    ('inert' in el && el.inert === true)
   );
 }
 
