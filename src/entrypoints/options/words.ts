@@ -30,6 +30,32 @@ export function actionButton(label: string, title: string): HTMLButtonElement {
   return Object.assign(document.createElement('button'), { type: 'button', textContent: label, title, ariaLabel: title });
 }
 
+/**
+ * Replaces `list`'s children while keeping keyboard focus inside the list:
+ * focuses the same row index (or the last row if the last item was removed),
+ * or `fallback` when the list becomes empty. Only moves focus if `list`
+ * currently holds it.
+ */
+export function replaceListKeepingFocus(
+  list: HTMLElement,
+  rows: Node[],
+  fallback: HTMLElement | null,
+): void {
+  const active = document.activeElement;
+  const index =
+    active instanceof HTMLElement && list.contains(active)
+      ? [...list.children].findIndex((li) => li.contains(active))
+      : -1;
+  list.replaceChildren(...rows);
+  if (index < 0) return;
+  const buttons = list.querySelectorAll<HTMLButtonElement>('li button');
+  if (buttons.length > 0) {
+    buttons[Math.min(index, buttons.length - 1)]?.focus();
+  } else {
+    fallback?.focus();
+  }
+}
+
 export interface WordRowOptions {
   onTakeBack: (word: string) => void;
   pack?: LanguagePack;
@@ -89,7 +115,12 @@ export function renderMarkedWords(
     if (!(count instanceof HTMLElement) || !(list instanceof HTMLElement)) throw new Error(`the ${state} list is missing from the settings page`);
     count.textContent = String(words.length);
     all += words.length;
-    list.replaceChildren(...words.map((word) => wordRow(word, state, options)));
+    const fallback = root.querySelector('#word-query');
+    replaceListKeepingFocus(
+      list,
+      words.map((word) => wordRow(word, state, options)),
+      fallback instanceof HTMLElement ? fallback : null,
+    );
     list.toggleAttribute('data-searching', query.trim() !== '');
   }
   const allCount = root.querySelector('#all-count');
