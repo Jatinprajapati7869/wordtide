@@ -66,12 +66,17 @@ export default defineContentScript({
       bindCard(doc, card, cards);
     }
 
+    function hideCards(): void {
+      for (const card of cards.values()) card.hide();
+    }
+
     const live = createLive({
       root: document.documentElement,
       scan: swapIn,
       href: () => location.href,
       // A single-page app replaced its content: give the new view its own share of swaps.
       onNavigate: () => {
+        hideCards();
         if (isBuiltInSkip(location.hostname, location.pathname)) {
           restore(document.documentElement);
           plan = null;
@@ -87,6 +92,7 @@ export default defineContentScript({
     async function render() {
       const mine = ++latest;
       live.stop();
+      hideCards();
       // Skip restore on a first visit unless a previous script left swapped words on the page.
       restoreIfNeeded(painted, document.documentElement);
       painted = false;
@@ -131,7 +137,7 @@ export default defineContentScript({
     active = () => {
       live.stop();
       browser.storage.onChanged.removeListener(onChanged);
-      for (const card of cards.values()) card.hide();
+      hideCards();
     };
     await render();
   },

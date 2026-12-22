@@ -1,12 +1,13 @@
 // @ts-expect-error the extension tsconfig has no Node types; vitest runs this file in Node
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { PACK_IDS } from '../src/lib/pack-ids';
 
 // Reads the files directly, not through PACKS: a pack loaded into a Map keyed by
 // source would hide a repeated word, and a new pack file is checked before it is registered.
 const PACKS_DIR = 'src/packs';
 const REQUIRED = ['source', 'target', 'level', 'partOfSpeech'];
-const OPTIONAL = ['reading', 'variants'];
+const OPTIONAL = ['article', 'reading', 'variants'];
 const PARTS_OF_SPEECH = ['noun', 'verb', 'adjective', 'other'];
 
 type RawEntry = Record<string, unknown>;
@@ -16,8 +17,8 @@ const files: string[] = readdirSync(PACKS_DIR).filter((name: string) => name.end
 const isText = (value: unknown): value is string => typeof value === 'string' && value.length > 0 && value === value.trim();
 
 describe('word list files', () => {
-  it('finds the bundled word lists', () => {
-    expect(files).toEqual(expect.arrayContaining<string>(['en-de.json', 'en-es.json', 'en-fr.json', 'en-ja.json']));
+  it('finds a word list for every pack registered in PACK_IDS', () => {
+    expect(files).toEqual(PACK_IDS.map((id) => `${id}.json`).sort());
   });
 
   it.each(files)('%s is an array of entries with the pack shape', (file) => {
@@ -35,6 +36,7 @@ describe('word list files', () => {
       expect(isText(entry.target), `${where}: "target" is a non-empty string with no surrounding spaces`).toBe(true);
       expect(Number.isInteger(entry.level) && Number(entry.level) >= 1 && Number(entry.level) <= 6, `${where}: "level" is a whole number from 1 to 6`).toBe(true);
       expect(PARTS_OF_SPEECH, `${where}: "partOfSpeech"`).toContain(entry.partOfSpeech);
+      if ('article' in entry) expect(['der', 'die', 'das'], `${where}: "article" is der, die, or das`).toContain(entry.article);
       if ('reading' in entry) expect(isText(entry.reading), `${where}: "reading" is a non-empty string`).toBe(true);
       if ('variants' in entry) {
         const variants = entry.variants as Record<string, unknown>;

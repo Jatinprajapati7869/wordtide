@@ -43,8 +43,8 @@ function elementParent(node: Node): Element | null {
   return null;
 }
 
-function isSkipped(start: Element | null): boolean {
-  let languageFound = false;
+function isSkipped(start: Element | null, checkLanguage = true): boolean {
+  let languageFound = !checkLanguage;
   for (let node = start; node; node = elementParent(node)) {
     if (node.tagName === CARD_TAG || SKIP_TAGS.has(node.tagName.toUpperCase())) return true;
     // A swapped word acts as a button and would intercept the link's click.
@@ -57,7 +57,9 @@ function isSkipped(start: Element | null): boolean {
     if (
       node.getAttribute('translate') === 'no' ||
       node.getAttribute('aria-hidden') === 'true' ||
-      node.hasAttribute('hidden')
+      node.hasAttribute('hidden') ||
+      node.hasAttribute('inert') ||
+      ('inert' in node && node.inert === true)
     ) return true;
     // The nearest declaration wins, even if it explicitly leaves the language unknown.
     // Keep walking for the existing skip rules when the language allows a swap.
@@ -111,8 +113,18 @@ function isBlockedElement(el: Element): boolean {
   return (
     el.getAttribute('translate') === 'no' ||
     el.getAttribute('aria-hidden') === 'true' ||
-    el.hasAttribute('hidden')
+    el.hasAttribute('hidden') ||
+    el.hasAttribute('inert') ||
+    ('inert' in el && el.inert === true)
   );
+}
+
+/** True when `start` or any ancestor (across shadow boundaries) blocks swapping. */
+export function isBlockedTree(start: Element | null): boolean {
+  for (let node = start; node; node = elementParent(node)) {
+    if (isBlockedElement(node)) return true;
+  }
+  return false;
 }
 
 function acceptEmbedHost(node: Node): number {
@@ -161,6 +173,7 @@ function forEachReadableText(
     return forEachReadableText(shadow, visit, options, seenDocs);
   };
   const enterFrame = (frame: HTMLIFrameElement): boolean => {
+    if (isBlockedElement(frame) || isSkipped(elementParent(frame), false)) return true;
     const doc = frameDocument(frame);
     if (!doc || seenDocs.has(doc)) return true;
     seenDocs.add(doc);
@@ -174,7 +187,7 @@ function forEachReadableText(
     return true;
   }
   if (isElementNode(root) && root.tagName === CARD_TAG) return true;
-  if (isIframeElement(root)) return isBlockedElement(root) ? true : enterFrame(root);
+  if (isIframeElement(root)) return enterFrame(root);
   if (isElementNode(root) && root.shadowRoot && !enterShadow(root.shadowRoot)) return false;
   if (!isQueryRoot(root)) return true;
 
@@ -371,6 +384,7 @@ export function applySwaps(node: Text, swaps: Swap[], options?: { furigana?: boo
     el.lang = swap.lang;
     const reading = swap.entry.reading;
     if (reading) el.dataset.reading = reading;
+    if (swap.entry.article) el.dataset.article = swap.entry.article;
     if (furigana && reading) {
       const ruby = doc.createElement('ruby');
       ruby.append(swap.shown);

@@ -80,6 +80,21 @@ describe('the word lists on the settings page', () => {
     expect(taken).toEqual(['house']);
   });
 
+  it('marks a learning word known and keeps known rows to Take back only', () => {
+    const marked: string[] = [];
+    renderMarkedWords(document, progress, 'do', { onTakeBack: () => {}, onMarkKnown: (word) => marked.push(word) });
+    const learningRow = document.querySelector('#learning li')!;
+    const buttons = [...learningRow.querySelectorAll('button')];
+    expect(buttons.map((button) => button.textContent)).toEqual(['I know it', 'Take back']);
+    expect(buttons[0]!.getAttribute('aria-label')).toBe('Mark “dog” as known');
+    buttons[0]!.click();
+    expect(marked).toEqual(['dog']);
+
+    renderMarkedWords(document, progress, 'hou', { onTakeBack: () => {}, onMarkKnown: () => {} });
+    const knownRow = document.querySelector('#known li')!;
+    expect([...knownRow.querySelectorAll('button')].map((button) => button.textContent)).toEqual(['Take back']);
+  });
+
   it('tags each word with its list', () => {
     renderMarkedWords(document, progress, 'do', { onTakeBack: () => {} });
     expect([...document.querySelectorAll('#learning .tag')].map((tag) => tag.textContent)).toEqual(['Still learning', 'Still learning']);
@@ -143,6 +158,7 @@ describe('the empty message in the settings stylesheet', () => {
   beforeEach(() => {
     const css = readFileSync('src/entrypoints/options/style.css', 'utf8');
     document.head.innerHTML = `<style>${css}</style>`;
+    document.body.classList.add('words');
     document.body.innerHTML = `
       <span id="known-count"></span>
       <ul id="known" class="chips" aria-label="Known words"></ul>
@@ -183,5 +199,12 @@ describe('the empty message in the settings stylesheet', () => {
     } finally {
       delete (globalThis as { browser?: unknown }).browser;
     }
+  });
+
+  it('adds the × decoration only to Take back actions', () => {
+    renderMarkedWords(document, progress, 'do', { onTakeBack: () => {}, onMarkKnown: () => {} });
+    const [markKnown, takeBack] = document.querySelectorAll('#learning button');
+    expect(getComputedStyle(markKnown!, '::after').content).not.toBe('" ×"');
+    expect(getComputedStyle(takeBack!, '::after').content).toBe('" ×"');
   });
 });

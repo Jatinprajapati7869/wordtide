@@ -17,6 +17,10 @@ const entries: Entry[] = [
   { source: 'quick', target: 'rápido', level: 1, partOfSpeech: 'adjective' },
   { source: 'friend', target: 'amigo', level: 1, partOfSpeech: 'noun' },
   { source: 'garden', target: 'jardín', level: 1, partOfSpeech: 'noun' },
+  { source: 'heart', target: 'corazón', level: 1, partOfSpeech: 'noun' },
+  { source: 'tree', target: 'árbol', level: 1, partOfSpeech: 'noun' },
+  { source: 'dollar', target: 'dólar', level: 1, partOfSpeech: 'noun' },
+  { source: 'coffin', target: 'ataúd', level: 1, partOfSpeech: 'noun' },
 ];
 const pack: LanguagePack = { ...PACKS['en-es'], entries: new Map(entries.map((e) => [e.source, e])) };
 
@@ -154,9 +158,13 @@ describe('createPlanner', () => {
     expect(swapped('houses', { progress: { house: 'known' } })).toEqual([]);
   });
 
-  it('handles -es words and removes Spanish written accents when needed', () => {
+  it('handles -es words and removes Spanish written accents only when needed', () => {
     expect(swapped('buses')).toEqual(['autobuses']);
     expect(swapped('songs')).toEqual(['canciones']);
+    expect(swapped('hearts')).toEqual(['corazones']);
+    expect(swapped('trees')).toEqual(['árboles']);
+    expect(swapped('dollars')).toEqual(['dólares']);
+    expect(swapped('coffins')).toEqual(['ataúdes']);
     expect(swapped('friends')).toEqual(['amigos']);
   });
 

@@ -78,7 +78,7 @@ function usableStamp(at: number, now: number): boolean {
  * stamps more than a day ahead of `now` so a bad clock cannot push later saves into the far future.
  */
 function stampAfterExisting(now: number, meta: StoredMeta, remote: { records: MarkRecord[]; resetAt: number } | null): number {
-  let latest = now;
+  let latest = 0;
   const consider = (at: number) => {
     if (usableStamp(at, now)) latest = Math.max(latest, at);
   };
@@ -154,14 +154,19 @@ async function marksSyncOn(): Promise<boolean> {
   return stored[MARKS_FLAG] === true;
 }
 
-async function applyChangeToMeta(pack: PackId, change: Extract<MarkChange, { kind: 'set' | 'clear' }>, now: number): Promise<void> {
-  const meta = await getMeta(pack);
+async function applyChangeToMeta(
+  pack: PackId,
+  change: Extract<MarkChange, { kind: 'set' | 'clear' }>,
+  at: number,
+  existingMeta?: StoredMeta,
+): Promise<void> {
+  const meta = existingMeta ?? (await getMeta(pack));
   switch (change.kind) {
     case 'set':
-      meta.words[change.word] = { state: change.state, at: now };
+      meta.words[change.word] = { state: change.state, at };
       break;
     case 'clear':
-      meta.words[change.word] = { state: 'cleared', at: now };
+      meta.words[change.word] = { state: 'cleared', at };
       break;
     default: {
       const unreachable: never = change;
@@ -293,13 +298,14 @@ export function setSyncMarksEnabled(on: boolean, now = Date.now()): Promise<{ on
 /** Update meta for a local change and push, while mark sync is on. Caller must already be in the write queue. */
 export async function rememberPackMarks(pack: PackId, change: MarkChange, now = Date.now()): Promise<boolean> {
   if (!(await marksSyncOn())) return false;
+  const meta = await getMeta(pack);
+  const remote = readRemotePack(await getSyncArea(), pack);
+  const at = stampAfterExisting(now, meta, remote);
   if (change.kind === 'reset') {
-    const meta = await getMeta(pack);
-    const remote = readRemotePack(await getSyncArea(), pack);
-    await browser.storage.local.set({ [progressMetaKey(pack)]: { resetAt: stampAfterExisting(now, meta, remote), words: {} } });
+    await browser.storage.local.set({ [progressMetaKey(pack)]: { resetAt: at, words: {} } });
     return writeAllProgress(now);
   }
-  await applyChangeToMeta(pack, change, now);
+  await applyChangeToMeta(pack, change, at, meta);
   return writeAllProgress(now);
 }
 

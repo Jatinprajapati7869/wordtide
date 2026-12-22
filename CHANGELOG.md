@@ -18,6 +18,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - A "Wrong swap?" link on the word card opens the GitHub report form with the two words and their language filled in. It does not include the sentence or page address. (#105, #229)
 - Export the current language’s Still learning words as Anki cards from the settings page. Each note has a stable id so importing again updates it, tags for the language and Still learning, and a separate reading field when the pack has one (kana for Japanese).
 - Each word in Settings → Your words shows its translated word (and reading when the pack has one) alongside the English word, and search matches both. (#119)
+- An “I know it” action on Still learning words in the settings page, so you can mark a word known without finding it again on an article. (#108)
 
 ### Changed
 

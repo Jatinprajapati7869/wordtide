@@ -126,7 +126,7 @@ function removeWrittenAccents(word: string): string {
 function pluralizeSpanish(word: string): string {
   if (/z$/i.test(word)) return `${word.slice(0, -1)}ces`;
   if (/[aeiouáéíóú]$/i.test(word)) return `${word}s`;
-  if (/[áéóú]s$/i.test(word)) return `${removeWrittenAccents(word)}es`;
+  if (/[áéóú]s$/i.test(word) || /[áéíóú]n$/i.test(word)) return `${removeWrittenAccents(word)}es`;
   // Final-stressed -ís nouns retain the accent when -es is added (país → países).
   if (/ís$/i.test(word)) return `${word}es`;
   if (/[sx]$/i.test(word)) {
@@ -134,7 +134,7 @@ function pluralizeSpanish(word: string): string {
     const vowelCount = (word.match(/[aeiouáéíóúü]/gi) ?? []).length;
     return vowelCount === 1 ? `${word}es` : word;
   }
-  return `${removeWrittenAccents(word)}es`;
+  return `${word}es`;
 }
 
 // Matches inside a whitespace-delimited address (URL, email or file path) are left as written.

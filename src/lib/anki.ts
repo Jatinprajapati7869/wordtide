@@ -1,4 +1,4 @@
-import { hasReadings, type LanguagePack, type Variant } from './pack';
+import { hasReadings, withArticle, type LanguagePack, type Variant } from './pack';
 import { regionalForm, type Progress } from './swap';
 
 function field(text: string): string {
@@ -26,11 +26,12 @@ export function ankiTextFor(pack: LanguagePack, progress: Progress, variant?: Va
     const entry = pack.entries.get(word);
     if (!entry) continue;
     const { target } = regionalForm(pack, entry, variant);
+    const front = withArticle(target, entry.article);
     const guid = guidFor(pack.id, word);
     const tags = `wordtide ${pack.id} learning`;
     const cells = includeReading
-      ? [guid, field(target), field(entry.reading ?? ''), field(word), tags]
-      : [guid, field(target), field(word), tags];
+      ? [guid, field(front), field(entry.reading ?? ''), field(word), tags]
+      : [guid, field(front), field(word), tags];
     rows.push(cells.join('\t'));
   }
   return rows.length ? header(includeReading) + rows.join('\n') + '\n' : null;

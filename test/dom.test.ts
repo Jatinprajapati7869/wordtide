@@ -73,6 +73,44 @@ describe('swapping a page', () => {
     expect(openHostShadow.getElementById('shown')!.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('perro');
   });
 
+  it('skips inert elements, nested subtrees, and embedded trees without spending the page cap', () => {
+    document.body.innerHTML = `
+      <div id="inert-bg" inert><section><p><span>The house</span></p></section></div>
+      <div id="inert-host" inert></div>
+      <div id="open-host-inert"></div>
+      <p id="dialog-text">The dog</p>`;
+    const inertLeaf = document.querySelector('#inert-bg span')!.firstChild as Text;
+    // Direct text-node check exercises isSkipped() independently of isBlockedElement().
+    expect(readableTextNodes(inertLeaf)).toEqual([]);
+    const inertHostShadow = document.getElementById('inert-host')!.attachShadow({ mode: 'open' });
+    inertHostShadow.innerHTML = '<p>The father</p>';
+    const openHostShadow = document.getElementById('open-host-inert')!.attachShadow({ mode: 'open' });
+    openHostShadow.innerHTML = '<div inert><p>The father</p></div><p id="shadow-visible">The house</p>';
+    const plan = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
+    const budget = { swapped: 0, cap: 2 };
+    const count = swapReadable(document.body, plan, budget);
+    expect(count).toBe(1);
+    expect(budget.swapped).toBe(1);
+    expect(document.getElementById('inert-bg')!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(inertHostShadow.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(openHostShadow.querySelector('[inert]')!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(openHostShadow.getElementById('shadow-visible')!.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('casa');
+    expect(document.getElementById('dialog-text')!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+  });
+
+  it('skips an inert subtree that has a visible sibling word with enough spacing', () => {
+    document.body.innerHTML = `
+      <div inert><p>The house was quiet and calm for a long while today.</p></div>
+      <p id="dialog-text">The dog ran far away down the quiet road this morning.</p>`;
+    const plan = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
+    const budget = { swapped: 0, cap: 1 };
+    const count = swapReadable(document.body, plan, budget);
+    expect(count).toBe(1);
+    expect(budget.swapped).toBe(1);
+    expect(document.querySelector('[inert]')!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(document.getElementById('dialog-text')!.querySelector(`.${SWAP_CLASS}`)?.textContent).toBe('perro');
+  });
+
   it('does not swap a capitalised name alone in an inline element mid-sentence', () => {
     document.body.innerHTML = '<p>My sister <b>Grace</b> called me.</p>' +
       '<p>Read more about <a href="/faith">Faith</a> in the series.</p>' +
@@ -621,5 +659,34 @@ describe('shadow roots and frames', () => {
       : (shadow.querySelector('style')?.textContent ?? '');
     expect(css).toContain('.wordtide-word ruby');
     expect(css).toContain('.wordtide-word rt');
+  });
+
+  it.each([
+    ['hidden', (el: HTMLElement) => el.setAttribute('hidden', '')],
+    ['aria-hidden="true"', (el: HTMLElement) => el.setAttribute('aria-hidden', 'true')],
+    ['translate="no"', (el: HTMLElement) => el.setAttribute('translate', 'no')],
+  ])('skips iframes inside a %s ancestor when reading or swapping a subtree', (_label, block) => {
+    const blocked = document.createElement('div');
+    block(blocked);
+    const wrapper = document.createElement('div');
+    const directFrame = document.createElement('iframe');
+    const wrappedFrame = document.createElement('iframe');
+    wrapper.append(wrappedFrame);
+    blocked.append(directFrame, wrapper);
+    document.body.append(blocked);
+    directFrame.contentDocument!.body.innerHTML = '<p>The house</p>';
+    wrappedFrame.contentDocument!.body.innerHTML = '<p>The dog</p>';
+
+    expect(readableTextNodes(directFrame)).toEqual([]);
+    expect(readableTextNodes(wrapper)).toEqual([]);
+
+    const plan = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
+    const budget = { swapped: 0, cap: DENSITY.high.max };
+    swapReadable(directFrame, plan, budget);
+    swapReadable(wrapper, plan, budget);
+
+    expect(budget.swapped).toBe(0);
+    expect(directFrame.contentDocument!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
+    expect(wrappedFrame.contentDocument!.querySelector(`.${SWAP_CLASS}`)).toBeNull();
   });
 });
