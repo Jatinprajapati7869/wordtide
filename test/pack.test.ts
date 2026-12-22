@@ -4,6 +4,7 @@ import enEs from '../src/packs/en-es.json';
 import enFr from '../src/packs/en-fr.json';
 import enIt from '../src/packs/en-it.json';
 import enJa from '../src/packs/en-ja.json';
+import enKo from '../src/packs/en-ko.json';
 import enPt from '../src/packs/en-pt.json';
 import { LEVELS, loadEntries, PACKS, type PackId } from '../src/lib/pack';
 import { createPlanner } from '../src/lib/swap';
@@ -88,6 +89,7 @@ const RAW: Record<PackId, unknown> = {
   'en-fr': enFr,
   'en-it': enIt,
   'en-ja': enJa,
+  'en-ko': enKo,
   'en-pt': enPt,
 };
 

@@ -150,6 +150,11 @@ curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/cont
 curl -LO https://download.wikdict.com/dictionaries/sqlite/2/en-pt.sqlite3
 curl -LO https://download.wikdict.com/dictionaries/sqlite/2/pt-en.sqlite3
 npm run build:pack:pt -- en_50k.txt en-pt.sqlite3 pt-en.sqlite3 pt_br_50k.txt pt_50k.txt
+
+# Korean reads the Spanish list for its English words, so build that first
+curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/ko/ko_50k.txt
+curl -LO https://raw.githubusercontent.com/garfieldnate/kengdic/master/kengdic.tsv
+npm run build:pack:ko -- kengdic.tsv ko_50k.txt
 ```
 
 ## Store listing
@@ -176,4 +181,5 @@ Bug reports, bad-swap reports and language packs are welcome. See [CONTRIBUTING.
 - German nouns are shown without their article, so the gender is not on the page ("Haus", not "das Haus"). Compounds stay one word ("Handschuh"). Verbs, including separable verbs, are left out.
 - Portuguese is the bare dictionary word, with no article. An adjective is its masculine singular form ("pequeno"), so it will not agree with the noun it sits next to. The list is Brazilian by default, and about 50 words have a Portugal form (`scripts/en-pt-variants.json`). Only single words are listed, so pairs such as "café da manhã" and "pequeno-almoço" are left out, and pairs that differ only in older Portugal spellings (such as arquitectura) are not variants. WikDict is thin for Portuguese, so the list has had a long hand-reviewed set of drops and additions (`scripts/en-pt-overrides.json`). Levels 1 to 3 were read word by word and levels 4 to 6 skimmed. No native speaker has reviewed it yet.
 - Regular Spanish noun plurals swap ("houses" becomes "casas"). Irregular plurals, verbs, and the other languages stay exact: "children" does not swap.
+- Korean is nouns and adjectives only, and carries a Revised Romanization reading on the card (and above the word when the reading toggle is on). No native speaker has reviewed it yet.
 - The frequency list comes from film subtitles, so it leans conversational.

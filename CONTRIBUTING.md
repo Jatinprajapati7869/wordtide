@@ -69,7 +69,7 @@ No code to write? You can still help by reviewing a word list in a language you 
 | `npm run zip:edge` | Builds `output/wordtide-<version>-edge.zip` |
 | `npm run store-assets` | Rebuilds the store screenshots and promo images in `docs/store-assets/` |
 | `npm run bench` | Builds, then times a large page and a few live-page cases |
-| `npm run build:pack` / `npm run build:pack:fr` / `npm run build:pack:ja` / `npm run build:pack:de` / `npm run build:pack:it` / `npm run build:pack:pt` | Rebuild the Spanish, French, Japanese, German, Italian or Portuguese word list |
+| `npm run build:pack` / `npm run build:pack:fr` / `npm run build:pack:ja` / `npm run build:pack:de` / `npm run build:pack:it` / `npm run build:pack:pt` / `npm run build:pack:ko` | Rebuild the Spanish, French, Japanese, German, Italian, Portuguese or Korean word list |
 | `npm run build:icons` | Renders `assets/icon.svg` to `public/icons/` |
 
 `npm install` runs `wxt prepare` through the `postinstall` hook.

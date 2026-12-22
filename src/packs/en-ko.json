@@ -1,0 +1,11916 @@
+[
+{
+"source": "time",
+"target": "시간",
+"reading": "sigan",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "people",
+"target": "사람",
+"reading": "saram",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "life",
+"target": "인생",
+"reading": "insaeng",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "day",
+"target": "날",
+"reading": "nal",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "god",
+"target": "신",
+"reading": "sin",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "thought",
+"target": "생각",
+"reading": "saenggak",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "new",
+"target": "새",
+"reading": "sae",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "money",
+"target": "돈",
+"reading": "don",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "place",
+"target": "장소",
+"reading": "jangso",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "father",
+"target": "아버지",
+"reading": "abeoji",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "house",
+"target": "집",
+"reading": "jip",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "dad",
+"target": "아빠",
+"reading": "appa",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "world",
+"target": "세계",
+"reading": "segye",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "bad",
+"target": "나쁜",
+"reading": "nappeun",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "car",
+"target": "자동차",
+"reading": "jadongcha",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "woman",
+"target": "부인",
+"reading": "buin",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "friend",
+"target": "친구",
+"reading": "chingu",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "job",
+"target": "일자리",
+"reading": "iljari",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "family",
+"target": "가족",
+"reading": "gajok",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "room",
+"target": "방",
+"reading": "bang",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "happy",
+"target": "행복한",
+"reading": "haengbokhan",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "door",
+"target": "문",
+"reading": "mun",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "wife",
+"target": "아내",
+"reading": "anae",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "problem",
+"target": "문제의",
+"reading": "munjeui",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "excuse",
+"target": "핑계",
+"reading": "pinggye",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "business",
+"target": "장",
+"reading": "jang",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "true",
+"target": "진정한",
+"reading": "jinjeonghan",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "heart",
+"target": "마음",
+"reading": "maeum",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "year",
+"target": "해",
+"reading": "hae",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "music",
+"target": "음악",
+"reading": "eumak",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "water",
+"target": "물",
+"reading": "mul",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "person",
+"target": "자",
+"reading": "ja",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "death",
+"target": "사망",
+"reading": "samang",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "body",
+"target": "신체",
+"reading": "sinche",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "dear",
+"target": "귀중한",
+"reading": "gwijunghan",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "word",
+"target": "단어",
+"reading": "daneo",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "important",
+"target": "소중한",
+"reading": "sojunghan",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "number",
+"target": "번호",
+"reading": "beonho",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "moment",
+"target": "순간",
+"reading": "sungan",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "fight",
+"target": "싸움",
+"reading": "ssaum",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "week",
+"target": "주",
+"reading": "ju",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "game",
+"target": "게임",
+"reading": "geim",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "side",
+"target": "면",
+"reading": "myeon",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "child",
+"target": "아이",
+"reading": "ai",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "blood",
+"target": "피",
+"reading": "pi",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "reason",
+"target": "이유",
+"reading": "iyu",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "war",
+"target": "전쟁",
+"reading": "jeonjaeng",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "city",
+"target": "도시",
+"reading": "dosi",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "office",
+"target": "사무실",
+"reading": "samusil",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "high",
+"target": "고",
+"reading": "go",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "couple",
+"target": "두개",
+"reading": "dugae",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "team",
+"target": "팀",
+"reading": "tim",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "line",
+"target": "열",
+"reading": "yeol",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "news",
+"target": "뉴스",
+"reading": "nyuseu",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "stupid",
+"target": "멍청한",
+"reading": "meongcheonghan",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "full",
+"target": "가득",
+"reading": "gadeuk",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "food",
+"target": "음식",
+"reading": "eumsik",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "dog",
+"target": "개",
+"reading": "gae",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "fact",
+"target": "일",
+"reading": "il",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "funny",
+"target": "우습게",
+"reading": "useupge",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "alive",
+"target": "살아서",
+"reading": "salaseo",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "cause",
+"target": "원인",
+"reading": "wonin",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "dinner",
+"target": "만찬",
+"reading": "manchan",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "promise",
+"target": "약속",
+"reading": "yaksok",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "book",
+"target": "책",
+"reading": "chaek",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "hour",
+"target": "한시간",
+"reading": "hansigan",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "small",
+"target": "조그만",
+"reading": "jogeuman",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "company",
+"target": "회사",
+"reading": "hoesa",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "earth",
+"target": "지구",
+"reading": "jigu",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "hair",
+"target": "머리칼",
+"reading": "meorikal",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "luck",
+"target": "재수",
+"reading": "jaesu",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "air",
+"target": "공기",
+"reading": "gonggi",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "street",
+"target": "길거리",
+"reading": "gilgeori",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "sex",
+"target": "섹스",
+"reading": "sekseu",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "dream",
+"target": "꿈",
+"reading": "kkum",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "voice",
+"target": "목소리",
+"reading": "moksori",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "bet",
+"target": "내기",
+"reading": "naegi",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "song",
+"target": "가요",
+"reading": "gayo",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "road",
+"target": "길",
+"reading": "gil",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "quick",
+"target": "빠르다",
+"reading": "ppareuda",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "state",
+"target": "상태",
+"reading": "sangtae",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "weird",
+"target": "운명의",
+"reading": "unmyeongui",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "law",
+"target": "법",
+"reading": "beop",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "strange",
+"target": "묘하게",
+"reading": "myohage",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "class",
+"target": "클래스",
+"reading": "keulraeseu",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "age",
+"target": "나이",
+"reading": "nai",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "ship",
+"target": "함",
+"reading": "ham",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "system",
+"target": "시스템",
+"reading": "siseutem",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "evidence",
+"target": "증거",
+"reading": "jeunggeo",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "movie",
+"target": "영화",
+"reading": "yeonghwa",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "mouth",
+"target": "입",
+"reading": "ip",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "birthday",
+"target": "생일",
+"reading": "saengil",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "information",
+"target": "밀고",
+"reading": "milgo",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "film",
+"target": "필름",
+"reading": "pilreum",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "month",
+"target": "달",
+"reading": "dal",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "train",
+"target": "기차",
+"reading": "gicha",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "clothes",
+"target": "옷",
+"reading": "ot",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "bag",
+"target": "가방",
+"reading": "gabang",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "history",
+"target": "역사",
+"reading": "yeoksa",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "message",
+"target": "메시지",
+"reading": "mesiji",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "rock",
+"target": "바위",
+"reading": "bawi",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "floor",
+"target": "바닥",
+"reading": "badak",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "situation",
+"target": "형편",
+"reading": "hyeongpyeon",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "dangerous",
+"target": "위독한",
+"reading": "widokhan",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "army",
+"target": "군",
+"reading": "gun",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "letter",
+"target": "편지",
+"reading": "pyeonji",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "fool",
+"target": "머저리",
+"reading": "meojeori",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "space",
+"target": "스페이스",
+"reading": "seupeiseu",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "marriage",
+"target": "결혼",
+"reading": "gyeolhon",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "peace",
+"target": "평화",
+"reading": "pyeonghwa",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "crime",
+"target": "범죄",
+"reading": "beomjoe",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "area",
+"target": "지역",
+"reading": "jiyeok",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "paper",
+"target": "종이",
+"reading": "jongi",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "boat",
+"target": "배",
+"reading": "bae",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "accident",
+"target": "사고",
+"reading": "sago",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "government",
+"target": "정부",
+"reading": "jeongbu",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "star",
+"target": "별",
+"reading": "byeol",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "sea",
+"target": "바다",
+"reading": "bada",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "prison",
+"target": "감옥",
+"reading": "gamok",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "difficult",
+"target": "두렵다",
+"reading": "duryeopda",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "list",
+"target": "리스트",
+"reading": "riseuteu",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "afternoon",
+"target": "오후",
+"reading": "ohu",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "brain",
+"target": "두뇌",
+"reading": "dunoe",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "proud",
+"target": "거만한",
+"reading": "geomanhan",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "tea",
+"target": "차",
+"reading": "cha",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "soul",
+"target": "영혼",
+"reading": "yeonghon",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "rich",
+"target": "돈많은",
+"reading": "donmaneun",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "agent",
+"target": "대리인",
+"reading": "daeriin",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "ice",
+"target": "얼음",
+"reading": "eoleum",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "sad",
+"target": "슬퍼하는",
+"reading": "seulpeohaneun",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "camera",
+"target": "카메라",
+"reading": "kamera",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "card",
+"target": "카드",
+"reading": "kadeu",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "honest",
+"target": "정직한",
+"reading": "jeongjikhan",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "visit",
+"target": "방문",
+"reading": "bangmun",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "window",
+"target": "창문",
+"reading": "changmun",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "hungry",
+"target": "메마른",
+"reading": "memareun",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "wall",
+"target": "벽",
+"reading": "byeok",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "position",
+"target": "위치",
+"reading": "wichi",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "art",
+"target": "미술",
+"reading": "misul",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "pleasure",
+"target": "즐거움",
+"reading": "jeulgeoum",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "teacher",
+"target": "선생님",
+"reading": "seonsaengnim",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "apartment",
+"target": "아파트",
+"reading": "apateu",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "contact",
+"target": "접촉",
+"reading": "jeopchok",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "jail",
+"target": "교도소",
+"reading": "gyodoso",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "lawyer",
+"target": "변호사",
+"reading": "byeonhosa",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "shop",
+"target": "엉망으로",
+"reading": "eongmangeuro",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "field",
+"target": "들",
+"reading": "deul",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "wine",
+"target": "와인",
+"reading": "wain",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "slow",
+"target": "늦은",
+"reading": "neuteun",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "island",
+"target": "섬",
+"reading": "seom",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "difference",
+"target": "차",
+"reading": "cha",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "tree",
+"target": "나무",
+"reading": "namu",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "madam",
+"target": "아씨",
+"reading": "assi",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "gift",
+"target": "선물",
+"reading": "seonmul",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "truck",
+"target": "트럭",
+"reading": "teureok",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "beer",
+"target": "맥주",
+"reading": "maekju",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "magic",
+"target": "기술",
+"reading": "gisul",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "partner",
+"target": "파트너",
+"reading": "pateuneo",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "wind",
+"target": "바람",
+"reading": "baram",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "colonel",
+"target": "대령",
+"reading": "daeryeong",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "computer",
+"target": "컴퓨터",
+"reading": "keompyuteo",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "river",
+"target": "강",
+"reading": "gang",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "aunt",
+"target": "숙모",
+"reading": "sukmo",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "kitchen",
+"target": "부엌",
+"reading": "bueok",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "fat",
+"target": "지방",
+"reading": "jibang",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "summer",
+"target": "여름",
+"reading": "yeoreum",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "moon",
+"target": "달",
+"reading": "dal",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "foot",
+"target": "발",
+"reading": "bal",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "heaven",
+"target": "천국",
+"reading": "cheonguk",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "innocent",
+"target": "죄없는",
+"reading": "joeeopneun",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "enemy",
+"target": "적",
+"reading": "jeok",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "department",
+"target": "국",
+"reading": "guk",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "duty",
+"target": "의무",
+"reading": "uimu",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "bell",
+"target": "벨",
+"reading": "bel",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "chicken",
+"target": "닭",
+"reading": "dak",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "sergeant",
+"target": "중사",
+"reading": "jungsa",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "energy",
+"target": "에너지",
+"reading": "eneoji",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "throat",
+"target": "기관",
+"reading": "gigwan",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "hole",
+"target": "구멍",
+"reading": "gumeong",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "lock",
+"target": "열쇠",
+"reading": "yeolsoe",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "leg",
+"target": "다리",
+"reading": "dari",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "engine",
+"target": "엔진",
+"reading": "enjin",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "written",
+"target": "문어",
+"reading": "muneo",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "applause",
+"target": "박수",
+"reading": "baksu",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "weapon",
+"target": "무기",
+"reading": "mugi",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "sky",
+"target": "하늘",
+"reading": "haneul",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "crowd",
+"target": "군중",
+"reading": "gunjung",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "spirit",
+"target": "정신",
+"reading": "jeongsin",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "danger",
+"target": "위험",
+"reading": "wiheom",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "memory",
+"target": "기억",
+"reading": "gieok",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "interest",
+"target": "이자",
+"reading": "ija",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "nose",
+"target": "코",
+"reading": "ko",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "nature",
+"target": "자연",
+"reading": "jayeon",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "bomb",
+"target": "폭탄",
+"reading": "poktan",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "neck",
+"target": "목",
+"reading": "mok",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "shame",
+"target": "수치",
+"reading": "suchi",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "bird",
+"target": "새",
+"reading": "sae",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "beauty",
+"target": "미",
+"reading": "mi",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "driver",
+"target": "운전수",
+"reading": "unjeonsu",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "grace",
+"target": "미",
+"reading": "mi",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "skin",
+"target": "피부",
+"reading": "pibu",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "beach",
+"target": "해변",
+"reading": "haebyeon",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "faith",
+"target": "종교",
+"reading": "jonggyo",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "opportunity",
+"target": "기회",
+"reading": "gihoe",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "bottom",
+"target": "밑",
+"reading": "mit",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "justice",
+"target": "정의",
+"reading": "jeongui",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "drug",
+"target": "제",
+"reading": "je",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "knife",
+"target": "칼",
+"reading": "kal",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "necessary",
+"target": "필수",
+"reading": "pilsu",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "rose",
+"target": "장미",
+"reading": "jangmi",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "hat",
+"target": "모자",
+"reading": "moja",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "language",
+"target": "언어",
+"reading": "eoneo",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "leader",
+"target": "지도자",
+"reading": "jidoja",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "restaurant",
+"target": "식당",
+"reading": "sikdang",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "cup",
+"target": "컵",
+"reading": "keop",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "conversation",
+"target": "대화",
+"reading": "daehwa",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "advice",
+"target": "충고",
+"reading": "chunggo",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "cousin",
+"target": "사촌",
+"reading": "sachon",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "emergency",
+"target": "긴급",
+"reading": "gingeup",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "angel",
+"target": "천사",
+"reading": "cheonsa",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "milk",
+"target": "우유",
+"reading": "uyu",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "powerful",
+"target": "강력한",
+"reading": "gangryeokhan",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "practice",
+"target": "연습",
+"reading": "yeonseup",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "manager",
+"target": "관리인",
+"reading": "gwanriin",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "minister",
+"target": "공사",
+"reading": "gongsa",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "cake",
+"target": "케이크",
+"reading": "keikeu",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "freedom",
+"target": "자유",
+"reading": "jayu",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "breath",
+"target": "숨",
+"reading": "sum",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "operation",
+"target": "가동",
+"reading": "gadong",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "crew",
+"target": "크루",
+"reading": "keuru",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "market",
+"target": "시가",
+"reading": "siga",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "meat",
+"target": "고기",
+"reading": "gogi",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "student",
+"target": "학생",
+"reading": "haksaeng",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "bridge",
+"target": "다리",
+"reading": "dari",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "center",
+"target": "센터",
+"reading": "senteo",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "example",
+"target": "예",
+"reading": "ye",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "science",
+"target": "과학",
+"reading": "gwahak",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "incredible",
+"target": "놀라운",
+"reading": "nolraun",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "character",
+"target": "캐릭터",
+"reading": "kaerikteo",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "target",
+"target": "표적",
+"reading": "pyojeok",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "chair",
+"target": "의자",
+"reading": "uija",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "mountain",
+"target": "산",
+"reading": "san",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "society",
+"target": "세상",
+"reading": "sesang",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "shirt",
+"target": "셔츠",
+"reading": "syeocheu",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "universe",
+"target": "우주",
+"reading": "uju",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "opinion",
+"target": "의견",
+"reading": "uigyeon",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "birth",
+"target": "탄생",
+"reading": "tansaeng",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "noise",
+"target": "소음",
+"reading": "soeum",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "mister",
+"target": "형씨",
+"reading": "hyeongssi",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "purpose",
+"target": "목적",
+"reading": "mokjeok",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "responsibility",
+"target": "책임",
+"reading": "chaekim",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "process",
+"target": "영장",
+"reading": "yeongjang",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "sword",
+"target": "검",
+"reading": "geom",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "shower",
+"target": "샤워",
+"reading": "syawo",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "weak",
+"target": "약한",
+"reading": "yakhan",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "happiness",
+"target": "행복",
+"reading": "haengbok",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "desk",
+"target": "탁자",
+"reading": "takja",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "property",
+"target": "재산",
+"reading": "jaesan",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "weight",
+"target": "무게",
+"reading": "muge",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "surgery",
+"target": "수술",
+"reading": "susul",
+"level": 1,
+"partOfSpeech": "noun"
+},
+{
+"source": "ancient",
+"target": "서경",
+"reading": "seogyeong",
+"level": 1,
+"partOfSpeech": "adjective"
+},
+{
+"source": "garden",
+"target": "정원",
+"reading": "jeongwon",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "finger",
+"target": "손가락",
+"reading": "songarak",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "medicine",
+"target": "약",
+"reading": "yak",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "weather",
+"target": "날씨",
+"reading": "nalssi",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "style",
+"target": "스타일",
+"reading": "seutail",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "community",
+"target": "공중",
+"reading": "gongjung",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "snow",
+"target": "눈",
+"reading": "nun",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "lake",
+"target": "호수",
+"reading": "hosu",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "roof",
+"target": "지붕",
+"reading": "jibung",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "paint",
+"target": "페인트",
+"reading": "peinteu",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "sugar",
+"target": "사탕",
+"reading": "satang",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "success",
+"target": "성공",
+"reading": "seonggong",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "safety",
+"target": "안전",
+"reading": "anjeon",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "stomach",
+"target": "위",
+"reading": "wi",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "football",
+"target": "축구",
+"reading": "chukgu",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "reality",
+"target": "현실",
+"reading": "hyeonsil",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "theory",
+"target": "설",
+"reading": "seol",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "gate",
+"target": "출입구",
+"reading": "chulipgu",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "sudden",
+"target": "갑작스런",
+"reading": "gapjakseureon",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "cheese",
+"target": "치즈",
+"reading": "chijeu",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "castle",
+"target": "성",
+"reading": "seong",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "hidden",
+"target": "숨겨진",
+"reading": "sumgyeojin",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "artist",
+"target": "예술가",
+"reading": "yesulga",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "permission",
+"target": "허용",
+"reading": "heoyong",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "expensive",
+"target": "비싼",
+"reading": "bissan",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "forest",
+"target": "숲",
+"reading": "sup",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "regret",
+"target": "통한",
+"reading": "tonghan",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "lover",
+"target": "애인",
+"reading": "aein",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "bread",
+"target": "빵",
+"reading": "ppang",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "owner",
+"target": "주인",
+"reading": "juin",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "loss",
+"target": "패배",
+"reading": "paebae",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "secretary",
+"target": "비서",
+"reading": "biseo",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "revenge",
+"target": "복수",
+"reading": "boksu",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "connection",
+"target": "연락",
+"reading": "yeonrak",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "rough",
+"target": "거칠게",
+"reading": "geochilge",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "murderer",
+"target": "살인자",
+"reading": "salinja",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "century",
+"target": "세기",
+"reading": "segi",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "pocket",
+"target": "주머니",
+"reading": "jumeoni",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "university",
+"target": "대학",
+"reading": "daehak",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "winter",
+"target": "겨울",
+"reading": "gyeoul",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "tongue",
+"target": "혀",
+"reading": "hyeo",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "cancer",
+"target": "암",
+"reading": "am",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "ocean",
+"target": "안은",
+"reading": "aneun",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "liar",
+"target": "거짓말쟁이",
+"reading": "geojitmaljaengi",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "thief",
+"target": "도둑",
+"reading": "doduk",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "plant",
+"target": "식물",
+"reading": "sikmul",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "silver",
+"target": "은",
+"reading": "eun",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "defense",
+"target": "방위",
+"reading": "bangwi",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "toilet",
+"target": "의상",
+"reading": "uisang",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "event",
+"target": "사건",
+"reading": "sageon",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "fortune",
+"target": "운",
+"reading": "un",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "airport",
+"target": "공항",
+"reading": "gonghang",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "period",
+"target": "대",
+"reading": "dae",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "delicious",
+"target": "맛있다",
+"reading": "matitda",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "proper",
+"target": "적당히",
+"reading": "jeokdanghi",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "site",
+"target": "터",
+"reading": "teo",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "knowledge",
+"target": "지식",
+"reading": "jisik",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "map",
+"target": "지도",
+"reading": "jido",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "horn",
+"target": "뿔",
+"reading": "ppul",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "direction",
+"target": "방향",
+"reading": "banghyang",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "location",
+"target": "입지",
+"reading": "ipji",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "useless",
+"target": "쓸모없는",
+"reading": "sseulmoeopneun",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "jacket",
+"target": "자켓",
+"reading": "jaket",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "affair",
+"target": "물품",
+"reading": "mulpum",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "television",
+"target": "텔레비전",
+"reading": "telrebijeon",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "image",
+"target": "이미지",
+"reading": "imiji",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "golden",
+"target": "금발",
+"reading": "geumbal",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "mercy",
+"target": "자비",
+"reading": "jabi",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "soup",
+"target": "수프",
+"reading": "supeu",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "traffic",
+"target": "화물",
+"reading": "hwamul",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "courage",
+"target": "배짱",
+"reading": "baejjang",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "disease",
+"target": "질병",
+"reading": "jilbyeong",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "threat",
+"target": "위협",
+"reading": "wihyeop",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "physical",
+"target": "신체적",
+"reading": "sinchejeok",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "nation",
+"target": "종족",
+"reading": "jongjok",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "palace",
+"target": "궁전",
+"reading": "gungjeon",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "neighborhood",
+"target": "이웃",
+"reading": "iut",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "midnight",
+"target": "자정",
+"reading": "jajeong",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "pure",
+"target": "순",
+"reading": "sun",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "mail",
+"target": "메일",
+"reading": "meil",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "dawn",
+"target": "새벽",
+"reading": "saebyeok",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "violence",
+"target": "폭행",
+"reading": "pokhaeng",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "modern",
+"target": "모던",
+"reading": "modeon",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "talent",
+"target": "재능",
+"reading": "jaeneung",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "union",
+"target": "연합",
+"reading": "yeonhap",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "pride",
+"target": "자랑",
+"reading": "jarang",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "miracle",
+"target": "기적",
+"reading": "gijeok",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "protection",
+"target": "보호",
+"reading": "boho",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "treatment",
+"target": "대접",
+"reading": "daejeop",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "treasure",
+"target": "보물",
+"reading": "bomul",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "performance",
+"target": "연기",
+"reading": "yeongi",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "vehicle",
+"target": "차",
+"reading": "cha",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "illegal",
+"target": "불법",
+"reading": "bulbeop",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "edge",
+"target": "모서리",
+"reading": "moseori",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "holiday",
+"target": "휴일",
+"reading": "hyuil",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "dramatic",
+"target": "극적인",
+"reading": "geukjeokin",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "dragon",
+"target": "용",
+"reading": "yong",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "surface",
+"target": "표면",
+"reading": "pyomyeon",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "silent",
+"target": "잠자코",
+"reading": "jamjako",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "egg",
+"target": "달걀",
+"reading": "dalgyal",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "intelligence",
+"target": "지능",
+"reading": "jineung",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "witch",
+"target": "마녀의",
+"reading": "manyeoui",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "presence",
+"target": "있음",
+"reading": "iteum",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "coast",
+"target": "해안",
+"reading": "haean",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "rice",
+"target": "밥",
+"reading": "bap",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "cow",
+"target": "소",
+"reading": "so",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "eve",
+"target": "이브",
+"reading": "ibeu",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "goal",
+"target": "골",
+"reading": "gol",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "series",
+"target": "시리즈",
+"reading": "sirijeu",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "section",
+"target": "부",
+"reading": "bu",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "darkness",
+"target": "어둠",
+"reading": "eodum",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "sale",
+"target": "판매",
+"reading": "panmae",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "tower",
+"target": "탑",
+"reading": "tap",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "solution",
+"target": "해결",
+"reading": "haegyeol",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "fruit",
+"target": "과일",
+"reading": "gwail",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "button",
+"target": "버튼",
+"reading": "beoteun",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "prisoner",
+"target": "죄수",
+"reading": "joesu",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "effort",
+"target": "노력",
+"reading": "noryeok",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "youth",
+"target": "청년",
+"reading": "cheongnyeon",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "garage",
+"target": "차고",
+"reading": "chago",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "ambulance",
+"target": "구급차",
+"reading": "gugeupcha",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "county",
+"target": "군",
+"reading": "gun",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "campaign",
+"target": "캠페인",
+"reading": "kaempein",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "vision",
+"target": "시력",
+"reading": "siryeok",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "mass",
+"target": "태반",
+"reading": "taeban",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "clue",
+"target": "단서",
+"reading": "danseo",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "snake",
+"target": "뱀",
+"reading": "baem",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "newspaper",
+"target": "신문",
+"reading": "sinmun",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "kingdom",
+"target": "왕국",
+"reading": "wangguk",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "shoulder",
+"target": "어깨",
+"reading": "eokkae",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "attitude",
+"target": "태도",
+"reading": "taedo",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "screen",
+"target": "화면",
+"reading": "hwamyeon",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "bull",
+"target": "황소",
+"reading": "hwangso",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "passion",
+"target": "열정",
+"reading": "yeoljeong",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "writer",
+"target": "작가",
+"reading": "jakga",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "empire",
+"target": "제국",
+"reading": "jeguk",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "device",
+"target": "장치",
+"reading": "jangchi",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "movement",
+"target": "이동",
+"reading": "idong",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "object",
+"target": "목표",
+"reading": "mokpyo",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "politics",
+"target": "정치",
+"reading": "jeongchi",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "conference",
+"target": "상의",
+"reading": "sangui",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "episode",
+"target": "에피소드",
+"reading": "episodeu",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "wire",
+"target": "전보",
+"reading": "jeonbo",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "circle",
+"target": "원",
+"reading": "won",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "tail",
+"target": "꼬리",
+"reading": "kkori",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "education",
+"target": "교육",
+"reading": "gyoyuk",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "library",
+"target": "도서관",
+"reading": "doseogwan",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "authority",
+"target": "권력",
+"reading": "gwonryeok",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "nightmare",
+"target": "악몽",
+"reading": "akmong",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "agency",
+"target": "기관",
+"reading": "gigwan",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "apple",
+"target": "사과",
+"reading": "sagwa",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "border",
+"target": "가",
+"reading": "ga",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "duck",
+"target": "오리",
+"reading": "ori",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "reputation",
+"target": "평판",
+"reading": "pyeongpan",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "flesh",
+"target": "살",
+"reading": "sal",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "emotional",
+"target": "감정적",
+"reading": "gamjeongjeok",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "senator",
+"target": "상원의원",
+"reading": "sangwonuiwon",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "extraordinary",
+"target": "어처구니",
+"reading": "eocheoguni",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "opposite",
+"target": "역의",
+"reading": "yeokui",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "garbage",
+"target": "쓰레기",
+"reading": "sseuregi",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "belt",
+"target": "벨트",
+"reading": "belteu",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "ability",
+"target": "재주",
+"reading": "jaeju",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "tiger",
+"target": "호랑이",
+"reading": "horangi",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "saint",
+"target": "성인",
+"reading": "seongin",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "task",
+"target": "일",
+"reading": "il",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "doll",
+"target": "인형",
+"reading": "inhyeong",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "district",
+"target": "지구",
+"reading": "jigu",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "disaster",
+"target": "재앙",
+"reading": "jaeang",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "revolution",
+"target": "혁명",
+"reading": "hyeokmyeong",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "identity",
+"target": "신원",
+"reading": "sinwon",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "impressive",
+"target": "인상적인",
+"reading": "insangjeokin",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "guitar",
+"target": "기타",
+"reading": "gita",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "committee",
+"target": "위원회",
+"reading": "wiwonhoe",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "whistle",
+"target": "휘파람",
+"reading": "hwiparam",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "explanation",
+"target": "설명",
+"reading": "seolmyeong",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "unique",
+"target": "특수",
+"reading": "teuksu",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "production",
+"target": "제작",
+"reading": "jejak",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "species",
+"target": "정화",
+"reading": "jeonghwa",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "channel",
+"target": "채널",
+"reading": "chaeneol",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "navy",
+"target": "해군",
+"reading": "haegun",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "article",
+"target": "조",
+"reading": "jo",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "quality",
+"target": "질",
+"reading": "jil",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "title",
+"target": "타이틀",
+"reading": "taiteul",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "coward",
+"target": "겁쟁이",
+"reading": "geopjaengi",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "siren",
+"target": "사이렌",
+"reading": "sairen",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "dollar",
+"target": "달러",
+"reading": "dalreo",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "museum",
+"target": "박물관",
+"reading": "bakmulgwan",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "suspicious",
+"target": "의심하는",
+"reading": "uisimhaneun",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "sandwich",
+"target": "샌드위치",
+"reading": "saendeuwichi",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "possibility",
+"target": "가능성",
+"reading": "ganeungseong",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "baseball",
+"target": "야구",
+"reading": "yagu",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "lion",
+"target": "사자",
+"reading": "saja",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "collection",
+"target": "수집",
+"reading": "sujip",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "customer",
+"target": "손님",
+"reading": "sonnim",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "charity",
+"target": "구호",
+"reading": "guho",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "flag",
+"target": "기",
+"reading": "gi",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "wallet",
+"target": "지갑",
+"reading": "jigap",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "reaction",
+"target": "반응",
+"reading": "baneung",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "version",
+"target": "버전",
+"reading": "beojeon",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "singer",
+"target": "가수",
+"reading": "gasu",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "diamond",
+"target": "다이아몬드",
+"reading": "daiamondeu",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "ceremony",
+"target": "의식",
+"reading": "uisik",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "term",
+"target": "조건",
+"reading": "jogeon",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "commissioner",
+"target": "감독관",
+"reading": "gamdokgwan",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "tunnel",
+"target": "터널",
+"reading": "teoneol",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "cave",
+"target": "굴",
+"reading": "gul",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "legend",
+"target": "명",
+"reading": "myeong",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "imagination",
+"target": "상상",
+"reading": "sangsang",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "fox",
+"target": "여우",
+"reading": "yeou",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "butter",
+"target": "버터",
+"reading": "beoteo",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "selfish",
+"target": "이기적인",
+"reading": "igijeokin",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "skull",
+"target": "두개골",
+"reading": "dugaegol",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "bat",
+"target": "박쥐",
+"reading": "bakjwi",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "champion",
+"target": "챔피언",
+"reading": "chaempieon",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "sauce",
+"target": "소스",
+"reading": "soseu",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "grass",
+"target": "풀",
+"reading": "pul",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "servant",
+"target": "하인",
+"reading": "hain",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "cap",
+"target": "무스",
+"reading": "museu",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "bible",
+"target": "성경",
+"reading": "seonggyeong",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "generation",
+"target": "대",
+"reading": "dae",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "financial",
+"target": "금융",
+"reading": "geumyung",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "industry",
+"target": "산업",
+"reading": "saneop",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "sheep",
+"target": "양",
+"reading": "yang",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "script",
+"target": "원본",
+"reading": "wonbon",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "degree",
+"target": "정도",
+"reading": "jeongdo",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "painful",
+"target": "고통스럽게",
+"reading": "gotongseureopge",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "religion",
+"target": "종교",
+"reading": "jonggyo",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "rabbit",
+"target": "토끼",
+"reading": "tokki",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "sacred",
+"target": "바친",
+"reading": "bachin",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "crystal",
+"target": "수정",
+"reading": "sujeong",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "mile",
+"target": "마일",
+"reading": "mail",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "valuable",
+"target": "값비싼",
+"reading": "gapbissan",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "electricity",
+"target": "전기",
+"reading": "jeongi",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "purse",
+"target": "지갑",
+"reading": "jigap",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "construction",
+"target": "건설",
+"reading": "geonseol",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "confession",
+"target": "고백",
+"reading": "gobaek",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "argument",
+"target": "논의",
+"reading": "nonui",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "toy",
+"target": "장난감",
+"reading": "jangnangam",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "generous",
+"target": "관대한",
+"reading": "gwandaehan",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "jungle",
+"target": "정글",
+"reading": "jeonggeul",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "product",
+"target": "상품",
+"reading": "sangpum",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "vampire",
+"target": "흡혈귀",
+"reading": "heuphyeolgwi",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "temperature",
+"target": "온도",
+"reading": "ondo",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "tribe",
+"target": "부족",
+"reading": "bujok",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "nephew",
+"target": "조카",
+"reading": "joka",
+"level": 2,
+"partOfSpeech": "noun"
+},
+{
+"source": "foolish",
+"target": "바보같은",
+"reading": "babogateun",
+"level": 2,
+"partOfSpeech": "adjective"
+},
+{
+"source": "cage",
+"target": "포가",
+"reading": "poga",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "cliff",
+"target": "절벽",
+"reading": "jeolbyeok",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "environment",
+"target": "환경",
+"reading": "hwangyeong",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "election",
+"target": "선거",
+"reading": "seongeo",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "warrior",
+"target": "무사",
+"reading": "musa",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "prayer",
+"target": "기도",
+"reading": "gido",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "conscience",
+"target": "양심",
+"reading": "yangsim",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "tradition",
+"target": "전설",
+"reading": "jeonseol",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "motive",
+"target": "동기",
+"reading": "donggi",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "bishop",
+"target": "비숍",
+"reading": "bisyop",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "backup",
+"target": "정체",
+"reading": "jeongche",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "benefit",
+"target": "은혜",
+"reading": "eunhye",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "territory",
+"target": "영토",
+"reading": "yeongto",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "clay",
+"target": "진흙",
+"reading": "jinheuk",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "salad",
+"target": "샐러드",
+"reading": "saelreodeu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "atmosphere",
+"target": "대기",
+"reading": "daegi",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "mouse",
+"target": "쥐",
+"reading": "jwi",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "fairy",
+"target": "요정",
+"reading": "yojeong",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "activity",
+"target": "활동",
+"reading": "hwaldong",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "shelter",
+"target": "대피소",
+"reading": "daepiso",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "judgment",
+"target": "판결",
+"reading": "pangyeol",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "existence",
+"target": "존재",
+"reading": "jonjae",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "belly",
+"target": "복부",
+"reading": "bokbu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "personality",
+"target": "인격",
+"reading": "ingyeok",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "pope",
+"target": "교황",
+"reading": "gyohwang",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "footage",
+"target": "동영상",
+"reading": "dongyeongsang",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "patrol",
+"target": "순회",
+"reading": "sunhoe",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "mud",
+"target": "진흙",
+"reading": "jinheuk",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "passport",
+"target": "여권",
+"reading": "yeogwon",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "noon",
+"target": "정오",
+"reading": "jeongo",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "helicopter",
+"target": "헬기",
+"reading": "helgi",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "citizen",
+"target": "인민",
+"reading": "inmin",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "humanity",
+"target": "인정",
+"reading": "injeong",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "oxygen",
+"target": "산소",
+"reading": "sanso",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "gene",
+"target": "유전자",
+"reading": "yujeonja",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "scientific",
+"target": "과학적인",
+"reading": "gwahakjeokin",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "chaos",
+"target": "혼돈",
+"reading": "hondon",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "rocket",
+"target": "로켓",
+"reading": "roket",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "invitation",
+"target": "초대",
+"reading": "chodae",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "corpse",
+"target": "시체",
+"reading": "siche",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "worthy",
+"target": "훌륭한",
+"reading": "hulryunghan",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "furniture",
+"target": "가구",
+"reading": "gagu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "population",
+"target": "인구",
+"reading": "ingu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "destruction",
+"target": "멸망",
+"reading": "myeolmang",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "loyalty",
+"target": "충성심",
+"reading": "chungseongsim",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "liver",
+"target": "간",
+"reading": "gan",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "surgeon",
+"target": "외과의사",
+"reading": "oegwauisa",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "strategy",
+"target": "전략",
+"reading": "jeonryak",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "alley",
+"target": "뒷골목",
+"reading": "dwitgolmok",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "scientist",
+"target": "과학자",
+"reading": "gwahakja",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "highway",
+"target": "공도",
+"reading": "gongdo",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "widow",
+"target": "과부",
+"reading": "gwabu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "intention",
+"target": "의도",
+"reading": "uido",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "novel",
+"target": "소설",
+"reading": "soseol",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "peaceful",
+"target": "조용한",
+"reading": "joyonghan",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "elephant",
+"target": "코끼리",
+"reading": "kokkiri",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "goat",
+"target": "염소",
+"reading": "yeomso",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "opera",
+"target": "오페라",
+"reading": "opera",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "objection",
+"target": "이의",
+"reading": "iui",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "resistance",
+"target": "저항",
+"reading": "jeohang",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "brief",
+"target": "대의",
+"reading": "daeui",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "eternal",
+"target": "영원한",
+"reading": "yeongwonhan",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "fabulous",
+"target": "굉장한",
+"reading": "goengjanghan",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "soap",
+"target": "비누",
+"reading": "binu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "development",
+"target": "발전",
+"reading": "baljeon",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "bitter",
+"target": "가엾은",
+"reading": "gayeopeun",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "tent",
+"target": "텐트",
+"reading": "tenteu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "survival",
+"target": "생존자",
+"reading": "saengjonja",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "beard",
+"target": "수염",
+"reading": "suyeom",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "admiral",
+"target": "제독",
+"reading": "jedok",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "wealth",
+"target": "부",
+"reading": "bu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "possession",
+"target": "소유",
+"reading": "soyu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "colleague",
+"target": "동료",
+"reading": "dongryo",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "warehouse",
+"target": "재고",
+"reading": "jaego",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "net",
+"target": "순",
+"reading": "sun",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "crane",
+"target": "크레인",
+"reading": "keurein",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "testimony",
+"target": "증명",
+"reading": "jeungmyeong",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "muscle",
+"target": "살",
+"reading": "sal",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "comedy",
+"target": "코미디",
+"reading": "komidi",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "ambassador",
+"target": "대사",
+"reading": "daesa",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "magnificent",
+"target": "장관",
+"reading": "janggwan",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "steak",
+"target": "스테이크",
+"reading": "seuteikeu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "throne",
+"target": "왕위",
+"reading": "wangwi",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "bee",
+"target": "벌",
+"reading": "beol",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "tooth",
+"target": "이",
+"reading": "i",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "poetry",
+"target": "시",
+"reading": "si",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "chin",
+"target": "턱",
+"reading": "teok",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "basketball",
+"target": "농구",
+"reading": "nonggu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "communication",
+"target": "교신",
+"reading": "gyosin",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "entry",
+"target": "입력",
+"reading": "ipryeok",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "injury",
+"target": "위해",
+"reading": "wihae",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "battery",
+"target": "배터리",
+"reading": "baeteori",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "reception",
+"target": "수신",
+"reading": "susin",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "statue",
+"target": "상",
+"reading": "sang",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "brick",
+"target": "벽돌",
+"reading": "byeokdol",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "concept",
+"target": "개념",
+"reading": "gaenyeom",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "complaint",
+"target": "고소",
+"reading": "goso",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "description",
+"target": "기술",
+"reading": "gisul",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "foundation",
+"target": "기본",
+"reading": "gibon",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "satellite",
+"target": "위성",
+"reading": "wiseong",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "eagle",
+"target": "수리",
+"reading": "suri",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "privacy",
+"target": "은퇴",
+"reading": "euntoe",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "wisdom",
+"target": "지혜",
+"reading": "jihye",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "farmer",
+"target": "농부",
+"reading": "nongbu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "discovery",
+"target": "발견",
+"reading": "balgyeon",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "amber",
+"target": "호박",
+"reading": "hobak",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "pump",
+"target": "펌프",
+"reading": "peompeu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "coin",
+"target": "동전",
+"reading": "dongjeon",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "nest",
+"target": "둥지",
+"reading": "dungji",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "palm",
+"target": "손바닥",
+"reading": "sonbadak",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "medication",
+"target": "약물",
+"reading": "yakmul",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "gravity",
+"target": "중력",
+"reading": "jungryeok",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "analysis",
+"target": "분석",
+"reading": "bunseok",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "height",
+"target": "높이",
+"reading": "nopi",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "region",
+"target": "부위",
+"reading": "buwi",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "discussion",
+"target": "언론",
+"reading": "eonron",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "tragic",
+"target": "비장",
+"reading": "bijang",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "needle",
+"target": "바늘",
+"reading": "baneul",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "delicate",
+"target": "섬세한",
+"reading": "seomsehan",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "method",
+"target": "수",
+"reading": "su",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "tool",
+"target": "도구",
+"reading": "dogu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "towel",
+"target": "타월",
+"reading": "tawol",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "spider",
+"target": "거미",
+"reading": "geomi",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "massage",
+"target": "마사지",
+"reading": "masaji",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "menu",
+"target": "메뉴",
+"reading": "menyu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "diary",
+"target": "일기장",
+"reading": "ilgijang",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "audition",
+"target": "오디션",
+"reading": "odisyeon",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "bacon",
+"target": "베이컨",
+"reading": "beikeon",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "promotion",
+"target": "승진",
+"reading": "seungjin",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "investment",
+"target": "투자",
+"reading": "tuja",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "potato",
+"target": "감자",
+"reading": "gamja",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "conspiracy",
+"target": "음모",
+"reading": "eummo",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "pearl",
+"target": "진주",
+"reading": "jinju",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "priority",
+"target": "상위",
+"reading": "sangwi",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "celebration",
+"target": "축하",
+"reading": "chukha",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "radiation",
+"target": "방사능",
+"reading": "bangsaneung",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "register",
+"target": "스톱",
+"reading": "seutop",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "candidate",
+"target": "후보자",
+"reading": "huboja",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "severe",
+"target": "엄한",
+"reading": "eomhan",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "gut",
+"target": "창자",
+"reading": "changja",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "splendid",
+"target": "훌륭한",
+"reading": "hulryunghan",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "drawer",
+"target": "서랍",
+"reading": "seorap",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "pillow",
+"target": "베개",
+"reading": "begae",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "ham",
+"target": "햄",
+"reading": "haem",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "galaxy",
+"target": "은하계",
+"reading": "eunhagye",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "luggage",
+"target": "짐",
+"reading": "jim",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "lighter",
+"target": "라이터",
+"reading": "raiteo",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "alliance",
+"target": "동맹",
+"reading": "dongmaeng",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "unexpected",
+"target": "어처구니",
+"reading": "eocheoguni",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "arrival",
+"target": "도착",
+"reading": "dochak",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "basket",
+"target": "바구니",
+"reading": "baguni",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "shield",
+"target": "방패",
+"reading": "bangpae",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "rehearsal",
+"target": "리허설",
+"reading": "riheoseol",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "republic",
+"target": "공화국",
+"reading": "gonghwaguk",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "bait",
+"target": "미끼",
+"reading": "mikki",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "dignity",
+"target": "품위",
+"reading": "pumwi",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "gossip",
+"target": "잡담",
+"reading": "japdam",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "humble",
+"target": "겸손한",
+"reading": "gyeomsonhan",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "document",
+"target": "문서",
+"reading": "munseo",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "coffin",
+"target": "널",
+"reading": "neol",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "puppy",
+"target": "강아지",
+"reading": "gangaji",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "announcement",
+"target": "발표",
+"reading": "balpyo",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "oath",
+"target": "서약",
+"reading": "seoyak",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "autopsy",
+"target": "조사",
+"reading": "josa",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "assistance",
+"target": "보조",
+"reading": "bojo",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "lamp",
+"target": "램프",
+"reading": "raempeu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "rubber",
+"target": "콘돔",
+"reading": "kondom",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "personnel",
+"target": "요원",
+"reading": "yowon",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "poet",
+"target": "시인",
+"reading": "siin",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "arrow",
+"target": "화살",
+"reading": "hwasal",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "carpet",
+"target": "양탄자",
+"reading": "yangtanja",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "journalist",
+"target": "기자",
+"reading": "gija",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "lip",
+"target": "수다",
+"reading": "suda",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "theft",
+"target": "도둑질",
+"reading": "dodukjil",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "flame",
+"target": "불길",
+"reading": "bulgil",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "medal",
+"target": "메달",
+"reading": "medal",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "silk",
+"target": "실크",
+"reading": "silkeu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "banana",
+"target": "바나나",
+"reading": "banana",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "application",
+"target": "적용",
+"reading": "jeokyong",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "profession",
+"target": "배우들",
+"reading": "baeudeul",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "bench",
+"target": "벤치",
+"reading": "benchi",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "aircraft",
+"target": "항공기",
+"reading": "hanggonggi",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "embassy",
+"target": "대사관",
+"reading": "daesagwan",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "fame",
+"target": "유명",
+"reading": "yumyeong",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "bargain",
+"target": "매매",
+"reading": "maemae",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "pepper",
+"target": "후추",
+"reading": "huchu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "helmet",
+"target": "헬멧",
+"reading": "helmet",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "envelope",
+"target": "봉투",
+"reading": "bongtu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "oven",
+"target": "오븐",
+"reading": "obeun",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "belief",
+"target": "믿음",
+"reading": "miteum",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "storage",
+"target": "저장",
+"reading": "jeojang",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "ladder",
+"target": "사다리",
+"reading": "sadari",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "chess",
+"target": "장기",
+"reading": "janggi",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "motorcycle",
+"target": "오토바이",
+"reading": "otobai",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "cargo",
+"target": "화물",
+"reading": "hwamul",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "cannon",
+"target": "대포",
+"reading": "daepo",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "skirt",
+"target": "치마",
+"reading": "chima",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "frog",
+"target": "개구리",
+"reading": "gaeguri",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "association",
+"target": "결합",
+"reading": "gyeolhap",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "ginger",
+"target": "생강",
+"reading": "saenggang",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "creation",
+"target": "수작",
+"reading": "sujak",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "tension",
+"target": "긴장",
+"reading": "ginjang",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "envy",
+"target": "질투",
+"reading": "jiltu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "whale",
+"target": "고래",
+"reading": "gorae",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "recovery",
+"target": "되찾기",
+"reading": "doechatgi",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "cycle",
+"target": "주기",
+"reading": "jugi",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "goose",
+"target": "거위",
+"reading": "geowi",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "conclusion",
+"target": "결론",
+"reading": "gyeolron",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "designer",
+"target": "디자이너",
+"reading": "dijaineo",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "importance",
+"target": "중요",
+"reading": "jungyo",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "addition",
+"target": "추가",
+"reading": "chuga",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "genuine",
+"target": "진실의",
+"reading": "jinsilui",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "principle",
+"target": "의리",
+"reading": "uiri",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "residence",
+"target": "거주",
+"reading": "geoju",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "democracy",
+"target": "민주주의",
+"reading": "minjujuui",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "myth",
+"target": "신화",
+"reading": "sinhwa",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "execution",
+"target": "처형",
+"reading": "cheohyeong",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "appetite",
+"target": "밥맛",
+"reading": "bapmat",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "inspiration",
+"target": "고무",
+"reading": "gomu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "suggestion",
+"target": "의견",
+"reading": "uigyeon",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "strict",
+"target": "엄한",
+"reading": "eomhan",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "candle",
+"target": "초",
+"reading": "cho",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "organ",
+"target": "기관",
+"reading": "gigwan",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "luxury",
+"target": "호화",
+"reading": "hohwa",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "tomb",
+"target": "무덤",
+"reading": "mudeom",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "element",
+"target": "요소",
+"reading": "yoso",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "balloon",
+"target": "풍선",
+"reading": "pungseon",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "eternity",
+"target": "영구",
+"reading": "yeonggu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "sausage",
+"target": "소시지",
+"reading": "sosiji",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "subway",
+"target": "지하철",
+"reading": "jihacheol",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "protocol",
+"target": "프로토콜",
+"reading": "peurotokol",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "invasion",
+"target": "침해",
+"reading": "chimhae",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "affection",
+"target": "애정",
+"reading": "aejeong",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "discipline",
+"target": "제어",
+"reading": "jeeo",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "absence",
+"target": "부재중",
+"reading": "bujaejung",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "philosophy",
+"target": "철학",
+"reading": "cheolhak",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "wizard",
+"target": "마술사",
+"reading": "masulsa",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "plague",
+"target": "말썽",
+"reading": "malsseong",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "convenient",
+"target": "편리한",
+"reading": "pyeonrihan",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "bonus",
+"target": "보너스",
+"reading": "boneoseu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "instinct",
+"target": "본능",
+"reading": "bonneung",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "wrist",
+"target": "손목",
+"reading": "sonmok",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "physics",
+"target": "물리학",
+"reading": "mulrihak",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "income",
+"target": "수입",
+"reading": "suip",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "thumb",
+"target": "무지",
+"reading": "muji",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "missile",
+"target": "미사일",
+"reading": "misail",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "bubble",
+"target": "거품",
+"reading": "geopum",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "curtain",
+"target": "커튼",
+"reading": "keoteun",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "cellar",
+"target": "지하실",
+"reading": "jihasil",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "retirement",
+"target": "퇴직",
+"reading": "toejik",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "platform",
+"target": "단",
+"reading": "dan",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "illusion",
+"target": "착각",
+"reading": "chakgak",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "copper",
+"target": "구리",
+"reading": "guri",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "dentist",
+"target": "치과",
+"reading": "chigwa",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "flood",
+"target": "홍수",
+"reading": "hongsu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "cocktail",
+"target": "칵테일",
+"reading": "kakteil",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "donkey",
+"target": "당나귀",
+"reading": "dangnagwi",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "reference",
+"target": "참조",
+"reading": "chamjo",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "wealthy",
+"target": "부자인",
+"reading": "bujain",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "password",
+"target": "암호",
+"reading": "amho",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "almighty",
+"target": "대단한",
+"reading": "daedanhan",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "approval",
+"target": "찬성",
+"reading": "chanseong",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "snack",
+"target": "간식",
+"reading": "gansik",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "cheek",
+"target": "볼",
+"reading": "bol",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "rebel",
+"target": "반역자",
+"reading": "banyeokja",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "orbit",
+"target": "궤도",
+"reading": "gwedo",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "sympathy",
+"target": "동정",
+"reading": "dongjeong",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "growth",
+"target": "성장",
+"reading": "seongjang",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "column",
+"target": "단",
+"reading": "dan",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "confusion",
+"target": "혼란",
+"reading": "honran",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "tasty",
+"target": "멋있는",
+"reading": "meotitneun",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "chemistry",
+"target": "화학",
+"reading": "hwahak",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "label",
+"target": "꼬리표",
+"reading": "kkoripyo",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "lottery",
+"target": "복권",
+"reading": "bokgwon",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "publicity",
+"target": "평판",
+"reading": "pyeongpan",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "butterfly",
+"target": "나비",
+"reading": "nabi",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "dialogue",
+"target": "대사",
+"reading": "daesa",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "tremendous",
+"target": "대단한",
+"reading": "daedanhan",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "presentation",
+"target": "제시",
+"reading": "jesi",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "logic",
+"target": "논리",
+"reading": "nonri",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "gratitude",
+"target": "사의",
+"reading": "saui",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "exception",
+"target": "예외",
+"reading": "yeoe",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "majority",
+"target": "차",
+"reading": "cha",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "ink",
+"target": "잉크",
+"reading": "ingkeu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "administration",
+"target": "행정",
+"reading": "haengjeong",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "passionate",
+"target": "감정적인",
+"reading": "gamjeongjeokin",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "lawn",
+"target": "론",
+"reading": "ron",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "instrument",
+"target": "도구",
+"reading": "dogu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "convention",
+"target": "전통",
+"reading": "jeontong",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "survivor",
+"target": "생존자",
+"reading": "saengjonja",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "bicycle",
+"target": "자전거",
+"reading": "jajeongeo",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "innocence",
+"target": "순결",
+"reading": "sungyeol",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "painter",
+"target": "화가",
+"reading": "hwaga",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "shrimp",
+"target": "새우",
+"reading": "saeu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "curiosity",
+"target": "골동품",
+"reading": "goldongpum",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "glove",
+"target": "글러브",
+"reading": "geulreobeu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "forehead",
+"target": "부분",
+"reading": "bubun",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "peanut",
+"target": "땅콩",
+"reading": "ttangkong",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "receipt",
+"target": "영수",
+"reading": "yeongsu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "leaf",
+"target": "한장",
+"reading": "hanjang",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "jar",
+"target": "독",
+"reading": "dok",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "creek",
+"target": "크리크",
+"reading": "keurikeu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "pony",
+"target": "조랑말",
+"reading": "jorangmal",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "colony",
+"target": "식민지",
+"reading": "sikminji",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "volume",
+"target": "양",
+"reading": "yang",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "leadership",
+"target": "주장",
+"reading": "jujang",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "bean",
+"target": "콩",
+"reading": "kong",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "ankle",
+"target": "발목",
+"reading": "balmok",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "portrait",
+"target": "초상화",
+"reading": "chosanghwa",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "pencil",
+"target": "연필",
+"reading": "yeonpil",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "logical",
+"target": "조리",
+"reading": "jori",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "independence",
+"target": "독립",
+"reading": "dokrip",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "cooperation",
+"target": "협력",
+"reading": "hyeopryeok",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "earthquake",
+"target": "지진",
+"reading": "jijin",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "elegant",
+"target": "우아한",
+"reading": "uahan",
+"level": 3,
+"partOfSpeech": "adjective"
+},
+{
+"source": "depth",
+"target": "깊이",
+"reading": "gipi",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "assassin",
+"target": "암살자",
+"reading": "amsalja",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "literature",
+"target": "문학",
+"reading": "munhak",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "anxiety",
+"target": "염려",
+"reading": "yeomryeo",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "settlement",
+"target": "해결",
+"reading": "haegyeol",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "circuit",
+"target": "체인",
+"reading": "chein",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "nickname",
+"target": "별명",
+"reading": "byeolmyeong",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "courtesy",
+"target": "예의",
+"reading": "yeui",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "hobby",
+"target": "취미",
+"reading": "chwimi",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "fiction",
+"target": "의제",
+"reading": "uije",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "musician",
+"target": "음악가",
+"reading": "eumakga",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "evolution",
+"target": "진화",
+"reading": "jinhwa",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "calendar",
+"target": "달력",
+"reading": "dalryeok",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "balcony",
+"target": "발코니",
+"reading": "balkoni",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "melody",
+"target": "선율",
+"reading": "seonyul",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "translation",
+"target": "번역",
+"reading": "beonyeok",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "cricket",
+"target": "크리켓",
+"reading": "keuriket",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "shuttle",
+"target": "북",
+"reading": "buk",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "laboratory",
+"target": "실험실",
+"reading": "silheomsil",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "crab",
+"target": "게",
+"reading": "ge",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "telegram",
+"target": "전보",
+"reading": "jeonbo",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "scoundrel",
+"target": "악당",
+"reading": "akdang",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "specialist",
+"target": "전문가",
+"reading": "jeonmunga",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "interrogation",
+"target": "심문",
+"reading": "simmun",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "graduation",
+"target": "졸업",
+"reading": "joleop",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "sofa",
+"target": "소파",
+"reading": "sopa",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "olive",
+"target": "올리브",
+"reading": "olribeu",
+"level": 3,
+"partOfSpeech": "noun"
+},
+{
+"source": "psychological",
+"target": "심리적",
+"reading": "simrijeok",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "landscape",
+"target": "풍경",
+"reading": "punggyeong",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "straw",
+"target": "밀짚모자",
+"reading": "miljipmoja",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "parliament",
+"target": "의회",
+"reading": "uihoe",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "topic",
+"target": "주제",
+"reading": "juje",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "bizarre",
+"target": "기묘한",
+"reading": "gimyohan",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "scissors",
+"target": "가위",
+"reading": "gawi",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "senate",
+"target": "이사회",
+"reading": "isahoe",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "gangster",
+"target": "깡패",
+"reading": "kkangpae",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "corridor",
+"target": "복도",
+"reading": "bokdo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "expense",
+"target": "비용",
+"reading": "biyong",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "consistent",
+"target": "조리",
+"reading": "jori",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "fountain",
+"target": "분수",
+"reading": "bunsu",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "observation",
+"target": "감시",
+"reading": "gamsi",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "abortion",
+"target": "낙태",
+"reading": "naktae",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "fork",
+"target": "포크",
+"reading": "pokeu",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "difficulty",
+"target": "지장",
+"reading": "jijang",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "scarf",
+"target": "스카프",
+"reading": "seukapeu",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "institution",
+"target": "시설",
+"reading": "siseol",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "accountant",
+"target": "회계사",
+"reading": "hoegyesa",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "stadium",
+"target": "운동장",
+"reading": "undongjang",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "ignorant",
+"target": "바보",
+"reading": "babo",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "maintenance",
+"target": "보지",
+"reading": "boji",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "subtle",
+"target": "희박한",
+"reading": "huibakhan",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "cord",
+"target": "끈",
+"reading": "kkeun",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "origin",
+"target": "가문",
+"reading": "gamun",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "corruption",
+"target": "부패",
+"reading": "bupae",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "orchestra",
+"target": "오케스트라",
+"reading": "okeseuteura",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "resident",
+"target": "레지던트",
+"reading": "rejideonteu",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "stew",
+"target": "스튜",
+"reading": "seutyu",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "nun",
+"target": "수녀",
+"reading": "sunyeo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "frequency",
+"target": "주파수",
+"reading": "jupasu",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "satisfaction",
+"target": "만족",
+"reading": "manjok",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "concentration",
+"target": "집중",
+"reading": "jipjung",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "architect",
+"target": "제작자",
+"reading": "jejakja",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "orphanage",
+"target": "고아",
+"reading": "goa",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "essence",
+"target": "엑스",
+"reading": "ekseu",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "pumpkin",
+"target": "호박",
+"reading": "hobak",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "tomato",
+"target": "토마토",
+"reading": "tomato",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "compassion",
+"target": "동정심",
+"reading": "dongjeongsim",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "reckless",
+"target": "무모한",
+"reading": "mumohan",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "razor",
+"target": "면도기",
+"reading": "myeondogi",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "decade",
+"target": "연대",
+"reading": "yeondae",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "pigeon",
+"target": "비둘기",
+"reading": "bidulgi",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "demonstration",
+"target": "시위",
+"reading": "siwi",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "treason",
+"target": "반역",
+"reading": "banyeok",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "violin",
+"target": "바이올린",
+"reading": "baiolrin",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "conviction",
+"target": "확신",
+"reading": "hwaksin",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "jelly",
+"target": "젤리",
+"reading": "jelri",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "dimension",
+"target": "차원",
+"reading": "chawon",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "bodyguard",
+"target": "호위",
+"reading": "howi",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "jaw",
+"target": "수다",
+"reading": "suda",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "vest",
+"target": "조끼",
+"reading": "jokki",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "relation",
+"target": "상관",
+"reading": "sanggwan",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "breakdown",
+"target": "고장",
+"reading": "gojang",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "layer",
+"target": "켜",
+"reading": "kyeo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "countryside",
+"target": "시골",
+"reading": "sigol",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "swan",
+"target": "백조",
+"reading": "baekjo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "consideration",
+"target": "동정심",
+"reading": "dongjeongsim",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "constitution",
+"target": "헌법",
+"reading": "heonbeop",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "sock",
+"target": "양말",
+"reading": "yangmal",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "volcano",
+"target": "화산",
+"reading": "hwasan",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "asylum",
+"target": "양육권",
+"reading": "yangyukgwon",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "yacht",
+"target": "요트",
+"reading": "yoteu",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "syndrome",
+"target": "증후군",
+"reading": "jeunghugun",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "meter",
+"target": "미터",
+"reading": "miteo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "politician",
+"target": "정치인",
+"reading": "jeongchiin",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "cane",
+"target": "지팡이",
+"reading": "jipangi",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "notion",
+"target": "개념",
+"reading": "gaenyeom",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "wheat",
+"target": "밀",
+"reading": "mil",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "regiment",
+"target": "연대",
+"reading": "yeondae",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "spaghetti",
+"target": "스파게티",
+"reading": "seupageti",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "hay",
+"target": "건초",
+"reading": "geoncho",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "noisy",
+"target": "시끄러운",
+"reading": "sikkeureoun",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "horizon",
+"target": "지평선",
+"reading": "jipyeongseon",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "reflection",
+"target": "반사",
+"reading": "bansa",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "godfather",
+"target": "대부",
+"reading": "daebu",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "merchant",
+"target": "상인",
+"reading": "sangin",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "waist",
+"target": "허리",
+"reading": "heori",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "disappointment",
+"target": "실망",
+"reading": "silmang",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "mattress",
+"target": "침상",
+"reading": "chimsang",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "occupation",
+"target": "직업",
+"reading": "jikeop",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "urine",
+"target": "오줌",
+"reading": "ojum",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "hurricane",
+"target": "폭풍",
+"reading": "pokpung",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "heel",
+"target": "경사",
+"reading": "gyeongsa",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "bandit",
+"target": "악당",
+"reading": "akdang",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "disappearance",
+"target": "실종",
+"reading": "siljong",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "supermarket",
+"target": "슈퍼마켓",
+"reading": "syupeomaket",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "physician",
+"target": "의사",
+"reading": "uisa",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "exposure",
+"target": "노출",
+"reading": "nochul",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "grudge",
+"target": "한",
+"reading": "han",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "opposition",
+"target": "저항",
+"reading": "jeohang",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "hose",
+"target": "호스",
+"reading": "hoseu",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "astronaut",
+"target": "우주비행사",
+"reading": "ujubihaengsa",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "porch",
+"target": "현관",
+"reading": "hyeongwan",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "garlic",
+"target": "마늘",
+"reading": "maneul",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "definition",
+"target": "정의",
+"reading": "jeongui",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "classroom",
+"target": "교실",
+"reading": "gyosil",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "dagger",
+"target": "검",
+"reading": "geom",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "virtue",
+"target": "덕",
+"reading": "deok",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "lawsuit",
+"target": "소송",
+"reading": "sosong",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "fortress",
+"target": "요새",
+"reading": "yosae",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "peach",
+"target": "복숭아",
+"reading": "boksunga",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "condom",
+"target": "콘돔",
+"reading": "kondom",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "democratic",
+"target": "민주주의의",
+"reading": "minjujuuiui",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "freezer",
+"target": "냉장고",
+"reading": "naengjanggo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "inheritance",
+"target": "상속",
+"reading": "sangsok",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "recognition",
+"target": "인정",
+"reading": "injeong",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "shovel",
+"target": "삽",
+"reading": "sap",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "artistic",
+"target": "예술적",
+"reading": "yesuljeok",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "obligation",
+"target": "의무",
+"reading": "uimu",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "confirmation",
+"target": "확인",
+"reading": "hwakin",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "adoption",
+"target": "입양",
+"reading": "ipyang",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "comet",
+"target": "혜성",
+"reading": "hyeseong",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "sherry",
+"target": "셰리",
+"reading": "syeri",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "backpack",
+"target": "배낭",
+"reading": "baenang",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "beggar",
+"target": "거지",
+"reading": "geoji",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "heroic",
+"target": "영웅적인",
+"reading": "yeongungjeokin",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "injection",
+"target": "주사",
+"reading": "jusa",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "ant",
+"target": "개미",
+"reading": "gaemi",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "bunker",
+"target": "벙커",
+"reading": "beongkeo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "morphine",
+"target": "모르핀",
+"reading": "moreupin",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "camel",
+"target": "낙타",
+"reading": "nakta",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "runner",
+"target": "주자",
+"reading": "juja",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "rebellion",
+"target": "반란",
+"reading": "banran",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "squirrel",
+"target": "다람쥐",
+"reading": "daramjwi",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "veil",
+"target": "베일",
+"reading": "beil",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "tramp",
+"target": "년",
+"reading": "nyeon",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "perfection",
+"target": "완전",
+"reading": "wanjeon",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "enthusiasm",
+"target": "열도",
+"reading": "yeoldo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "parrot",
+"target": "앵무새",
+"reading": "aengmusae",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "cupboard",
+"target": "벽장",
+"reading": "byeokjang",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "temptation",
+"target": "유혹",
+"reading": "yuhok",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "lizard",
+"target": "도마뱀",
+"reading": "domabaem",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "separation",
+"target": "분리",
+"reading": "bunri",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "refuge",
+"target": "피난",
+"reading": "pinan",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "specialty",
+"target": "전문",
+"reading": "jeonmun",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "protein",
+"target": "단백질",
+"reading": "danbaekjil",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "terrace",
+"target": "단",
+"reading": "dan",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "lens",
+"target": "렌즈",
+"reading": "renjeu",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "interference",
+"target": "참견",
+"reading": "chamgyeon",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "trainer",
+"target": "트레이너",
+"reading": "teureineo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "janitor",
+"target": "관리인",
+"reading": "gwanriin",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "injustice",
+"target": "부정",
+"reading": "bujeong",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "ruler",
+"target": "자",
+"reading": "ja",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "graveyard",
+"target": "묘지",
+"reading": "myoji",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "aspect",
+"target": "상",
+"reading": "sang",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "flour",
+"target": "밀가루",
+"reading": "milgaru",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "biology",
+"target": "생물학",
+"reading": "saengmulhak",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "aspirin",
+"target": "아스피린",
+"reading": "aseupirin",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "summit",
+"target": "정상",
+"reading": "jeongsang",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "addiction",
+"target": "중독",
+"reading": "jungdok",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "province",
+"target": "영토",
+"reading": "yeongto",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "triangle",
+"target": "삼각",
+"reading": "samgak",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "recommendation",
+"target": "추천",
+"reading": "chucheon",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "microphone",
+"target": "마이크",
+"reading": "maikeu",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "skeleton",
+"target": "해골",
+"reading": "haegol",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "donation",
+"target": "기증",
+"reading": "gijeung",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "tactics",
+"target": "전술",
+"reading": "jeonsul",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "gorilla",
+"target": "고릴라",
+"reading": "gorilra",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "establishment",
+"target": "시설",
+"reading": "siseol",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "pyramid",
+"target": "피라미드",
+"reading": "piramideu",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "harassment",
+"target": "괴롭힘",
+"reading": "goerophim",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "artillery",
+"target": "대포",
+"reading": "daepo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "portion",
+"target": "쪽",
+"reading": "jjok",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "exceptional",
+"target": "특별한",
+"reading": "teukbyeolhan",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "telescope",
+"target": "망원경",
+"reading": "mangwongyeong",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "recorder",
+"target": "녹음기",
+"reading": "nokeumgi",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "jurisdiction",
+"target": "관할",
+"reading": "gwanhal",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "bathtub",
+"target": "욕조",
+"reading": "yokjo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "regime",
+"target": "제도",
+"reading": "jedo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "currency",
+"target": "통화",
+"reading": "tonghwa",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "radius",
+"target": "반경",
+"reading": "bangyeong",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "hull",
+"target": "선체",
+"reading": "seonche",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "compass",
+"target": "나침반",
+"reading": "nachimban",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "rib",
+"target": "늑골",
+"reading": "neukgol",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "ignorance",
+"target": "부지",
+"reading": "buji",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "artery",
+"target": "동맥",
+"reading": "dongmaek",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "distribution",
+"target": "배급",
+"reading": "baegeup",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "pact",
+"target": "조약",
+"reading": "joyak",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "preparation",
+"target": "준비",
+"reading": "junbi",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "kitten",
+"target": "고양이",
+"reading": "goyangi",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "consultant",
+"target": "고문",
+"reading": "gomun",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "contribution",
+"target": "기증",
+"reading": "gijeung",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "ethics",
+"target": "윤리",
+"reading": "yunri",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "devotion",
+"target": "경주",
+"reading": "gyeongju",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "introduction",
+"target": "소개",
+"reading": "sogae",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "discretion",
+"target": "철",
+"reading": "cheol",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "prophecy",
+"target": "예언",
+"reading": "yeeon",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "machinery",
+"target": "기관",
+"reading": "gigwan",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "carrot",
+"target": "당근",
+"reading": "danggeun",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "intervention",
+"target": "개입",
+"reading": "gaeip",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "handkerchief",
+"target": "수건",
+"reading": "sugeon",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "translator",
+"target": "역자",
+"reading": "yeokja",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "brotherhood",
+"target": "협회",
+"reading": "hyeophoe",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "understandable",
+"target": "알만한",
+"reading": "almanhan",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "cartel",
+"target": "카르텔",
+"reading": "kareutel",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "category",
+"target": "분류",
+"reading": "bunryu",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "transition",
+"target": "변이",
+"reading": "byeoni",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "cautious",
+"target": "세심한",
+"reading": "sesimhan",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "comparison",
+"target": "비교",
+"reading": "bigyo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "bakery",
+"target": "빵집",
+"reading": "ppangjip",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "admission",
+"target": "고백",
+"reading": "gobaek",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "pharmacy",
+"target": "약국",
+"reading": "yakguk",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "mamma",
+"target": "엄마",
+"reading": "eomma",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "limb",
+"target": "앞이",
+"reading": "api",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "cabbage",
+"target": "양배추",
+"reading": "yangbaechu",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "ripe",
+"target": "익은",
+"reading": "ikeun",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "chilly",
+"target": "오싹한",
+"reading": "ossakhan",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "feedback",
+"target": "피드백",
+"reading": "pideubaek",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "secondary",
+"target": "부수적",
+"reading": "busujeok",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "sly",
+"target": "은밀한",
+"reading": "eunmilhan",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "virginity",
+"target": "순결",
+"reading": "sungyeol",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "idle",
+"target": "한가한",
+"reading": "hangahan",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "valve",
+"target": "판",
+"reading": "pan",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "marathon",
+"target": "마라톤",
+"reading": "maraton",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "prostitution",
+"target": "매춘",
+"reading": "maechun",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "frontier",
+"target": "변경",
+"reading": "byeongyeong",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "isolation",
+"target": "격리",
+"reading": "gyeokri",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "greatness",
+"target": "중대",
+"reading": "jungdae",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "chimney",
+"target": "굴뚝",
+"reading": "gulttuk",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "blouse",
+"target": "블라우스",
+"reading": "beulrauseu",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "kite",
+"target": "연",
+"reading": "yeon",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "beaver",
+"target": "해리",
+"reading": "haeri",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "ketchup",
+"target": "케첩",
+"reading": "kecheop",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "truce",
+"target": "휴전",
+"reading": "hyujeon",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "obstacle",
+"target": "방해",
+"reading": "banghae",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "hamburger",
+"target": "햄버거",
+"reading": "haembeogeo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "redemption",
+"target": "구원",
+"reading": "guwon",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "cocky",
+"target": "건방진",
+"reading": "geonbangjin",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "capsule",
+"target": "캡슐",
+"reading": "kaepsyul",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "crust",
+"target": "지각",
+"reading": "jigak",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "starboard",
+"target": "우현",
+"reading": "uhyeon",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "postcard",
+"target": "엽서",
+"reading": "yeopseo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "treasury",
+"target": "보물",
+"reading": "bomul",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "mathematics",
+"target": "수학",
+"reading": "suhak",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "atom",
+"target": "원자",
+"reading": "wonja",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "optimistic",
+"target": "낙관적인",
+"reading": "nakgwanjeokin",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "beetle",
+"target": "공이",
+"reading": "gongi",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "pupil",
+"target": "눈동자",
+"reading": "nundongja",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "liberation",
+"target": "해방",
+"reading": "haebang",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "shampoo",
+"target": "샴푸",
+"reading": "syampu",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "crocodile",
+"target": "악어",
+"reading": "akeo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "mist",
+"target": "기",
+"reading": "gi",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "velvet",
+"target": "벨벳",
+"reading": "belbet",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "leopard",
+"target": "표범",
+"reading": "pyobeom",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "vaccine",
+"target": "백신",
+"reading": "baeksin",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "perception",
+"target": "지각",
+"reading": "jigak",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "hangover",
+"target": "숙취",
+"reading": "sukchwi",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "weasel",
+"target": "족제비",
+"reading": "jokjebi",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "indication",
+"target": "표",
+"reading": "pyo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "monument",
+"target": "비",
+"reading": "bi",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "transformation",
+"target": "변신",
+"reading": "byeonsin",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "matrix",
+"target": "자궁",
+"reading": "jagung",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "evacuation",
+"target": "명도",
+"reading": "myeongdo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "parachute",
+"target": "낙하산",
+"reading": "nakhasan",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "elimination",
+"target": "제거",
+"reading": "jegeo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "asthma",
+"target": "천식",
+"reading": "cheonsik",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "hypocrite",
+"target": "위선자",
+"reading": "wiseonja",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "unreasonable",
+"target": "터무니없는",
+"reading": "teomunieopneun",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "declaration",
+"target": "신고",
+"reading": "singo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "intuition",
+"target": "직감",
+"reading": "jikgam",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "consequence",
+"target": "중요",
+"reading": "jungyo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "ache",
+"target": "통증",
+"reading": "tongjeung",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "dictionary",
+"target": "사서",
+"reading": "saseo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "octopus",
+"target": "문어",
+"reading": "muneo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "collision",
+"target": "충돌",
+"reading": "chungdol",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "cruelty",
+"target": "학대",
+"reading": "hakdae",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "quarantine",
+"target": "격리",
+"reading": "gyeokri",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "criticism",
+"target": "비난",
+"reading": "binan",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "opium",
+"target": "아편",
+"reading": "apyeon",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "evaluation",
+"target": "평가",
+"reading": "pyeongga",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "smelly",
+"target": "냄새나는",
+"reading": "naemsaenaneun",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "cameraman",
+"target": "카메라맨",
+"reading": "kameramaen",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "remedy",
+"target": "요법",
+"reading": "yobeop",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "accusation",
+"target": "고소",
+"reading": "goso",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "vein",
+"target": "정맥",
+"reading": "jeongmaek",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "cheerleader",
+"target": "치어리더",
+"reading": "chieorideo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "prototype",
+"target": "원형",
+"reading": "wonhyeong",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "gospel",
+"target": "신조",
+"reading": "sinjo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "believer",
+"target": "신자",
+"reading": "sinja",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "circulation",
+"target": "순환",
+"reading": "sunhwan",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "necessity",
+"target": "필요",
+"reading": "pilyo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "certainty",
+"target": "확신",
+"reading": "hwaksin",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "upright",
+"target": "정직한",
+"reading": "jeongjikhan",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "patron",
+"target": "후원자",
+"reading": "huwonja",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "transaction",
+"target": "취급",
+"reading": "chwigeup",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "panther",
+"target": "표범",
+"reading": "pyobeom",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "abnormal",
+"target": "이상",
+"reading": "isang",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "bandage",
+"target": "안대",
+"reading": "andae",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "flank",
+"target": "측면",
+"reading": "cheukmyeon",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "expansion",
+"target": "확장",
+"reading": "hwakjang",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "thorn",
+"target": "가시",
+"reading": "gasi",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "purity",
+"target": "순수",
+"reading": "sunsu",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "cod",
+"target": "속이기",
+"reading": "sokigi",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "rejection",
+"target": "거절",
+"reading": "geojeol",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "clutch",
+"target": "핀치",
+"reading": "pinchi",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "chronic",
+"target": "만성",
+"reading": "manseong",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "cadet",
+"target": "아우",
+"reading": "au",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "user",
+"target": "사용자",
+"reading": "sayongja",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "correction",
+"target": "교정",
+"reading": "gyojeong",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "witchcraft",
+"target": "마법",
+"reading": "mabeop",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "negotiation",
+"target": "협상",
+"reading": "hyeopsang",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "despicable",
+"target": "비열한",
+"reading": "biyeolhan",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "bladder",
+"target": "방광",
+"reading": "banggwang",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "caretaker",
+"target": "관리인",
+"reading": "gwanriin",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "grape",
+"target": "포도",
+"reading": "podo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "poetic",
+"target": "시적인",
+"reading": "sijeokin",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "composition",
+"target": "합성",
+"reading": "hapseong",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "napkin",
+"target": "냅킨",
+"reading": "naepkin",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "fragrance",
+"target": "향기",
+"reading": "hyanggi",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "refugee",
+"target": "도망자",
+"reading": "domangja",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "interpretation",
+"target": "해석",
+"reading": "haeseok",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "printer",
+"target": "프린터",
+"reading": "peurinteo",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "tit",
+"target": "젖꼭지",
+"reading": "jeotkkokji",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "patriot",
+"target": "애국자",
+"reading": "aegukja",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "acceptance",
+"target": "인용",
+"reading": "inyong",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "instruction",
+"target": "지도",
+"reading": "jido",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "authorization",
+"target": "인가",
+"reading": "inga",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "pancake",
+"target": "팬케이크",
+"reading": "paenkeikeu",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "stability",
+"target": "안정",
+"reading": "anjeong",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "flea",
+"target": "벼룩",
+"reading": "byeoruk",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "cone",
+"target": "콘",
+"reading": "kon",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "communism",
+"target": "공산주의",
+"reading": "gongsanjuui",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "domain",
+"target": "자구",
+"reading": "jagu",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "profitable",
+"target": "유리",
+"reading": "yuri",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "capitol",
+"target": "국회의사당",
+"reading": "gukhoeuisadang",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "leisure",
+"target": "여가",
+"reading": "yeoga",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "vitamin",
+"target": "비타민",
+"reading": "bitamin",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "sphere",
+"target": "구",
+"reading": "gu",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "subtitle",
+"target": "자막",
+"reading": "jamak",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "disrespectful",
+"target": "무례한",
+"reading": "muryehan",
+"level": 4,
+"partOfSpeech": "adjective"
+},
+{
+"source": "consulate",
+"target": "영사관",
+"reading": "yeongsagwan",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "scalpel",
+"target": "메스",
+"reading": "meseu",
+"level": 4,
+"partOfSpeech": "noun"
+},
+{
+"source": "conquest",
+"target": "정복",
+"reading": "jeongbok",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "portable",
+"target": "휴대용",
+"reading": "hyudaeyong",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "popularity",
+"target": "인기",
+"reading": "ingi",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "telegraph",
+"target": "전신",
+"reading": "jeonsin",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "handbag",
+"target": "핸드백",
+"reading": "haendeubaek",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "unlimited",
+"target": "무한한",
+"reading": "muhanhan",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "vinegar",
+"target": "초",
+"reading": "cho",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "splinter",
+"target": "파편",
+"reading": "papyeon",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "respectful",
+"target": "존중하는",
+"reading": "jonjunghaneun",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "cockroach",
+"target": "바퀴",
+"reading": "bakwi",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "gunpowder",
+"target": "화약",
+"reading": "hwayak",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "impulsive",
+"target": "충동적인",
+"reading": "chungdongjeokin",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "tendency",
+"target": "기운",
+"reading": "giun",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "geography",
+"target": "지문",
+"reading": "jimun",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "bosom",
+"target": "품",
+"reading": "pum",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "abyss",
+"target": "혼돈",
+"reading": "hondon",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "transit",
+"target": "운송",
+"reading": "unsong",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "decisive",
+"target": "확고한",
+"reading": "hwakgohan",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "symbolic",
+"target": "상징적인",
+"reading": "sangjingjeokin",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "animation",
+"target": "생기",
+"reading": "saenggi",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "toothpaste",
+"target": "치약",
+"reading": "chiyak",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "bankruptcy",
+"target": "파산",
+"reading": "pasan",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "vivid",
+"target": "선명한",
+"reading": "seonmyeonghan",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "distinction",
+"target": "차별",
+"reading": "chabyeol",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "screwdriver",
+"target": "드라이버",
+"reading": "deuraibeo",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "drought",
+"target": "한발",
+"reading": "hanbal",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "clause",
+"target": "절",
+"reading": "jeol",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "slogan",
+"target": "구호",
+"reading": "guho",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "composer",
+"target": "작자",
+"reading": "jakja",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "rotation",
+"target": "회전",
+"reading": "hoejeon",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "miniature",
+"target": "모형",
+"reading": "mohyeong",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "waterfall",
+"target": "폭포",
+"reading": "pokpo",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "antenna",
+"target": "안테나",
+"reading": "antena",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "supervision",
+"target": "통할",
+"reading": "tonghal",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "intensity",
+"target": "세기",
+"reading": "segi",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "paragraph",
+"target": "절",
+"reading": "jeol",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "representation",
+"target": "분장",
+"reading": "bunjang",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "urn",
+"target": "항아리",
+"reading": "hangari",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "adultery",
+"target": "부정",
+"reading": "bujeong",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "lotion",
+"target": "로션",
+"reading": "rosyeon",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "navigation",
+"target": "항법",
+"reading": "hangbeop",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "harp",
+"target": "하프",
+"reading": "hapeu",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "margin",
+"target": "여지",
+"reading": "yeoji",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "superstition",
+"target": "미신",
+"reading": "misin",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "ultrasound",
+"target": "초음파",
+"reading": "choeumpa",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "sincerity",
+"target": "진실",
+"reading": "jinsil",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "fraction",
+"target": "분수",
+"reading": "bunsu",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "transparent",
+"target": "투명한",
+"reading": "tumyeonghan",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "syringe",
+"target": "주사기",
+"reading": "jusagi",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "oyster",
+"target": "굴",
+"reading": "gul",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "lasagna",
+"target": "라자냐",
+"reading": "rajanya",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "archbishop",
+"target": "대주교",
+"reading": "daejugyo",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "pillar",
+"target": "기둥",
+"reading": "gidung",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "fearful",
+"target": "무서운",
+"reading": "museoun",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "admiration",
+"target": "칭찬",
+"reading": "chingchan",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "extraction",
+"target": "풀이",
+"reading": "puli",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "disciple",
+"target": "제자",
+"reading": "jeja",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "sticker",
+"target": "스티커",
+"reading": "seutikeo",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "intersection",
+"target": "교차",
+"reading": "gyocha",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "oracle",
+"target": "사람",
+"reading": "saram",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "amulet",
+"target": "부적",
+"reading": "bujeok",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "guild",
+"target": "협회",
+"reading": "hyeophoe",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "fragment",
+"target": "파편",
+"reading": "papyeon",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "modesty",
+"target": "정숙",
+"reading": "jeongsuk",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "librarian",
+"target": "사서",
+"reading": "saseo",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "sodium",
+"target": "나트륨",
+"reading": "nateuryum",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "trajectory",
+"target": "탄도",
+"reading": "tando",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "capitalism",
+"target": "자본주의",
+"reading": "jabonjuui",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "gram",
+"target": "그램",
+"reading": "geuraem",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "firewood",
+"target": "장작",
+"reading": "jangjak",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "scarecrow",
+"target": "말라깽이",
+"reading": "malrakkaengi",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "nomination",
+"target": "지명",
+"reading": "jimyeong",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "allergy",
+"target": "알레르기",
+"reading": "alrereugi",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "spouse",
+"target": "여보",
+"reading": "yeobo",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "reconstruction",
+"target": "복구",
+"reading": "bokgu",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "beak",
+"target": "주둥이",
+"reading": "judungi",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "greenhouse",
+"target": "온실",
+"reading": "onsil",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "presidency",
+"target": "통할",
+"reading": "tonghal",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "godmother",
+"target": "대모",
+"reading": "daemo",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "crest",
+"target": "가문",
+"reading": "gamun",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "coronation",
+"target": "대관식",
+"reading": "daegwansik",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "obstruction",
+"target": "지장",
+"reading": "jijang",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "segment",
+"target": "조각",
+"reading": "jogak",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "cavity",
+"target": "강",
+"reading": "gang",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "monopoly",
+"target": "독점",
+"reading": "dokjeom",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "anarchy",
+"target": "혼란",
+"reading": "honran",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "truthful",
+"target": "진실의",
+"reading": "jinsilui",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "penance",
+"target": "고해",
+"reading": "gohae",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "orientation",
+"target": "지도",
+"reading": "jido",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "vulture",
+"target": "독수리",
+"reading": "doksuri",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "nitrogen",
+"target": "질소",
+"reading": "jilso",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "resentment",
+"target": "원한",
+"reading": "wonhan",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "intrusion",
+"target": "침해",
+"reading": "chimhae",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "ashtray",
+"target": "재떨이",
+"reading": "jaetteoli",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "nobility",
+"target": "백작",
+"reading": "baekjak",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "decoration",
+"target": "장식",
+"reading": "jangsik",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "kangaroo",
+"target": "캥거루",
+"reading": "kaenggeoru",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "incense",
+"target": "아부",
+"reading": "abu",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "pear",
+"target": "배",
+"reading": "bae",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "stretcher",
+"target": "들것",
+"reading": "deulgeot",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "spleen",
+"target": "비장",
+"reading": "bijang",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "historian",
+"target": "역사가",
+"reading": "yeoksaga",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "insulin",
+"target": "인슐린",
+"reading": "insyulrin",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "giraffe",
+"target": "기린",
+"reading": "girin",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "colossal",
+"target": "터무니없는",
+"reading": "teomunieopneun",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "insolent",
+"target": "오만한",
+"reading": "omanhan",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "gymnastics",
+"target": "체조",
+"reading": "chejo",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "valiant",
+"target": "용감한",
+"reading": "yonggamhan",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "turmoil",
+"target": "혼란",
+"reading": "honran",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "unworthy",
+"target": "부끄러운",
+"reading": "bukkeureoun",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "chord",
+"target": "건",
+"reading": "geon",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "anticipation",
+"target": "예기",
+"reading": "yegi",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "ferocious",
+"target": "사나운",
+"reading": "sanaun",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "uterus",
+"target": "자궁",
+"reading": "jagung",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "cheetah",
+"target": "치타",
+"reading": "chita",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "questionable",
+"target": "수상",
+"reading": "susang",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "bodily",
+"target": "통째로",
+"reading": "tongjjaero",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "hypnosis",
+"target": "최면",
+"reading": "choemyeon",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "uncertainty",
+"target": "불명",
+"reading": "bulmyeong",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "cello",
+"target": "첼로",
+"reading": "chelro",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "hostility",
+"target": "적의",
+"reading": "jeokui",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "monarch",
+"target": "군주",
+"reading": "gunju",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "controversy",
+"target": "논의",
+"reading": "nonui",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "diversity",
+"target": "다름",
+"reading": "dareum",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "axis",
+"target": "축",
+"reading": "chuk",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "participation",
+"target": "참여",
+"reading": "chamyeo",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "collaboration",
+"target": "협조",
+"reading": "hyeopjo",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "tuxedo",
+"target": "턱시도",
+"reading": "teoksido",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "puberty",
+"target": "사춘기",
+"reading": "sachungi",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "cholesterol",
+"target": "콜레스테롤",
+"reading": "kolreseuterol",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "mantle",
+"target": "망토",
+"reading": "mangto",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "sesame",
+"target": "깨",
+"reading": "kkae",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "orb",
+"target": "구",
+"reading": "gu",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "tedious",
+"target": "지루한",
+"reading": "jiruhan",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "projection",
+"target": "발사",
+"reading": "balsa",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "horseman",
+"target": "기수",
+"reading": "gisu",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "avalanche",
+"target": "사태",
+"reading": "satae",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "bonfire",
+"target": "모닥불",
+"reading": "modakbul",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "oppression",
+"target": "압박",
+"reading": "apbak",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "cylinder",
+"target": "탄창",
+"reading": "tanchang",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "disgraceful",
+"target": "부끄럽다",
+"reading": "bukkeureopda",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "restoration",
+"target": "복원",
+"reading": "bokwon",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "expectation",
+"target": "기대",
+"reading": "gidae",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "deceit",
+"target": "허위",
+"reading": "heowi",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "peninsula",
+"target": "반도",
+"reading": "bando",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "manipulation",
+"target": "조작",
+"reading": "jojak",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "rigid",
+"target": "단단한",
+"reading": "dandanhan",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "reduction",
+"target": "축소",
+"reading": "chukso",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "proximity",
+"target": "접근",
+"reading": "jeopgeun",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "rabies",
+"target": "광견병",
+"reading": "gwanggyeonbyeong",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "chastity",
+"target": "순결",
+"reading": "sungyeol",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "rehabilitation",
+"target": "복권",
+"reading": "bokgwon",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "imitation",
+"target": "모의",
+"reading": "moui",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "footprint",
+"target": "발자국",
+"reading": "baljaguk",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "mirage",
+"target": "망상",
+"reading": "mangsang",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "interruption",
+"target": "중단",
+"reading": "jungdan",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "calcium",
+"target": "칼슘",
+"reading": "kalsyum",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "exhaustion",
+"target": "피로",
+"reading": "piro",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "technological",
+"target": "기술적",
+"reading": "gisuljeok",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "hormone",
+"target": "호르몬",
+"reading": "horeumon",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "apparatus",
+"target": "장치",
+"reading": "jangchi",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "fetus",
+"target": "태아",
+"reading": "taea",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "publication",
+"target": "출판",
+"reading": "chulpan",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "density",
+"target": "농도",
+"reading": "nongdo",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "researcher",
+"target": "연구가",
+"reading": "yeonguga",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "eruption",
+"target": "폭발",
+"reading": "pokbal",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "simplicity",
+"target": "단순",
+"reading": "dansun",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "ventilation",
+"target": "환기",
+"reading": "hwangi",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "novelty",
+"target": "신형",
+"reading": "sinhyeong",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "evident",
+"target": "명백한",
+"reading": "myeongbaekhan",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "feeble",
+"target": "약한",
+"reading": "yakhan",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "potassium",
+"target": "칼륨",
+"reading": "kalryum",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "magnitude",
+"target": "진도",
+"reading": "jindo",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "installation",
+"target": "설치",
+"reading": "seolchi",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "catfish",
+"target": "메기",
+"reading": "megi",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "porcelain",
+"target": "자기",
+"reading": "jagi",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "pompous",
+"target": "건방진",
+"reading": "geonbangjin",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "gallon",
+"target": "갤런",
+"reading": "gaelreon",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "almond",
+"target": "편도",
+"reading": "pyeondo",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "syphilis",
+"target": "매독",
+"reading": "maedok",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "hallucination",
+"target": "환각",
+"reading": "hwangak",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "partridge",
+"target": "자고",
+"reading": "jago",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "labyrinth",
+"target": "미로",
+"reading": "miro",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "diplomacy",
+"target": "외교",
+"reading": "oegyo",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "extravagant",
+"target": "낭비하는",
+"reading": "nangbihaneun",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "rudder",
+"target": "키",
+"reading": "ki",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "succession",
+"target": "연속",
+"reading": "yeonsok",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "submission",
+"target": "항복",
+"reading": "hangbok",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "prostate",
+"target": "전립선",
+"reading": "jeonripseon",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "aneurysm",
+"target": "동맥류",
+"reading": "dongmaekryu",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "obsolete",
+"target": "안쓰는",
+"reading": "ansseuneun",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "consultation",
+"target": "상담",
+"reading": "sangdam",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "bridegroom",
+"target": "신랑",
+"reading": "sinrang",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "pasture",
+"target": "목장",
+"reading": "mokjang",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "talisman",
+"target": "부적",
+"reading": "bujeok",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "crypt",
+"target": "지하실",
+"reading": "jihasil",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "esteem",
+"target": "존경",
+"reading": "jongyeong",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "ample",
+"target": "충분한",
+"reading": "chungbunhan",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "pavilion",
+"target": "병동",
+"reading": "byeongdong",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "pretext",
+"target": "구실",
+"reading": "gusil",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "smallpox",
+"target": "마마",
+"reading": "mama",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "marketplace",
+"target": "시장",
+"reading": "sijang",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "anus",
+"target": "항문",
+"reading": "hangmun",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "fearsome",
+"target": "무서운",
+"reading": "museoun",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "leech",
+"target": "거머리",
+"reading": "geomeori",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "rebellious",
+"target": "반항하는",
+"reading": "banhanghaneun",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "contamination",
+"target": "오염",
+"reading": "oyeom",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "requirement",
+"target": "필요",
+"reading": "pilyo",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "aviation",
+"target": "비행",
+"reading": "bihaeng",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "novelist",
+"target": "소설가",
+"reading": "soseolga",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "grotesque",
+"target": "기괴한",
+"reading": "gigoehan",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "piglet",
+"target": "돼지새끼",
+"reading": "dwaejisaekki",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "persuasion",
+"target": "설득",
+"reading": "seoldeuk",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "characteristic",
+"target": "특수",
+"reading": "teuksu",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "bazaar",
+"target": "시장",
+"reading": "sijang",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "termination",
+"target": "종결",
+"reading": "jonggyeol",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "doctrine",
+"target": "주의",
+"reading": "juui",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "nucleus",
+"target": "핵",
+"reading": "haek",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "biography",
+"target": "전기",
+"reading": "jeongi",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "frivolous",
+"target": "하찮은",
+"reading": "hachaneun",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "constellation",
+"target": "별자리",
+"reading": "byeoljari",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "malice",
+"target": "악의",
+"reading": "akui",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "migration",
+"target": "이동",
+"reading": "idong",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "masturbation",
+"target": "자위",
+"reading": "jawi",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "clientele",
+"target": "부하들",
+"reading": "buhadeul",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "innovative",
+"target": "혁신적인",
+"reading": "hyeoksinjeokin",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "manicure",
+"target": "매니큐어",
+"reading": "maenikyueo",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "intrigue",
+"target": "음모",
+"reading": "eummo",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "concession",
+"target": "특허",
+"reading": "teukheo",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "nutrition",
+"target": "영양",
+"reading": "yeongyang",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "prudence",
+"target": "조심",
+"reading": "josim",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "indifference",
+"target": "중립",
+"reading": "jungrip",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "slang",
+"target": "이어",
+"reading": "ieo",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "fidelity",
+"target": "절개",
+"reading": "jeolgae",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "seriousness",
+"target": "진지",
+"reading": "jinji",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "propulsion",
+"target": "추진",
+"reading": "chujin",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "baboon",
+"target": "비비",
+"reading": "bibi",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "conservation",
+"target": "보수",
+"reading": "bosu",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "eyebrow",
+"target": "눈썹",
+"reading": "nunsseop",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "vibration",
+"target": "진동",
+"reading": "jindong",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "stature",
+"target": "키",
+"reading": "ki",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "schizophrenia",
+"target": "정신분열증",
+"reading": "jeongsinbunyeoljeung",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "reconciliation",
+"target": "화해",
+"reading": "hwahae",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "electron",
+"target": "전자",
+"reading": "jeonja",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "contradiction",
+"target": "부정",
+"reading": "bujeong",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "insolence",
+"target": "오만",
+"reading": "oman",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "variation",
+"target": "변이",
+"reading": "byeoni",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "latitude",
+"target": "자유",
+"reading": "jayu",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "benevolent",
+"target": "친절한",
+"reading": "chinjeolhan",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "deity",
+"target": "여신",
+"reading": "yeosin",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "dubious",
+"target": "수상한",
+"reading": "susanghan",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "bubbly",
+"target": "샴페인",
+"reading": "syampein",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "explicit",
+"target": "명백한",
+"reading": "myeongbaekhan",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "infidelity",
+"target": "배신",
+"reading": "baesin",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "lineage",
+"target": "혈통",
+"reading": "hyeoltong",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "hemorrhage",
+"target": "출혈",
+"reading": "chulhyeol",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "fragrant",
+"target": "상쾌한",
+"reading": "sangkwaehan",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "hairstyle",
+"target": "헤어스타일",
+"reading": "heeoseutail",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "devastation",
+"target": "망친",
+"reading": "mangchin",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "pulmonary",
+"target": "폐의",
+"reading": "pyeui",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "diagram",
+"target": "도",
+"reading": "do",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "cipher",
+"target": "암호",
+"reading": "amho",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "pubic",
+"target": "음모의",
+"reading": "eummoui",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "preservation",
+"target": "보지",
+"reading": "boji",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "thinker",
+"target": "사고가",
+"reading": "sagoga",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "reproduction",
+"target": "복사",
+"reading": "boksa",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "realization",
+"target": "실현",
+"reading": "silhyeon",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "tolerant",
+"target": "관대한",
+"reading": "gwandaehan",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "psychiatry",
+"target": "정신과",
+"reading": "jeongsingwa",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "adaptation",
+"target": "적응",
+"reading": "jeokeung",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "robust",
+"target": "건장한",
+"reading": "geonjanghan",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "impolite",
+"target": "실례",
+"reading": "silrye",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "propeller",
+"target": "추진기",
+"reading": "chujingi",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "viceroy",
+"target": "총독",
+"reading": "chongdok",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "consistency",
+"target": "경도",
+"reading": "gyeongdo",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "psychosis",
+"target": "정신병",
+"reading": "jeongsinbyeong",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "distortion",
+"target": "왜곡",
+"reading": "waegok",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "reverence",
+"target": "신부님",
+"reading": "sinbunim",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "cadaver",
+"target": "시체",
+"reading": "siche",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "continuity",
+"target": "연속",
+"reading": "yeonsok",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "enmity",
+"target": "적의",
+"reading": "jeokui",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "molecule",
+"target": "분자",
+"reading": "bunja",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "therapeutic",
+"target": "치료의",
+"reading": "chiryoui",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "coordination",
+"target": "조정",
+"reading": "jojeong",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "remainder",
+"target": "여분",
+"reading": "yeobun",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "yeast",
+"target": "이스트",
+"reading": "iseuteu",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "archangel",
+"target": "대천사",
+"reading": "daecheonsa",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "louse",
+"target": "기생충",
+"reading": "gisaengchung",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "cavern",
+"target": "공동",
+"reading": "gongdong",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "snout",
+"target": "주둥이",
+"reading": "judungi",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "problematic",
+"target": "문제의",
+"reading": "munjeui",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "format",
+"target": "형",
+"reading": "hyeong",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "impartial",
+"target": "공평한",
+"reading": "gongpyeonghan",
+"level": 5,
+"partOfSpeech": "adjective"
+},
+{
+"source": "metabolism",
+"target": "대사",
+"reading": "daesa",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "heresy",
+"target": "이단",
+"reading": "idan",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "equator",
+"target": "적도",
+"reading": "jeokdo",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "hem",
+"target": "가선",
+"reading": "gaseon",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "bale",
+"target": "재앙",
+"reading": "jaeang",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "armpit",
+"target": "겨드랑이",
+"reading": "gyeodeurangi",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "prevention",
+"target": "예방",
+"reading": "yebang",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "heretic",
+"target": "이교도",
+"reading": "igyodo",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "repression",
+"target": "제지",
+"reading": "jeji",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "interval",
+"target": "새",
+"reading": "sae",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "facade",
+"target": "정면",
+"reading": "jeongmyeon",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "motherhood",
+"target": "어머니",
+"reading": "eomeoni",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "flux",
+"target": "유동",
+"reading": "yudong",
+"level": 5,
+"partOfSpeech": "noun"
+},
+{
+"source": "crossbow",
+"target": "석궁",
+"reading": "seokgung",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "insatiable",
+"target": "탐욕스러운",
+"reading": "tamyokseureoun",
+"level": 6,
+"partOfSpeech": "adjective"
+},
+{
+"source": "ordinance",
+"target": "포",
+"reading": "po",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "chlorine",
+"target": "염소",
+"reading": "yeomso",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "excursion",
+"target": "수학여행",
+"reading": "suhakyeohaeng",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "feces",
+"target": "배설물",
+"reading": "baeseolmul",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "horde",
+"target": "군중",
+"reading": "gunjung",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "diaphragm",
+"target": "횡경막",
+"reading": "hoenggyeongmak",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "crucifix",
+"target": "십자가",
+"reading": "sipjaga",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "epilepsy",
+"target": "경련",
+"reading": "gyeongryeon",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "sentinel",
+"target": "보초",
+"reading": "bocho",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "femur",
+"target": "대퇴골",
+"reading": "daetoegol",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "fingernail",
+"target": "손톱",
+"reading": "sontop",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "anonymity",
+"target": "무명",
+"reading": "mumyeong",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "overcoat",
+"target": "코트",
+"reading": "koteu",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "courteous",
+"target": "친절한",
+"reading": "chinjeolhan",
+"level": 6,
+"partOfSpeech": "adjective"
+},
+{
+"source": "excrement",
+"target": "배설물",
+"reading": "baeseolmul",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "bony",
+"target": "뼈의",
+"reading": "ppyeoui",
+"level": 6,
+"partOfSpeech": "adjective"
+},
+{
+"source": "inflammation",
+"target": "점화",
+"reading": "jeomhwa",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "rigorous",
+"target": "엄하게",
+"reading": "eomhage",
+"level": 6,
+"partOfSpeech": "adjective"
+},
+{
+"source": "similarity",
+"target": "상사",
+"reading": "sangsa",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "excavation",
+"target": "발굴",
+"reading": "balgul",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "exorcist",
+"target": "무당",
+"reading": "mudang",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "phobia",
+"target": "공포증",
+"reading": "gongpojeung",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "navel",
+"target": "배꼽",
+"reading": "baekkop",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "ascension",
+"target": "상승",
+"reading": "sangseung",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "projectile",
+"target": "탄환",
+"reading": "tanhwan",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "crybaby",
+"target": "울보",
+"reading": "ulbo",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "tetanus",
+"target": "파상풍",
+"reading": "pasangpung",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "discord",
+"target": "충돌",
+"reading": "chungdol",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "provision",
+"target": "대비",
+"reading": "daebi",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "sender",
+"target": "발신인",
+"reading": "balsinin",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "magnetism",
+"target": "자기",
+"reading": "jagi",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "elevation",
+"target": "향상",
+"reading": "hyangsang",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "activation",
+"target": "활성화",
+"reading": "hwalseonghwa",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "expulsion",
+"target": "추방",
+"reading": "chubang",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "firecracker",
+"target": "폭죽",
+"reading": "pokjuk",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "deficiency",
+"target": "결함",
+"reading": "gyeolham",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "bombardment",
+"target": "폭격",
+"reading": "pokgyeok",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "radish",
+"target": "무",
+"reading": "mu",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "physiology",
+"target": "생리",
+"reading": "saengri",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "lithium",
+"target": "리튬",
+"reading": "rityum",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "divinity",
+"target": "신성",
+"reading": "sinseong",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "enzyme",
+"target": "효소",
+"reading": "hyoso",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "repetition",
+"target": "반복",
+"reading": "banbok",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "pedigree",
+"target": "가문",
+"reading": "gamun",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "dragonfly",
+"target": "잠자리",
+"reading": "jamjari",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "vagabond",
+"target": "떠도는",
+"reading": "tteodoneun",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "abstinence",
+"target": "금주",
+"reading": "geumju",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "quartz",
+"target": "수정",
+"reading": "sujeong",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "dopamine",
+"target": "도파민",
+"reading": "dopamin",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "adolescence",
+"target": "사춘기",
+"reading": "sachungi",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "pancreas",
+"target": "췌장",
+"reading": "chwejang",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "magnesium",
+"target": "마그네슘",
+"reading": "mageunesyum",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "dehydration",
+"target": "탈수",
+"reading": "talsu",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "kiosk",
+"target": "정자",
+"reading": "jeongja",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "longitude",
+"target": "경도",
+"reading": "gyeongdo",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "comprehension",
+"target": "포함",
+"reading": "poham",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "vitality",
+"target": "기",
+"reading": "gi",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "pendulum",
+"target": "추",
+"reading": "chu",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "collaborator",
+"target": "협력자",
+"reading": "hyeopryeokja",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "sailboat",
+"target": "풍선",
+"reading": "pungseon",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "acupuncture",
+"target": "침",
+"reading": "chim",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "necktie",
+"target": "넥타이",
+"reading": "nektai",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "conjunction",
+"target": "합동",
+"reading": "hapdong",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "insulation",
+"target": "격리",
+"reading": "gyeokri",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "gymnasium",
+"target": "체육관",
+"reading": "cheyukgwan",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "vigilance",
+"target": "불면",
+"reading": "bulmyeon",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "physique",
+"target": "덩치",
+"reading": "deongchi",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "citation",
+"target": "언급",
+"reading": "eongeup",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "rhinoceros",
+"target": "코뿔소",
+"reading": "koppulso",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "partition",
+"target": "구획",
+"reading": "guhoek",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "spatial",
+"target": "공간의",
+"reading": "gongganui",
+"level": 6,
+"partOfSpeech": "adjective"
+},
+{
+"source": "narration",
+"target": "스토리",
+"reading": "seutori",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "proton",
+"target": "양자",
+"reading": "yangja",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "intrepid",
+"target": "대담한",
+"reading": "daedamhan",
+"level": 6,
+"partOfSpeech": "adjective"
+},
+{
+"source": "indiscreet",
+"target": "경솔한",
+"reading": "gyeongsolhan",
+"level": 6,
+"partOfSpeech": "adjective"
+},
+{
+"source": "apparition",
+"target": "요괴",
+"reading": "yogoe",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "armistice",
+"target": "휴전",
+"reading": "hyujeon",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "hemp",
+"target": "대마",
+"reading": "daema",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "resin",
+"target": "진",
+"reading": "jin",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "embroidery",
+"target": "수",
+"reading": "su",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "affinity",
+"target": "연고",
+"reading": "yeongo",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "metamorphosis",
+"target": "변태",
+"reading": "byeontae",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "ardent",
+"target": "열렬한",
+"reading": "yeolryeolhan",
+"level": 6,
+"partOfSpeech": "adjective"
+},
+{
+"source": "verification",
+"target": "검증",
+"reading": "geomjeung",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "voucher",
+"target": "증명서",
+"reading": "jeungmyeongseo",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "cranial",
+"target": "두개의",
+"reading": "dugaeui",
+"level": 6,
+"partOfSpeech": "adjective"
+},
+{
+"source": "agitation",
+"target": "동요",
+"reading": "dongyo",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "complicity",
+"target": "공범",
+"reading": "gongbeom",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "clemency",
+"target": "인자",
+"reading": "inja",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "revision",
+"target": "교열",
+"reading": "gyoyeol",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "antiquity",
+"target": "옛날",
+"reading": "yetnal",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "impressionable",
+"target": "민감한",
+"reading": "mingamhan",
+"level": 6,
+"partOfSpeech": "adjective"
+},
+{
+"source": "transparency",
+"target": "슬라이드",
+"reading": "seulraideu",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "stimulus",
+"target": "자극",
+"reading": "jageuk",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "ineffective",
+"target": "쓸모없는",
+"reading": "sseulmoeopneun",
+"level": 6,
+"partOfSpeech": "adjective"
+},
+{
+"source": "congratulation",
+"target": "축하",
+"reading": "chukha",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "candidacy",
+"target": "후보",
+"reading": "hubo",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "invader",
+"target": "침입자",
+"reading": "chimipja",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "contagion",
+"target": "감염",
+"reading": "gamyeom",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "impetuous",
+"target": "충동적인",
+"reading": "chungdongjeokin",
+"level": 6,
+"partOfSpeech": "adjective"
+},
+{
+"source": "discourse",
+"target": "설교",
+"reading": "seolgyo",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "pronunciation",
+"target": "발음",
+"reading": "baleum",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "perversion",
+"target": "악화",
+"reading": "akhwa",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "grotto",
+"target": "동굴",
+"reading": "donggul",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "amputation",
+"target": "절단",
+"reading": "jeoldan",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "purification",
+"target": "정화",
+"reading": "jeonghwa",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "centipede",
+"target": "지네",
+"reading": "jine",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "pleasurable",
+"target": "기분좋은",
+"reading": "gibunjoteun",
+"level": 6,
+"partOfSpeech": "adjective"
+},
+{
+"source": "hibernation",
+"target": "동면",
+"reading": "dongmyeon",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "emancipation",
+"target": "해방",
+"reading": "haebang",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "dissection",
+"target": "절개",
+"reading": "jeolgae",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "confederacy",
+"target": "동맹",
+"reading": "dongmaeng",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "mediation",
+"target": "조정",
+"reading": "jojeong",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "classification",
+"target": "분류",
+"reading": "bunryu",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "trachea",
+"target": "기관",
+"reading": "gigwan",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "autonomous",
+"target": "독립된",
+"reading": "dokripdoen",
+"level": 6,
+"partOfSpeech": "adjective"
+},
+{
+"source": "presumption",
+"target": "가망",
+"reading": "gamang",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "consortium",
+"target": "협회",
+"reading": "hyeophoe",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "precipice",
+"target": "절벽",
+"reading": "jeolbyeok",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "node",
+"target": "매듭",
+"reading": "maedeup",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "spoonful",
+"target": "술",
+"reading": "sul",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "cog",
+"target": "장부",
+"reading": "jangbu",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "superfluous",
+"target": "여분의",
+"reading": "yeobunui",
+"level": 6,
+"partOfSpeech": "adjective"
+},
+{
+"source": "legitimacy",
+"target": "정당",
+"reading": "jeongdang",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "deterioration",
+"target": "악화",
+"reading": "akhwa",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "restriction",
+"target": "제약",
+"reading": "jeyak",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "aviator",
+"target": "비행사",
+"reading": "bihaengsa",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "effectiveness",
+"target": "효과",
+"reading": "hyogwa",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "clavicle",
+"target": "쇄골",
+"reading": "swaegol",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "bloodhound",
+"target": "탐정",
+"reading": "tamjeong",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "dauphin",
+"target": "황태자",
+"reading": "hwangtaeja",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "benevolence",
+"target": "자선",
+"reading": "jaseon",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "upheaval",
+"target": "밀어",
+"reading": "mileo",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "seashore",
+"target": "해안",
+"reading": "haean",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "exclusion",
+"target": "배제",
+"reading": "baeje",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "abscess",
+"target": "헌데",
+"reading": "heonde",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "clarification",
+"target": "해명",
+"reading": "haemyeong",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "circumference",
+"target": "주변",
+"reading": "jubyeon",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "availability",
+"target": "쓸모",
+"reading": "sseulmo",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "ventricle",
+"target": "심실",
+"reading": "simsil",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "psalm",
+"target": "시편",
+"reading": "sipyeon",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "aboriginal",
+"target": "원주민",
+"reading": "wonjumin",
+"level": 6,
+"partOfSpeech": "adjective"
+},
+{
+"source": "contemplation",
+"target": "관상",
+"reading": "gwansang",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "limitation",
+"target": "한도",
+"reading": "hando",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "congestion",
+"target": "정체",
+"reading": "jeongche",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "magnificence",
+"target": "호화",
+"reading": "hohwa",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "neutrality",
+"target": "중립",
+"reading": "jungrip",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "illumination",
+"target": "조도",
+"reading": "jodo",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "toxicity",
+"target": "독성",
+"reading": "dokseong",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "lesion",
+"target": "장애",
+"reading": "jangae",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "notoriety",
+"target": "평판",
+"reading": "pyeongpan",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "vulgarity",
+"target": "이어",
+"reading": "ieo",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "skepticism",
+"target": "회의",
+"reading": "hoeui",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "dependence",
+"target": "의지",
+"reading": "uiji",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "hippopotamus",
+"target": "하마",
+"reading": "hama",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "gatekeeper",
+"target": "문지기",
+"reading": "munjigi",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "designation",
+"target": "임명",
+"reading": "immyeong",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "institutional",
+"target": "시설의",
+"reading": "siseolui",
+"level": 6,
+"partOfSpeech": "adjective"
+},
+{
+"source": "pediatrics",
+"target": "소아과",
+"reading": "soagwa",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "abnormality",
+"target": "병신",
+"reading": "byeongsin",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "omission",
+"target": "탈락",
+"reading": "talrak",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "substitution",
+"target": "대리",
+"reading": "daeri",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "blemish",
+"target": "점",
+"reading": "jeom",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "amiable",
+"target": "온화한",
+"reading": "onhwahan",
+"level": 6,
+"partOfSpeech": "adjective"
+},
+{
+"source": "alteration",
+"target": "변경",
+"reading": "byeongyeong",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "annals",
+"target": "연대기",
+"reading": "yeondaegi",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "archipelago",
+"target": "군도",
+"reading": "gundo",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "acidity",
+"target": "산도",
+"reading": "sando",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "waistcoat",
+"target": "조끼",
+"reading": "jokki",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "orifice",
+"target": "아가리",
+"reading": "agari",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "serotonin",
+"target": "세로토닌",
+"reading": "serotonin",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "flax",
+"target": "삼",
+"reading": "sam",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "insertion",
+"target": "삽입",
+"reading": "sapip",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "insecticide",
+"target": "구제",
+"reading": "guje",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "biochemistry",
+"target": "생화학",
+"reading": "saenghwahak",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "tenuous",
+"target": "희박한",
+"reading": "huibakhan",
+"level": 6,
+"partOfSpeech": "adjective"
+},
+{
+"source": "synthesis",
+"target": "종합",
+"reading": "jonghap",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "supposition",
+"target": "가정",
+"reading": "gajeong",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "retention",
+"target": "유지",
+"reading": "yuji",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "mysticism",
+"target": "비교",
+"reading": "bigyo",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "imperfection",
+"target": "결함",
+"reading": "gyeolham",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "normality",
+"target": "정상",
+"reading": "jeongsang",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "locality",
+"target": "지방",
+"reading": "jibang",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "fortuitous",
+"target": "우연한",
+"reading": "uyeonhan",
+"level": 6,
+"partOfSpeech": "adjective"
+},
+{
+"source": "artisan",
+"target": "장인",
+"reading": "jangin",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "microbe",
+"target": "세균",
+"reading": "segyun",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "thorax",
+"target": "흉부",
+"reading": "hyungbu",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "epoch",
+"target": "세",
+"reading": "se",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "punctuation",
+"target": "구두",
+"reading": "gudu",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "transcription",
+"target": "전사",
+"reading": "jeonsa",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "ovary",
+"target": "난소",
+"reading": "nanso",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "imprudent",
+"target": "경솔한",
+"reading": "gyeongsolhan",
+"level": 6,
+"partOfSpeech": "adjective"
+},
+{
+"source": "avian",
+"target": "새의",
+"reading": "saeui",
+"level": 6,
+"partOfSpeech": "adjective"
+},
+{
+"source": "genus",
+"target": "속",
+"reading": "sok",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "hardness",
+"target": "경도",
+"reading": "gyeongdo",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "fertilization",
+"target": "수정",
+"reading": "sujeong",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "persimmon",
+"target": "감",
+"reading": "gam",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "periphery",
+"target": "주변에",
+"reading": "jubyeone",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "lathe",
+"target": "선반",
+"reading": "seonban",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "scabies",
+"target": "옴",
+"reading": "om",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "propagation",
+"target": "전파",
+"reading": "jeonpa",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "irregularity",
+"target": "비행",
+"reading": "bihaeng",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "affable",
+"target": "상냥한",
+"reading": "sangnyanghan",
+"level": 6,
+"partOfSpeech": "adjective"
+},
+{
+"source": "abbreviation",
+"target": "생략",
+"reading": "saengryak",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "lucidity",
+"target": "제정신",
+"reading": "jejeongsin",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "personification",
+"target": "화신",
+"reading": "hwasin",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "constancy",
+"target": "절개",
+"reading": "jeolgae",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "effusion",
+"target": "발로",
+"reading": "balro",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "stratagem",
+"target": "전략",
+"reading": "jeonryak",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "immensity",
+"target": "광대",
+"reading": "gwangdae",
+"level": 6,
+"partOfSpeech": "noun"
+},
+{
+"source": "lethargy",
+"target": "혼수",
+"reading": "honsu",
+"level": 6,
+"partOfSpeech": "noun"
+}
+]
