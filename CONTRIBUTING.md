@@ -34,6 +34,7 @@ If `npm test`, `npm run typecheck` and `npm run build` pass, your setup works. `
 
 ```sh
 npm run typecheck
+npm run lint
 npm test
 npm run build
 npx web-ext lint -s output/firefox-mv3   # what the `ci` job runs against the Firefox build
@@ -59,6 +60,8 @@ No code to write? You can still help by reviewing a word list in a language you 
 | `npm test` | Unit tests (vitest) |
 | `npm run test:coverage` | Unit test coverage table for `src/lib/` |
 | `npm run typecheck` | Strict TypeScript check |
+| `npm run lint` | Runs Biome linter (`biome lint .`), excluding `src/packs/`. Run `npx biome lint --write .` to apply safe fixes |
+| `npm run format` / `npm run format:check` | Formats or checks formatting with Biome (`biome.json`) |
 | `npm run lint:words` | Lints every bundled word list in `src/packs/`; fails on duplicate sources, empty fields, surrounding spaces, non-lowercase sources, levels outside 1–6, or unknown parts of speech |
 | `npm run build` | Builds `output/chrome-mv3`, `output/firefox-mv3` and both zips |
 | `npm run size-budget` | Checks Chrome and Firefox build sizes after `npm run build`; fails if any entry exceeds `scripts/size-budget.json` |
