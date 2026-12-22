@@ -1,6 +1,7 @@
 // @ts-expect-error the extension tsconfig has no Node types; vitest runs this file in Node
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { PACK_IDS } from '../src/lib/pack-ids';
 
 // Reads the files directly, not through PACKS: a pack loaded into a Map keyed by
 // source would hide a repeated word, and a new pack file is checked before it is registered.
@@ -16,8 +17,8 @@ const files: string[] = readdirSync(PACKS_DIR).filter((name: string) => name.end
 const isText = (value: unknown): value is string => typeof value === 'string' && value.length > 0 && value === value.trim();
 
 describe('word list files', () => {
-  it('finds the bundled word lists', () => {
-    expect(files).toEqual(expect.arrayContaining<string>(['en-de.json', 'en-es.json', 'en-fr.json', 'en-ja.json']));
+  it('finds a word list for every pack registered in PACK_IDS', () => {
+    expect(files).toEqual(PACK_IDS.map((id) => `${id}.json`).sort());
   });
 
   it.each(files)('%s is an array of entries with the pack shape', (file) => {
