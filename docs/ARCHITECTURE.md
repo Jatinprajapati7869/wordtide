@@ -122,6 +122,7 @@ Italian swaps are the bare dictionary word, in lowercase with its accents, and a
 | `test/live-edges.test.ts` | Nested frames, blocked frame access, late frame or shadow content, and empty pages |
 | `test/manifest.test.ts` | Generated Chrome and Firefox permissions and Firefox-specific manifest fields |
 | `test/options-pace.test.ts` | The settings page's words-per-page labels, caps, saved choice and spacing hint |
+| `test/options-settings.test.ts` | The settings page's sync toggles, site-list form and removal, backup/Anki export, import validation and merge/replace, and reset confirmation |
 | `test/overrides.test.ts` | Override file shape and consistency of drops, fixes and additions with generated packs |
 | `test/package.test.ts` | Checksum packaging writes GNU sha256sum lines with file basenames |
 | `test/size-budget.test.ts` | Raw and gzip size-budget comparisons, missing measurements and report formatting |
