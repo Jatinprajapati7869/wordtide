@@ -218,6 +218,81 @@ describe('empty and already-finished pages', () => {
   });
 });
 
+describe('blocked iframes', () => {
+  it.each([
+    ['hidden', (el: HTMLElement) => el.setAttribute('hidden', '')],
+    ['aria-hidden="true"', (el: HTMLElement) => el.setAttribute('aria-hidden', 'true')],
+    ['translate="no"', (el: HTMLElement) => el.setAttribute('translate', 'no')],
+    ['contenteditable', (el: HTMLElement) => el.setAttribute('contenteditable', 'true')],
+  ])('skips already-loaded and dynamically loaded iframes blocked directly with %s', async (_label, block) => {
+    const existing = document.createElement('iframe');
+    block(existing);
+    document.body.append(existing);
+    existing.contentDocument!.body.innerHTML = '<p>The house was quiet</p>';
+    const addSpy = vi.spyOn(existing, 'addEventListener');
+
+    const { state, live: started } = wire();
+    live = started;
+    started.start();
+    existing.dispatchEvent(new Event('load'));
+    await later();
+
+    expect(addSpy).not.toHaveBeenCalledWith('load', expect.any(Function));
+    expect(state.frames).toBe(0);
+    expect(shownFrom(existing.contentDocument!)).toEqual([]);
+
+    const added = document.createElement('iframe');
+    block(added);
+    document.body.append(added);
+    added.contentDocument!.body.innerHTML = '<p>The house was quiet</p>';
+    added.dispatchEvent(new Event('load'));
+    await later();
+
+    expect(state.frames).toBe(0);
+    expect(shownFrom(added.contentDocument!)).toEqual([]);
+  });
+
+  it.each([
+    ['hidden', (el: HTMLElement) => el.setAttribute('hidden', '')],
+    ['aria-hidden="true"', (el: HTMLElement) => el.setAttribute('aria-hidden', 'true')],
+    ['translate="no"', (el: HTMLElement) => el.setAttribute('translate', 'no')],
+    ['contenteditable', (el: HTMLElement) => el.setAttribute('contenteditable', 'true')],
+  ])('skips iframes nested inside an ancestor blocked with %s', async (_label, block) => {
+    const wrapper = document.createElement('div');
+    block(wrapper);
+    const frame = document.createElement('iframe');
+    wrapper.append(frame);
+    document.body.append(wrapper);
+    frame.contentDocument!.body.innerHTML = '<p>The house was quiet</p>';
+
+    const { state, live: started } = wire();
+    live = started;
+    started.start();
+    frame.dispatchEvent(new Event('load'));
+    await later();
+
+    expect(state.frames).toBe(0);
+    expect(shownFrom(frame.contentDocument!)).toEqual([]);
+  });
+
+  it('does not scan a frame that becomes blocked before its load event fires', async () => {
+    const frame = document.createElement('iframe');
+    document.body.append(frame);
+    frame.contentDocument!.body.innerHTML = '<p>The house was quiet</p>';
+    Object.defineProperty(frame.contentDocument!, 'readyState', { configurable: true, value: 'loading' });
+
+    const { live: started } = wire();
+    live = started;
+    started.start();
+
+    frame.setAttribute('hidden', '');
+    frame.dispatchEvent(new Event('load'));
+    await later();
+
+    expect(shownFrom(frame.contentDocument!)).toEqual([]);
+  });
+});
+
 function shownFrom(root: ParentNode) {
   return [...root.querySelectorAll(`.${SWAP_CLASS}`)].map((el) => el.textContent);
 }

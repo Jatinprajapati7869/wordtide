@@ -119,6 +119,14 @@ function isBlockedElement(el: Element): boolean {
   );
 }
 
+/** True when `start` or any ancestor (across shadow boundaries) blocks swapping. */
+export function isBlockedTree(start: Element | null): boolean {
+  for (let node = start; node; node = elementParent(node)) {
+    if (isBlockedElement(node)) return true;
+  }
+  return false;
+}
+
 function acceptEmbedHost(node: Node): number {
   const el = node as Element;
   if (el.tagName === CARD_TAG) return NodeFilter.FILTER_REJECT;
