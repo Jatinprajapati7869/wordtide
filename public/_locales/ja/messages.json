@@ -1,0 +1,825 @@
+{
+  "extName": {
+    "message": "wordtide",
+    "description": "Extension name in the browser and on the popup heading."
+  },
+  "extStoreName": {
+    "message": "wordtide: スペイン語・フランス語・ドイツ語・日本語・イタリア語・ポルトガル語を学ぶ",
+    "description": "Extension name in the Chrome and Edge stores and the extensions page. At most 75 characters. Firefox uses extName."
+  },
+  "extDescription": {
+    "message": "無料・オフライン・アカウント不要。普段読むページの一部の単語をスペイン語・フランス語・ドイツ語・日本語・イタリア語・ポルトガル語に置き換えます。",
+    "description": "Short description in the browser's extension list and the store summary. At most 132 characters."
+  },
+  "cmdToggle": {
+    "message": "wordtide のオン／オフを切り替え",
+    "description": "Keyboard shortcut description on chrome://extensions/shortcuts."
+  },
+  "pack_en_es": {
+    "message": "英語 → スペイン語",
+    "description": "Language picker label."
+  },
+  "pack_en_fr": {
+    "message": "英語 → フランス語",
+    "description": "Language picker label."
+  },
+  "pack_en_ja": {
+    "message": "英語 → 日本語",
+    "description": "Language picker label."
+  },
+  "pack_en_de": {
+    "message": "英語 → ドイツ語",
+    "description": "Language picker label."
+  },
+  "pack_en_it": {
+    "message": "英語 → イタリア語",
+    "description": "Language picker label."
+  },
+  "pack_en_pt": {
+    "message": "英語 → ポルトガル語",
+    "description": "Language picker label."
+  },
+  "learn": {
+    "message": "学習言語",
+    "description": "Popup language picker label."
+  },
+  "spanishFrom": {
+    "message": "スペイン語の地域",
+    "description": "Spain / Latin America picker label."
+  },
+  "spanishFromHint": {
+    "message": "日常的な単語の一部が異なります。単語の記録はどちらでも引き継がれます。",
+    "description": "Hint under the Spanish variety picker on the settings page."
+  },
+  "portugueseFrom": {
+    "message": "ポルトガル語の地域",
+    "description": "Brazil / Portugal picker label."
+  },
+  "portugueseFromHint": {
+    "message": "日常的な単語の一部が異なります。単語の記録はどちらでも引き継がれます。",
+    "description": "Hint under the Portuguese variety picker on the settings page."
+  },
+  "variantList": {
+    "message": "単語リスト標準",
+    "description": "Spanish variety meaning: keep the list's own words."
+  },
+  "variantSpain": {
+    "message": "スペイン",
+    "description": "Spanish variety: Spain."
+  },
+  "variantLatam": {
+    "message": "ラテンアメリカ",
+    "description": "Spanish variety: Latin America."
+  },
+  "variantBrazil": {
+    "message": "ブラジル",
+    "description": "Portuguese variety: Brazil."
+  },
+  "variantPortugal": {
+    "message": "ポルトガル",
+    "description": "Portuguese variety: Portugal."
+  },
+  "on": {
+    "message": "オン",
+    "description": "Popup master switch label."
+  },
+  "popupOffOnPrefix": {
+    "message": "次のサイトでオフ：",
+    "description": "Popup per-site switch, in front of the host name."
+  },
+  "thisSite": {
+    "message": "このサイト",
+    "description": "Fallback host name on the popup per-site switch."
+  },
+  "thisPage": {
+    "message": "このページ",
+    "description": "Popup per-site label when the tab has no http host."
+  },
+  "popupSkipNote": {
+    "message": "wordtide はログイン・決済・編集ページを除外します。",
+    "description": "Popup note under the per-site switch when the built-in skip list keeps this page unchanged, whatever the saved sites say."
+  },
+  "level": {
+    "message": "レベル",
+    "description": "Level picker label on the popup and settings page."
+  },
+  "wordsPerPage": {
+    "message": "1ページあたりの単語数",
+    "description": "Density picker label."
+  },
+  "densityLow": {
+    "message": "少なめ",
+    "description": "Density: few swaps."
+  },
+  "densityMedium": {
+    "message": "ふつう",
+    "description": "Density: medium swaps."
+  },
+  "densityHigh": {
+    "message": "多め",
+    "description": "Density: many swaps."
+  },
+  "furigana": {
+    "message": "ふりがな",
+    "description": "Popup switch for Japanese readings above words."
+  },
+  "furiganaHint": {
+    "message": "日本語の単語の上にかなの読みを表示します。",
+    "description": "Hint under the furigana switch on the settings page."
+  },
+  "popupKnown": {
+    "message": "覚えた",
+    "description": "Popup stats: count of known words."
+  },
+  "popupLearning": {
+    "message": "学習中",
+    "description": "Popup stats: count of learning words."
+  },
+  "popupThisWeek": {
+    "message": "今週",
+    "description": "Popup activity: this week's unique words."
+  },
+  "popupSeen": {
+    "message": "表示",
+    "description": "Popup activity: unique words seen."
+  },
+  "popupSettings": {
+    "message": "設定・単語リスト・バックアップ",
+    "description": "Popup link to the settings page."
+  },
+  "popupSourcesHtml": {
+    "message": "単語リスト出典：<a href=\"https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE\" target=\"_blank\" rel=\"noreferrer\">JMdict・WikDict・FrequencyWords</a>（CC BY-SA 4.0）",
+    "description": "Popup attribution. Keep the <a> tag and its href."
+  },
+  "cardKnown": {
+    "message": "覚えた",
+    "description": "Word card button: mark known."
+  },
+  "cardLearning": {
+    "message": "学習中",
+    "description": "Word card button: mark still learning."
+  },
+  "cardWrongSwap": {
+    "message": "訳がおかしい？",
+    "description": "Link on the word card to report an incorrect translation."
+  },
+  "cardPronounce": {
+    "message": "$WORD$ を発音",
+    "description": "Word card speaker button name.",
+    "placeholders": {
+      "word": { "content": "$1", "example": "casa" }
+    }
+  },
+  "cardPronounceBare": {
+    "message": "発音",
+    "description": "Speaker button name when the word is missing."
+  },
+  "cardAria": {
+    "message": "Wordtide",
+    "description": "Word card dialog name when empty."
+  },
+  "cardAriaNamed": {
+    "message": "Wordtide: $NAME$",
+    "description": "Word card dialog name with the shown pair.",
+    "placeholders": {
+      "name": { "content": "$1", "example": "casa = house" }
+    }
+  },
+  "optionsTitle": {
+    "message": "wordtide 設定",
+    "description": "Settings page title."
+  },
+  "optionsLead": {
+    "message": "このブラウザーに保存されます。同期はオンにするまで無効です。",
+    "description": "Settings page lead."
+  },
+  "optionsReading": {
+    "message": "読書設定",
+    "description": "Settings section heading."
+  },
+  "optionsEnabled": {
+    "message": "wordtide はオンです",
+    "description": "Settings master switch."
+  },
+  "optionsLevelHint": {
+    "message": "レベル 1 は最もよく使われる単語です。単語を「覚えた」にすると自動でレベルが上がります。",
+    "description": "Hint under the level picker on the settings page."
+  },
+  "optionsDensityDetail": {
+    "message": "1ページあたり最大 $MAX$ 語（およそ $GAP$ 語に1つ）。",
+    "description": "Live detail for the selected words-per-page choice. $MAX$ is the page cap and $GAP$ is the spacing.",
+    "placeholders": {
+      "max": { "content": "$1", "example": "30" },
+      "gap": { "content": "$2", "example": "20" }
+    }
+  },
+  "optionsSites": {
+    "message": "wordtide をオフにするサイト",
+    "description": "Settings section heading."
+  },
+  "optionsSitesHint": {
+    "message": "サイトをオフにするとサブドメインでもオフになります。先頭の www はそのサイト自体として扱われます。",
+    "description": "Hint under the turned-off sites list."
+  },
+  "optionsSiteInput": {
+    "message": "オフにするサイト",
+    "description": "Accessible name of the add-site field."
+  },
+  "optionsSitePlaceholder": {
+    "message": "example.com",
+    "description": "Placeholder for the add-site field."
+  },
+  "optionsTurnOffHere": {
+    "message": "ここでオフにする",
+    "description": "Button that adds a turned-off site."
+  },
+  "optionsWords": {
+    "message": "あなたの単語",
+    "description": "Settings section heading."
+  },
+  "optionsWordsHintBefore": {
+    "message": "次の言語で記録した単語：",
+    "description": "Before the language name on the Your words hint."
+  },
+  "thisLanguage": {
+    "message": "この言語",
+    "description": "Fallback language name on the Your words hint."
+  },
+  "optionsWordsHintAfter": {
+    "message": "。記録を取り消すと再び表示されるようになります。",
+    "description": "After the language name on the Your words hint."
+  },
+  "optionsSearchLabel": {
+    "message": "単語を検索",
+    "description": "Accessible name of the word search field."
+  },
+  "optionsSearchPlaceholder": {
+    "message": "単語を検索",
+    "description": "Placeholder of the word search field."
+  },
+  "optionsKnown": {
+    "message": "覚えた",
+    "description": "Heading for known words."
+  },
+  "optionsKnownAria": {
+    "message": "覚えた単語",
+    "description": "Accessible name of the known-words list."
+  },
+  "optionsLearning": {
+    "message": "学習中",
+    "description": "Heading for learning words."
+  },
+  "optionsLearningAria": {
+    "message": "学習中の単語",
+    "description": "Accessible name of the learning-words list."
+  },
+  "optionsData": {
+    "message": "データ管理",
+    "description": "Settings section heading."
+  },
+  "optionsDataHint": {
+    "message": "バックアップには、すべての言語の設定と記録した単語が含まれます。",
+    "description": "Hint under Your data."
+  },
+  "optionsExport": {
+    "message": "データをエクスポート",
+    "description": "Export backup button."
+  },
+  "optionsImport": {
+    "message": "ファイルからインポート…",
+    "description": "Import backup button."
+  },
+  "optionsImportMerge": {
+    "message": "ファイルから単語の記録を追加…",
+    "description": "Merge word marks from a backup without replacing settings."
+  },
+  "optionsReset": {
+    "message": "この言語の単語記録を消去",
+    "description": "Reset word marks button."
+  },
+  "optionsPrivacy": {
+    "message": "プライバシーと同期",
+    "description": "Settings section heading."
+  },
+  "optionsPrivacy1": {
+    "message": "閲覧中のページはこのブラウザー内にとどまります。同期をオンにしない限り、何も送信されません。",
+    "description": "First privacy paragraph."
+  },
+  "optionsPrivacy2": {
+    "message": "同期をオンにすると、言語・レベル・1ページあたりの単語数・wordtide のオン／オフ・オフにしたサイトがコピーされます。別のブラウザーでもオンにすると、再読み込みなしで変更が反映されます。両方で同時に変更した場合は後の保存が優先されます。単語の記録は、単語の記録も同期をオンにするまでこのブラウザーに残ります。2つのブラウザーで同じ単語を記録した場合は後の記録が優先されます。容量に収まらない場合はこのブラウザーにとどまります。",
+    "description": "Second privacy paragraph."
+  },
+  "optionsSyncSettings": {
+    "message": "設定を同期",
+    "description": "Settings sync switch."
+  },
+  "optionsSyncMarks": {
+    "message": "単語の記録も同期",
+    "description": "Word-mark sync switch."
+  },
+  "optionsSyncMarksHintOff": {
+    "message": "先に「設定を同期」をオンにしてください。",
+    "description": "Hint when settings sync is off."
+  },
+  "optionsSyncMarksHintOn": {
+    "message": "「覚えた」または「学習中」にした単語をコピーします。容量に収まらない場合はこのブラウザーにとどまります。",
+    "description": "Hint when settings sync is on."
+  },
+  "optionsAbout": {
+    "message": "この拡張機能について",
+    "description": "Settings section heading."
+  },
+  "optionsSource": {
+    "message": "ソースコードと課題",
+    "description": "About link."
+  },
+  "optionsLicenses": {
+    "message": "単語リストの出典とライセンス",
+    "description": "About link."
+  },
+  "optionsShowWelcome": {
+    "message": "ようこそページを表示",
+    "description": "About link."
+  },
+  "siteBackOn": {
+    "message": "$SITE$ で wordtide を再びオンにしました。",
+    "description": "Status after removing a turned-off site.",
+    "placeholders": {
+      "site": { "content": "$1", "example": "example.com" }
+    }
+  },
+  "siteTurnBackOn": {
+    "message": "$SITE$ で wordtide を再びオンにする",
+    "description": "Title on a turned-off site chip.",
+    "placeholders": {
+      "site": { "content": "$1", "example": "example.com" }
+    }
+  },
+  "siteNotName": {
+    "message": "サイト名として無効です。example.com のように入力してください。",
+    "description": "Error when the add-site field is not a host."
+  },
+  "siteAlreadyOff": {
+    "message": "$SITE$ ではすでに wordtide がオフになっています。",
+    "description": "Status when that site is already turned off.",
+    "placeholders": {
+      "site": { "content": "$1", "example": "example.com" }
+    }
+  },
+  "siteNowOff": {
+    "message": "$SITE$ で wordtide をオフにしました。",
+    "description": "Status after turning a site off.",
+    "placeholders": {
+      "site": { "content": "$1", "example": "example.com" }
+    }
+  },
+  "syncTooBig": {
+    "message": "設定が大きすぎて同期できません。このブラウザーにとどまります。",
+    "description": "Error when settings do not fit in sync storage."
+  },
+  "syncOn": {
+    "message": "オン。同期をオンにした他のブラウザーにもこの設定が反映されます。",
+    "description": "Status after turning settings sync on."
+  },
+  "syncOff": {
+    "message": "オフ。新しい変更はコピーされません。",
+    "description": "Status after turning settings sync off."
+  },
+  "syncCouldNot": {
+    "message": "同期を変更できませんでした。もう一度お試しください。",
+    "description": "Error when toggling sync throws."
+  },
+  "syncMarksNeedSettings": {
+    "message": "先に「設定を同期」をオンにしてください。",
+    "description": "Error when turning on mark sync without settings sync."
+  },
+  "syncMarksTooMany": {
+    "message": "単語の記録が多すぎて同期できません。このブラウザーにとどまります。設定は引き続き同期されます。",
+    "description": "Error when word marks do not fit in sync storage."
+  },
+  "syncMarksOn": {
+    "message": "オン。容量に収まる範囲で単語の記録も同期されます。",
+    "description": "Status after turning mark sync on."
+  },
+  "syncMarksOff": {
+    "message": "オフ。単語の記録はこのブラウザーにとどまります。",
+    "description": "Status after turning mark sync off."
+  },
+  "ankiExportSaved": {
+    "message": "Anki 用ファイルを保存しました。",
+    "description": "Status after downloading the Anki export."
+  },
+  "ankiExportEmpty": {
+    "message": "この言語でエクスポートできる「学習中」の単語はありません。",
+    "description": "Status when there are no Anki cards to export for the current language."
+  },
+  "backupSaved": {
+    "message": "バックアップをダウンロードフォルダーに保存しました。",
+    "description": "Status after export."
+  },
+  "importConfirm": {
+    "message": "現在の設定と単語の記録をこのバックアップ（記録済み $COUNT$ 語）で置き換えますか？",
+    "description": "Confirm before import.",
+    "placeholders": {
+      "count": { "content": "$1", "example": "12" }
+    }
+  },
+  "imported": {
+    "message": "記録済み $COUNT$ 語と設定をインポートしました。",
+    "description": "Status after a successful import.",
+    "placeholders": {
+      "count": { "content": "$1", "example": "12" }
+    }
+  },
+  "importMergeConfirm": {
+    "message": "このバックアップから記録済み $COUNT$ 語を現在のリストに追加しますか？設定はそのまま維持されます。",
+    "description": "Confirm before merging word marks from a file.",
+    "placeholders": {
+      "count": { "content": "$1", "example": "12" }
+    }
+  },
+  "importMergeDone": {
+    "message": "ファイルから記録済み $COUNT$ 語を追加しました。",
+    "description": "Status after merging word marks from a file.",
+    "placeholders": {
+      "count": { "content": "$1", "example": "12" }
+    }
+  },
+  "couldNotReadFile": {
+    "message": "そのファイルを読み込めませんでした。",
+    "description": "Error when import fails for a reason other than BackupError."
+  },
+  "fileTooBig": {
+    "message": "ファイルが大きすぎて wordtide のバックアップではありません。",
+    "description": "Error when the chosen backup file is huge."
+  },
+  "backupInvalidJson": {
+    "message": "wordtide のバックアップではありません：有効な JSON ファイルではありません。",
+    "description": "Error when an imported backup file cannot be parsed as JSON."
+  },
+  "backupNotWordtide": {
+    "message": "wordtide のバックアップではありません。",
+    "description": "Error when an imported JSON file is not a wordtide backup."
+  },
+  "backupWrongVersion": {
+    "message": "このバックアップは異なるバージョンの wordtide で作成されたため読み込めません。",
+    "description": "Error when an imported backup has an unsupported version number."
+  },
+  "backupNoSettings": {
+    "message": "バックアップに設定が含まれていません。",
+    "description": "Error when an imported backup is missing its settings object."
+  },
+  "backupUnknownPack": {
+    "message": "このバックアップは現在のバージョンにはない言語のものです。",
+    "description": "Error when an imported backup specifies a language pack not available in this version."
+  },
+  "resetConfirm": {
+    "message": "$PACK$ で記録したすべての単語を消去しますか？レベルと設定は残ります。",
+    "description": "Confirm before clearing marks for one language.",
+    "placeholders": {
+      "pack": { "content": "$1", "example": "English → Spanish" }
+    }
+  },
+  "resetDone": {
+    "message": "完了しました。この言語の単語記録を消去しました。",
+    "description": "Status after clearing marks."
+  },
+  "takeBackMark": {
+    "message": "「$WORD$」の記録を取り消す",
+    "description": "Title on a word chip in Your words.",
+    "placeholders": {
+      "word": { "content": "$1", "example": "house" }
+    }
+  },
+  "markKnownTitle": {
+    "message": "「$WORD$」を「覚えた」にする",
+    "description": "Accessible name for the button that marks a still-learning word as known.",
+    "placeholders": {
+      "word": { "content": "$1", "example": "house" }
+    }
+  },
+  "welcomeTitle": {
+    "message": "wordtide へようこそ",
+    "description": "Welcome page title."
+  },
+  "welcomeLead": {
+    "message": "普段読んでいる文章の単語が、少しずつ学んでいる言語に変わります。",
+    "description": "Welcome page lead."
+  },
+  "welcomeTryHint": {
+    "message": "試してみましょう：ハイライトされた単語をクリックすると意味の確認と記録ができます。このデモでの記録は保存されません。ホバーすると元の単語が表示されます。",
+    "description": "Hint under the welcome demo."
+  },
+  "welcomeSetup": {
+    "message": "初期設定",
+    "description": "Welcome section heading."
+  },
+  "welcomeLearning": {
+    "message": "学びたい言語",
+    "description": "Welcome language picker."
+  },
+  "welcomeHowMuch": {
+    "message": "どのくらい知っていますか？",
+    "description": "Welcome starting-level prompt."
+  },
+  "welcomeStarting": {
+    "message": "始めたばかり",
+    "description": "Welcome level: 1."
+  },
+  "welcomeBasics": {
+    "message": "基礎は知っている",
+    "description": "Welcome level: 3."
+  },
+  "welcomeSetupHint": {
+    "message": "レベル 1 では最もよく使われる単語を使います。単語を「覚えた」にするにつれて自動でレベルが上がります。",
+    "description": "Hint under the welcome level choice."
+  },
+  "welcomeStart": {
+    "message": "読み始める",
+    "description": "Welcome primary button."
+  },
+  "welcomeOpenSettings": {
+    "message": "設定を開く",
+    "description": "Welcome link to settings."
+  },
+  "popupReviewNone": {
+    "message": "復習する単語はまだありません",
+    "description": "Popup button text, disabled, when no learning word is due."
+  },
+  "reviewTitle": {
+    "message": "単語の復習",
+    "description": "Title and heading of the review page."
+  },
+  "reviewProgress": {
+    "message": "$CURRENT$ / $TOTAL$",
+    "description": "Review page, which card this is. $CURRENT$ and $TOTAL$ are numbers.",
+    "placeholders": {
+      "current": { "content": "$1", "example": "3" },
+      "total": { "content": "$2", "example": "20" }
+    }
+  },
+  "reviewStage": {
+    "message": "復習ステージ $STAGE$ / $MAX$",
+    "description": "Review page, read aloud for the five dots that show how far a word has come. $STAGE$ and $MAX$ are numbers.",
+    "placeholders": {
+      "stage": { "content": "$1", "example": "2" },
+      "max": { "content": "$2", "example": "5" }
+    }
+  },
+  "reviewStageNew": {
+    "message": "新しい単語（まだ復習していません）",
+    "description": "Review page, read aloud for the five stage dots of a word that has not been reviewed yet."
+  },
+  "reviewShow": {
+    "message": "答えを見る",
+    "description": "Review page button that shows the English word."
+  },
+  "reviewGot": {
+    "message": "覚えている",
+    "description": "Review page button: the person knew the word."
+  },
+  "reviewAgain": {
+    "message": "もう一度",
+    "description": "Review page button: the person did not know the word, so it comes back sooner."
+  },
+  "reviewEmpty": {
+    "message": "今復習する単語はありません。「学習中」にした単語は1日以上経つとここに戻ってきます。",
+    "description": "Review page, when no word is due."
+  },
+  "reviewDone": {
+    "message": "完了。復習した単語：$COUNT$ 語",
+    "description": "Review page, after the last card. $COUNT$ is a number.",
+    "placeholders": {
+      "count": { "content": "$1", "example": "12" }
+    }
+  },
+  "reviewGraduated": {
+    "message": "新たに「覚えた」になった単語：$COUNT$ 語",
+    "description": "Review page, after the last card, when words passed enough reviews to become known. $COUNT$ is a number.",
+    "placeholders": {
+      "count": { "content": "$1", "example": "2" }
+    }
+  },
+  "reviewMore": {
+    "message": "さらに復習する（残り $COUNT$ 語）",
+    "description": "Review page button that starts another sitting. $COUNT$ is how many words are still due.",
+    "placeholders": {
+      "count": { "content": "$1", "example": "30" }
+    }
+  },
+  "popupReviewTitle": {
+    "message": "復習の時間です",
+    "description": "Popup: caption of the review tile when words are due."
+  },
+  "popupDueOne": {
+    "message": "語が復習対象",
+    "description": "Popup: after a big 1 in the review tile."
+  },
+  "popupDueMany": {
+    "message": "語が復習対象",
+    "description": "Popup: after a big number (2 or more) in the review tile."
+  },
+  "popupReviewNow": {
+    "message": "今すぐ復習",
+    "description": "Popup: button that opens the review page."
+  },
+  "popupReviewEmptyHtml": {
+    "message": "どのページでも単語を<b>学習中</b>にするとここに戻ってきます。",
+    "description": "Popup: review tile text when nothing is due. Keep the <b> tags."
+  },
+  "popupSeenToday": {
+    "message": "今日の表示",
+    "description": "Popup: label under the number of words seen today."
+  },
+  "popupLevelHint": {
+    "message": "1 = 最頻出",
+    "description": "Popup: short hint under Level."
+  },
+  "reviewStageChip": {
+    "message": "ステージ $STAGE$",
+    "description": "Review page: a chip for a stage the word has reached.",
+    "placeholders": {
+      "stage": { "content": "$1", "example": "2" }
+    }
+  },
+  "reviewAsk": {
+    "message": "覚えていましたか？",
+    "description": "Review page: question next to the Again and Got it buttons."
+  },
+  "reviewSlotHint": {
+    "message": "英語の単語を思い浮かべてから確認しましょう。",
+    "description": "Review page: shown where the answer will appear, before it is revealed."
+  },
+  "optionsHeading": {
+    "message": "設定",
+    "description": "Settings page: the main heading. The tab title stays optionsTitle."
+  },
+  "optionsNavAria": {
+    "message": "設定セクション",
+    "description": "Settings page: accessible name of the side navigation."
+  },
+  "optionsReadingHint": {
+    "message": "読書中に置き換える内容を設定します。",
+    "description": "Settings page: hint under the Reading heading."
+  },
+  "optionsSitesNav": {
+    "message": "オフにしたサイト",
+    "description": "Settings page: short side-navigation name for the sites section."
+  },
+  "optionsTurnBackOn": {
+    "message": "再びオンにする",
+    "description": "Settings page: button on a turned-off site's row."
+  },
+  "optionsAll": {
+    "message": "すべて",
+    "description": "Settings page: filter chip that shows known and still-learning words together."
+  },
+  "optionsTakeBack": {
+    "message": "取り消す",
+    "description": "Settings page: button on a marked word's row that removes the mark."
+  },
+  "optionsExportAnki": {
+    "message": "Anki 用に単語をエクスポート",
+    "description": "Label and button for downloading the current language's learning words in Anki text format."
+  },
+  "optionsExportAnkiHint": {
+    "message": "現在の言語で「学習中」にした単語をダウンロードします。",
+    "description": "Hint under the Anki export label."
+  },
+  "optionsExportHint": {
+    "message": "バックアップファイルをダウンロードします。",
+    "description": "Settings page: hint next to Export my data."
+  },
+  "optionsImportHint": {
+    "message": "インポートすると現在のデータは置き換えられます。",
+    "description": "Settings page: hint next to Import from a file."
+  },
+  "optionsImportMergeHint": {
+    "message": "設定とすでに記録された単語は保持されます。同じ単語が両方にある場合はファイルの記録が優先されます。",
+    "description": "Settings page: hint next to Add marks from a file."
+  },
+  "optionsResetHint": {
+    "message": "$PACK$ のすべての記録を消去します。バックアップなしでは元に戻せません。",
+    "description": "Settings page: hint next to the forget button.",
+    "placeholders": {
+      "pack": { "content": "$1", "example": "English → Spanish" }
+    }
+  },
+  "optionsResetButton": {
+    "message": "単語を消去",
+    "description": "Settings page: the button that clears the marks in this language."
+  },
+  "optionsNoServer": {
+    "message": "wordtide にサーバーはありません。",
+    "description": "Settings page: bold first line of the privacy callout."
+  },
+  "optionsSyncHint": {
+    "message": "wordtide のアカウントではなく、ブラウザー自身のアカウント（Google または Firefox）を使います。",
+    "description": "Settings page: hint under Sync settings."
+  },
+  "optionsSyncDetails": {
+    "message": "同期される内容と競合時の仕組み",
+    "description": "Settings page: summary of a collapsible block that explains sync."
+  },
+  "welcomeHeadlineHtml": {
+    "message": "いつもの文章をそのまま<em>読む</em>。",
+    "description": "Welcome page: the big headline. The <em> part gets a highlight like a swapped word."
+  },
+  "welcomeDemoAria": {
+    "message": "お試し：単語が置き換わったサンプルページ",
+    "description": "Welcome page: accessible name of the sample browser window that holds the demo."
+  },
+  "welcomeStepSet": {
+    "message": "✓ 設定済み",
+    "description": "Welcome page: badge on a setup step that already has a value."
+  },
+  "welcomeStepNext": {
+    "message": "次へ",
+    "description": "Welcome page: badge on the setup step still to do."
+  },
+  "welcomeStep3": {
+    "message": "英語のページを開く",
+    "description": "Welcome page: title of the third setup step."
+  },
+  "welcomeStep3Html": {
+    "message": "読みやすさを保ったまま、いくつかの単語が置き換わります。単語をクリックして、<b>覚えた</b>か<b>学習中</b>を選びましょう。",
+    "description": "Welcome page: text of the third setup step. Bold names match the card buttons."
+  },
+  "welcomeStep3Toolbar": {
+    "message": "ツールバーのアイコンから wordtide をオフにしたり、特定のサイトだけでオフにしたりできます。",
+    "description": "Welcome page: small note in the third setup step."
+  },
+  "welcomePrivacyCaps": {
+    "message": "プライバシー重視の設計",
+    "description": "Welcome page: small caps label over the privacy summary."
+  },
+  "welcomeNoServer": {
+    "message": "wordtide にサーバーはありません。",
+    "description": "Welcome page: privacy summary title."
+  },
+  "welcomeNoServerHint": {
+    "message": "読んだ内容がブラウザーの外に出ることはありません。",
+    "description": "Welcome page: line under the privacy summary title."
+  },
+  "welcomeListsTitle": {
+    "message": "拡張機能内の単語リスト",
+    "description": "Welcome page: privacy point title."
+  },
+  "welcomeListsHint": {
+    "message": "置き換え処理はこのコンピューター上で行われます。読んでいるページがどこかへ送信されることはありません。",
+    "description": "Welcome page: privacy point text."
+  },
+  "welcomeMarksTitle": {
+    "message": "設定と記録はこの端末に保存",
+    "description": "Welcome page: privacy point title."
+  },
+  "welcomeMarksHint": {
+    "message": "設定で同期をオンにしない限り外部にコピーされません。同期はブラウザーアカウント経由で行われ、単語の記録には専用のスイッチがあります。",
+    "description": "Welcome page: privacy point text."
+  },
+  "badgeDue": {
+    "message": "復習対象の単語が $COUNT$ 語あります",
+    "description": "Toolbar icon tooltip when two or more words are due for review. $COUNT$ is the number.",
+    "placeholders": {
+      "count": { "content": "$1", "example": "3" }
+    }
+  },
+  "badgeDueOne": {
+    "message": "復習対象の単語が 1 語あります",
+    "description": "Toolbar icon tooltip when one word is due for review."
+  },
+  "popupStreak": {
+    "message": "日連続",
+    "description": "Popup: label after the current consecutive-day count."
+  },
+  "popupBestStreak": {
+    "message": "最高",
+    "description": "Popup: label before the longest streak."
+  },
+  "reviewSeeEnglish": {
+    "message": "英語を見る",
+    "description": "Review page: show the English word first, then recall the word in the language being learned."
+  },
+  "reviewSeeTarget": {
+    "message": "$LANG$を見る",
+    "description": "Review page: show the word in the language being learned first, then recall the English. $LANG$ is that language's name.",
+    "placeholders": {
+      "lang": { "content": "$1", "example": "Japanese" }
+    }
+  },
+  "reviewDirectionAria": {
+    "message": "先に表示する言語",
+    "description": "Review page: accessible name of the control that picks review direction."
+  },
+  "reviewSlotHintProduce": {
+    "message": "$LANG$の単語を思い浮かべてから確認しましょう。",
+    "description": "Review page: shown where the answer will appear, before it is revealed, when English is shown first. $LANG$ is the language being learned.",
+    "placeholders": {
+      "lang": { "content": "$1", "example": "Japanese" }
+    }
+  },
+  "firefoxSiteAccessHint": {
+    "message": "Firefox ではインストール時にサイトへのアクセスがブロックされます。アドオン（about:addons）→ wordtide → 許可設定 を開き、すべてのサイトへのアクセスを許可してください。",
+    "description": "Firefox-only hint on the popup and welcome page when content-script access to sites has not been granted yet."
+  }
+}
