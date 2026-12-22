@@ -898,5 +898,9 @@
         "example": "Japanese"
       }
     }
+  },
+  "firefoxSiteAccessHint": {
+    "message": "Firefox bloque l'accès aux sites à l'installation. Ouvre Modules complémentaires (about:addons) → wordtide → Permissions et autorise l'accès sur tous les sites.",
+    "description": "Firefox-only hint on the popup and welcome page when content-script access to sites has not been granted yet."
   }
 }

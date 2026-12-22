@@ -817,5 +817,9 @@
     "placeholders": {
       "lang": { "content": "$1", "example": "Japanese" }
     }
+  },
+  "firefoxSiteAccessHint": {
+    "message": "Firefox blocks site access at install. Open Add-ons (about:addons) → wordtide → Permissions and allow access on all sites.",
+    "description": "Firefox-only hint on the popup and welcome page when content-script access to sites has not been granted yet."
   }
 }

@@ -4,6 +4,7 @@ import { applySwaps, readableTextNodes, restore, startsBlock, SWAP_CLASS } from 
 import { applyDocumentI18n, packLabel } from '@/lib/i18n';
 import { PACKS, type Level, type PackId, type Variant } from '@/lib/pack';
 import { PACK_IDS } from '@/lib/pack-ids';
+import { needsFirefoxSiteAccess } from '@/lib/site-access';
 import { getSettings, setSettings } from '@/lib/store';
 import { createPlanner, type Progress } from '@/lib/swap';
 import { DEMO_TEXT } from './demo';
@@ -71,3 +72,4 @@ pack.value = settings.pack;
 variant = settings.variant;
 for (const c of choices()) c.checked = Number(c.value) === (settings.level >= 3 ? 3 : 1);
 renderDemo();
+document.getElementById('firefox-access-note')!.hidden = !(await needsFirefoxSiteAccess());
