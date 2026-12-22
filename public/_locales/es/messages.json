@@ -491,6 +491,13 @@
       "word": { "content": "$1", "example": "house" }
     }
   },
+  "markKnownTitle": {
+    "message": "Marcar «$WORD$» como sabida",
+    "description": "Accessible name for the button that marks a still-learning word as known.",
+    "placeholders": {
+      "word": { "content": "$1", "example": "house" }
+    }
+  },
   "welcomeTitle": {
     "message": "Te damos la bienvenida a wordtide",
     "description": "Welcome page title."
@@ -810,5 +817,9 @@
     "placeholders": {
       "lang": { "content": "$1", "example": "Japanese" }
     }
+  },
+  "firefoxSiteAccessHint": {
+    "message": "Firefox bloquea el acceso a los sitios al instalarse. Abre Complementos (about:addons) → wordtide → Permisos y permite el acceso a todos los sitios.",
+    "description": "Firefox-only hint on the popup and welcome page when content-script access to sites has not been granted yet."
   }
 }
