@@ -164,6 +164,7 @@ const spanish: SyncableSettings = {
   pack: 'en-es',
   levels: { 'en-es': 2 },
   furigana: false,
+  skipSameAsEnglish: false,
 };
 
 beforeEach(async () => {
@@ -224,11 +225,11 @@ describe('which copy wins', () => {
   });
 
   it('folds the level saved by version 0.1.0 into Spanish, and does not let it replace a per-language level', () => {
-    expect(toSyncable({ enabled: false, disabledSites: [], density: 'low', pack: 'en-es', levels: {}, furigana: false, level: 3 })).toEqual({
-      enabled: false, disabledSites: [], density: 'low', pack: 'en-es', levels: { 'en-es': 3 }, furigana: false,
+    expect(toSyncable({ enabled: false, disabledSites: [], density: 'low', pack: 'en-es', levels: {}, furigana: false, skipSameAsEnglish: false, level: 3 })).toEqual({
+      enabled: false, disabledSites: [], density: 'low', pack: 'en-es', levels: { 'en-es': 3 }, furigana: false, skipSameAsEnglish: false,
     });
-    expect(toSyncable({ enabled: true, disabledSites: [], density: 'medium', pack: 'en-es', levels: { 'en-es': 2 }, furigana: true, variant: 'latam', level: 4 })).toEqual({
-      enabled: true, disabledSites: [], density: 'medium', pack: 'en-es', levels: { 'en-es': 2 }, furigana: true, variant: 'latam', variants: { 'en-es': 'latam' },
+    expect(toSyncable({ enabled: true, disabledSites: [], density: 'medium', pack: 'en-es', levels: { 'en-es': 2 }, furigana: true, skipSameAsEnglish: false, variant: 'latam', level: 4 })).toEqual({
+      enabled: true, disabledSites: [], density: 'medium', pack: 'en-es', levels: { 'en-es': 2 }, furigana: true, skipSameAsEnglish: false, variant: 'latam', variants: { 'en-es': 'latam' },
     });
   });
 });
@@ -316,7 +317,7 @@ describe('sync once it is on', () => {
     expect(result).toEqual({ on: true, synced: true });
     expect(saved()).toEqual({
       updatedAt: 50,
-      settings: { enabled: true, disabledSites: ['example.com'], density: 'low', pack: 'en-es', levels: { 'en-es': 3 }, furigana: false },
+      settings: { enabled: true, disabledSites: ['example.com'], density: 'low', pack: 'en-es', levels: { 'en-es': 3 }, furigana: false, skipSameAsEnglish: false },
     });
     expect(saved().settings).not.toHaveProperty('level');
     expect(memory.counts.syncWrites).toBe(1);

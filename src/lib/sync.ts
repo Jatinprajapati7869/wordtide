@@ -34,6 +34,7 @@ export interface SyncableSettings {
   /** The regional choice of each language. Absent when none was chosen. */
   variants?: SavedVariants;
   furigana: boolean;
+  skipSameAsEnglish?: boolean;
 }
 
 export interface SyncPayload {
@@ -123,6 +124,7 @@ export function toSyncable(stored: Stored): SyncableSettings {
     pack: rest.pack,
     levels: { ...rest.levels },
     furigana: rest.furigana === true,
+    skipSameAsEnglish: rest.skipSameAsEnglish === true,
   };
   const variants = readVariants(rest.variants, rest.variant);
   if (Object.keys(variants).length) settings.variants = variants;
@@ -169,6 +171,7 @@ function readSettings(value: unknown): SyncableSettings | null {
     pack,
     levels,
     furigana: value.furigana === true,
+    skipSameAsEnglish: value.skipSameAsEnglish === true,
     ...(Object.keys(variants).length ? { variants } : {}),
     ...(variants['en-es'] ? { variant: variants['en-es'] } : {}),
   };

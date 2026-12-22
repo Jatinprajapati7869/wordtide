@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { localDayKey } from '../src/lib/activity';
 import { BackupError, createBackup, exportFileName, mergeProgress, parseBackup } from '../src/lib/backup';
 
-const settings = { enabled: false, disabledSites: ['example.com'], density: 'high' as const, pack: 'en-ja' as const, levels: { 'en-es': 4 as const, 'en-ja': 2 as const }, furigana: true };
+const settings = { enabled: false, disabledSites: ['example.com'], density: 'high' as const, pack: 'en-ja' as const, levels: { 'en-es': 4 as const, 'en-ja': 2 as const }, furigana: true, skipSameAsEnglish: false };
 const progress = { 'en-es': { house: 'known' as const, dog: 'learning' as const }, 'en-ja': { book: 'known' as const } };
 
 describe('backup file', () => {
@@ -40,7 +40,7 @@ describe('backup file', () => {
       progress: { 'en-es': { house: 'known', car: 'maybe', '<script>': 'known', notinthelist: 'known', dog: 'learning' }, 'en-xx': { a: 'known' } },
     };
     const parsed = parseBackup(JSON.stringify(messy));
-    expect(parsed.settings).toEqual({ enabled: true, disabledSites: ['example.com'], density: 'medium', pack: 'en-es', levels: { 'en-ja': 3 }, furigana: false });
+    expect(parsed.settings).toEqual({ enabled: true, disabledSites: ['example.com'], density: 'medium', pack: 'en-es', levels: { 'en-ja': 3 }, furigana: false, skipSameAsEnglish: false });
     expect(parsed.progress).toEqual({ 'en-es': { house: 'known', dog: 'learning' } });
   });
 

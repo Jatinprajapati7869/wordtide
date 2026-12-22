@@ -51,13 +51,19 @@ export interface PlanContext {
   atBlockStart?: boolean;
 }
 
+/** True when `target` is spelled the same as `source` once capitals and accents are ignored. */
+export function isSameAsEnglish(source: string, target: string): boolean {
+  const fold = (value: string) => value.normalize('NFD').replace(/\p{Mn}/gu, '').toLowerCase();
+  return fold(source) === fold(target);
+}
+
 /**
  * Returns a function that finds the swaps in each text it is given, in page order.
  * It keeps the spacing and the page cap across calls, so call it once per page.
  */
 export function createPlanner(
   pack: LanguagePack,
-  options: { level: Level; progress: Progress; density: Density; variant?: Variant },
+  options: { level: Level; progress: Progress; density: Density; variant?: Variant; skipSameAsEnglish?: boolean },
 ): (text: string, context?: PlanContext) => Swap[] {
   const { gap, max } = DENSITY[options.density];
   let sinceLast = gap;
@@ -80,6 +86,7 @@ export function createPlanner(
       if (!entry || !isEligible(entry, options.level, options.progress)) continue;
       const form = regionalForm(pack, entry, options.variant);
       const target = resolved.plural ? pluralizeSpanish(form.target) : form.target;
+      if (options.skipSameAsEnglish && isSameAsEnglish(entry.source, target)) continue;
       const shown = matchCase(word, target, isSentenceStart(text, start, context?.atBlockStart ?? true));
       if (shown === null) continue;
       const learning = options.progress[entry.source] === 'learning';

@@ -167,7 +167,10 @@
     "message": "Pronunciar $WORD$",
     "description": "Word card speaker button name.",
     "placeholders": {
-      "word": { "content": "$1", "example": "casa" }
+      "word": {
+        "content": "$1",
+        "example": "casa"
+      }
     }
   },
   "cardPronounceBare": {
@@ -182,7 +185,10 @@
     "message": "Wordtide: $NAME$",
     "description": "Word card dialog name with the shown pair.",
     "placeholders": {
-      "name": { "content": "$1", "example": "casa = house" }
+      "name": {
+        "content": "$1",
+        "example": "casa = house"
+      }
     }
   },
   "optionsTitle": {
@@ -209,8 +215,14 @@
     "message": "No máximo $MAX$ por página, cerca de uma a cada $GAP$ palavras.",
     "description": "Live detail for the selected words-per-page choice. $MAX$ is the page cap and $GAP$ is the spacing.",
     "placeholders": {
-      "max": { "content": "$1", "example": "30" },
-      "gap": { "content": "$2", "example": "20" }
+      "max": {
+        "content": "$1",
+        "example": "30"
+      },
+      "gap": {
+        "content": "$2",
+        "example": "20"
+      }
     }
   },
   "optionsSites": {
@@ -345,14 +357,20 @@
     "message": "O wordtide está ativado novamente em $SITE$.",
     "description": "Status after removing a turned-off site.",
     "placeholders": {
-      "site": { "content": "$1", "example": "example.com" }
+      "site": {
+        "content": "$1",
+        "example": "example.com"
+      }
     }
   },
   "siteTurnBackOn": {
     "message": "Reativar o wordtide em $SITE$",
     "description": "Title on a turned-off site chip.",
     "placeholders": {
-      "site": { "content": "$1", "example": "example.com" }
+      "site": {
+        "content": "$1",
+        "example": "example.com"
+      }
     }
   },
   "siteNotName": {
@@ -363,14 +381,20 @@
     "message": "O wordtide já está desativado em $SITE$.",
     "description": "Status when that site is already turned off.",
     "placeholders": {
-      "site": { "content": "$1", "example": "example.com" }
+      "site": {
+        "content": "$1",
+        "example": "example.com"
+      }
     }
   },
   "siteNowOff": {
     "message": "O wordtide está desativado em $SITE$.",
     "description": "Status after turning a site off.",
     "placeholders": {
-      "site": { "content": "$1", "example": "example.com" }
+      "site": {
+        "content": "$1",
+        "example": "example.com"
+      }
     }
   },
   "syncTooBig": {
@@ -421,28 +445,40 @@
     "message": "Substituir suas configurações e marcas de palavras por este backup ($COUNT$ palavras marcadas)?",
     "description": "Confirm before import.",
     "placeholders": {
-      "count": { "content": "$1", "example": "12" }
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
     }
   },
   "imported": {
     "message": "Importadas $COUNT$ palavras marcadas e suas configurações.",
     "description": "Status after a successful import.",
     "placeholders": {
-      "count": { "content": "$1", "example": "12" }
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
     }
   },
   "importMergeConfirm": {
     "message": "Adicionar $COUNT$ palavras marcadas deste backup às que já estão aqui? Suas configurações permanecem como estão.",
     "description": "Confirm before merging word marks from a file.",
     "placeholders": {
-      "count": { "content": "$1", "example": "12" }
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
     }
   },
   "importMergeDone": {
     "message": "Adicionadas $COUNT$ palavras marcadas do arquivo.",
     "description": "Status after merging word marks from a file.",
     "placeholders": {
-      "count": { "content": "$1", "example": "12" }
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
     }
   },
   "couldNotReadFile": {
@@ -477,7 +513,10 @@
     "message": "Esquecer todas as palavras que você marcou em $PACK$? Seu nível e configurações continuam.",
     "description": "Confirm before clearing marks for one language.",
     "placeholders": {
-      "pack": { "content": "$1", "example": "English → Spanish" }
+      "pack": {
+        "content": "$1",
+        "example": "English → Spanish"
+      }
     }
   },
   "resetDone": {
@@ -488,14 +527,20 @@
     "message": "Remover a marca de “$WORD$”",
     "description": "Title on a word chip in Your words.",
     "placeholders": {
-      "word": { "content": "$1", "example": "house" }
+      "word": {
+        "content": "$1",
+        "example": "house"
+      }
     }
   },
   "markKnownTitle": {
     "message": "Marcar “$WORD$” como conhecida",
     "description": "Accessible name for the button that marks a still-learning word as known.",
     "placeholders": {
-      "word": { "content": "$1", "example": "house" }
+      "word": {
+        "content": "$1",
+        "example": "house"
+      }
     }
   },
   "welcomeTitle": {
@@ -554,16 +599,28 @@
     "message": "$CURRENT$ de $TOTAL$",
     "description": "Review page, which card this is. $CURRENT$ and $TOTAL$ are numbers.",
     "placeholders": {
-      "current": { "content": "$1", "example": "3" },
-      "total": { "content": "$2", "example": "20" }
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "20"
+      }
     }
   },
   "reviewStage": {
     "message": "Etapa de revisão $STAGE$ de $MAX$",
     "description": "Review page, read aloud for the five dots that show how far a word has come. $STAGE$ and $MAX$ are numbers.",
     "placeholders": {
-      "stage": { "content": "$1", "example": "2" },
-      "max": { "content": "$2", "example": "5" }
+      "stage": {
+        "content": "$1",
+        "example": "2"
+      },
+      "max": {
+        "content": "$2",
+        "example": "5"
+      }
     }
   },
   "reviewStageNew": {
@@ -590,21 +647,30 @@
     "message": "Pronto. Palavras revisadas: $COUNT$",
     "description": "Review page, after the last card. $COUNT$ is a number.",
     "placeholders": {
-      "count": { "content": "$1", "example": "12" }
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
     }
   },
   "reviewGraduated": {
     "message": "Marcadas agora como conhecidas: $COUNT$",
     "description": "Review page, after the last card, when words passed enough reviews to become known. $COUNT$ is a number.",
     "placeholders": {
-      "count": { "content": "$1", "example": "2" }
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
     }
   },
   "reviewMore": {
     "message": "Revisar mais ($COUNT$ ainda pendentes)",
     "description": "Review page button that starts another sitting. $COUNT$ is how many words are still due.",
     "placeholders": {
-      "count": { "content": "$1", "example": "30" }
+      "count": {
+        "content": "$1",
+        "example": "30"
+      }
     }
   },
   "popupReviewTitle": {
@@ -639,7 +705,10 @@
     "message": "Etapa $STAGE$",
     "description": "Review page: a chip for a stage the word has reached.",
     "placeholders": {
-      "stage": { "content": "$1", "example": "2" }
+      "stage": {
+        "content": "$1",
+        "example": "2"
+      }
     }
   },
   "reviewAsk": {
@@ -706,7 +775,10 @@
     "message": "Apaga todas as marcas em $PACK$. Isso não pode ser desfeito sem um backup.",
     "description": "Settings page: hint next to the forget button.",
     "placeholders": {
-      "pack": { "content": "$1", "example": "English → Spanish" }
+      "pack": {
+        "content": "$1",
+        "example": "English → Spanish"
+      }
     }
   },
   "optionsResetButton": {
@@ -785,7 +857,10 @@
     "message": "$COUNT$ palavras para revisar",
     "description": "Toolbar icon tooltip when two or more words are due for review. $COUNT$ is the number.",
     "placeholders": {
-      "count": { "content": "$1", "example": "3" }
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
     }
   },
   "badgeDueOne": {
@@ -808,7 +883,10 @@
     "message": "Ver $LANG$",
     "description": "Review page: show the word in the language being learned first, then recall the English. $LANG$ is that language's name.",
     "placeholders": {
-      "lang": { "content": "$1", "example": "Japanese" }
+      "lang": {
+        "content": "$1",
+        "example": "Japanese"
+      }
     }
   },
   "reviewDirectionAria": {
@@ -819,11 +897,22 @@
     "message": "Diga a palavra em $LANG$ para si mesmo e depois confira.",
     "description": "Review page: shown where the answer will appear, before it is revealed, when English is shown first. $LANG$ is the language being learned.",
     "placeholders": {
-      "lang": { "content": "$1", "example": "Japanese" }
+      "lang": {
+        "content": "$1",
+        "example": "Japanese"
+      }
     }
   },
   "firefoxSiteAccessHint": {
     "message": "O Firefox bloqueia o acesso aos sites na instalação. Abra Complementos (about:addons) → wordtide → Permissões e permita o acesso a todos os sites.",
     "description": "Firefox-only hint on the popup and welcome page when content-script access to sites has not been granted yet."
+  },
+  "skipSameAsEnglish": {
+    "message": "Pular palavras escritas como em inglês",
+    "description": "Popup and settings toggle label: skip swapping words whose translation matches the English spelling ignoring case and accents."
+  },
+  "skipSameAsEnglishHint": {
+    "message": "Não trocar palavras cuja tradução é escrita igual ao inglês, ignorando maiúsculas e acentos.",
+    "description": "Settings page hint under the Skip words spelled like English toggle."
   }
 }
