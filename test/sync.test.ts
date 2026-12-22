@@ -949,4 +949,60 @@ describe('review schedules in sync', () => {
     expect(record).toMatchObject({ word: 'dog', review: { box: 2 } });
     expect(Math.abs(record!.review!.due - due)).toBeLessThanOrEqual(30 * 60 * 1000);
   });
+
+  it('advances timestamps past ahead or tied remote stamps on set and clear', async () => {
+    await setSyncEnabled(true, 1_000);
+    await setSyncMarksEnabled(true, 1_000);
+    await settle();
+
+    // Remote clock slightly ahead of Date.now() with a learning mark.
+    const ahead = Date.now() + 60_000;
+    arriveProgress(chunkRecords('en-es', [mark('house', 'learning', ahead)], ahead)!);
+    await settle();
+    expect(await getProgress('en-es')).toEqual({ house: 'learning' });
+
+    await markWord('house', 'known');
+    await settle();
+    expect(await getProgress('en-es')).toEqual({ house: 'known' });
+    const afterSet = remoteRecords().find((r) => r.word === 'house');
+    expect(afterSet?.state).toBe('known');
+    expect(afterSet!.at).toBeGreaterThan(ahead);
+
+    // Clear with a remote learning mark stamped at or ahead of the local clock.
+    const aheadClear = Date.now() + 120_000;
+    arriveProgress(chunkRecords('en-es', [mark('house', 'learning', aheadClear)], 0)!);
+    await settle();
+    await clearWord('en-es', 'house');
+    await settle();
+    expect(await getProgress('en-es')).toEqual({});
+    const afterClear = remoteRecords().find((r) => r.word === 'house');
+    expect(afterClear?.state).toBe('cleared');
+    expect(afterClear!.at).toBeGreaterThan(aheadClear);
+  });
+
+  it('wins same-millisecond ties on set and clear against a remote learning mark', async () => {
+    const fixedNow = 1_800_000_000_000;
+    const nowSpy = vi.spyOn(Date, 'now').mockReturnValue(fixedNow);
+    try {
+      await setSyncEnabled(true, fixedNow);
+      await setSyncMarksEnabled(true, fixedNow);
+      await settle();
+
+      arriveProgress(chunkRecords('en-es', [mark('house', 'learning', fixedNow)], 0)!);
+      await settle();
+      await markWord('house', 'known');
+      await settle();
+      expect(await getProgress('en-es')).toEqual({ house: 'known' });
+      expect(remoteRecords().find((r) => r.word === 'house')?.at).toBe(fixedNow + 1);
+
+      arriveProgress(chunkRecords('en-es', [mark('house', 'learning', fixedNow + 1)], 0)!);
+      await settle();
+      await clearWord('en-es', 'house');
+      await settle();
+      expect(await getProgress('en-es')).toEqual({});
+      expect(remoteRecords().find((r) => r.word === 'house')).toEqual(mark('house', 'cleared', fixedNow + 2));
+    } finally {
+      nowSpy.mockRestore();
+    }
+  });
 });
