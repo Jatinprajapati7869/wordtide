@@ -59,8 +59,6 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
-- URLs and file paths wrapped in parentheses, quotes or angle brackets (and Markdown links) are left as written instead of having words inside them swapped. (#237)
-
 - On the settings page, a word search that matches nothing now says "No matches" instead of "None yet". The sites list still says "None yet" when it is empty.
 
 ### Changed
@@ -107,8 +105,6 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The Spanish word for toilet is now inodoro. retrete is old-fashioned in Spain and in Latin America. (#35)
 
 ### Fixed
-
-- URLs and file paths wrapped in parentheses, quotes or angle brackets (and Markdown links) are left as written instead of having words inside them swapped. (#237)
 
 - Single-page apps keep getting swaps as you move between views. Before, a page's swaps were used up after a few views and never came back. (#26)
 - Text a page changes in place, such as a headline or a counter, is now swapped. Changes are gathered and handled together, so a page that updates constantly costs one pass. (#26)
