@@ -90,11 +90,13 @@ describe('dark mode', () => {
       expect(forced).toContain(color);
     }
     expect(forced).toMatch(/input\[type='checkbox'\]\s*\{[^}]*border:\s*1px solid ButtonBorder/);
-    expect(forced).toMatch(/input\[type='checkbox'\]::after\s*\{[^}]*border:\s*1px solid ButtonText/);
+    expect(forced).toMatch(/input\[type='checkbox'\]::after\s*\{[^}]*top:\s*2px;[^}]*left:\s*2px;[^}]*background:\s*ButtonText/);
+    expect(forced).not.toMatch(/input\[type='checkbox'\](?::(?:checked|disabled))?::after\s*\{[^}]*border/);
     expect(forced).toMatch(/input\[type='checkbox'\]:checked\s*\{[^}]*border-color:\s*Highlight/);
     expect(forced).toMatch(/input\[type='checkbox'\]:disabled\s*\{[^}]*border-color:\s*GrayText/);
     expect(forced).toMatch(/input\[type='checkbox'\]:focus-visible\s*\{[^}]*outline:\s*2px solid Highlight/);
-    expect(forced).toMatch(/\.seg label:has\(input:checked\)\s*\{[^}]*border:\s*1px solid Highlight/);
+    expect(forced).toMatch(/\.seg label:has\(input:checked\)\s*\{[^}]*outline:\s*1px solid Highlight;[^}]*outline-offset:\s*-2px/);
+    expect(forced).not.toMatch(/\.seg label:has\(input:checked\)\s*\{[^}]*border:/);
     expect(forced).toMatch(/\.seg label:has\(input:focus-visible\)\s*\{[^}]*outline:\s*2px solid Highlight/);
   });
 
