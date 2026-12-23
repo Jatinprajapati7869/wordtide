@@ -29,6 +29,19 @@ describe('which words a search shows', () => {
     expect(matchingWords(progress, 'learning', 'do')).toEqual(['dog', 'door']);
     expect(matchingWords(progress, 'known', 'h.u')).toEqual([]);
   });
+
+  it('matches accented Latin words and queries without requiring the accents', () => {
+    const marked: Progress = { tree: 'known' };
+    expect(matchingWords(marked, 'known', 'ARBOL', PACKS['en-es'])).toEqual(['tree']);
+    expect(matchingWords(marked, 'known', 'trée', PACKS['en-es'])).toEqual(['tree']);
+  });
+
+  it('keeps voiced Japanese kana distinct and accepts equivalent spellings', () => {
+    const marked: Progress = { music: 'known' };
+    expect(matchingWords(marked, 'known', 'が', PACKS['en-ja'])).toEqual(['music']);
+    expect(matchingWords(marked, 'known', 'か\u3099', PACKS['en-ja'])).toEqual(['music']);
+    expect(matchingWords(marked, 'known', 'か', PACKS['en-ja'])).toEqual([]);
+  });
 });
 
 describe('the word lists on the settings page', () => {
