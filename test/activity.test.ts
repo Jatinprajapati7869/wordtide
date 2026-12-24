@@ -6,6 +6,7 @@ import {
   mergeSeen,
   parseActivity,
   pruneActivity,
+  removeKnown,
   sameActivity,
   seenByDay,
   stampStreak,
@@ -31,7 +32,7 @@ vi.mock('wxt/browser', () => ({
   },
 }));
 
-const { rememberSeen, recordKnown, getActivity, clearActivity } = await import('../src/lib/activity');
+const { rememberSeen, recordKnown, forgetKnown, getActivity, clearActivity } = await import('../src/lib/activity');
 const { markWord, resetProgress, setSettings, exportBackup } = await import('../src/lib/store');
 
 beforeEach(() => {
@@ -61,6 +62,32 @@ describe('merging unique words', () => {
     const once = mergeKnown(activity({}), 'house', today);
     expect(mergeKnown(once, 'house', today)).toEqual(once);
     expect(mergeKnown(once, '', today)).toEqual(once);
+  });
+});
+
+describe('removing known words', () => {
+  it('removes a word from every day, keeps other activity and streak, and drops empty days', () => {
+    const saved: Activity = {
+      days: {
+        '2026-12-07': { seen: ['house'], known: ['house', 'dog'] },
+        '2026-12-08': { seen: [], known: ['house'] },
+        '2026-12-09': { seen: ['book'], known: [] },
+      },
+      streak: { current: 3, best: 4, lastDay: '2026-12-09' },
+    };
+    expect(removeKnown(saved, 'house')).toEqual({
+      days: {
+        '2026-12-07': { seen: ['house'], known: ['dog'] },
+        '2026-12-09': { seen: ['book'], known: [] },
+      },
+      streak: saved.streak,
+    });
+  });
+
+  it('returns the original activity for a missing or empty word', () => {
+    const saved = activity({ '2026-12-08': { seen: ['house'], known: [] } });
+    expect(removeKnown(saved, '')).toBe(saved);
+    expect(removeKnown(saved, 'missing')).toBe(saved);
   });
 });
 
@@ -169,6 +196,26 @@ describe('stored activity', () => {
     const first = data.get(activityLocalKey('en-es'));
     await rememberSeen('en-es', ['house'], now);
     expect(data.get(activityLocalKey('en-es'))).toBe(first);
+  });
+
+  it('removes known activity from storage and deletes an empty activity key', async () => {
+    const key = activityLocalKey('en-es');
+    data.set(key, {
+      days: {
+        '2026-12-07': { seen: [], known: ['house'] },
+        '2026-12-08': { seen: ['house'], known: ['house', 'dog'] },
+      },
+      streak: { current: 2, best: 2, lastDay: '2026-12-08' },
+    });
+    await forgetKnown('en-es', 'house', new Date(2026, 11, 8));
+    expect(await getActivity('en-es')).toEqual({
+      days: { '2026-12-08': { seen: ['house'], known: ['dog'] } },
+      streak: { current: 2, best: 2, lastDay: '2026-12-08' },
+    });
+
+    data.set(key, { days: { '2026-12-08': { seen: [], known: ['house'] } } });
+    await forgetKnown('en-es', 'house', new Date(2026, 11, 8));
+    expect(data.has(key)).toBe(false);
   });
 });
 
