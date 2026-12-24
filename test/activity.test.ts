@@ -32,7 +32,7 @@ vi.mock('wxt/browser', () => ({
 }));
 
 const { rememberSeen, recordKnown, getActivity, clearActivity } = await import('../src/lib/activity');
-const { markWord, resetProgress, setSettings, exportBackup } = await import('../src/lib/store');
+const { markWord, clearWord, resetProgress, setSettings, exportBackup } = await import('../src/lib/store');
 
 beforeEach(() => {
   data.clear();
@@ -183,6 +183,17 @@ describe('marks and reset', () => {
     await resetProgress('en-es');
     expect(await getActivity('en-es')).toEqual({ days: {} });
     expect(summarizeActivity(await getActivity('en-ja')).todayKnown).toBe(1);
+  });
+
+  it('removes a taken-back known word from weekly activity without lowering the streak', async () => {
+    await markWord('house', 'known');
+    expect(summarizeActivity(await getActivity('en-es')).weekKnown).toBe(1);
+    const before = await getActivity('en-es');
+    const beforeStreak = summarizeStreak(before);
+    await clearWord('en-es', 'house');
+    const after = await getActivity('en-es');
+    expect(summarizeActivity(after).weekKnown).toBe(0);
+    expect(summarizeStreak(after)).toEqual(beforeStreak);
   });
 
   it('stays out of the backup file', async () => {
