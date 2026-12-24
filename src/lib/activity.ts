@@ -216,6 +216,30 @@ export function mergeKnown(activity: Activity, word: string, day: string): Activ
   return withDay(activity, day, { seen: current.seen, known });
 }
 
+/** Removes a word from every day's known list without reducing its recorded streak. */
+export function removeKnown(activity: Activity, word: string): Activity {
+  if (!word) return activity;
+  const preservedStreak = activity.streak ?? deriveStreak(activity.days, localDayKey());
+  let next = activity;
+  for (const [day, current] of Object.entries(activity.days)) {
+    const known = current.known.filter((value) => value !== word);
+    if (known.length !== current.known.length) {
+      next = withDay(next, day, { seen: current.seen, known });
+    }
+  }
+  if (next === activity || sameActivity(next, activity)) return activity;
+  return withStreak(next.days, preservedStreak.lastDay ? preservedStreak : undefined);
+}
+
+/** Removes a taken-back known mark from local activity. Caller must already be in the write queue. */
+export async function forgetKnown(pack: PackId, word: string, now = new Date()): Promise<void> {
+  const today = localDayKey(now);
+  const current = await getActivity(pack);
+  const next = removeKnown(current, word);
+  if (sameActivity(current, next)) return;
+  await writeActivity(pack, next, today);
+}
+
 export function summarizeActivity(activity: Activity, today = localDayKey()): ActivitySummary {
   const todayDay = activity.days[today] ?? EMPTY_DAY;
   const seen = new Set<string>();
