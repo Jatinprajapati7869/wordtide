@@ -324,14 +324,15 @@ describe('daily streak', () => {
   });
 
   it('counts a review answer toward the streak without adding seen or known counts', async () => {
-    await rememberSeen('en-es', ['house'], at('2026-12-08'));
+    const yesterday = '2026-12-07';
+    await rememberSeen('en-es', ['house'], at(yesterday));
     await markWord('dog', 'learning');
     await markWord('cat', 'learning');
 
     // A non-learning word is ignored and does not stamp today's streak.
     expect(await reviewWord('en-es', 'missing', true, at(today).getTime())).toBeUndefined();
     expect(summarizeStreak(await getActivity('en-es'), today)).toEqual({ current: 1, best: 1 });
-    expect((await getActivity('en-es')).streak?.lastDay).toBe('2026-12-08');
+    expect((await getActivity('en-es')).streak?.lastDay).toBe(yesterday);
 
     // "Got it" continues yesterday's streak without inflating today's seen or known counts.
     expect(await reviewWord('en-es', 'dog', true, at(today).getTime())).toBe('schedule');
