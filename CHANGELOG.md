@@ -27,6 +27,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Localize the "No matches" empty-search message in Settings → Your words across all supported UI locales. (#290)
 - URLs and file paths wrapped in parentheses, quotes or angle brackets (and Markdown links) are left as written instead of having words inside them swapped. (#237)
 
 - The toolbar due-count badge reads marks from storage instead of loading the word lists into the background script. Words that are no longer in the pack do not count, matching the review page.
