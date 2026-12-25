@@ -84,6 +84,16 @@ describe('removing known words', () => {
     });
   });
 
+  it('preserves a derived streak when clearing the only known word from a legacy save', () => {
+    const saved = activity({
+      '2026-12-08': { seen: [], known: ['house'] },
+    });
+    expect(removeKnown(saved, 'house', today)).toEqual({
+      days: {},
+      streak: { current: 1, best: 1, lastDay: today },
+    });
+  });
+
   it('returns the original activity for a missing or empty word', () => {
     const saved = activity({ '2026-12-08': { seen: ['house'], known: [] } });
     expect(removeKnown(saved, '')).toBe(saved);
@@ -215,7 +225,11 @@ describe('stored activity', () => {
 
     data.set(key, { days: { '2026-12-08': { seen: [], known: ['house'] } } });
     await forgetKnown('en-es', 'house', new Date(2026, 11, 8));
-    expect(data.has(key)).toBe(false);
+    expect(await getActivity('en-es')).toEqual({
+      days: {},
+      streak: { current: 1, best: 1, lastDay: '2026-12-08' },
+    });
+    expect(data.has(key)).toBe(true);
   });
 });
 
