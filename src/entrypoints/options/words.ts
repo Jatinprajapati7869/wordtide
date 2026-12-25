@@ -32,9 +32,9 @@ export function actionButton(label: string, title: string): HTMLButtonElement {
 
 /**
  * Replaces `list`'s children while keeping keyboard focus inside the list:
- * focuses the same row index (or the last row if the last item was removed),
- * or `fallback` when the list becomes empty. Only moves focus if `list`
- * currently holds it.
+ * focuses the same action in the same row index (or the last row if the
+ * last item was removed), or `fallback` when the list becomes empty. Only
+ * moves focus if `list` currently holds it.
  */
 export function replaceListKeepingFocus(
   list: HTMLElement,
@@ -46,11 +46,15 @@ export function replaceListKeepingFocus(
     active instanceof HTMLElement && list.contains(active)
       ? [...list.children].findIndex((li) => li.contains(active))
       : -1;
+  const actionIndex = index >= 0 && active instanceof HTMLButtonElement
+    ? [...list.children[index]!.querySelectorAll('button')].indexOf(active)
+    : 0;
   list.replaceChildren(...rows);
   if (index < 0) return;
-  const buttons = list.querySelectorAll<HTMLButtonElement>('li button');
-  if (buttons.length > 0) {
-    buttons[Math.min(index, buttons.length - 1)]?.focus();
+  const row = list.children.item(Math.min(index, list.children.length - 1));
+  const buttons = row?.querySelectorAll<HTMLButtonElement>('button');
+  if (buttons?.length) {
+    buttons[Math.min(Math.max(actionIndex, 0), buttons.length - 1)]?.focus();
   } else {
     fallback?.focus();
   }
