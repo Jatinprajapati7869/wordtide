@@ -1,4 +1,4 @@
-import { localDayKey } from './activity';
+import { localDayKey, parseActivity, type Activity, type Streak } from './activity';
 import { t } from './i18n';
 import { LEVELS, PACKS, type Level, type PackId } from './pack';
 import { readVariants } from './pack-ids';
@@ -17,6 +17,8 @@ export interface Backup {
   progress: Partial<Record<PackId, Progress>>;
   /** When each "still learning" word is next due for review. Absent in files from before the review list; those words are simply due. */
   review?: Partial<Record<PackId, ReviewMap>>;
+  /** Day counts and streak for each language. Absent in files from before activity was backed up. */
+  activity?: Partial<Record<PackId, Activity>>;
 }
 
 export class BackupError extends Error {}
@@ -33,9 +35,11 @@ export function createBackup(
   progress: Partial<Record<PackId, Progress>>,
   now = new Date(),
   review: Partial<Record<PackId, ReviewMap>> = {},
+  activity: Partial<Record<PackId, Activity>> = {},
 ): Backup {
   const scheduled = Object.fromEntries(Object.entries(review).filter(([, map]) => Object.keys(map).length > 0));
-  return { app: 'wordtide', version: 1, exportedAt: now.toISOString(), settings, progress, ...(Object.keys(scheduled).length ? { review: scheduled } : {}) };
+  const active = Object.fromEntries(Object.entries(activity).filter(([, a]) => Object.keys(a.days).length > 0 || a.streak !== undefined));
+  return { app: 'wordtide', version: 1, exportedAt: now.toISOString(), settings, progress, ...(Object.keys(scheduled).length ? { review: scheduled } : {}), ...(Object.keys(active).length ? { activity: active } : {}) };
 }
 
 /** File name for a downloaded backup or Anki export, dated with the local calendar day. */
@@ -59,6 +63,24 @@ export function mergeProgress(
     merged[id] = { ...current[id], ...extra };
   }
   return merged;
+}
+
+/**
+ * Combines two languages' activity. Days present in both keep the union of their seen and known
+ * words. The streak with the later last day wins (the higher current run on a tie), and the best
+ * streak is the higher of the two, so merging never loses a record.
+ */
+export function mergeActivity(current: Activity, incoming: Activity): Activity {
+  const days: Activity['days'] = {};
+  for (const day of new Set([...Object.keys(current.days), ...Object.keys(incoming.days)])) {
+    const a = current.days[day];
+    const b = incoming.days[day];
+    days[day] = { seen: [...new Set([...(a?.seen ?? []), ...(b?.seen ?? [])])].sort(), known: [...new Set([...(a?.known ?? []), ...(b?.known ?? [])])].sort() };
+  }
+  const streaks = [current.streak, incoming.streak].filter((s): s is Streak => s !== undefined);
+  if (!streaks.length) return { days };
+  const chosen = streaks.reduce((a, b) => (b.lastDay > a.lastDay || (b.lastDay === a.lastDay && b.current > a.current) ? b : a));
+  return { days, streak: { ...chosen, best: Math.max(...streaks.map((s) => Math.max(s.best, s.current))) } };
 }
 
 /**
@@ -121,6 +143,15 @@ export function parseBackup(text: string): Backup {
     }
   }
 
+  const activity: Partial<Record<PackId, Activity>> = {};
+  if (isRecord(raw.activity)) {
+    for (const id of packIds) {
+      if (!isRecord(raw.activity[id])) continue;
+      const parsed = parseActivity(raw.activity[id]);
+      if (Object.keys(parsed.days).length > 0 || parsed.streak !== undefined) activity[id] = parsed;
+    }
+  }
+
   const variants = readVariants(s.variants, s.variant);
   return {
     app: 'wordtide',
@@ -129,5 +160,6 @@ export function parseBackup(text: string): Backup {
     settings: { enabled: s.enabled !== false, disabledSites, density, pack, levels, furigana: s.furigana === true, ...(Object.keys(variants).length ? { variants } : {}), ...(variants['en-es'] ? { variant: variants['en-es'] } : {}) },
     progress,
     ...(Object.keys(review).length ? { review } : {}),
+    ...(Object.keys(activity).length ? { activity } : {}),
   };
 }
