@@ -43,14 +43,17 @@ describe('pickSpeech', () => {
     expect(pickSpeech({ text: 'casa', lang: 'es-ES' }, [mx, underscore])?.voice).toBe(underscore);
   });
 
-  it('prefers a local voice at the same match rank, without beating an exact tag', () => {
+  it('never returns a remote voice and falls back to a local voice in the same language', () => {
     const remoteEs = { lang: 'es-ES', name: 'Remote Spain', localService: false };
+    const remoteMx = { lang: 'es-MX', name: 'Remote Mexico', localService: false };
     const localMx = { lang: 'es-MX', name: 'Local Mexico', localService: true };
     const localEs = { lang: 'es-ES', name: 'Local Spain', localService: true };
-    expect(pickSpeech({ text: 'casa', lang: 'es-ES' }, [remoteEs, localMx])?.voice).toBe(remoteEs);
+    expect(pickSpeech({ text: 'casa', lang: 'es-ES' }, [remoteEs, localMx])?.voice).toBe(localMx);
     expect(pickSpeech({ text: 'casa', lang: 'es-ES' }, [remoteEs, localEs])?.voice).toBe(localEs);
     expect(pickSpeech({ text: 'casa', lang: 'es' }, [remoteEs, localMx])?.voice).toBe(localMx);
     expect(pickSpeech({ text: 'casa', lang: 'es-419' }, [remoteEs, localMx])?.voice).toBe(localMx);
+    expect(pickSpeech({ text: 'casa', lang: 'es-ES' }, [remoteEs])).toBeNull();
+    expect(pickSpeech({ text: 'casa', lang: 'es' }, [remoteEs, remoteMx])).toBeNull();
   });
 
   it('returns null when no voice matches the language', () => {
@@ -120,6 +123,12 @@ describe('canSpeak', () => {
 
   it('is false when none of the loaded voices match the word', () => {
     const { view } = fakeSpeech([en, ja]);
+    expect(canSpeak(view, casa)).toBe(false);
+  });
+
+  it('is false when only remote voices match the word language', () => {
+    const remoteEs = { lang: 'es-ES', name: 'Remote Spain', localService: false };
+    const { view } = fakeSpeech([en, remoteEs]);
     expect(canSpeak(view, casa)).toBe(false);
   });
 
