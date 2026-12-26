@@ -53,3 +53,15 @@ Upload `wordtide-<version>-firefox.zip`. When AMO asks for source because the ad
 - It does not publish to Chrome, Firefox or Edge.
 - It does not create a git tag or a GitHub release.
 - It does not change `package.json` or `CHANGELOG.md`.
+
+
+## GitHub release (tag-based)
+
+Pushing a `v*` tag (for example `v1.2.3`) runs the `release` workflow, which packages the same zips as above and attaches them, plus `SHA256SUMS`, to a GitHub Release for that tag. The tag must match the `version` in `package.json`, and the workflow refuses a tag that does not.
+
+```sh
+git tag v1.2.3
+git push origin v1.2.3
+```
+
+This is separate from the store uploads above: the GitHub Release does not submit anything to the Chrome Web Store or Firefox Add-ons, which are still uploaded by hand.
