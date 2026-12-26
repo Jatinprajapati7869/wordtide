@@ -28,6 +28,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Close the word card when the page or a scrolling panel moves, or the window is resized, so its arrow no longer points at unrelated text. (#301)
 - A backup file now includes each language's day counts and streaks, so moving to a new browser or profile keeps the streak and this week's counts. Older backup files without them still import, and adding a file's marks combines the days and keeps the higher best streak. (#300)
 
 - Removing a Still learning word in settings keeps keyboard focus on the same action in the next or previous row. (#289)
