@@ -124,14 +124,15 @@ export function renderMarkedWords(
     if (!(count instanceof HTMLElement) || !(list instanceof HTMLElement)) throw new Error(`the ${state} list is missing from the settings page`);
     count.textContent = String(words.length);
     all += words.length;
-    list.dataset.empty = t('chipsEmpty');
+    const searching = query.trim() !== '';
+    list.dataset.empty = t(searching ? 'chipsNoMatches' : 'chipsEmpty');
     const fallback = root.querySelector('#word-query');
     replaceListKeepingFocus(
       list,
       words.map((word) => wordRow(word, state, options)),
       fallback instanceof HTMLElement ? fallback : null,
     );
-    list.toggleAttribute('data-searching', query.trim() !== '');
+    list.toggleAttribute('data-searching', searching);
   }
   const allCount = root.querySelector('#all-count');
   if (allCount) allCount.textContent = String(all);
