@@ -295,6 +295,18 @@ export async function recordKnown(pack: PackId, word: string, now = new Date()):
   await writeActivity(pack, next, today);
 }
 
+/**
+ * Records a review answer for the local day's streak without changing seen or
+ * known counts. Caller must already be in the write queue (`reviewWord` is).
+ */
+export async function recordReview(pack: PackId, now = new Date()): Promise<void> {
+  const today = localDayKey(now);
+  const current = await getActivity(pack);
+  const streak = bumpStreak(current.streak ?? deriveStreak(current.days, today), today);
+  if (sameStreak(current.streak, streak)) return;
+  await writeActivity(pack, withStreak(current.days, streak), today);
+}
+
 /** Drops one language's activity. Caller must already be in the write queue. */
 export async function clearActivity(pack: PackId): Promise<void> {
   await browser.storage.local.remove(activityLocalKey(pack));

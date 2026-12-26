@@ -1,6 +1,7 @@
 import { t } from '@/lib/i18n';
 import type { LanguagePack, Variant } from '@/lib/pack';
 import { regionalForm, type Progress, type WordState } from '@/lib/swap';
+import { withArticle } from '@/lib/pack';
 
 /** Alphabetical words in one list. An empty search shows the whole list; otherwise matches the English word, its shown word, or its reading. */
 export function matchingWords(
@@ -83,7 +84,7 @@ function wordRow(
     pair.className = 'word-pair';
     const target = Object.assign(document.createElement('span'), {
       className: 'word-target',
-      textContent: form.target,
+            textContent: withArticle(form.target, entry.article),
       lang: form.lang,
     });
     pair.append(name, target);
@@ -127,14 +128,15 @@ export function renderMarkedWords(
     if (!(count instanceof HTMLElement) || !(list instanceof HTMLElement)) throw new Error(`the ${state} list is missing from the settings page`);
     count.textContent = String(words.length);
     all += words.length;
-    list.dataset.empty = t('chipsEmpty');
+    const searching = query.trim() !== '';
+    list.dataset.empty = t(searching ? 'chipsNoMatches' : 'chipsEmpty');
     const fallback = root.querySelector('#word-query');
     replaceListKeepingFocus(
       list,
       words.map((word) => wordRow(word, state, options)),
       fallback instanceof HTMLElement ? fallback : null,
     );
-    list.toggleAttribute('data-searching', query.trim() !== '');
+    list.toggleAttribute('data-searching', searching);
   }
   const allCount = root.querySelector('#all-count');
   if (allCount) allCount.textContent = String(all);
