@@ -589,7 +589,7 @@ else {
   if (demoSaved && Object.keys(demoSaved).length) fail(`a mark in the welcome demo was saved: ${JSON.stringify(demoSaved)}`);
   else console.log('welcome demo: a mark shows in the demo and is not saved');
   const saved = await ext.evaluate(async () => (await (globalThis.browser ?? globalThis.chrome).storage.local.get('settings')).settings);
-  if (saved.pack !== 'en-ja' || saved.levels['en-ja'] !== 3) fail(`welcome choices not saved: ${JSON.stringify(saved)}`);
+  if (saved.pack !== 'en-ja' || saved.levels['en-es'] !== 3 || saved.levels['en-ja'] !== 4) fail(`welcome choices not saved: ${JSON.stringify(saved)}`);
   await Promise.all([welcome.waitForEvent('close', { timeout: 3000 }), welcome.click('#done')]).catch(() => fail('"Start reading" did not close the welcome tab'));
 }
 
