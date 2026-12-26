@@ -42,7 +42,7 @@ The content script runs on the pages you read so it can swap a few English words
 
 ## Backup and export
 
-On the settings page, **Export my data** downloads a JSON file to your computer. **Export words for Anki** downloads a text file of still-learning words. Import reads a file you choose. Those files are not uploaded.
+On the settings page, **Export my data** downloads a JSON file to your computer. It holds your settings, word marks, review schedules, and each language's day counts and streaks (the words seen or marked known on recent days, with the current and best streak). **Export words for Anki** downloads a text file of still-learning words. Import reads a file you choose. Those files are not uploaded.
 
 ## How to delete data
 

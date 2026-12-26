@@ -13,6 +13,9 @@
     "size-budget": "node scripts/size-budget.mjs",
     "zip:edge": "wxt zip -b edge",
     "typecheck": "wxt prepare && tsc --noEmit",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "lint:words": "node scripts/lint-wordlists.mjs",
@@ -32,6 +35,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.11",
     "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^31.3.0",
     "playwright": "^1.66.0",

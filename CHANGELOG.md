@@ -9,7 +9,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - The review page can show English first so you recall the word you are learning, and it remembers which way you last chose.
-- Current and best daily streaks in the toolbar popup, per language. A day counts when a word was seen or marked known. Streaks stay in this browser with activity and are not copied by sync or backup.
+- Current and best daily streaks in the toolbar popup, per language. A day counts when a word was seen or marked known. Streaks stay in this browser with activity and are not copied by sync.
 - The toolbar icon shows how many words are due for review in the current language, and hides the badge when none are due or when wordtide is off. (#152)
 - The welcome page puts language and starting level beside the live demo, and shows one swapped word as English → the translation, so a first run can set up without scrolling.
 - Skip swapping on a built-in list of editors, webmail, banking and login or checkout pages, where changing the text would get in the way. Documentation sites stay on. The per-site switch still follows only the sites you turned off.
@@ -28,6 +28,11 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Fixed
 
 - Close the word card when the page or a scrolling panel moves, or the window is resized, so its arrow no longer points at unrelated text. (#301)
+- A backup file now includes each language's day counts and streaks, so moving to a new browser or profile keeps the streak and this week's counts. Older backup files without them still import, and adding a file's marks combines the days and keeps the higher best streak. (#300)
+
+- Removing a Still learning word in settings keeps keyboard focus on the same action in the next or previous row. (#289)
+- Clearing a known word now removes it from stored activity so weekly known counts stay accurate, while preserving the streak (including on older records without an explicit streak). (#286)
+- Backup imports and sync keep the first 2,000 distinct valid turned-off sites, even when the list contains duplicates or invalid entries. (#298)
 
 - Localize the "No matches" empty-search message in Settings → Your words across all supported UI locales. (#290)
 - URLs and file paths wrapped in parentheses, quotes or angle brackets (and Markdown links) are left as written instead of having words inside them swapped. (#237)

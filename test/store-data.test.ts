@@ -22,6 +22,7 @@ const { getSettings, setSettings, updateSettings, markWord, reviewWord, getRevie
 const { parseBackup } = await import('../src/lib/backup');
 const { PACKS } = await import('../src/lib/pack');
 const { packKeysStorageKey } = await import('../src/lib/pack-keys');
+const { getActivity, rememberSeen, summarizeActivity } = await import('../src/lib/activity');
 
 beforeEach(() => {
   data.clear();
@@ -52,6 +53,23 @@ describe('taking marks back', () => {
     await clearWord('en-es', 'house');
     expect(await getProgress('en-es')).toEqual({ dog: 'learning' });
     expect((await getSettings()).level).toBe(3);
+  });
+
+  it('removes a cleared known word from activity without changing seen or other known words', async () => {
+    await markWord('house', 'known');
+    await markWord('dog', 'known');
+    await rememberSeen('en-es', ['house', 'dog']);
+
+    await clearWord('en-es', 'house');
+
+    expect(summarizeActivity(await getActivity('en-es'))).toEqual({
+      todaySeen: 2,
+      todayKnown: 1,
+      weekSeen: 2,
+      weekKnown: 1,
+    });
+    expect(Object.values((await getActivity('en-es')).days).flatMap((day) => day.seen)).toEqual(['dog', 'house']);
+    expect(Object.values((await getActivity('en-es')).days).flatMap((day) => day.known)).toEqual(['dog']);
   });
 
   it('forgets every mark in one language only', async () => {
@@ -291,5 +309,34 @@ describe('backups with review schedules', () => {
       app: 'wordtide', version: 1, settings: { pack: 'en-es' }, progress: { 'en-es': { dog: 'learning' } }, review: { 'en-es': { dog: { box: 3, due: 5 } } },
     })), 'merge');
     expect(await getReview('en-es')).toEqual({ dog: { box: 3, due: 5 } });
+  });
+});
+
+describe('backups with activity', () => {
+  const activity = { days: { '2026-12-25': { seen: ['dog', 'house'], known: ['house'] } }, streak: { current: 2, best: 5, lastDay: '2026-12-25' } };
+
+  it('exports activity and brings it back, replacing the activity already here', async () => {
+    data.set('activity:en-es', activity);
+    const backup = parseBackup(JSON.stringify(await exportBackup()));
+    expect(backup.activity).toEqual({ 'en-es': activity });
+
+    data.set('activity:en-es', { days: { '2026-12-26': { seen: ['time'], known: [] } }, streak: { current: 1, best: 1, lastDay: '2026-12-26' } });
+    data.set('activity:en-ja', activity);
+    await importBackup(backup);
+    expect(data.get('activity:en-es')).toEqual(activity);
+    expect(data.get('activity:en-ja')).toEqual({ days: {} });
+  });
+
+  it('merges activity days and keeps the higher best streak, and an old file changes nothing', async () => {
+    data.set('activity:en-es', { days: { '2026-12-25': { seen: ['time'], known: [] } }, streak: { current: 1, best: 8, lastDay: '2026-12-25' } });
+    const file = parseBackup(JSON.stringify({ app: 'wordtide', version: 1, settings: { pack: 'en-es' }, progress: {}, activity: { 'en-es': activity } }));
+    await importBackup(file, 'merge');
+    expect(data.get('activity:en-es')).toEqual({
+      days: { '2026-12-25': { seen: ['dog', 'house', 'time'], known: ['house'] } },
+      streak: { current: 2, best: 8, lastDay: '2026-12-25' },
+    });
+
+    await importBackup(parseBackup(JSON.stringify({ app: 'wordtide', version: 1, settings: { pack: 'en-es' }, progress: {} })), 'merge');
+    expect((data.get('activity:en-es') as typeof activity).streak.best).toBe(8);
   });
 });

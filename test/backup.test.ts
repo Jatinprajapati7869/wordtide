@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { localDayKey } from '../src/lib/activity';
-import { BackupError, createBackup, exportFileName, mergeProgress, parseBackup } from '../src/lib/backup';
+import { BackupError, createBackup, exportFileName, mergeActivity, mergeProgress, parseBackup } from '../src/lib/backup';
 
 const settings = { enabled: false, disabledSites: ['example.com'], density: 'high' as const, pack: 'en-ja' as const, levels: { 'en-es': 4 as const, 'en-ja': 2 as const }, furigana: true };
 const progress = { 'en-es': { house: 'known' as const, dog: 'learning' as const }, 'en-ja': { book: 'known' as const } };
@@ -44,6 +44,28 @@ describe('backup file', () => {
     expect(parsed.progress).toEqual({ 'en-es': { house: 'known', dog: 'learning' } });
   });
 
+  it('keeps valid disabled sites after duplicate and invalid entries', () => {
+    const disabledSites = [
+      'https://First.Example/path',
+      ...Array.from({ length: 2_000 }, (_, index) => index % 2 ? 'first.example.' : null),
+      'Second.Example',
+      'FIRST.EXAMPLE',
+      'bad site',
+      'https://third.example/path',
+    ];
+    const backup = { app: 'wordtide', version: 1, settings: { ...settings, disabledSites } };
+    expect(parseBackup(JSON.stringify(backup)).settings.disabledSites).toEqual([
+      'first.example', 'second.example', 'third.example',
+    ]);
+  });
+
+  it('keeps only the first 2,000 distinct valid disabled sites in input order', () => {
+    const hosts = Array.from({ length: 2_001 }, (_, index) => `site-${index}.example`);
+    const disabledSites = ['bad site', 7, ...hosts.flatMap((host) => [`https://${host}/path`, host.toUpperCase()])];
+    const backup = { app: 'wordtide', version: 1, settings: { ...settings, disabledSites } };
+    expect(parseBackup(JSON.stringify(backup)).settings.disabledSites).toEqual(hosts.slice(0, 2_000));
+  });
+
   it('merges incoming marks over the ones already here and leaves other languages alone', () => {
     const current = { 'en-es': { house: 'known' as const, dog: 'learning' as const }, 'en-ja': { book: 'known' as const } };
     const incoming = { 'en-es': { dog: 'known' as const, time: 'learning' as const }, 'en-de': { house: 'known' as const } };
@@ -78,6 +100,36 @@ describe('review schedules in a backup file', () => {
       review: { 'en-es': { dog: { box: 2, due: 5 }, house: { box: 1, due: 5 }, car: { box: 1, due: 5 }, time: { box: 9, due: 5 } }, 'en-xx': { dog: { box: 1, due: 1 } }, 'en-ja': 'no' },
     };
     expect(parseBackup(JSON.stringify(messy)).review).toEqual({ 'en-es': { dog: { box: 2, due: 5 } } });
+  });
+});
+
+describe('activity in a backup file', () => {
+  const activity = {
+    'en-es': { days: { '2026-12-24': { seen: ['dog', 'house'], known: ['house'] }, '2026-12-25': { seen: ['time'], known: [] } }, streak: { current: 2, best: 5, lastDay: '2026-12-25' } },
+    'en-ja': { days: {}, streak: { current: 0, best: 3, lastDay: '2026-12-20' } },
+  };
+
+  it('reads back what was exported, and leaves activity out when there is none', () => {
+    const backup = createBackup(settings, progress, new Date('2026-11-30T10:00:00Z'), {}, activity);
+    expect(backup.activity).toEqual(activity);
+    expect(parseBackup(JSON.stringify(backup))).toEqual(backup);
+    expect('activity' in createBackup(settings, progress, new Date(), {}, { 'en-es': { days: {} } })).toBe(false);
+    expect('activity' in parseBackup(JSON.stringify({ app: 'wordtide', version: 1, settings, progress }))).toBe(false);
+  });
+
+  it('cleans activity through parseActivity and drops languages it does not know', () => {
+    const messy = { app: 'wordtide', version: 1, settings, progress, activity: { 'en-es': { days: { '2026-12-25': { seen: ['time', 'time', 7], known: 'house' }, nope: { seen: ['dog'] } }, streak: { current: 1, best: 0, lastDay: '2026-12-25' } }, 'en-xx': activity['en-es'], 'en-ja': 'no' } };
+    expect(parseBackup(JSON.stringify(messy)).activity).toEqual({ 'en-es': { days: { '2026-12-25': { seen: ['time'], known: [] } }, streak: { current: 1, best: 1, lastDay: '2026-12-25' } } });
+  });
+
+  it('merges days by union and keeps the higher best streak', () => {
+    const current = { days: { '2026-12-25': { seen: ['dog'], known: ['house'] } }, streak: { current: 4, best: 9, lastDay: '2026-12-25' } };
+    expect(mergeActivity(current, activity['en-es'])).toEqual({
+      days: { '2026-12-24': { seen: ['dog', 'house'], known: ['house'] }, '2026-12-25': { seen: ['dog', 'time'], known: ['house'] } },
+      streak: { current: 4, best: 9, lastDay: '2026-12-25' },
+    });
+    expect(mergeActivity({ days: {} }, activity['en-ja'])).toEqual(activity['en-ja']);
+    expect(mergeActivity(current, { days: {} })).toEqual(current);
   });
 });
 
