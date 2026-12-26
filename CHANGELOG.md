@@ -27,6 +27,8 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Backup imports and sync keep the first 2,000 distinct valid turned-off sites, even when the list contains duplicates or invalid entries. (#298)
+
 - Localize the "No matches" empty-search message in Settings → Your words across all supported UI locales. (#290)
 - URLs and file paths wrapped in parentheses, quotes or angle brackets (and Markdown links) are left as written instead of having words inside them swapped. (#237)
 

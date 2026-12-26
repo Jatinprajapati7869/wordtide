@@ -1,6 +1,6 @@
 import { readVariants, LEVELS, PACK_IDS, type Level, type PackId, type SavedVariants, type Variant } from './pack-ids';
 import { readSchedule, type ReviewMap, type Schedule } from './review';
-import { normalizeHost } from './sites';
+import { normalizeDisabledSites } from './sites';
 import type { Stored } from './settings-sync';
 import type { Density, Progress, WordState } from './swap';
 
@@ -19,7 +19,6 @@ export const SYNC_MAX_WORD_LENGTH = 64;
 const SYNC_MAX_CHUNKS = 32;
 
 const DENSITIES: readonly Density[] = ['low', 'medium', 'high'];
-const MAX_SITES = 2000;
 const textEncoder = new TextEncoder();
 
 /** Settings that can move between browsers. The sync switch itself is not one of them. */
@@ -147,13 +146,6 @@ function readSettings(value: unknown): SyncableSettings | null {
   const density = DENSITIES.find((item) => item === value.density);
   if (!pack || !density || !Array.isArray(value.disabledSites)) return null;
 
-  const disabledSites: string[] = [];
-  for (const site of value.disabledSites.slice(0, MAX_SITES)) {
-    if (typeof site !== 'string') continue;
-    const host = normalizeHost(site);
-    if (host !== null && !disabledSites.includes(host)) disabledSites.push(host);
-  }
-
   const rawLevels = isRecord(value.levels) ? value.levels : {};
   const levels: Partial<Record<PackId, Level>> = {};
   for (const id of PACK_IDS) {
@@ -164,7 +156,7 @@ function readSettings(value: unknown): SyncableSettings | null {
   const variants = readVariants(value.variants, value.variant);
   return {
     enabled: value.enabled,
-    disabledSites,
+    disabledSites: normalizeDisabledSites(value.disabledSites),
     density,
     pack,
     levels,
