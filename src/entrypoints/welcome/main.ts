@@ -25,6 +25,10 @@ pack.replaceChildren(...PACK_IDS.map((id) => new Option(packLabel(id), id)));
 let demoMarks: Progress = {}; // marks made on the demo are for the demo only; nothing is saved
 let variant: Variant | undefined; // the saved variety, so the demo matches the pages they will read
 
+function syncRadios(savedLevel: Level) {
+  for (const c of choices()) c.checked = Number(c.value) === (savedLevel >= 3 ? 3 : 1);
+}
+
 /** One swapped word as English → the translation, so the demo is readable without a click. */
 function showPair(word: HTMLElement | undefined) {
   const from = word?.dataset.original ?? '';
@@ -52,14 +56,22 @@ const card = createCard(async (el, state) => {
 });
 bindCard(document, card);
 
-async function save() {
-  demoMarks = {};
-  const settings = await setSettings({ pack: pack.value as PackId, level: chosenLevel() });
+function applySettings(settings: { level: Level; variant?: Variant }) {
   variant = settings.variant;
+  syncRadios(settings.level);
   renderDemo();
 }
-pack.onchange = save;
-for (const c of choices()) c.onchange = save;
+
+pack.onchange = async () => {
+  demoMarks = {};
+  applySettings(await setSettings({ pack: pack.value as PackId }));
+};
+for (const c of choices()) {
+  c.onchange = async () => {
+    demoMarks = {};
+    applySettings(await setSettings({ pack: pack.value as PackId, level: chosenLevel() }));
+  };
+}
 
 document.getElementById('done')!.onclick = async () => {
   const tab = await browser.tabs.getCurrent();
@@ -69,7 +81,5 @@ document.getElementById('done')!.onclick = async () => {
 
 const settings = await getSettings();
 pack.value = settings.pack;
-variant = settings.variant;
-for (const c of choices()) c.checked = Number(c.value) === (settings.level >= 3 ? 3 : 1);
-renderDemo();
+applySettings(settings);
 document.getElementById('firefox-access-note')!.hidden = !(await needsFirefoxSiteAccess());
