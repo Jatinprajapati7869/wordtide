@@ -54,3 +54,17 @@ select {
 .brand { display: inline-flex; align-items: center; gap: 8px; margin: 0; font: 700 19px/1 var(--font-word); letter-spacing: -0.01em; color: var(--accent); text-decoration: none; }
 .brand img { width: 24px; height: 24px; border-radius: 6px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (forced-colors: active) {
+  input[type='checkbox'] { border: 1px solid ButtonBorder; background: Canvas; forced-color-adjust: none; }
+  input[type='checkbox']::after { top: 2px; left: 2px; background: ButtonText; }
+  input[type='checkbox']:checked { border-color: Highlight; background: Highlight; }
+  input[type='checkbox']:checked::after { background: HighlightText; }
+  input[type='checkbox']:disabled { opacity: 1; border-color: GrayText; }
+  input[type='checkbox']:disabled::after { background: GrayText; }
+  input[type='checkbox']:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .seg { border: 1px solid ButtonBorder; }
+  .seg label { color: ButtonText; }
+  .seg label:has(input:checked) { background: Highlight; color: HighlightText; outline: 1px solid Highlight; outline-offset: -2px; box-shadow: none; }
+  .seg label:has(input:focus-visible) { outline: 2px solid Highlight; outline-offset: 1px; }
+}

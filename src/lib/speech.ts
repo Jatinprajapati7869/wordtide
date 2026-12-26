@@ -26,13 +26,19 @@ function preferLocal<V extends VoiceLike>(voices: readonly V[]): V | undefined {
   return voices.find((voice) => voice.localService === true) ?? voices[0];
 }
 
-/** Best installed voice for a BCP 47 tag, or undefined if none share its language. */
+/**
+ * Best local voice for a BCP 47 tag, or undefined if none share its language.
+ * Voices explicitly marked remote (`localService === false`) are excluded so
+ * speech never leaves the device.
+ */
 function matchVoice<V extends VoiceLike>(voices: readonly V[], lang: string): V | undefined {
   const want = tag(lang);
   const langPrimary = primary(lang);
   if (!langPrimary) return undefined;
 
-  const matches = voices.filter((voice) => primary(voice.lang) === langPrimary);
+  const matches = voices.filter(
+    (voice) => voice.localService !== false && primary(voice.lang) === langPrimary,
+  );
   if (matches.length === 0) return undefined;
 
   const exact = matches.filter((voice) => tag(voice.lang) === want);
