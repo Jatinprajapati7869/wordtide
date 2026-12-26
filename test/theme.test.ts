@@ -10,6 +10,7 @@ import { createPlanner } from '../src/lib/swap';
 const popupCss = readFileSync('src/entrypoints/popup/style.css', 'utf8');
 const popupHtml = readFileSync('src/entrypoints/popup/index.html', 'utf8');
 const pageCss = readFileSync('src/lib/page.css', 'utf8');
+const controlsCss = readFileSync('src/lib/controls.css', 'utf8');
 const tokensCss = readFileSync('src/lib/tokens.css', 'utf8');
 
 /** The custom properties declared in the light block (before the dark media query) or in the dark one. */
@@ -80,6 +81,23 @@ describe('dark mode', () => {
     expect(forced).toMatch(/\.acts button\s*\{[^}]*border-color:\s*ButtonBorder/);
     expect(forced).toMatch(/button\.learning\[aria-pressed='true'\]\s*\{[^}]*border-color:\s*Highlight/);
     expect(forced).toMatch(/button\.speak\s*\{[^}]*border:\s*1px solid ButtonBorder/);
+  });
+
+  it('keeps toggle switches and segmented controls visible in forced-colors mode', () => {
+    expect(controlsCss).toMatch(/@media\s*\(\s*forced-colors:\s*active\s*\)/);
+    const forced = controlsCss.slice(controlsCss.indexOf('@media (forced-colors: active)'));
+    for (const color of ['ButtonBorder', 'ButtonText', 'Canvas', 'GrayText', 'Highlight', 'HighlightText']) {
+      expect(forced).toContain(color);
+    }
+    expect(forced).toMatch(/input\[type='checkbox'\]\s*\{[^}]*border:\s*1px solid ButtonBorder/);
+    expect(forced).toMatch(/input\[type='checkbox'\]::after\s*\{[^}]*top:\s*2px;[^}]*left:\s*2px;[^}]*background:\s*ButtonText/);
+    expect(forced).not.toMatch(/input\[type='checkbox'\](?::(?:checked|disabled))?::after\s*\{[^}]*border/);
+    expect(forced).toMatch(/input\[type='checkbox'\]:checked\s*\{[^}]*border-color:\s*Highlight/);
+    expect(forced).toMatch(/input\[type='checkbox'\]:disabled\s*\{[^}]*border-color:\s*GrayText/);
+    expect(forced).toMatch(/input\[type='checkbox'\]:focus-visible\s*\{[^}]*outline:\s*2px solid Highlight/);
+    expect(forced).toMatch(/\.seg label:has\(input:checked\)\s*\{[^}]*outline:\s*1px solid Highlight;[^}]*outline-offset:\s*-2px/);
+    expect(forced).not.toMatch(/\.seg label:has\(input:checked\)\s*\{[^}]*border:/);
+    expect(forced).toMatch(/\.seg label:has\(input:focus-visible\)\s*\{[^}]*outline:\s*2px solid Highlight/);
   });
 
   it('puts the popup on the shared tokens and keeps its activity counters', () => {
