@@ -89,6 +89,12 @@ frequency levels. If you share a modified word list, it must stay under CC BY-SA
    This notice and the links above are the acknowledgement the EDRDG licence asks for.
    The popup also links here.
 
+4. CC-CEDICT by MDBG, https://www.mdbg.net/chinese/dictionary?page=cc-cedict
+   Licence: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+   Used with FrequencyWords (content/2018/zh_cn/zh_cn_50k.txt) for the English to
+   Mandarin Chinese list (src/packs/en-zh.json): Simplified Chinese words and
+   tone-marked pinyin readings, built by scripts/build_pack_zh.py.
+
 Changes made to the Japanese list: the English words are those of the Spanish list.
 For each, the common JMdict noun or adjective whose first meaning starts with that
 English word was chosen, preferring a Japanese word over a loanword, then the one with

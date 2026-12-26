@@ -28,7 +28,8 @@
     "build:icons": "node scripts/render_icons.mjs",
     "build:pack:ja": "python3 scripts/build_pack_ja.py",
     "build:pack:de": "python3 scripts/build_pack_de.py",
-    "build:pack:it": "python3 scripts/build_pack_it.py"
+    "build:pack:it": "python3 scripts/build_pack_it.py",
+    "build:pack:zh": "python3 scripts/build_pack_zh.py"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
