@@ -508,6 +508,94 @@ describe('word card', () => {
       expect(dialog.classList.contains('above')).toBe(true);
     });
 
+    it('closes on non-bubbling nested scroll and returns focus without scrolling the word back', () => {
+      const doc = frameDoc();
+      const word = swapHtml(doc.body, '<div id="panel"><p>the house</p></div>');
+      const card = createCard(async () => {}, doc);
+      card.show(word);
+      const focus = vi.spyOn(word, 'focus');
+      doc.getElementById('panel')!.dispatchEvent(new Event('scroll'));
+      expect(cardDialog(doc).hidden).toBe(true);
+      expect(word.hasAttribute('aria-expanded')).toBe(false);
+      expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+      expect(doc.activeElement).toBe(word);
+    });
+
+    it('closes on viewport scroll and resize, and can reopen after either', () => {
+      const doc = frameDoc();
+      const win = doc.defaultView!;
+      const word = swapHtml(doc.body, '<header style="position: fixed">the house</header>');
+      const card = createCard(async () => {}, doc);
+      card.show(word);
+      win.dispatchEvent(new Event('scroll'));
+      expect(cardDialog(doc).hidden).toBe(true);
+      card.show(word);
+      expect(cardDialog(doc).hidden).toBe(false);
+      win.dispatchEvent(new Event('resize'));
+      expect(cardDialog(doc).hidden).toBe(true);
+    });
+
+    it('ignores scrolls within the card and does not steal focus on a page scroll', () => {
+      const doc = frameDoc();
+      const word = swapHtml(doc.body, '<p>the house</p>');
+      const card = createCard(async () => {}, doc);
+      card.show(word);
+      cardDialog(doc).dispatchEvent(new Event('scroll', { composed: true }));
+      expect(cardDialog(doc).hidden).toBe(false);
+      const outside = doc.createElement('button');
+      doc.body.append(outside);
+      outside.focus();
+      doc.dispatchEvent(new Event('scroll'));
+      expect(cardDialog(doc).hidden).toBe(true);
+      expect(doc.activeElement).toBe(outside);
+    });
+
+    it('listens for non-composed scrolls in the word’s shadow root only while open', () => {
+      const doc = frameDoc();
+      const win = doc.defaultView!;
+      const host = doc.createElement('div');
+      doc.body.append(host);
+      const shadow = host.attachShadow({ mode: 'open' });
+      const word = swapHtml(shadow, '<div id="panel"><p>the house</p></div>');
+      const card = createCard(async () => {}, doc);
+      const add = vi.spyOn(win, 'addEventListener');
+      const remove = vi.spyOn(win, 'removeEventListener');
+      const shadowAdd = vi.spyOn(shadow, 'addEventListener');
+      const shadowRemove = vi.spyOn(shadow, 'removeEventListener');
+      card.show(word);
+      expect(add).toHaveBeenCalledWith('scroll', expect.any(Function), true);
+      expect(add).toHaveBeenCalledWith('resize', expect.any(Function));
+      expect(shadowAdd).toHaveBeenCalledWith('scroll', expect.any(Function), true);
+      shadow.getElementById('panel')!.dispatchEvent(new Event('scroll'));
+      expect(cardDialog(doc).hidden).toBe(true);
+      expect(remove).toHaveBeenCalledWith('scroll', expect.any(Function), true);
+      expect(remove).toHaveBeenCalledWith('resize', expect.any(Function));
+      expect(shadowRemove).toHaveBeenCalledWith('scroll', expect.any(Function), true);
+
+      card.show(word);
+      card.hide();
+      expect(remove.mock.calls.filter(([type]) => type === 'scroll')).toHaveLength(2);
+      expect(shadowRemove.mock.calls.filter(([type]) => type === 'scroll')).toHaveLength(2);
+      add.mockRestore();
+      remove.mockRestore();
+      shadowAdd.mockRestore();
+      shadowRemove.mockRestore();
+    });
+
+
+    it('also watches a scrolling shadow panel containing a slotted word', () => {
+      const doc = frameDoc();
+      const host = doc.createElement('div');
+      doc.body.append(host);
+      const word = swapHtml(host, '<p>the house</p>');
+      const shadow = host.attachShadow({ mode: 'open' });
+      shadow.innerHTML = '<div id="panel"><slot></slot></div>';
+      const card = createCard(async () => {}, doc);
+      card.show(word);
+      shadow.getElementById('panel')!.dispatchEvent(new Event('scroll'));
+      expect(cardDialog(doc).hidden).toBe(true);
+    });
+
     it('marks only the open word as expanded, and clears it when the card closes or moves on', () => {
       const first = swapSingleWord('en-es', 'house');
       const card = createCard(async () => {});
