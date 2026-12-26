@@ -218,11 +218,48 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
     card.style.top = `${(flip ? above : below) + win.scrollY}px`;
   }
 
+
+  // The card sits in document coordinates. Dismiss it before its arrow can
+  // point at a different word when the page or a nested panel scrolls.
+  const scrollRoots: EventTarget[] = [];
+
+  function closeOnMove(event: Event) {
+    if (event.composedPath().includes(host)) return; // Scroll inside the card.
+    const word = current;
+    const restoreFocus = root.activeElement !== null;
+    hide();
+    // Returning focus must not undo the scroll that dismissed the card.
+    if (restoreFocus && word?.isConnected) word.focus({ preventScroll: true });
+  }
+
+  function watchMovement(word: HTMLElement) {
+    scrollRoots.push(win);
+    // Scroll does not bubble, and a non-composed scroll within a shadow root
+    // does not reach the window. Walk through slots and hosts to find those roots.
+    for (let node: Node | null = word; node;) {
+      if (node.nodeType === 11 && 'host' in node) {
+        scrollRoots.push(node);
+        node = (node as ShadowRoot).host;
+      } else {
+        node = (node as Element).assignedSlot ?? node.parentNode;
+      }
+    }
+    for (const scope of scrollRoots) scope.addEventListener('scroll', closeOnMove, true);
+    win.addEventListener('resize', closeOnMove);
+  }
+
+  function unwatchMovement() {
+    for (const scope of scrollRoots) scope.removeEventListener('scroll', closeOnMove, true);
+    scrollRoots.length = 0;
+    win.removeEventListener('resize', closeOnMove);
+  }
+
   function release(word: HTMLElement | null) {
     word?.removeAttribute('aria-expanded');
   }
 
   function show(word: HTMLElement) {
+    unwatchMovement();
     stopSpeech(win);
     if (!host.isConnected) doc.documentElement.append(host);
     if (current !== word) release(current);
@@ -253,10 +290,12 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
     buttons.learning.setAttribute('aria-pressed', String(word.dataset.state === 'learning'));
     card.hidden = false;
     place(word.getBoundingClientRect());
-    buttons.known.focus();
+    buttons.known.focus({ preventScroll: true });
+    watchMovement(word);
   }
 
   function hide(restoreFocus = false) {
+    unwatchMovement();
     stopSpeech(win);
     const word = current;
     card.hidden = true;
