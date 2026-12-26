@@ -1,6 +1,7 @@
 import { t } from '@/lib/i18n';
 import type { LanguagePack, Variant } from '@/lib/pack';
 import { regionalForm, type Progress, type WordState } from '@/lib/swap';
+import { withArticle } from '@/lib/pack';
 
 /** Alphabetical words in one list. An empty search shows the whole list; otherwise matches the English word, its shown word, or its reading. */
 export function matchingWords(
@@ -79,7 +80,7 @@ function wordRow(
     pair.className = 'word-pair';
     const target = Object.assign(document.createElement('span'), {
       className: 'word-target',
-      textContent: form.target,
+            textContent: withArticle(form.target, entry.article),
       lang: form.lang,
     });
     pair.append(name, target);
