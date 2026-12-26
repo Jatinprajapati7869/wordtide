@@ -3,6 +3,10 @@ import type { LanguagePack, Variant } from '@/lib/pack';
 import { regionalForm, type Progress, type WordState } from '@/lib/swap';
 import { withArticle } from '@/lib/pack';
 
+function searchText(text: string): string {
+  return text.toLowerCase().normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu, '$1').normalize('NFC');
+}
+
 /** Alphabetical words in one list. An empty search shows the whole list; otherwise matches the English word, its shown word, or its reading. */
 export function matchingWords(
   progress: Progress,
@@ -11,17 +15,17 @@ export function matchingWords(
   pack?: LanguagePack,
   variant?: Variant,
 ): string[] {
-  const q = query.trim().toLowerCase();
+  const q = searchText(query.trim());
   return Object.entries(progress)
     .filter(([, wordState]) => wordState === state)
     .map(([word]) => word)
     .filter((word) => {
       if (!q) return true;
-      if (word.toLowerCase().includes(q)) return true;
+      if (searchText(word).includes(q)) return true;
       const entry = pack?.entries.get(word);
       if (!entry || !pack) return false;
       const form = regionalForm(pack, entry, variant);
-      return form.target.toLowerCase().includes(q) || (entry.reading?.toLowerCase().includes(q) ?? false);
+      return searchText(form.target).includes(q) || searchText(entry.reading ?? '').includes(q);
     })
     .sort();
 }
