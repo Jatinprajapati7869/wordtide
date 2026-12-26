@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PACKS, type Entry, type LanguagePack, type Variant } from '../src/lib/pack';
-import { createPlanner, nextLevel, type Progress } from '../src/lib/swap';
+import { createPlanner, isSameAsEnglish, nextLevel, type Progress } from '../src/lib/swap';
 
 const entries: Entry[] = [
   { source: 'house', target: 'casa', level: 1, partOfSpeech: 'noun' },
@@ -282,5 +282,34 @@ describe('nextLevel', () => {
 
   it('never goes past the top level', () => {
     expect(nextLevel(6, PACKS['en-es'], marks(20, 0))).toBe(6);
+  });
+});
+
+describe('skipSameAsEnglish', () => {
+  const cognatePack: LanguagePack = {
+    id: 'en-de',
+    label: 'English → German',
+    targetLang: 'de',
+    wordPattern: /\b[A-Za-z]+\b/g,
+    entries: new Map<string, Entry>([
+      ['problem', { source: 'problem', target: 'Problem', level: 1, partOfSpeech: 'noun' }],
+      ['different', { source: 'different', target: 'différent', level: 1, partOfSpeech: 'adjective' }],
+      ['house', { source: 'house', target: 'Haus', level: 1, partOfSpeech: 'noun' }],
+    ]),
+  };
+
+  it('folds case and accents when comparing English and target spellings', () => {
+    expect(isSameAsEnglish('problem', 'Problem')).toBe(true);
+    expect(isSameAsEnglish('different', 'différent')).toBe(true);
+    expect(isSameAsEnglish('house', 'Haus')).toBe(false);
+  });
+
+  it('keeps swapping English-looking words by default, and skips them when skipSameAsEnglish is enabled', () => {
+    const text = 'problem and different and house';
+    const defaultSwaps = createPlanner(cognatePack, { level: 1, progress: {}, density: 'high' })(text);
+    expect(defaultSwaps.map((s) => s.entry.source)).toEqual(['problem']);
+
+    const skippedSwaps = createPlanner(cognatePack, { level: 1, progress: {}, density: 'high', skipSameAsEnglish: true })(text);
+    expect(skippedSwaps.map((s) => s.entry.source)).toEqual(['house']);
   });
 });

@@ -17,6 +17,8 @@ export interface Settings {
   variants: SavedVariants;
   /** Show the reading above a swapped word that has one, such as kana over Japanese. */
   furigana: boolean;
+  /** Leave words alone when the translation is spelled the same as English, ignoring capitals and accents. */
+  skipSameAsEnglish: boolean;
 }
 
 /** What is saved. Each pack keeps its own level. `level` is the single level that version 0.1.0 saved for English to Spanish. */
@@ -28,7 +30,7 @@ export interface Stored extends Omit<Settings, 'level' | 'variant' | 'variants'>
   variant?: Variant;
 }
 
-const DEFAULTS: Stored = { enabled: true, disabledSites: [], density: 'medium', pack: 'en-es', levels: {}, furigana: false };
+const DEFAULTS: Stored = { enabled: true, disabledSites: [], density: 'medium', pack: 'en-es', levels: {}, furigana: false, skipSameAsEnglish: false };
 
 /** A stored settings object, with anything the caller left out filled from the defaults. */
 export function withDefaults(settings: Omit<Stored, 'level'>): Stored {
@@ -132,6 +134,7 @@ function syncedSettings(settings: SyncableSettings): Stored {
     pack: settings.pack,
     levels: settings.levels,
     furigana: settings.furigana,
+    skipSameAsEnglish: settings.skipSameAsEnglish === true,
   };
   if (settings.variants && Object.keys(settings.variants).length) stored.variants = settings.variants;
   if (settings.variant) stored.variant = settings.variant;

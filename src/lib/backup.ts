@@ -128,7 +128,7 @@ export function parseBackup(text: string): Backup {
     app: 'wordtide',
     version: 1,
     exportedAt: typeof raw.exportedAt === 'string' ? raw.exportedAt : '',
-    settings: { enabled: s.enabled !== false, disabledSites, density, pack, levels, furigana: s.furigana === true, ...(Object.keys(variants).length ? { variants } : {}), ...(variants['en-es'] ? { variant: variants['en-es'] } : {}) },
+    settings: { enabled: s.enabled !== false, disabledSites, density, pack, levels, furigana: s.furigana === true, skipSameAsEnglish: s.skipSameAsEnglish === true, ...(Object.keys(variants).length ? { variants } : {}), ...(variants['en-es'] ? { variant: variants['en-es'] } : {}) },
     progress,
     ...(Object.keys(review).length ? { review } : {}),
   };

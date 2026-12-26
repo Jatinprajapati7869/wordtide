@@ -86,7 +86,7 @@ describe('switching between Spanish and Portuguese', () => {
 
 describe('sync and export carry the per-language choices', () => {
   it('sends both the map and the old Spanish key, and reads either', () => {
-    const stored = { ...old, density: 'medium' as const, pack: 'en-pt' as const, variants: { 'en-es': 'latam' as const, 'en-pt': 'pt' as const }, furigana: false };
+    const stored = { ...old, density: 'medium' as const, pack: 'en-pt' as const, variants: { 'en-es': 'latam' as const, 'en-pt': 'pt' as const }, furigana: false, skipSameAsEnglish: false };
     expect(toSyncable(stored)).toMatchObject({ variant: 'latam', variants: { 'en-es': 'latam', 'en-pt': 'pt' } });
     const remote = { updatedAt: 5, settings: { ...old, pack: 'en-pt', furigana: false, variant: 'latam', variants: { 'en-pt': 'pt' } } };
     expect(readSyncPayload(remote)?.settings.variants).toEqual({ 'en-es': 'latam', 'en-pt': 'pt' });

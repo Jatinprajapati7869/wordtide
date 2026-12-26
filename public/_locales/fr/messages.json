@@ -906,5 +906,13 @@
   "firefoxSiteAccessHint": {
     "message": "Firefox bloque l'accès aux sites à l'installation. Ouvre Modules complémentaires (about:addons) → wordtide → Permissions et autorise l'accès sur tous les sites.",
     "description": "Firefox-only hint on the popup and welcome page when content-script access to sites has not been granted yet."
+  },
+  "skipSameAsEnglish": {
+    "message": "Ignorer les mots écrits comme en anglais",
+    "description": "Popup and settings toggle label: skip swapping words whose translation matches the English spelling ignoring case and accents."
+  },
+  "skipSameAsEnglishHint": {
+    "message": "Ne pas remplacer les mots dont la traduction s’écrit comme en anglais, sans tenir compte des majuscules ni des accents.",
+    "description": "Settings page hint under the Skip words spelled like English toggle."
   }
 }

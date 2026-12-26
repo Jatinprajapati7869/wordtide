@@ -93,6 +93,7 @@ async function show() {
   $('density-hint').textContent = densityDetail(settings.density);
   $<HTMLInputElement>('furigana').checked = settings.furigana;
   $('furigana-row').hidden = !hasReadings(PACKS[settings.pack]);
+  $<HTMLInputElement>('skip-same-as-english').checked = settings.skipSameAsEnglish;
 
   $('sites').dataset.empty = t('chipsEmpty');
   replaceListKeepingFocus(
@@ -170,6 +171,7 @@ for (const radio of density) {
   };
 }
 $<HTMLInputElement>('furigana').onchange = (e) => setSettings({ furigana: (e.target as HTMLInputElement).checked });
+$<HTMLInputElement>('skip-same-as-english').onchange = (e) => setSettings({ skipSameAsEnglish: (e.target as HTMLInputElement).checked });
 $<HTMLInputElement>('word-query').oninput = () => void show();
 
 $<HTMLFormElement>('add-site').onsubmit = async (event) => {
