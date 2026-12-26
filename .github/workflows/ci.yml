@@ -40,6 +40,8 @@ jobs:
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
       - run: npm run typecheck
+      - if: runner.os == 'Linux'
+        run: npm run lint
       - run: npm test
       - if: runner.os == 'Linux'
         run: npm run lint:words
