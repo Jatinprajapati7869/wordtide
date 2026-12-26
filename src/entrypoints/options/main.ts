@@ -244,7 +244,25 @@ $('reset').onclick = async () => {
   setStatus('data-status', t('resetDone'));
 };
 
+async function showToggleShortcut() {
+  const el = document.getElementById('toggle-shortcut');
+  if (!el) return;
+  try {
+    const commands = await browser.commands?.getAll?.();
+    const shortcut = commands?.find((c) => c.name === 'toggle')?.shortcut?.trim();
+    if (shortcut) {
+      el.textContent = t('optionsToggleShortcut', shortcut);
+      el.hidden = false;
+      return;
+    }
+  } catch {
+    // Commands API may be unavailable in some environments; keep the hint hidden.
+  }
+  el.textContent = '';
+  el.hidden = true;
+}
+
 browser.storage.onChanged.addListener((_changes, area) => {
   if (area === 'local') void show();
 });
-await show();
+await Promise.all([show(), showToggleShortcut()]);

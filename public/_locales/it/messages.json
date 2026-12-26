@@ -829,5 +829,12 @@
   "firefoxSiteAccessHint": {
     "message": "Firefox blocca l'accesso ai siti durante l'installazione. Apri Componenti aggiuntivi (about:addons) → wordtide → Permessi e consenti l'accesso su tutti i siti.",
     "description": "Firefox-only hint on the popup and welcome page when content-script access to sites has not been granted yet."
+  },
+  "optionsToggleShortcut": {
+    "message": "Scorciatoia: $SHORTCUT$",
+    "description": "Settings page: hint under the on/off switch showing the browser keyboard shortcut assigned to the toggle command. $SHORTCUT$ is the key combination reported by the browser.",
+    "placeholders": {
+      "shortcut": { "content": "$1", "example": "Alt+Shift+W" }
+    }
   }
 }

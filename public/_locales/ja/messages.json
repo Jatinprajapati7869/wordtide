@@ -829,5 +829,12 @@
   "firefoxSiteAccessHint": {
     "message": "Firefox ではインストール時にサイトへのアクセスがブロックされます。アドオン（about:addons）→ wordtide → 許可設定 を開き、すべてのサイトへのアクセスを許可してください。",
     "description": "Firefox-only hint on the popup and welcome page when content-script access to sites has not been granted yet."
+  },
+  "optionsToggleShortcut": {
+    "message": "ショートカット: $SHORTCUT$",
+    "description": "Settings page: hint under the on/off switch showing the browser keyboard shortcut assigned to the toggle command. $SHORTCUT$ is the key combination reported by the browser.",
+    "placeholders": {
+      "shortcut": { "content": "$1", "example": "Alt+Shift+W" }
+    }
   }
 }
