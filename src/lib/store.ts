@@ -1,6 +1,6 @@
 import { browser } from 'wxt/browser';
-import { clearActivity, recordKnown } from './activity';
-import { createBackup, mergeProgress, type Backup } from './backup';
+import { activityLocalKey, clearActivity, getActivity, recordKnown, sameActivity, type Activity } from './activity';
+import { createBackup, mergeActivity, mergeProgress, type Backup } from './backup';
 import { PACKS, type PackId } from './pack';
 import { packKeysStorageKey } from './pack-keys';
 import {
@@ -179,14 +179,15 @@ export async function exportBackup(): Promise<Backup> {
   const ids = Object.keys(PACKS) as PackId[];
   const progress = Object.fromEntries(await Promise.all(ids.map(async (id) => [id, await getProgress(id)] as const)));
   const review = Object.fromEntries(await Promise.all(ids.map(async (id) => [id, pruneReview(await getReview(id), progress[id] ?? {})] as const)));
-  return createBackup(settings, progress, new Date(), review);
+  const activity = Object.fromEntries(await Promise.all(ids.map(async (id) => [id, await getActivity(id)] as const)));
+  return createBackup(settings, progress, new Date(), review, activity);
 }
 
 export type BackupImportMode = 'replace' | 'merge';
 
 /**
- * `replace` writes the backup's settings and the marks of every language. A language the backup does not mention ends up with no marks.
- * `merge` adds the backup's marks to the ones already here (the file wins on a word both marked) and leaves settings as they are.
+ * `replace` writes the backup's settings, marks, review schedules and activity of every language. A language the backup does not mention ends up with none of them.
+ * `merge` adds the backup's marks to the ones already here (the file wins on a word both marked), combines activity days and streaks, and leaves settings as they are.
  */
 export function importBackup(backup: Backup, mode: BackupImportMode = 'replace'): Promise<void> {
   return inOrder(async () => {
@@ -197,6 +198,7 @@ export function importBackup(backup: Backup, mode: BackupImportMode = 'replace')
         for (const id of Object.keys(PACKS) as PackId[]) {
           writes[progressKey(id)] = backup.progress[id] ?? {};
           writes[reviewLocalKey(id)] = backup.review?.[id] ?? {};
+          writes[activityLocalKey(id)] = backup.activity?.[id] ?? { days: {} };
         }
         await browser.storage.local.set(writes);
         if (await getSyncEnabled()) await copySettingsToSync(toSyncable(settings));
@@ -207,9 +209,11 @@ export function importBackup(backup: Backup, mode: BackupImportMode = 'replace')
         const ids = Object.keys(PACKS) as PackId[];
         const current: Partial<Record<PackId, Progress>> = {};
         const currentReview: Partial<Record<PackId, ReviewMap>> = {};
+        const currentActivity: Partial<Record<PackId, Activity>> = {};
         for (const id of ids) {
           current[id] = await getProgress(id);
           currentReview[id] = await getReview(id);
+          currentActivity[id] = await getActivity(id);
         }
         const merged = mergeProgress(current, backup.progress);
         const writes: Record<string, unknown> = {};
@@ -221,6 +225,11 @@ export function importBackup(backup: Backup, mode: BackupImportMode = 'replace')
           if (!(words.length === Object.keys(prev).length && words.every((word) => next[word] === prev[word]))) writes[progressKey(id)] = next;
           // The file wins on a word both have, so its schedule replaces ours, and a word the file made known has none.
           const review = pruneReview({ ...currentReview[id], ...backup.review?.[id] }, next);
+          const incomingActivity = backup.activity?.[id];
+          if (incomingActivity) {
+            const activity = mergeActivity(currentActivity[id] ?? { days: {} }, incomingActivity);
+            if (!sameActivity(activity, currentActivity[id] ?? { days: {} })) writes[activityLocalKey(id)] = activity;
+          }
           if (!sameReview(review, currentReview[id] ?? {})) {
             writes[reviewLocalKey(id)] = review;
             again[id] = Object.keys(review).filter((word) => review[word]?.due !== currentReview[id]?.[word]?.due || review[word]?.box !== currentReview[id]?.[word]?.box);

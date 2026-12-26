@@ -278,7 +278,7 @@
     "description": "Settings section heading."
   },
   "optionsDataHint": {
-    "message": "A backup holds your settings and every word you marked, in every language.",
+    "message": "A backup holds your settings, every word you marked, and your day counts and streaks, in every language.",
     "description": "Hint under Your data."
   },
   "optionsExport": {

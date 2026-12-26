@@ -9,7 +9,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - The review page can show English first so you recall the word you are learning, and it remembers which way you last chose.
-- Current and best daily streaks in the toolbar popup, per language. A day counts when a word was seen or marked known. Streaks stay in this browser with activity and are not copied by sync or backup.
+- Current and best daily streaks in the toolbar popup, per language. A day counts when a word was seen or marked known. Streaks stay in this browser with activity and are not copied by sync.
 - The toolbar icon shows how many words are due for review in the current language, and hides the badge when none are due or when wordtide is off. (#152)
 - The welcome page puts language and starting level beside the live demo, and shows one swapped word as English → the translation, so a first run can set up without scrolling.
 - Skip swapping on a built-in list of editors, webmail, banking and login or checkout pages, where changing the text would get in the way. Documentation sites stay on. The per-site switch still follows only the sites you turned off.
@@ -26,6 +26,8 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Extension pages now ship a strict content security policy (`script-src 'self'`, no plugins, connect only to the extension itself), and the Firefox add-on names Gecko 140 as its minimum so `data_collection_permissions` is understood. Permissions stay `storage` and `activeTab`.
 
 ### Fixed
+
+- A backup file now includes each language's day counts and streaks, so moving to a new browser or profile keeps the streak and this week's counts. Older backup files without them still import, and adding a file's marks combines the days and keeps the higher best streak. (#300)
 
 - URLs and file paths wrapped in parentheses, quotes or angle brackets (and Markdown links) are left as written instead of having words inside them swapped. (#237)
 
