@@ -1,5 +1,5 @@
 import { browser } from 'wxt/browser';
-import { clearActivity, recordKnown, recordReview } from './activity';
+import { clearActivity, forgetKnown, recordKnown, recordReview } from './activity';
 import { createBackup, mergeProgress, type Backup } from './backup';
 import { PACKS, type PackId } from './pack';
 import { packKeysStorageKey } from './pack-keys';
@@ -146,6 +146,7 @@ export function clearWord(pack: PackId, source: string): Promise<void> {
     const { [source]: _removed, ...rest } = await getProgress(pack);
     const { [source]: _scheduled, ...review } = await getReview(pack);
     await browser.storage.local.set({ [progressKey(pack)]: rest, [reviewLocalKey(pack)]: review });
+    await forgetKnown(pack, source);
     await rememberPackMarks(pack, { kind: 'clear', word: source });
   });
 }
