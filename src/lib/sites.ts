@@ -13,6 +13,19 @@ export function normalizeHost(input: string): string | null {
   return valid ? host : null;
 }
 
+const MAX_SITES = 2000;
+
+/** Keep the first MAX_SITES distinct valid hosts from a backup or sync value, in input order. */
+export function normalizeDisabledSites(sites: readonly unknown[]): string[] {
+  const hosts = new Set<string>();
+  for (const site of sites) {
+    if (typeof site !== 'string') continue;
+    const host = normalizeHost(site);
+    if (host && hosts.add(host).size === MAX_SITES) break;
+  }
+  return [...hosts];
+}
+
 /** The host as saved in the list: lowercase, without the trailing dot a page address can carry (`example.com.`). */
 export const canonicalHost = (host: string): string => host.toLowerCase().replace(/\.$/, '');
 

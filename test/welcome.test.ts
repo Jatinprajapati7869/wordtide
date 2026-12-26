@@ -121,4 +121,39 @@ describe('welcome page', () => {
     expect(await store.getSettings()).toMatchObject({ pack: 'en-fr', level: 1 });
     expect(await store.getProgress('en-fr')).toEqual({});
   });
+
+  it('keeps a language’s saved level when switching languages, and reflects it in the radios and demo', async () => {
+    await openWelcome({ pack: 'en-es', levels: { 'en-es': 1, 'en-de': 5 } });
+    const select = document.getElementById('pack') as HTMLSelectElement;
+    select.value = 'en-de';
+    select.dispatchEvent(new Event('change'));
+    await vi.waitFor(() => expect(demoWords()[0]?.lang).toBe('de'));
+
+    const store = await import('../src/lib/store');
+    expect(await store.getSettings()).toMatchObject({ pack: 'en-de', level: 5 });
+    expect(document.querySelector<HTMLInputElement>('input[name="know"][value="3"]')?.checked).toBe(true);
+    expect(document.querySelector<HTMLInputElement>('input[name="know"][value="1"]')?.checked).toBe(false);
+
+    const expected = createPlanner(PACKS['en-de'], { level: 3, progress: {}, density: 'high' })(DEMO_TEXT)
+      .map((s) => s.entry.target);
+    expect(demoWords().map((el) => el.textContent)).toEqual(expected);
+  });
+
+  it('still saves the level when a level radio is picked', async () => {
+    await openWelcome({ pack: 'en-es', levels: { 'en-es': 1, 'en-de': 5 } });
+    const select = document.getElementById('pack') as HTMLSelectElement;
+    select.value = 'en-de';
+    select.dispatchEvent(new Event('change'));
+    await vi.waitFor(() => expect(demoWords()[0]?.lang).toBe('de'));
+
+    const level1 = document.querySelector<HTMLInputElement>('input[name="know"][value="1"]')!;
+    level1.checked = true;
+    level1.dispatchEvent(new Event('change'));
+    const store = await import('../src/lib/store');
+    await vi.waitFor(async () => expect((await store.getSettings()).level).toBe(1));
+
+    const expected = createPlanner(PACKS['en-de'], { level: 1, progress: {}, density: 'high' })(DEMO_TEXT)
+      .map((s) => s.entry.target);
+    await vi.waitFor(() => expect(demoWords().map((el) => el.textContent)).toEqual(expected));
+  });
 });
