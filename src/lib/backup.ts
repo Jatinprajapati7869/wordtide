@@ -5,7 +5,7 @@ import { readVariants } from './pack-ids';
 import { pruneReview, readSchedule, type ReviewMap, type Schedule } from './review';
 import type { Stored } from './store';
 import type { Density, Progress, WordState } from './swap';
-import { normalizeHost } from './sites';
+import { normalizeDisabledSites } from './sites';
 
 /** The file you get from "Export my data" in the options page. */
 export interface Backup {
@@ -23,7 +23,6 @@ export interface Backup {
 
 export class BackupError extends Error {}
 
-const MAX_SITES = 2000;
 const DENSITIES: readonly Density[] = ['low', 'medium', 'high'];
 const STATES: readonly WordState[] = ['known', 'learning'];
 
@@ -104,8 +103,7 @@ export function parseBackup(text: string): Backup {
   const pack = packIds.find((id) => id === s.pack);
   if (!pack) throw new BackupError(t('backupUnknownPack'));
   const density = DENSITIES.find((d) => d === s.density) ?? 'medium';
-  const sites = Array.isArray(s.disabledSites) ? s.disabledSites.slice(0, MAX_SITES) : [];
-  const disabledSites = [...new Set(sites.map((site) => (typeof site === 'string' ? normalizeHost(site) : null)).filter((h): h is string => h !== null))];
+  const disabledSites = normalizeDisabledSites(Array.isArray(s.disabledSites) ? s.disabledSites : []);
 
   const rawLevels = isRecord(s.levels) ? s.levels : {};
   const levels: Partial<Record<PackId, Level>> = {};

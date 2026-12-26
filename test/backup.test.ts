@@ -44,6 +44,28 @@ describe('backup file', () => {
     expect(parsed.progress).toEqual({ 'en-es': { house: 'known', dog: 'learning' } });
   });
 
+  it('keeps valid disabled sites after duplicate and invalid entries', () => {
+    const disabledSites = [
+      'https://First.Example/path',
+      ...Array.from({ length: 2_000 }, (_, index) => index % 2 ? 'first.example.' : null),
+      'Second.Example',
+      'FIRST.EXAMPLE',
+      'bad site',
+      'https://third.example/path',
+    ];
+    const backup = { app: 'wordtide', version: 1, settings: { ...settings, disabledSites } };
+    expect(parseBackup(JSON.stringify(backup)).settings.disabledSites).toEqual([
+      'first.example', 'second.example', 'third.example',
+    ]);
+  });
+
+  it('keeps only the first 2,000 distinct valid disabled sites in input order', () => {
+    const hosts = Array.from({ length: 2_001 }, (_, index) => `site-${index}.example`);
+    const disabledSites = ['bad site', 7, ...hosts.flatMap((host) => [`https://${host}/path`, host.toUpperCase()])];
+    const backup = { app: 'wordtide', version: 1, settings: { ...settings, disabledSites } };
+    expect(parseBackup(JSON.stringify(backup)).settings.disabledSites).toEqual(hosts.slice(0, 2_000));
+  });
+
   it('merges incoming marks over the ones already here and leaves other languages alone', () => {
     const current = { 'en-es': { house: 'known' as const, dog: 'learning' as const }, 'en-ja': { book: 'known' as const } };
     const incoming = { 'en-es': { dog: 'known' as const, time: 'learning' as const }, 'en-de': { house: 'known' as const } };

@@ -6,6 +6,7 @@ import {
   mergeSeen,
   parseActivity,
   pruneActivity,
+  removeKnown,
   sameActivity,
   seenByDay,
   stampStreak,
@@ -31,8 +32,8 @@ vi.mock('wxt/browser', () => ({
   },
 }));
 
-const { rememberSeen, recordKnown, getActivity, clearActivity } = await import('../src/lib/activity');
-const { markWord, resetProgress, setSettings, exportBackup } = await import('../src/lib/store');
+const { rememberSeen, recordKnown, recordReview, forgetKnown, getActivity, clearActivity } = await import('../src/lib/activity');
+const { markWord, resetProgress, reviewWord, setSettings, exportBackup } = await import('../src/lib/store');
 
 beforeEach(() => {
   data.clear();
@@ -61,6 +62,42 @@ describe('merging unique words', () => {
     const once = mergeKnown(activity({}), 'house', today);
     expect(mergeKnown(once, 'house', today)).toEqual(once);
     expect(mergeKnown(once, '', today)).toEqual(once);
+  });
+});
+
+describe('removing known words', () => {
+  it('removes a word from every day, keeps other activity and streak, and drops empty days', () => {
+    const saved: Activity = {
+      days: {
+        '2026-12-07': { seen: ['house'], known: ['house', 'dog'] },
+        '2026-12-08': { seen: [], known: ['house'] },
+        '2026-12-09': { seen: ['book'], known: [] },
+      },
+      streak: { current: 3, best: 4, lastDay: '2026-12-09' },
+    };
+    expect(removeKnown(saved, 'house')).toEqual({
+      days: {
+        '2026-12-07': { seen: ['house'], known: ['dog'] },
+        '2026-12-09': { seen: ['book'], known: [] },
+      },
+      streak: saved.streak,
+    });
+  });
+
+  it('preserves a derived streak when clearing the only known word from a legacy save', () => {
+    const saved = activity({
+      '2026-12-08': { seen: [], known: ['house'] },
+    });
+    expect(removeKnown(saved, 'house', today)).toEqual({
+      days: {},
+      streak: { current: 1, best: 1, lastDay: today },
+    });
+  });
+
+  it('returns the original activity for a missing or empty word', () => {
+    const saved = activity({ '2026-12-08': { seen: ['house'], known: [] } });
+    expect(removeKnown(saved, '')).toBe(saved);
+    expect(removeKnown(saved, 'missing')).toBe(saved);
   });
 });
 
@@ -169,6 +206,30 @@ describe('stored activity', () => {
     const first = data.get(activityLocalKey('en-es'));
     await rememberSeen('en-es', ['house'], now);
     expect(data.get(activityLocalKey('en-es'))).toBe(first);
+  });
+
+  it('removes known activity from storage and deletes an empty activity key', async () => {
+    const key = activityLocalKey('en-es');
+    data.set(key, {
+      days: {
+        '2026-12-07': { seen: [], known: ['house'] },
+        '2026-12-08': { seen: ['house'], known: ['house', 'dog'] },
+      },
+      streak: { current: 2, best: 2, lastDay: '2026-12-08' },
+    });
+    await forgetKnown('en-es', 'house', new Date(2026, 11, 8));
+    expect(await getActivity('en-es')).toEqual({
+      days: { '2026-12-08': { seen: ['house'], known: ['dog'] } },
+      streak: { current: 2, best: 2, lastDay: '2026-12-08' },
+    });
+
+    data.set(key, { days: { '2026-12-08': { seen: [], known: ['house'] } } });
+    await forgetKnown('en-es', 'house', new Date(2026, 11, 8));
+    expect(await getActivity('en-es')).toEqual({
+      days: {},
+      streak: { current: 1, best: 1, lastDay: '2026-12-08' },
+    });
+    expect(data.has(key)).toBe(true);
   });
 });
 
@@ -321,6 +382,45 @@ describe('daily streak', () => {
 
     await rememberSeen('en-es', ['book'], at('2026-12-11', 8));
     expect(summarizeStreak(await getActivity('en-es'), '2026-12-11')).toEqual({ current: 1, best: 2 });
+  });
+
+  it('counts a review answer toward the streak without adding seen or known counts', async () => {
+    const yesterday = '2026-12-07';
+    await rememberSeen('en-es', ['house'], at(yesterday));
+    await markWord('dog', 'learning');
+    await markWord('cat', 'learning');
+
+    // A non-learning word is ignored and does not stamp today's streak.
+    expect(await reviewWord('en-es', 'missing', true, at(today).getTime())).toBeUndefined();
+    expect(summarizeStreak(await getActivity('en-es'), today)).toEqual({ current: 1, best: 1 });
+    expect((await getActivity('en-es')).streak?.lastDay).toBe(yesterday);
+
+    // "Got it" continues yesterday's streak without inflating today's seen or known counts.
+    expect(await reviewWord('en-es', 'dog', true, at(today).getTime())).toBe('schedule');
+    const afterGotIt = await getActivity('en-es');
+    expect(summarizeStreak(afterGotIt, today)).toEqual({ current: 2, best: 2 });
+    expect(summarizeActivity(afterGotIt, today)).toMatchObject({ todaySeen: 0, todayKnown: 0 });
+    expect(parseActivity(data.get(activityLocalKey('en-es'))).streak).toEqual({
+      current: 2,
+      best: 2,
+      lastDay: today,
+    });
+
+    // "Again" on a review-only day (no days stored at all) still stamps and survives reload.
+    await resetProgress('en-ja');
+    await setSettings({ pack: 'en-ja' });
+    await markWord('book', 'learning');
+    await clearActivity('en-ja');
+    expect(await reviewWord('en-ja', 'book', false, at(today).getTime())).toBe('schedule');
+    const reloaded = parseActivity(data.get(activityLocalKey('en-ja')));
+    expect(reloaded).toEqual({ days: {}, streak: { current: 1, best: 1, lastDay: today } });
+    expect(summarizeStreak(reloaded, today)).toEqual({ current: 1, best: 1 });
+    expect(summarizeActivity(reloaded, today)).toMatchObject({ todaySeen: 0, todayKnown: 0 });
+
+    // Direct helper preserves no-op behavior when today already counted.
+    const before = await getActivity('en-ja');
+    await recordReview('en-ja', at(today, 22));
+    expect(await getActivity('en-ja')).toEqual(before);
   });
 
   it('is per language and forgotten with that language, and stays out of the backup', async () => {

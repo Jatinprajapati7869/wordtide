@@ -29,6 +29,10 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - A backup file now includes each language's day counts and streaks, so moving to a new browser or profile keeps the streak and this week's counts. Older backup files without them still import, and adding a file's marks combines the days and keeps the higher best streak. (#300)
 
+- Clearing a known word now removes it from stored activity so weekly known counts stay accurate, while preserving the streak (including on older records without an explicit streak). (#286)
+- Backup imports and sync keep the first 2,000 distinct valid turned-off sites, even when the list contains duplicates or invalid entries. (#298)
+
+- Localize the "No matches" empty-search message in Settings → Your words across all supported UI locales. (#290)
 - URLs and file paths wrapped in parentheses, quotes or angle brackets (and Markdown links) are left as written instead of having words inside them swapped. (#237)
 
 - The toolbar due-count badge reads marks from storage instead of loading the word lists into the background script. Words that are no longer in the pack do not count, matching the review page.

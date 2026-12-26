@@ -216,6 +216,19 @@ export function mergeKnown(activity: Activity, word: string, day: string): Activ
   return withDay(activity, day, { seen: current.seen, known });
 }
 
+export function removeKnown(activity: Activity, word: string, today = localDayKey()): Activity {
+  if (!word || !Object.values(activity.days).some((day) => day.known.includes(word))) return activity;
+  let next = activity.streak
+    ? activity
+    : withStreak(activity.days, deriveStreak(activity.days, today));
+  for (const [day, rec] of Object.entries(activity.days)) {
+    if (rec.known.includes(word)) {
+      next = withDay(next, day, { seen: rec.seen, known: rec.known.filter((known) => known !== word) });
+    }
+  }
+  return next;
+}
+
 export function summarizeActivity(activity: Activity, today = localDayKey()): ActivitySummary {
   const todayDay = activity.days[today] ?? EMPTY_DAY;
   const seen = new Set<string>();
@@ -293,6 +306,30 @@ export async function recordKnown(pack: PackId, word: string, now = new Date()):
   const next = stampStreak(mergeKnown(current, word, today), today);
   if (sameActivity(current, next)) return;
   await writeActivity(pack, next, today);
+}
+
+/**
+ * Removes a word marked known from activity. Caller must already be in the write queue
+ * (`clearWord` is).
+ */
+export async function forgetKnown(pack: PackId, word: string, now = new Date()): Promise<void> {
+  if (!word) return;
+  const current = await getActivity(pack);
+  const next = removeKnown(current, word, localDayKey(now));
+  if (sameActivity(current, next)) return;
+  await writeActivity(pack, next, localDayKey(now));
+}
+
+/**
+ * Records a review answer for the local day's streak without changing seen or
+ * known counts. Caller must already be in the write queue (`reviewWord` is).
+ */
+export async function recordReview(pack: PackId, now = new Date()): Promise<void> {
+  const today = localDayKey(now);
+  const current = await getActivity(pack);
+  const streak = bumpStreak(current.streak ?? deriveStreak(current.days, today), today);
+  if (sameStreak(current.streak, streak)) return;
+  await writeActivity(pack, withStreak(current.days, streak), today);
 }
 
 /** Drops one language's activity. Caller must already be in the write queue. */

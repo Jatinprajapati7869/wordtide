@@ -682,6 +682,10 @@
     "message": "None yet",
     "description": "Empty state text for chip lists (turned-off sites, known words, and still-learning words) on the settings page."
   },
+  "chipsNoMatches": {
+    "message": "No matches",
+    "description": "Empty state text for word lists on the settings page when a search matches nothing."
+  },
   "optionsExportAnki": {
     "message": "Export words for Anki",
     "description": "Label and button for downloading the current language's learning words in Anki text format."

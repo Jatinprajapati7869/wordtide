@@ -13,6 +13,7 @@ import {
   progressIndexKey,
   readRemotePack,
   readSyncLimits,
+  readSyncPayload,
   syncItemBytes,
   toSyncable,
   visibleProgress,
@@ -223,6 +224,13 @@ describe('which copy wins', () => {
     expect(decideSync(0, { hello: 'there' })).toEqual({ kind: 'ignore' });
   });
 
+  it('keeps only the first 2,000 distinct valid disabled sites in input order', () => {
+    const hosts = manySites(2_001);
+    const disabledSites = ['bad site', 7, ...hosts.flatMap((host) => [host.toUpperCase(), host])];
+    const payload = readSyncPayload({ updatedAt: 5, settings: { ...spanish, disabledSites } });
+    expect(payload?.settings.disabledSites).toEqual(hosts.slice(0, 2_000));
+  });
+
   it('folds the level saved by version 0.1.0 into Spanish, and does not let it replace a per-language level', () => {
     expect(toSyncable({ enabled: false, disabledSites: [], density: 'low', pack: 'en-es', levels: {}, furigana: false, level: 3 })).toEqual({
       enabled: false, disabledSites: [], density: 'low', pack: 'en-es', levels: { 'en-es': 3 }, furigana: false,
@@ -389,6 +397,25 @@ describe('sync once it is on', () => {
     expect(await getSettings()).toMatchObject({ enabled: false, disabledSites: ['news.example'], density: 'low', pack: 'en-ja', level: 3 });
     expect(await getProgress('en-es')).toEqual({ dog: 'known' });
     expect([...memory.sync.keys()]).toEqual([SYNC_SETTINGS_KEY]);
+    expect(memory.counts.syncWrites).toBe(writes);
+  });
+
+  it('keeps valid disabled sites after over 2,000 entries in a remote value within quota', async () => {
+    await setSyncEnabled(true, 1_000);
+    await settle();
+    const writes = memory.counts.syncWrites;
+    const disabledSites = [
+      'https://X/path',
+      ...Array.from({ length: 2_000 }, (_, index) => index % 3 === 0 ? 'x' : index % 3 === 1 ? '' : 7),
+      'Second.Example',
+      'X.',
+      'https://third.example/path',
+    ];
+    const incoming = { updatedAt: 2_000, settings: { ...spanish, disabledSites } };
+    expect(withinSyncQuota(SYNC_SETTINGS_KEY, incoming)).toBe(true);
+    arrive(incoming);
+    await settle();
+    expect((await getSettings()).disabledSites).toEqual(['x', 'second.example', 'third.example']);
     expect(memory.counts.syncWrites).toBe(writes);
   });
 

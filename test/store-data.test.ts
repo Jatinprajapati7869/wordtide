@@ -22,6 +22,7 @@ const { getSettings, setSettings, updateSettings, markWord, reviewWord, getRevie
 const { parseBackup } = await import('../src/lib/backup');
 const { PACKS } = await import('../src/lib/pack');
 const { packKeysStorageKey } = await import('../src/lib/pack-keys');
+const { getActivity, rememberSeen, summarizeActivity } = await import('../src/lib/activity');
 
 beforeEach(() => {
   data.clear();
@@ -52,6 +53,23 @@ describe('taking marks back', () => {
     await clearWord('en-es', 'house');
     expect(await getProgress('en-es')).toEqual({ dog: 'learning' });
     expect((await getSettings()).level).toBe(3);
+  });
+
+  it('removes a cleared known word from activity without changing seen or other known words', async () => {
+    await markWord('house', 'known');
+    await markWord('dog', 'known');
+    await rememberSeen('en-es', ['house', 'dog']);
+
+    await clearWord('en-es', 'house');
+
+    expect(summarizeActivity(await getActivity('en-es'))).toEqual({
+      todaySeen: 2,
+      todayKnown: 1,
+      weekSeen: 2,
+      weekKnown: 1,
+    });
+    expect(Object.values((await getActivity('en-es')).days).flatMap((day) => day.seen)).toEqual(['dog', 'house']);
+    expect(Object.values((await getActivity('en-es')).days).flatMap((day) => day.known)).toEqual(['dog']);
   });
 
   it('forgets every mark in one language only', async () => {
