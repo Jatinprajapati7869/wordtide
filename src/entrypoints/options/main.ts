@@ -74,6 +74,24 @@ function markSection(hash: string) {
 markSection(location.hash);
 window.addEventListener('hashchange', () => markSection(location.hash));
 
+// The assigned shortcut can differ from the manifest default or be unassigned.
+let latestShortcut = 0;
+async function showToggleShortcut() {
+  const mine = ++latestShortcut;
+  let shortcut: string | undefined;
+  try {
+    shortcut = (await browser.commands.getAll()).find((command) => command.name === 'toggle')?.shortcut;
+  } catch {
+    // An unavailable commands API should not prevent using the rest of settings.
+  }
+  if (mine !== latestShortcut) return;
+  const hint = $('toggle-shortcut');
+  hint.textContent = shortcut ? t('optionsToggleShortcut', shortcut) : '';
+  hint.hidden = !shortcut;
+}
+// The shortcut might have changed while the browser's shortcut settings were open.
+window.onfocus = () => void showToggleShortcut();
+
 let latest = 0; // the newest refresh, so a slower older one does not paint over it
 async function show() {
   const mine = ++latest;
@@ -247,4 +265,4 @@ $('reset').onclick = async () => {
 browser.storage.onChanged.addListener((_changes, area) => {
   if (area === 'local') void show();
 });
-await show();
+await Promise.all([show(), showToggleShortcut()]);

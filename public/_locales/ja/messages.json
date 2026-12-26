@@ -201,6 +201,13 @@
     "message": "wordtide はオンです",
     "description": "Settings master switch."
   },
+  "optionsToggleShortcut": {
+    "message": "キーボードショートカット: $SHORTCUT$",
+    "description": "Hint under the master switch with its currently assigned keyboard shortcut.",
+    "placeholders": {
+      "shortcut": { "content": "$1", "example": "Alt+Shift+W" }
+    }
+  },
   "optionsLevelHint": {
     "message": "レベル 1 は最もよく使われる単語です。単語を「覚えた」にすると自動でレベルが上がります。",
     "description": "Hint under the level picker on the settings page."
