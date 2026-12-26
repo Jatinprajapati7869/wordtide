@@ -201,6 +201,13 @@
     "message": "O wordtide está ativado",
     "description": "Settings master switch."
   },
+  "optionsToggleShortcut": {
+    "message": "Atalho de teclado: $SHORTCUT$",
+    "description": "Hint under the master switch with its currently assigned keyboard shortcut.",
+    "placeholders": {
+      "shortcut": { "content": "$1", "example": "Alt+Shift+W" }
+    }
+  },
   "optionsLevelHint": {
     "message": "O nível 1 tem as palavras mais comuns. Ele sobe sozinho conforme você marca palavras como conhecidas.",
     "description": "Hint under the level picker on the settings page."

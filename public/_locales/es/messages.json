@@ -201,6 +201,13 @@
     "message": "wordtide está activado",
     "description": "Settings master switch."
   },
+  "optionsToggleShortcut": {
+    "message": "Atajo de teclado: $SHORTCUT$",
+    "description": "Hint under the master switch with its currently assigned keyboard shortcut.",
+    "placeholders": {
+      "shortcut": { "content": "$1", "example": "Alt+Shift+W" }
+    }
+  },
   "optionsLevelHint": {
     "message": "El nivel 1 tiene las palabras más comunes. Sube solo a medida que marcas palabras como sabidas.",
     "description": "Hint under the level picker on the settings page."

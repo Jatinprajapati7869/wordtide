@@ -9,6 +9,7 @@ const state = vi.hoisted(() => ({
   listeners: [] as ((changes: Record<string, unknown>, area: string) => void)[],
   quotas: { QUOTA_BYTES: 102400, QUOTA_BYTES_PER_ITEM: 8192 },
   failSyncSet: false,
+  getCommands: vi.fn<() => Promise<{ name: string; shortcut?: string }[]>>(),
 }));
 
 vi.mock('wxt/browser', () => ({
@@ -53,17 +54,22 @@ vi.mock('wxt/browser', () => ({
       },
     },
     runtime: { getManifest: () => ({ version: '0.0.0' }) },
+    commands: { getAll: state.getCommands },
   },
 }));
 
 const optionsHtml = readFileSync('src/entrypoints/options/index.html', 'utf8') as string;
 const tick = () => new Promise((resolve) => setTimeout(resolve, 10));
 
-async function openSettings(seedLocal: Record<string, unknown> = {}) {
+async function openSettings(
+  seedLocal: Record<string, unknown> = {},
+  getCommands: () => Promise<{ name: string; shortcut?: string }[]> = async () => [],
+) {
   state.local.clear();
   state.sync.clear();
   state.listeners.length = 0;
   state.failSyncSet = false;
+  state.getCommands.mockReset().mockImplementation(getCommands);
   for (const [k, v] of Object.entries(seedLocal)) state.local.set(k, structuredClone(v));
   vi.resetModules();
   document.body.innerHTML = new DOMParser()
@@ -81,7 +87,77 @@ function chooseFile(input: HTMLInputElement, file: File) {
 }
 
 afterEach(() => {
+  window.onfocus = null;
   vi.restoreAllMocks();
+});
+
+describe('settings page toggle shortcut', () => {
+  it('starts with the hint hidden before the browser supplies its assigned shortcut', () => {
+    const doc = new DOMParser().parseFromString(optionsHtml, 'text/html');
+    const hint = doc.getElementById('toggle-shortcut') as HTMLElement;
+    const enabled = doc.getElementById('enabled') as HTMLInputElement;
+    expect(hint.hidden).toBe(true);
+    expect(hint.textContent).toBe('');
+    expect(enabled.closest('label')?.contains(hint)).toBe(true);
+    expect(enabled.getAttribute('aria-labelledby')).toBe('enabled-label');
+    expect(enabled.getAttribute('aria-describedby')).toBe('toggle-shortcut');
+  });
+
+  it('shows the actual toggle shortcut rather than the manifest default or another command', async () => {
+    await openSettings({}, async () => [
+      { name: '_execute_action', shortcut: 'Alt+Shift+W' },
+      { name: 'toggle', shortcut: 'Ctrl+Shift+Y' },
+    ]);
+    const hint = document.getElementById('toggle-shortcut') as HTMLElement;
+    expect(hint.hidden).toBe(false);
+    expect(hint.textContent).toBe('Keyboard shortcut: Ctrl+Shift+Y');
+  });
+
+  it.each([
+    { commands: [{ name: 'toggle', shortcut: '' }] },
+    { commands: [{ name: 'toggle' }] },
+    { commands: [{ name: '_execute_action', shortcut: 'Alt+Shift+W' }] },
+    { commands: [] },
+  ])('hides the hint when toggle has no shortcut (%j)', async ({ commands }) => {
+    await openSettings({}, async () => commands);
+    const hint = document.getElementById('toggle-shortcut') as HTMLElement;
+    expect(hint.hidden).toBe(true);
+    expect(hint.textContent).toBe('');
+  });
+
+  it('keeps other settings usable when shortcut lookup fails', async () => {
+    await openSettings({ settings: { enabled: false } }, async () => { throw new Error('unavailable'); });
+    expect(document.getElementById('toggle-shortcut')?.hidden).toBe(true);
+    expect((document.getElementById('enabled') as HTMLInputElement).checked).toBe(false);
+  });
+
+  it('does not replace the latest shortcut with an older, slower lookup', async () => {
+    await openSettings();
+    let resolveOld!: (commands: { name: string; shortcut?: string }[]) => void;
+    state.getCommands.mockImplementationOnce(() => new Promise((resolve) => { resolveOld = resolve; }));
+    window.dispatchEvent(new Event('focus'));
+    state.getCommands.mockResolvedValue([{ name: 'toggle', shortcut: 'Ctrl+Shift+Y' }]);
+    window.dispatchEvent(new Event('focus'));
+    await tick();
+    resolveOld([{ name: 'toggle', shortcut: 'Alt+Shift+W' }]);
+    await tick();
+    expect(document.getElementById('toggle-shortcut')?.textContent).toBe('Keyboard shortcut: Ctrl+Shift+Y');
+  });
+
+  it('refreshes the hint on return from browser shortcut settings and clears removed assignments', async () => {
+    await openSettings({}, async () => [{ name: 'toggle', shortcut: 'Alt+Shift+W' }]);
+    const hint = document.getElementById('toggle-shortcut') as HTMLElement;
+    expect(hint.textContent).toBe('Keyboard shortcut: Alt+Shift+W');
+    state.getCommands.mockResolvedValue([{ name: 'toggle', shortcut: 'Ctrl+Shift+Y' }]);
+    window.dispatchEvent(new Event('focus'));
+    await tick();
+    expect(hint.textContent).toBe('Keyboard shortcut: Ctrl+Shift+Y');
+    state.getCommands.mockResolvedValue([{ name: 'toggle', shortcut: '' }]);
+    window.dispatchEvent(new Event('focus'));
+    await tick();
+    expect(hint.hidden).toBe(true);
+    expect(hint.textContent).toBe('');
+  });
 });
 
 describe('settings page sync, site-list, backup, and reset wiring', () => {

@@ -26,7 +26,10 @@
         <h2 id="h-reading" data-i18n="optionsReading">Reading</h2>
         <p class="hint" data-i18n="optionsReadingHint">What gets swapped while you read.</p>
         <form class="panel" id="reading">
-          <label class="row"><b data-i18n="optionsEnabled">wordtide is on</b><input type="checkbox" id="enabled" /></label>
+          <label class="row">
+            <span><b id="enabled-label" data-i18n="optionsEnabled">wordtide is on</b><small id="toggle-shortcut" hidden></small></span>
+            <input type="checkbox" id="enabled" aria-labelledby="enabled-label" aria-describedby="toggle-shortcut" />
+          </label>
           <label class="row"><b data-i18n="learn">Learn</b><select id="pack"></select></label>
           <label class="row" id="variantRow" hidden>
             <span><b id="variantLabel" data-i18n="spanishFrom">Spanish from</b><small id="variantHint" data-i18n="spanishFromHint">Some everyday words differ. Your word marks stay either way.</small></span>

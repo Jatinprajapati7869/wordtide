@@ -20,7 +20,7 @@ main > section > .hint { max-width: 62ch; margin: 0 0 12px; line-height: 1.5; }
 .panel + .panel { margin-top: 12px; }
 .panel .row { gap: 24px; padding: 14px 18px; }
 .panel .row b { display: block; font-weight: 650; }
-.panel .row small { display: block; max-width: 46ch; margin-top: 3px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.panel .row small:not([hidden]) { display: block; max-width: 46ch; margin-top: 3px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
 .row:has(input:disabled) { opacity: 0.65; }
 .panel .seg.pace label { min-width: 4.5rem; padding: 6px 12px; }
 .panel .seg.pace small { display: block; max-width: none; margin-top: 1px; font-size: 11px; font-weight: 700; line-height: 1.2; color: inherit; }
