@@ -201,6 +201,20 @@ describe('the empty message in the settings stylesheet', () => {
     }
   });
 
+  it('uses the localized chipsNoMatches message when a search matches nothing', () => {
+    Object.defineProperty(globalThis, 'browser', {
+      configurable: true,
+      value: { i18n: { getMessage: (key: string) => (key === 'chipsNoMatches' ? 'Aucun résultat' : '') } },
+    });
+    try {
+      renderMarkedWords(document, progress, 'zzz', { onTakeBack: () => {} });
+      expect(emptyMessage('known')).toBe('"Aucun résultat"');
+      expect(emptyMessage('learning')).toBe('"Aucun résultat"');
+    } finally {
+      delete (globalThis as { browser?: unknown }).browser;
+    }
+  });
+
   it('adds the × decoration only to Take back actions', () => {
     renderMarkedWords(document, progress, 'do', { onTakeBack: () => {}, onMarkKnown: () => {} });
     const [markKnown, takeBack] = document.querySelectorAll('#learning button');
