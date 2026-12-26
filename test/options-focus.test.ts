@@ -66,6 +66,9 @@ const rowLabels = (listId: string) =>
 const rowButton = (listId: string, index: number) =>
   document.querySelectorAll<HTMLButtonElement>(`#${listId} li button`)[index]!;
 
+const rowAction = (listId: string, row: number, action: number) =>
+  document.querySelectorAll(`#${listId} li`)[row]!.querySelectorAll<HTMLButtonElement>('button')[action]!;
+
 describe('settings page focus when removing a site or word mark', () => {
   it('moves focus across #sites rows and to #site-input when the list becomes empty', async () => {
     await openOptions({ pack: 'en-es', disabledSites: ['alpha.com', 'beta.com', 'gamma.com'] });
@@ -128,23 +131,29 @@ describe('settings page focus when removing a site or word mark', () => {
     expect(document.activeElement).toBe(document.getElementById('word-query'));
   });
 
-  it('moves focus across #learning rows and to #word-query when the list becomes empty', async () => {
+  it.each([0, 1])('keeps action %i focused across #learning rows and falls back to #word-query', async (action) => {
     await openOptions(
       { pack: 'en-es' },
-      { dog: 'learning', door: 'learning', apple: 'known' },
+      { apple: 'learning', dog: 'learning', house: 'learning' },
     );
-    expect(rowLabels('learning')).toEqual(['dog', 'door']);
+    expect(rowLabels('learning')).toEqual(['apple', 'dog', 'house']);
 
-    // Remove first item (dog) -> focus moves to next row (door)
-    const firstBtn = rowButton('learning', 0);
-    firstBtn.focus();
-    firstBtn.click();
+    // Remove the middle row, then the last row, using the same action.
+    const middle = rowAction('learning', 1, action);
+    middle.focus();
+    middle.click();
     await flush();
-    expect(rowLabels('learning')).toEqual(['door']);
-    expect(document.activeElement).toBe(rowButton('learning', 0));
+    expect(rowLabels('learning')).toEqual(['apple', 'house']);
+    expect(document.activeElement).toBe(rowAction('learning', 1, action));
 
-    // Remove final item (door) -> focus moves to #word-query
-    const onlyBtn = rowButton('learning', 0);
+    const last = rowAction('learning', 1, action);
+    last.focus();
+    last.click();
+    await flush();
+    expect(rowLabels('learning')).toEqual(['apple']);
+    expect(document.activeElement).toBe(rowAction('learning', 0, action));
+
+    const onlyBtn = rowAction('learning', 0, action);
     onlyBtn.focus();
     onlyBtn.click();
     await flush();
