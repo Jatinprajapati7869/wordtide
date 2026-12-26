@@ -105,7 +105,7 @@ async function writeMark(pack: PackId, source: string, state: WordState, now = D
   if (state === 'known') {
     const { [source]: _scheduled, ...review } = await getReview(pack);
     await browser.storage.local.set({ [reviewLocalKey(pack)]: review });
-    await recordKnown(pack, source);
+    await recordKnown(pack, source, new Date(now));
   }
   await rememberPackMarks(pack, { kind: 'set', word: source, state }, now);
   const settings = await getSettings();
