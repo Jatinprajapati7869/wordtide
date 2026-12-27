@@ -169,10 +169,17 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
     }
   }
 
-  const spoken = (word: HTMLElement): Spoken => ({ text: word.dataset.target ?? '', lang: word.lang, reading: word.dataset.reading });
+  const spoken = (word: HTMLElement): Spoken => ({
+    text: withArticle(word.dataset.target ?? '', word.dataset.article as Article | undefined),
+    lang: word.lang,
+    reading: word.dataset.reading,
+  });
 
   function syncSpeakButton() {
-    speakBtn.setAttribute('aria-label', current?.dataset.target ? t('cardPronounce', current.dataset.target) : t('cardPronounceBare'));
+    const target = current
+      ? withArticle(current.dataset.target ?? '', current.dataset.article as Article | undefined)
+      : '';
+    speakBtn.setAttribute('aria-label', target ? t('cardPronounce', target) : t('cardPronounceBare'));
     speakBtn.hidden = !current || !canSpeak(win, spoken(current));
   }
 

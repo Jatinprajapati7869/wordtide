@@ -270,6 +270,20 @@ describe('word card', () => {
     expect(btn.getAttribute('aria-label')).toBe('Pronounce casa');
   });
 
+  it('speaks a German noun with its article and includes it in the button label', () => {
+    const { speak } = mockSpeech([{ lang: 'de-DE', name: 'German' }]);
+    const card = createCard(async () => {});
+    const word = swapSingleWord('en-de', 'house');
+    card.show(word);
+
+    const btn = document.querySelector('wordtide-card')!.shadowRoot!.querySelector<HTMLButtonElement>('.speak')!;
+    expect(btn.getAttribute('aria-label')).toBe('Pronounce das Haus');
+
+    btn.click();
+    expect(speak).toHaveBeenCalledTimes(1);
+    expect((speak.mock.calls[0]![0] as FakeUtterance).text).toBe('das Haus');
+  });
+
   it('does not throw when speak or cancel fails', () => {
     const { speak, cancel } = mockSpeech([{ lang: 'es-ES', name: 'Spanish' }]);
     speak.mockImplementation(() => {
