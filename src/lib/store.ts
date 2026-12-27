@@ -34,13 +34,22 @@ export { catchUpProgressSync, getSyncMarksEnabled, setSyncMarksEnabled, watchPro
 const progressKey = progressLocalKey;
 
 function packKeysStamp(list: string[]): string {
-  return `${list.length}:${list[0] ?? ''}:${list[list.length - 1] ?? ''}`;
+  let hash = 0x811c9dc5;
+  for (const word of list) {
+    for (let i = 0; i < word.length; i++) {
+      hash = Math.imul(hash ^ word.charCodeAt(i), 0x01000193);
+    }
+    // Feed a NUL separator so word boundary shifts change the hash.
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return `${list.length}:${(hash >>> 0).toString(36)}`;
 }
 
 /**
  * Writes this pack's English sources so the toolbar badge can skip words that left the list, without
- * loading PACKS in the background. No-op when storage already has the same list. The stamp does not
- * depend on key order, so a storage round-trip cannot loop the write.
+ * loading PACKS in the background. No-op when storage already has the same stamp. The stamp hashes
+ * the pack's own list (not keys read back from storage), so storage key order cannot loop the write.
+ * Its `count:hash` shape never matches the older `count:first:last` stamp, so old stamps rewrite once.
  */
 async function cachePackKeys(pack: PackId): Promise<void> {
   const key = packKeysStorageKey(pack);

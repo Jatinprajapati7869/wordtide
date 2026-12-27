@@ -28,6 +28,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Rebuild the cached pack word list used by the toolbar due-count badge when any word in the list changes, instead of only checking the count and the first and last words. (#312)
 - Record a word graduated by review on the review’s local day, keeping known counts and streaks on that day. (#297)
 
 - Close the word card when the page or a scrolling panel moves, or the window is resized, so its arrow no longer points at unrelated text. (#301)

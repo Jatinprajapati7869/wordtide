@@ -1,12 +1,18 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { PACKS, type Entry } from '../src/lib/pack';
+import { packKeysStorageKey } from '../src/lib/pack-keys';
 
 const data = new Map<string, unknown>();
+let writes = 0;
 vi.mock('wxt/browser', () => ({
   browser: {
     storage: {
       local: {
         get: async (key: string) => (data.has(key) ? { [key]: data.get(key) } : {}),
-        set: async (items: Record<string, unknown>) => void Object.entries(items).forEach(([k, v]) => data.set(k, v)),
+        set: async (items: Record<string, unknown>) => {
+          writes++;
+          Object.entries(items).forEach(([k, v]) => data.set(k, v));
+        },
         remove: async (key: string) => void data.delete(key),
       },
     },
@@ -124,5 +130,33 @@ describe('word marks', () => {
 
     await markWord(knownWords[11]!, 'known');
     expect((await getSettings()).level).toBe(2);
+  });
+});
+
+describe('packKeys cache', () => {
+  it('rewrites when a middle entry changes and skips writing when unchanged', async () => {
+    const pack = PACKS['en-es'] as { entries: ReadonlyMap<string, Entry> };
+    const original = pack.entries;
+    const rows = [...original.entries()];
+    const mid = Math.floor(rows.length / 2);
+    const [oldWord, entry] = rows[mid]!;
+    const newWord = '__replaced__';
+    const cached = () => data.get(packKeysStorageKey('en-es')) as Record<string, 1>;
+    try {
+      await getSettings();
+      expect(cached()[oldWord]).toBe(1);
+      expect(cached()[newWord]).toBeUndefined();
+      writes = 0;
+      await getSettings();
+      expect(writes).toBe(0);
+      rows[mid] = [newWord, { ...entry, source: newWord }];
+      pack.entries = new Map(rows);
+      await getSettings();
+      expect(writes).toBe(1);
+      expect(cached()[newWord]).toBe(1);
+      expect(cached()[oldWord]).toBeUndefined();
+    } finally {
+      pack.entries = original;
+    }
   });
 });
