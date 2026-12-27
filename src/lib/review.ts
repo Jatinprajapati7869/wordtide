@@ -30,6 +30,11 @@ export function grade(current: Schedule | undefined, gotIt: boolean, now: number
   return { kind: 'schedule', schedule: { box, due: now + BOX_DAYS[box - 1]! * DAY } };
 }
 
+/** True when a learning word's schedule is due at `now`. A word never reviewed counts as due since the start. */
+export function isDue(schedule: Schedule | undefined, now: number): boolean {
+  return (schedule?.due ?? 0) <= now;
+}
+
 /**
  * How many learning words are due at `now` and present in `known`. `known` is the pack's source
  * keys, so a mark whose word left the list is not counted, matching the review page.
@@ -37,7 +42,7 @@ export function grade(current: Schedule | undefined, gotIt: boolean, now: number
 export function dueCount(progress: Progress, review: ReviewMap, now: number, known: ReadonlySet<string>): number {
   let n = 0;
   for (const word of Object.keys(progress)) {
-    if (known.has(word) && progress[word] === 'learning' && (review[word]?.due ?? 0) <= now) n++;
+    if (known.has(word) && progress[word] === 'learning' && isDue(review[word], now)) n++;
   }
   return n;
 }
@@ -45,7 +50,7 @@ export function dueCount(progress: Progress, review: ReviewMap, now: number, kno
 /** Learning words that are due at `now`, longest overdue first. A word never reviewed counts as due since the start. */
 export function dueWords(progress: Progress, review: ReviewMap, now: number): string[] {
   return Object.keys(progress)
-    .filter((word) => progress[word] === 'learning' && (review[word]?.due ?? 0) <= now)
+    .filter((word) => progress[word] === 'learning' && isDue(review[word], now))
     .sort((a, b) => (review[a]?.due ?? 0) - (review[b]?.due ?? 0) || (a < b ? -1 : a > b ? 1 : 0));
 }
 

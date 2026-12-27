@@ -197,10 +197,10 @@ describe('reviewing words', () => {
     await markWord('dog', 'learning');
     expect(await reviewWord('en-es', 'dog', true, 1_000)).toBe('schedule');
     expect(await getReview('en-es')).toEqual({ dog: { box: 1, due: 1_000 + DAY } });
-    await reviewWord('en-es', 'dog', true, 2_000);
-    expect((await getReview('en-es')).dog).toEqual({ box: 2, due: 2_000 + 2 * DAY });
-    await reviewWord('en-es', 'dog', false, 3_000);
-    expect((await getReview('en-es')).dog).toEqual({ box: 1, due: 3_000 + DAY });
+    await reviewWord('en-es', 'dog', true, 1_000 + DAY);
+    expect((await getReview('en-es')).dog).toEqual({ box: 2, due: 1_000 + 3 * DAY });
+    await reviewWord('en-es', 'dog', false, 1_000 + 3 * DAY);
+    expect((await getReview('en-es')).dog).toEqual({ box: 1, due: 1_000 + 4 * DAY });
     expect(await getProgress('en-es')).toEqual({ dog: 'learning' });
   });
 
@@ -208,10 +208,17 @@ describe('reviewing words', () => {
     const reviewStart = new Date(2020, 5, 9, 12).getTime();
     const graduation = new Date(2020, 5, 10, 12).getTime();
     await markWord('dog', 'learning');
-    for (let pass = 1; pass <= 5; pass++) expect(await reviewWord('en-es', 'dog', true, reviewStart + pass)).toBe('schedule');
+    let now = graduation - 31 * DAY;
+    for (const wait of [1, 2, 4, 8, 16]) {
+      expect(await reviewWord('en-es', 'dog', true, now)).toBe('schedule');
+      now += wait * DAY;
+    }
+    // Pass 5 waits 16 days, so a separate word reviewed yesterday keeps the streak check on graduation day.
+    await markWord('cat', 'learning');
+    expect(await reviewWord('en-es', 'cat', true, reviewStart)).toBe('schedule');
     expect(await reviewWord('en-es', 'dog', true, graduation)).toBe('graduate');
-    expect(await getProgress('en-es')).toEqual({ dog: 'known' });
-    expect(await getReview('en-es')).toEqual({});
+    expect(await getProgress('en-es')).toEqual({ dog: 'known', cat: 'learning' });
+    expect(await getReview('en-es')).toEqual({ cat: { box: 1, due: reviewStart + DAY } });
     expect(await getActivity('en-es')).toEqual({
       days: { '2020-06-10': { seen: [], known: ['dog'] } },
       streak: { current: 2, best: 2, lastDay: '2020-06-10' },
@@ -223,7 +230,11 @@ describe('reviewing words', () => {
     const level1 = [...PACKS['en-es'].entries.values()].filter((entry) => entry.level === 1).slice(0, 10).map((entry) => entry.source);
     for (const word of level1) await markWord(word, 'learning');
     for (const word of level1) {
-      for (let pass = 1; pass <= 6; pass++) await reviewWord('en-es', word, true, pass);
+      let now = 1;
+      for (const wait of [1, 2, 4, 8, 16, 0]) {
+        await reviewWord('en-es', word, true, now);
+        now += wait * DAY;
+      }
     }
     expect((await getSettings()).level).toBe(2);
   });
@@ -233,6 +244,20 @@ describe('reviewing words', () => {
     expect(await reviewWord('en-es', 'house', true, 1)).toBeUndefined();
     expect(await reviewWord('en-es', 'nothing', false, 1)).toBeUndefined();
     expect(await getReview('en-es')).toEqual({});
+  });
+
+  it('ignores a second answer before a word is due, and accepts it once due again', async () => {
+    const start = new Date(2020, 5, 9, 12).getTime();
+    await markWord('dog', 'learning');
+    expect(await Promise.all([reviewWord('en-es', 'dog', true, start), reviewWord('en-es', 'dog', true, start)])).toEqual(['schedule', undefined]);
+    expect(await getReview('en-es')).toEqual({ dog: { box: 1, due: start + DAY } });
+    expect(await getActivity('en-es')).toEqual({ days: {}, streak: { current: 1, best: 1, lastDay: '2020-06-09' } });
+    expect(await reviewWord('en-es', 'dog', true, start + DAY - 1)).toBeUndefined();
+    expect(await getReview('en-es')).toEqual({ dog: { box: 1, due: start + DAY } });
+    expect(await getActivity('en-es')).toEqual({ days: {}, streak: { current: 1, best: 1, lastDay: '2020-06-09' } });
+    expect(await reviewWord('en-es', 'dog', true, start + DAY)).toBe('schedule');
+    expect(await getReview('en-es')).toEqual({ dog: { box: 2, due: start + 3 * DAY } });
+    expect(await getActivity('en-es')).toEqual({ days: {}, streak: { current: 2, best: 2, lastDay: '2020-06-10' } });
   });
 
   it('keeps the schedule when a word is marked learning again, and drops it when known or taken back', async () => {

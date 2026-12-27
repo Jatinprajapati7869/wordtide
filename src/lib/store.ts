@@ -14,7 +14,7 @@ import {
   watchProgressSync,
 } from './progress-sync';
 import { copySettingsToSync, getSettings as readSettings, getStored, getSyncEnabled, inOrder, setSyncEnabled as writeSyncEnabled, withDefaults, writeSettings, type Settings, type Stored } from './settings-sync';
-import { grade, pruneReview, readReviewDirection, readSchedule, sameReview, type Outcome, type ReviewDirection, type ReviewMap, type Schedule } from './review';
+import { grade, isDue, pruneReview, readReviewDirection, readSchedule, sameReview, type Outcome, type ReviewDirection, type ReviewMap, type Schedule } from './review';
 import { progressLocalKey, reviewLocalKey, toSyncable } from './sync';
 import { nextLevel, type Progress, type WordState } from './swap';
 
@@ -121,14 +121,16 @@ export function markWord(source: string, state: WordState): Promise<void> {
 }
 
 /**
- * Records one review of a word that is marked as learning. The schedule moves as `grade` says. A word that
- * passes the top box becomes known the way a click on "I know it" does, so the level can go up with it.
+ * Records one review of a word that is marked as learning and due at `now`. The schedule moves as `grade` says.
+ * A word that passes the top box becomes known the way a click on "I know it" does, so the level can go up with it.
  */
 export function reviewWord(pack: PackId, source: string, gotIt: boolean, now = Date.now()): Promise<Outcome['kind'] | undefined> {
   return inOrder(async () => {
     if ((await getProgress(pack))[source] !== 'learning') return undefined;
     const review = await getReview(pack);
-    const outcome = grade(review[source], gotIt, now);
+    const current = review[source];
+    if (!isDue(current, now)) return undefined;
+    const outcome = grade(current, gotIt, now);
     if (outcome.kind === 'graduate') {
       await writeMark(pack, source, 'known', now);
       return 'graduate';
