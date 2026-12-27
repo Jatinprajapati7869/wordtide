@@ -204,13 +204,18 @@ describe('reviewing words', () => {
     expect(await getProgress('en-es')).toEqual({ dog: 'learning' });
   });
 
-  it('marks the word known after six passes, drops its schedule, and counts it as known today', async () => {
+  it('marks the word known after six passes, drops its schedule, and counts it on the supplied review day', async () => {
+    const reviewStart = new Date(2020, 5, 9, 12).getTime();
+    const graduation = new Date(2020, 5, 10, 12).getTime();
     await markWord('dog', 'learning');
-    for (let pass = 1; pass <= 5; pass++) expect(await reviewWord('en-es', 'dog', true, pass)).toBe('schedule');
-    expect(await reviewWord('en-es', 'dog', true, 6)).toBe('graduate');
+    for (let pass = 1; pass <= 5; pass++) expect(await reviewWord('en-es', 'dog', true, reviewStart + pass)).toBe('schedule');
+    expect(await reviewWord('en-es', 'dog', true, graduation)).toBe('graduate');
     expect(await getProgress('en-es')).toEqual({ dog: 'known' });
     expect(await getReview('en-es')).toEqual({});
-    expect(data.get('activity:en-es')).toBeDefined();
+    expect(await getActivity('en-es')).toEqual({
+      days: { '2020-06-10': { seen: [], known: ['dog'] } },
+      streak: { current: 2, best: 2, lastDay: '2020-06-10' },
+    });
   });
 
   it('lets graduated words raise the level like "I know it" does', async () => {
