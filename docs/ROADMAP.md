@@ -10,6 +10,8 @@ Want to help? Pick a [good first issue](https://github.com/Jatinprajapati7869/wo
 - A review list with spaced repetition for words marked "Still learning".
 - Export of Still learning words for Anki from the settings page.
 - A "Wrong swap?" link on the word card that opens the [Wrong translation](https://github.com/Jatinprajapati7869/wordtide/issues/new?template=wrong_translation.yml) form with the two words filled in, not the sentence or page address.
+- The UI in German, Spanish, French, Italian, Japanese and Brazilian Portuguese ([Translating the UI](../CONTRIBUTING.md#translating-the-ui)).
+- German nouns with their article, such as "das Haus", on the page, the word card and in Your words.
 - [Microsoft Edge Add-ons listing](../README.md#install).
 - [Firefox Add-ons listing](../README.md#install). The Chrome Web Store listing is not live yet.
 
@@ -21,8 +23,7 @@ Want to help? Pick a [good first issue](https://github.com/Jatinprajapati7869/wo
 ## Q1 2027
 
 - Korean word list.
-- The UI in Spanish, Japanese, Portuguese, German and French ([Translating the UI](../CONTRIBUTING.md#translating-the-ui)).
-- Articles and gender, such as "das Haus", "la maison" and "la casa".
+- Articles and gender for the other languages that have them, such as "la maison" and "la casa".
 - Levels aligned with CEFR, and with JLPT for Japanese.
 - Automated store publishing from the tag release workflow.
 
