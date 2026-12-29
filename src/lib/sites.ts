@@ -9,7 +9,7 @@ export function normalizeHost(input: string): string | null {
     return null;
   }
   host = host.replace(/\.$/, '');
-  const valid = /^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)*[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(host);
+  const valid = /^\[[0-9a-f:]+\]$/.test(host) || /^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)*[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(host);
   return valid ? host : null;
 }
 
