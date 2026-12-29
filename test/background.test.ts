@@ -15,21 +15,23 @@ const listeners = {
   command: [] as Array<(command: string) => void>,
 };
 
-vi.mock('wxt/browser', () => ({
-  browser: {
-    runtime: {
-      onInstalled: {
-        addListener: (fn: (details: { reason: string }) => void) => listeners.installed.push(fn),
-      },
-      getURL: (path: string) => `moz-extension://wordtide/${path.replace(/^\//, '')}`,
+const mockBrowser = {
+  runtime: {
+    onInstalled: {
+      addListener: (fn: (details: { reason: string }) => void) => listeners.installed.push(fn),
     },
-    tabs: { create: mocks.createTab },
-    commands: {
-      onCommand: {
-        addListener: (fn: (command: string) => void) => listeners.command.push(fn),
-      },
-    },
+    getURL: (path: string) => `moz-extension://wordtide/${path.replace(/^\//, '')}`,
   },
+  tabs: { create: mocks.createTab },
+  commands: {
+    onCommand: {
+      addListener: (fn: (command: string) => void) => listeners.command.push(fn),
+    },
+  } as { onCommand: { addListener: (fn: (command: string) => void) => void } } | undefined,
+};
+
+vi.mock('wxt/browser', () => ({
+  browser: mockBrowser,
 }));
 
 vi.mock('wxt/utils/define-background', () => ({
@@ -96,5 +98,20 @@ describe('background entrypoint', () => {
     listeners.command[0]!('prev');
     await Promise.resolve();
     expect(mocks.toggleEnabled).not.toHaveBeenCalled();
+  });
+
+  it('starts cleanly when browser.commands is missing (Firefox for Android)', () => {
+    const saved = mockBrowser.commands;
+    mockBrowser.commands = undefined;
+    try {
+      expect(() => background()).not.toThrow();
+      expect(mocks.watchSettingsSync).toHaveBeenCalledTimes(1);
+      expect(mocks.watchProgressSync).toHaveBeenCalledTimes(1);
+      expect(mocks.watchBadge).toHaveBeenCalledTimes(1);
+      expect(listeners.installed).toHaveLength(1);
+      expect(listeners.command).toHaveLength(0);
+    } finally {
+      mockBrowser.commands = saved;
+    }
   });
 });
