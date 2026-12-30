@@ -60,6 +60,17 @@ describe('popup built-in skip note', () => {
     expect((data.get('settings') as { disabledSites: string[] }).disabledSites).toEqual(['example.com']);
   });
 
+  it('saves the canonical bracketed IPv6 host when paused from the popup', async () => {
+    await open('http://[0:0:0:0:0:0:0:1]:8080/path');
+    const siteOff = $<HTMLInputElement>('siteOff');
+    expect(siteOff.disabled).toBe(false);
+    expect(siteOff.checked).toBe(false);
+    siteOff.checked = true;
+    siteOff.dispatchEvent(new Event('change'));
+    await tick();
+    expect((data.get('settings') as { disabledSites: string[] }).disabledSites).toEqual(['[::1]']);
+  });
+
   it('keeps the note and switch hidden for a page without an http host', async () => {
     await open(undefined);
     expect($('skip-note').hidden).toBe(true);
