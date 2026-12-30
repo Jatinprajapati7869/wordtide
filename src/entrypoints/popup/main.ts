@@ -5,7 +5,8 @@ import { hasReadings, PACKS, type Level, type PackId } from '@/lib/pack';
 import { PACK_IDS } from '@/lib/pack-ids';
 import { isBuiltInSkip, isSiteDisabled, siteToDisable, sitesWith, sitesWithout } from '@/lib/sites';
 import { reviewCards } from '@/entrypoints/review/cards';
-import { needsFirefoxSiteAccess } from '@/lib/site-access';
+import { dismissRatePrompt, rateStoreUrl, SHARE_URL, shouldShowRatePrompt } from '@/lib/rate-prompt';
+import { isFirefoxRuntime, needsFirefoxSiteAccess } from '@/lib/site-access';
 import { getProgress, getReview, getSettings, setSettings, updateSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
 import { pickedVariant, showVariantPicker } from '@/lib/variant-picker';
@@ -27,6 +28,42 @@ const density = controls.elements.namedItem('density') as RadioNodeList;
 const furigana = $<HTMLInputElement>('furigana');
 const furiganaRow = $<HTMLLabelElement>('furigana-row');
 const reviewButton = $<HTMLButtonElement>('review');
+const ratePrompt = $('rate-prompt');
+const rateLink = $<HTMLAnchorElement>('rate-link');
+const shareLink = $<HTMLAnchorElement>('share-link');
+const storeUrl = rateStoreUrl(isFirefoxRuntime(), navigator.userAgent);
+let promptDismissed = false;
+
+rateLink.hidden = storeUrl === undefined;
+if (storeUrl) rateLink.href = storeUrl;
+shareLink.href = SHARE_URL;
+
+async function closeRatePrompt(url?: string) {
+  if (promptDismissed) return;
+  promptDismissed = true;
+  try {
+    await dismissRatePrompt();
+  } catch (error) {
+    promptDismissed = false;
+    throw error;
+  }
+  if (ratePrompt.contains(document.activeElement)) $('settings').focus();
+  ratePrompt.hidden = true;
+  if (url) {
+    await browser.tabs.create({ url });
+    window.close();
+  }
+}
+
+rateLink.onclick = (event) => {
+  event.preventDefault();
+  if (storeUrl) void closeRatePrompt(storeUrl);
+};
+shareLink.onclick = (event) => {
+  event.preventDefault();
+  void closeRatePrompt(SHARE_URL);
+};
+$('rate-dismiss').onclick = () => void closeRatePrompt();
 
 const targetLang = (id: PackId) => id.split('-')[1] ?? id;
 const weekday = new Intl.DateTimeFormat(uiLanguage(), { weekday: 'narrow' });
@@ -92,6 +129,8 @@ async function show() {
   $('streak').textContent = String(streak.current);
   $('best-streak').textContent = String(streak.best);
   showWeek(seenByDay(activity));
+  const showPrompt = await shouldShowRatePrompt();
+  ratePrompt.hidden = promptDismissed || !showPrompt;
 }
 
 pack.replaceChildren(
