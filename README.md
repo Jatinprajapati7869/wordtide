@@ -41,6 +41,7 @@ Manage Extension Shortcuts.
 - Word card with hover, click or keyboard, a speaker, **I know it** / **Still learning**, and **Wrong swap?**.
 - Spaced review of **Still learning** words, at most 20 per sitting.
 - Spain or Latin America for Spanish, Brazil or Portugal for Portuguese, furigana for Japanese.
+- **Skip words spelled like English** (off by default): leaves words alone when the translation matches the English spelling once capitals and accents are ignored.
 - Per-site off, including subdomains. Keyboard shortcut Alt+Shift+W.
 - Offline: no wordtide account, no network calls of its own, permissions `storage` and `activeTab` only.
 - Optional browser sync, a backup file (export, import, or add marks), and Anki export of learning words.

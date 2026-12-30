@@ -26,6 +26,7 @@ const level = controls.elements.namedItem('level') as RadioNodeList;
 const density = controls.elements.namedItem('density') as RadioNodeList;
 const furigana = $<HTMLInputElement>('furigana');
 const furiganaRow = $<HTMLLabelElement>('furigana-row');
+const skipSameAsEnglish = $<HTMLInputElement>('skip-same-as-english');
 const reviewButton = $<HTMLButtonElement>('review');
 
 const targetLang = (id: PackId) => id.split('-')[1] ?? id;
@@ -83,6 +84,7 @@ async function show() {
   density.value = settings.density;
   furigana.checked = settings.furigana;
   furiganaRow.hidden = !hasReadings(PACKS[settings.pack]);
+  skipSameAsEnglish.checked = settings.skipSameAsEnglish;
   showDue(reviewCards(PACKS[settings.pack], marks, review, settings.variant, Date.now()));
   $('known').textContent = String(progress.filter((s) => s === 'known').length);
   $('learning').textContent = String(progress.filter((s) => s === 'learning').length);
@@ -107,6 +109,7 @@ controls.onsubmit = (event) => event.preventDefault();
 for (const radio of level) (radio as HTMLInputElement).onchange = () => setSettings({ level: Number(level.value) as Level });
 for (const radio of density) (radio as HTMLInputElement).onchange = () => setSettings({ density: density.value as Density });
 furigana.onchange = () => setSettings({ furigana: furigana.checked });
+skipSameAsEnglish.onchange = () => setSettings({ skipSameAsEnglish: skipSameAsEnglish.checked });
 siteOff.onchange = async () => {
   if (!host) return;
   // Turning it back on also removes a parent domain that keeps it off here, such as example.com for www.example.com.
