@@ -4,6 +4,7 @@ import enFr from '../packs/en-fr.json';
 import enIt from '../packs/en-it.json';
 import enJa from '../packs/en-ja.json';
 import enPt from '../packs/en-pt.json';
+import enZh from '../packs/en-zh.json';
 import { isVariant, LEVELS, variantsFor, type Level, type PackId, type Variant } from './pack-ids';
 
 export { isVariant, LEVELS, type Level, type PackId, type Variant, variantsFor } from './pack-ids';
@@ -148,4 +149,5 @@ export const PACKS = {
   'en-de': pack('en-de', 'English → German', 'de', ENGLISH_WORD, enDe),
   'en-it': pack('en-it', 'English → Italian', 'it', ENGLISH_WORD, enIt),
   'en-pt': pack('en-pt', 'English → Portuguese', 'pt-BR', ENGLISH_WORD, enPt),
+  'en-zh': pack('en-zh', 'English → Chinese', 'zh-CN', ENGLISH_WORD, enZh, { readings: true }),
 } satisfies Record<PackId, LanguagePack>;

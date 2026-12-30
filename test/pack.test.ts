@@ -5,6 +5,7 @@ import enFr from '../src/packs/en-fr.json';
 import enIt from '../src/packs/en-it.json';
 import enJa from '../src/packs/en-ja.json';
 import enPt from '../src/packs/en-pt.json';
+import enZh from '../src/packs/en-zh.json';
 import { LEVELS, loadEntries, PACKS, type PackId } from '../src/lib/pack';
 import { createPlanner } from '../src/lib/swap';
 import variantFile from '../scripts/en-es-variants.json';
@@ -89,6 +90,7 @@ const RAW: Record<PackId, unknown> = {
   'en-it': enIt,
   'en-ja': enJa,
   'en-pt': enPt,
+  'en-zh': enZh,
 };
 
 describe('bundled word lists', () => {
