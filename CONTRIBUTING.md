@@ -4,6 +4,8 @@ Thanks for helping. wordtide is an early test version, so small, focused changes
 
 By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
+If you enjoyed working on wordtide, a star on the repo helps other people find it.
+
 ## Quick start
 
 You need [Node.js](https://nodejs.org/) 22.12 or newer (Node 22.12+, 24 or 26; CI runs Node 22 and `.nvmrc` is there if you use nvm) and Git. Python 3 is only needed to rebuild word lists. A [dev container](.devcontainer/devcontainer.json) with Node 22 is included if you would rather not install anything.
