@@ -11,6 +11,14 @@ describe('backup file', () => {
     expect(parseBackup(JSON.stringify(backup))).toEqual(backup);
   });
 
+  it('preserves bracketed IPv6 sites when exporting and importing a backup', () => {
+    const withIpv6 = { ...settings, disabledSites: ['example.com', '[::1]', '[2001:db8::1]'] };
+    const backup = createBackup(withIpv6, progress, new Date('2026-11-30T10:00:00Z'));
+    expect(parseBackup(JSON.stringify(backup))).toEqual(backup);
+    const messy = { ...backup, settings: { ...withIpv6, disabledSites: ['example.com', 'http://[0:0:0:0:0:0:0:1]:8080/', '[::1]', '[abcd]', '[2001:DB8::1]'] } };
+    expect(parseBackup(JSON.stringify(messy)).settings.disabledSites).toEqual(withIpv6.disabledSites);
+  });
+
   it.each([
     ['not json at all', 'valid JSON'],
     ['[]', 'not a wordtide backup'],

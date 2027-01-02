@@ -30,6 +30,8 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- IPv6 addresses (such as `[::1]`) can be paused in Settings and are preserved when importing a backup or syncing settings, just as when paused from the popup. (#324)
+
 - Record a word graduated by review on the review’s local day, keeping known counts and streaks on that day. (#297)
 
 - Close the word card when the page or a scrolling panel moves, or the window is resized, so its arrow no longer points at unrelated text. (#301)

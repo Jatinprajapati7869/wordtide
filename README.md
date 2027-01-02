@@ -7,11 +7,19 @@
 [![Word list: CC BY-SA 4.0](https://img.shields.io/badge/word%20list-CC%20BY--SA%204.0-lightgrey.svg)](NOTICE)
 [![Release](https://img.shields.io/github/v/release/Jatinprajapati7869/wordtide)](https://github.com/Jatinprajapati7869/wordtide/releases/latest)
 
-Swap a few words on the pages you already read into the language you're learning. Offline, adaptive, no account.
+wordtide is a browser extension for people learning Spanish, French, German, Japanese, Italian or Portuguese. It swaps a few words on the English pages you already read into the language you're learning, and it runs offline with no account.
 
 <p align="center">
   <img src="assets/demo.gif" width="800" alt="wordtide swapping Spanish words into a short story, opening the word card, then changing the level in the popup">
 </p>
+
+Install it from [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/mjhndpnahdlgjkpinpminlnlekjeaboh) · [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/wordtide/) · Chrome: [load the zip from Releases](#install)
+
+1. Install it, then open the wordtide popup from the toolbar.
+2. Pick the language you're learning and a level.
+3. Open any English page. Hover a swapped word to see the English, or click it to mark it known or still learning.
+
+If it's useful, a star helps other people find it.
 
 > **Test version.** This is a one-week experiment to find out whether people keep it switched on.
 > It ships English → Spanish, English → French, English → Japanese, English → German, English → Italian and English → Portuguese, the word lists have rough edges, and it is on Microsoft Edge Add-ons and Firefox Add-ons. Chrome is not on a store yet.

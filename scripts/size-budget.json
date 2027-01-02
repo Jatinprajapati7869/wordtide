@@ -1,7 +1,22 @@
 {
-  "content": { "bytes": 1887478, "gzipBytes": 288403 },
-  "background": { "bytes": 13117, "gzipBytes": 4737 },
-  "popup": { "bytes": 20000, "gzipBytes": 6900 },
-  "options": { "bytes": 31500, "gzipBytes": 9850 },
-  "packs": { "bytes": 1869419, "gzipBytes": 281376 }
+  "content": {
+    "bytes": 1887478,
+    "gzipBytes": 288403
+  },
+  "background": {
+    "bytes": 13117,
+    "gzipBytes": 4750
+  },
+  "popup": {
+    "bytes": 20000,
+    "gzipBytes": 6900
+  },
+  "options": {
+    "bytes": 31500,
+    "gzipBytes": 9850
+  },
+  "packs": {
+    "bytes": 1869419,
+    "gzipBytes": 281376
+  }
 }

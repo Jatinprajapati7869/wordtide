@@ -8,12 +8,15 @@ describe('normalizeHost', () => {
     ['https://www.example.com/some/page?x=1#top', 'www.example.com'],
     ['example.com:8080/path', 'example.com'],
     ['news.example.co.uk.', 'news.example.co.uk'],
+    ['[::1]', '[::1]'],
+    ['http://[::1]:8080/path', '[::1]'],
+    ['[2001:DB8::1]', '[2001:db8::1]'],
+    ['[0:0:0:0:0:0:0:1]', '[::1]'],
+    ['http://[::FFFF:192.0.2.1]:8080/', '[::ffff:c000:201]'],
+    ['[::]', '[::]'],
   ])('turns %j into %j', (input, host) => expect(normalizeHost(input)).toBe(host));
 
-  it.each(['', '   ', 'not a site', 'exa mple.com', '-bad.com', 'a..b', 'https://', 'http://exa_mple.com'])(
-    'rejects %j',
-    (input) => expect(normalizeHost(input)).toBeNull(),
-  );
+  it.each(['', '   ', 'not a site', 'exa mple.com', '-bad.com', 'a..b', 'https://', 'http://exa_mple.com', '[::1', '[not-ipv6]', '[]', '[abcd]', '[1::2::3]', '[1:2:3:4:5:6:7:8:9]', '[fe80::1%25eth0]', '[::ffff:999.0.2.1]', '[::1]:99999'])('rejects %j', (input) => expect(normalizeHost(input)).toBeNull());
 });
 
 describe('isSiteDisabled', () => {
@@ -35,6 +38,11 @@ describe('isSiteDisabled', () => {
     expect(isSiteDisabled([], 'docs.google.com')).toBe(false);
     expect(isSiteDisabled([], 'mail.google.com')).toBe(false);
     expect(isSiteDisabled(['paypal.com'], 'paypal.com')).toBe(true);
+  });
+  it('matches bracketed IPv6 hosts', () => {
+    expect(siteToDisable('[::1]')).toBe('[::1]');
+    expect(isSiteDisabled(['[::1]'], '[::1]')).toBe(true);
+    expect(isSiteDisabled(['[::1]'], '[::2]')).toBe(false);
   });
 });
 
