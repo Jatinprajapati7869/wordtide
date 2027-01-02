@@ -231,6 +231,29 @@ describe('settings page sync, site-list, backup, and reset wiring', () => {
     expect(document.querySelectorAll('#sites li').length).toBe(0);
   });
 
+  it('adds IPv6 sites in settings using the same canonical host as the popup', async () => {
+    const store = await openSettings({ settings: { pack: 'en-es', disabledSites: [] } });
+    const form = document.getElementById('add-site') as HTMLFormElement;
+    const input = document.getElementById('site-input') as HTMLInputElement;
+    const status = document.getElementById('site-status') as HTMLElement;
+    const submit = async (value: string) => {
+      input.value = value;
+      form.dispatchEvent(new Event('submit', { cancelable: true }));
+      await tick();
+    };
+    await submit('http://[0:0:0:0:0:0:0:1]:8080/path');
+    expect(status.textContent).toBe(t('siteNowOff', '[::1]'));
+    expect((await store.getSettings()).disabledSites).toEqual(['[::1]']);
+    await submit('[::1]');
+    expect(status.textContent).toBe(t('siteAlreadyOff', '[::1]'));
+    await submit('[abcd]');
+    expect(status.textContent).toBe(t('siteNotName'));
+    expect((await store.getSettings()).disabledSites).toEqual(['[::1]']);
+    (document.querySelector('#sites li button') as HTMLButtonElement).click();
+    await tick();
+    expect((await store.getSettings()).disabledSites).toEqual([]);
+  });
+
   it('handles backup export, Anki export, import validation, cancelled confirm, merge, and replace', async () => {
     const createUrl = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mock');
     vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
