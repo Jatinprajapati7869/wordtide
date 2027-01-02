@@ -45,6 +45,7 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | `src/lib/page.css` | Shared look for the welcome, settings and review pages. Imports `tokens.css`, `controls.css` and the page highlight sheet. | Yes |
 | `src/lib/i18n.ts` | Chrome strings: `t()` and `applyI18n()`. Uses `browser.i18n` when it exists, otherwise the English catalog. | No |
 | `src/lib/sites.ts` | `normalizeHost` turns what a person types into a host name. `isSiteDisabled` matches a site and its subdomains. `SKIP_HOSTS` and `isBuiltInSkip` keep editors, webmail, sign-in and payment pages untouched; `siteToDisable`, `sitesWith` and `sitesWithout` manage the saved list. | No |
+| `src/lib/site-access.ts` | Detects Firefox and checks whether `<all_urls>` access is granted, so the popup and welcome page can show the site-access note. Returns false on Chrome or an unavailable permission API. | No (permissions only) |
 | `src/lib/backup.ts` | The backup file: `createBackup`, and `parseBackup`, which refuses files that are not wordtide backups and drops what it does not recognise inside real ones. A file may carry an optional `review` map (box and due time per learning word); files without it still import, and those words are simply due. | No |
 | `src/entrypoints/content/index.ts` | The content script. Runs in every frame. The top frame plans and applies swaps for the page and its same-origin frames, restores the page, watches for new content, and gives each frame document a card. Other frames do nothing. | Yes |
 | `src/entrypoints/content/card.ts` | The small card under a clicked or focused word, in a shadow root so page styles do not leak in. Shows the target, its `reading` (kana for Japanese) and the original, a speaker button when a voice exists, and a "Wrong swap?" link that opens the GitHub report form with the two words, never the sentence or page address. Focus moves to the first button; Escape closes it and puts focus back on the word. Follows the OS light or dark color scheme. | Yes |
@@ -107,6 +108,7 @@ Italian swaps are the bare dictionary word, in lowercase with its accents, and a
 | `test/welcome.test.ts` | The welcome demo has swaps at the starting levels of every pack |
 | `test/i18n.test.ts` | English catalog keys, `t()` substitutions, `applyI18n`, and that source keys exist in the catalog |
 | `test/options-words.test.ts` | Search on the settings page filters Known and Still learning, updates the counts, and still takes a mark back |
+| `test/options-focus.test.ts` | Focus moves to the next or previous row after removing sites and word marks, and back to the appropriate input when the list empties. |
 | `test/options-furigana.test.ts` | The settings page Furigana row shows only when the pack has readings (Japanese) and saves the same setting the popup uses |
 | `test/popup-options-a11y.test.ts` | Accessible names on the popup On switch, review button, settings chips, and the site field |
 | `test/theme.test.ts` | Card, popup and page CSS follow the OS color scheme through `tokens.css`, the shadow copy matches `style.css`, and named color pairs meet WCAG AA. Page highlights use fixed colours. |
@@ -129,6 +131,8 @@ Italian swaps are the bare dictionary word, in lowercase with its accents, and a
 | `test/background.test.ts` | Service-worker boot watchers and catch-up, welcome tab on fresh install, and the toggle command |
 | `test/content-script.test.ts` | Content-script rendering, settings and progress updates, built-in skip paths, live swap tracking, and render ordering |
 | `test/popup-skip-note.test.ts` | Popup skip notice and disabled site switch on built-in skip hosts, sign-in paths, ordinary pages, and non-HTTP tabs |
+| `test/site-access.test.ts` | Firefox permission detection, granted and withheld site access, error fallback, and the popup's Firefox access note. |
+| `test/de-article.test.ts` | German noun articles in word-list loading, cards and Anki export; swaps themselves stay article-free. |
 | `test/privacy.test.ts` | Privacy guards: `wxt.config.ts` permissions and `connect-src 'self'` CSP, and no network calls in `src/` |
 | `test/screenshot-firefox.test.ts` | `wordKnownInStorage` helper checks for current-pack progress and today's activity |
 | `scripts/bench.mjs` | `npm run bench` (builds first): a 750,000-word page, a feed that keeps adding posts (including after the swap cap), a single-page app that navigates, text rewritten in place. Fails on a main-thread block over 250 ms and on the two dynamic-page bugs |
