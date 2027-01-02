@@ -19,7 +19,8 @@ export default defineBackground(() => {
   });
 
   // The command name is `toggle` in wxt.config.ts. Pages already re-render when `enabled` is saved.
-  browser.commands.onCommand.addListener((command) => {
+  // Firefox for Android has no commands API, so skip the shortcut listener there.
+  browser.commands?.onCommand?.addListener((command) => {
     if (command === 'toggle') void toggleEnabled();
   });
 });
