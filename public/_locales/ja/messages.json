@@ -836,5 +836,25 @@
   "firefoxSiteAccessHint": {
     "message": "Firefox ではインストール時にサイトへのアクセスがブロックされます。アドオン（about:addons）→ wordtide → 許可設定 を開き、すべてのサイトへのアクセスを許可してください。",
     "description": "Firefox-only hint on the popup and welcome page when content-script access to sites has not been granted yet."
+  },
+  "popupRateTitle": {
+    "message": "25語を習得しました！",
+    "description": "Heading of the one-time popup prompt at the 25-known-word milestone."
+  },
+  "popupRateHint": {
+    "message": "wordtide を気に入ったら、ほかの人にも紹介しましょう。",
+    "description": "Explanation of the rate and share prompt."
+  },
+  "popupRate": {
+    "message": "wordtide を評価",
+    "description": "Link to the current browser extension store listing."
+  },
+  "popupShare": {
+    "message": "共有",
+    "description": "Link to the shareable project page."
+  },
+  "popupRateDismiss": {
+    "message": "閉じる",
+    "description": "Button to permanently dismiss the local milestone prompt."
   }
 }

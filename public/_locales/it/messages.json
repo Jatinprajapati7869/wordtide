@@ -836,5 +836,25 @@
   "firefoxSiteAccessHint": {
     "message": "Firefox blocca l'accesso ai siti durante l'installazione. Apri Componenti aggiuntivi (about:addons) → wordtide → Permessi e consenti l'accesso su tutti i siti.",
     "description": "Firefox-only hint on the popup and welcome page when content-script access to sites has not been granted yet."
+  },
+  "popupRateTitle": {
+    "message": "25 parole imparate!",
+    "description": "Heading of the one-time popup prompt at the 25-known-word milestone."
+  },
+  "popupRateHint": {
+    "message": "Ti piace wordtide? Aiuta gli altri a scoprirlo.",
+    "description": "Explanation of the rate and share prompt."
+  },
+  "popupRate": {
+    "message": "Valuta wordtide",
+    "description": "Link to the current browser extension store listing."
+  },
+  "popupShare": {
+    "message": "Condividi",
+    "description": "Link to the shareable project page."
+  },
+  "popupRateDismiss": {
+    "message": "Chiudi",
+    "description": "Button to permanently dismiss the local milestone prompt."
   }
 }

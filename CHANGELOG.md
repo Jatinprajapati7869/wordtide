@@ -8,6 +8,8 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- A local, one-time rate and share prompt in the popup after 25 known words across all languages. (#325)
+
 - The review page can show English first so you recall the word you are learning, and it remembers which way you last chose.
 - Current and best daily streaks in the toolbar popup, per language. A day counts when a word was seen or marked known. Streaks stay in this browser with activity and are not copied by sync.
 - The toolbar icon shows how many words are due for review in the current language, and hides the badge when none are due or when wordtide is off. (#152)
